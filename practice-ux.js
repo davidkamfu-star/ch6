@@ -81,6 +81,27 @@
       var target=unanswered.find(function(button){return Number(button.dataset.i)>index})||unanswered[0];
       if(target)target.click();
     });
+    // Answer updates replace the option buttons. Restore focus without moving
+    // the viewport, including when the browser adjusts scroll after the redraw.
+    var options=document.getElementById('options');
+    document.addEventListener('click',function(event){
+      var button=event.target.closest('button');
+      if(!button||(!options?.contains(button)&&button.id!=='checkButton'&&button.id!=='clearButton'))return;
+      var optionIndex=Array.from(options?.querySelectorAll('button')||[]).indexOf(button);
+      var question=options?.closest('article');
+      var top=question?.getBoundingClientRect().top;
+      var focused=document.activeElement===button;
+      requestAnimationFrame(function(){
+        if(focused){
+          var replacement=optionIndex<0?button:options.querySelectorAll('button')[optionIndex];
+          if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});
+          else if(question){question.tabIndex=-1;question.focus({preventScroll:true})}
+        }
+        if(top===undefined)return;
+        var shift=question.getBoundingClientRect().top-top;
+        if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});
+      });
+    },true);
     var requested=Number(new URLSearchParams(location.search).get('q'));
     var target=buttons().find(function(button){return Number(button.dataset.i)===requested-1});
     if(target)target.click();
