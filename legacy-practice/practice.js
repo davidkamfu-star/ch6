@@ -10,9 +10,9 @@
   };
   const names = {CE:'HKCEE', AL:'HKALE'};
   const perPage = 16;
-  let data, playerMap, ready;
+  let data, playerMap, ready, context;
   try {
-    [data,playerMap,ready] = await Promise.all(['catalog.json','player-map.json','ready.json'].map(async file=>{
+    [data,playerMap,ready,context] = await Promise.all(['catalog.json','player-map.json','ready.json','question-context.json'].map(async file=>{
       const response=await fetch(file);
       if(!response.ok)throw new Error('Practice data could not load');
       return response.json();
@@ -28,9 +28,12 @@
   const entries = data.units.flatMap(unit => unit.entries.map(([ref,n,question,answer,answerNumber,answerRef],i) => {
     const [exam,shortYear,paper,original] = ref.split('/');
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
-    const [questionParts,answerParts,format,archiveKey]=playerMap[unit.unit][i];
+    const [rawParts,answerParts,format,archiveKey]=playerMap[unit.unit][i];
+    const id=unit.unit+':'+i, cutoff=context.trim[id];
+    const questionParts=cutoff?rawParts.flatMap(([p,a,b])=>p>cutoff[0]||p===cutoff[0]&&a>=cutoff[1]?[]:[[p,a,p===cutoff[0]?Math.min(b,cutoff[1]):b]]):rawParts;
+    const shared=context.groups[id];
     const starter=ready[unit.unit+':'+ref];
-    return {id:unit.unit+':'+i,reading:starter||reading[unit.unit+':'+i],order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
+    return {id,shared,reading:starter||reading[unit.unit+':'+i],order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
       keywords:[unit.title,topics[unit.topic],unit.unit,'unit '+unit.unit,names[exam],year,paper&&'paper '+paper,ref].join(' ').toLowerCase()};
   })).sort((a,b) => b.year-a.year || a.exam.localeCompare(b.exam) ||
     a.paper.localeCompare(b.paper) || a.original.localeCompare(b.original, 'en', {numeric:true}));
@@ -218,6 +221,10 @@
     refresh.onclick=draw;
     draw();
   }
+  function renderAllParts(host,file,parts,label){
+    if(!parts.length)return;
+    parts.forEach((part,i)=>renderPDF(host,file,[part],parts.length>1?label+' · part '+(i+1)+' of '+parts.length:label));
+  }
   function makeTopicCards(){
     const frag=document.createDocumentFragment();
     for(const [topic,queue] of topicQueues){
@@ -329,7 +336,7 @@
       status.dataset.result=correct?'correct':'retry';
     }else status.textContent='Response saved. Compare it with the worked answer.';
     if(entry.starter?.feedback)output.append(node('p',entry.starter.feedback));
-    else renderPDF(output,data.teacher,entry.answerParts,'Annotated answer');
+    else renderAllParts(output,data.teacher,entry.answerParts,'Annotated answer');
   }
   function start(entry,navigate=true){
     current=entry;
@@ -352,6 +359,13 @@
       if(navigate)$('playerTitle').focus({preventScroll:true});
       return;
     }
+    if(entry.shared){
+      const [page,top,bottom,first,last]=entry.shared;
+      const setup=node('section',null,'shared-context');
+      setup.append(node('h3','Shared information for source questions '+first+'–'+last));
+      source.append(setup);
+      renderPDF(setup,entry.unit.file,[[page,top,bottom]],'Shared information');
+    }
     if(entry.reading){
       const text=entry.reading;
       source.append(node('p',text.stem,'typed-stem'));
@@ -362,9 +376,9 @@
       if(text.after)source.append(node('p',text.after,'typed-stem'));
       const original=node('details',null,'original'), summary=node('summary','View original question');
       original.append(summary);source.append(original);
-      original.addEventListener('toggle',()=>{if(original.open&&!original.querySelector('.pdf-pane'))renderPDF(original,entry.unit.file,entry.questionParts,'Question')});
+      original.addEventListener('toggle',()=>{if(original.open&&!original.querySelector('.pdf-pane'))renderAllParts(original,entry.unit.file,entry.questionParts,'Question')});
     }
-    else renderPDF(source,entry.unit.file,entry.questionParts,'Question');
+    else renderAllParts(source,entry.unit.file,entry.questionParts,'Question');
     const mc=entry.starter?Boolean(entry.starter.options):entry.format==='mc';
     $('answerChoices').hidden=!mc;
     $('writtenResponse').hidden=mc;

@@ -17,10 +17,10 @@ const assert = require('node:assert/strict');
       assert(await page.locator('.typed-stem').first().isVisible());
       assert.equal(await page.locator('.source-figure').evaluate(img=>img.complete && img.naturalWidth>0),true);
       await page.getByText('View original question',{exact:true}).tap();
-      await page.locator('#questionView canvas').waitFor({state:'visible'});
+      await page.locator('#questionView canvas').first().waitFor({state:'visible'});
       await page.locator('#choiceGrid label').first().tap();
       await page.locator('#check').tap();
-      await page.locator('#answerView canvas').waitFor({state:'visible'});
+      await page.locator('#answerView canvas').first().waitFor({state:'visible'});
       for(let q=2;q<=5;q++){
         await read.evaluate(n=>{n.scrollTop=n.scrollHeight});
         await next.tap();
@@ -42,10 +42,24 @@ const assert = require('node:assert/strict');
       await page.locator('#browsePanel summary').tap();
       await page.locator('#search').fill('AL/91/I/4b');
       await page.getByRole('button',{name:'Practise →'}).tap();
-      await page.locator('#questionView canvas').waitFor({state:'visible'});
+      await page.locator('#questionView canvas').first().waitFor({state:'visible'});
       await page.locator('#written').fill('Apply Hess’s law.');
       await page.locator('#check').tap();
-      await page.locator('#answerView canvas').waitFor({state:'visible'});
+      await page.locator('#answerView canvas').first().waitFor({state:'visible'});
+      for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3]]){
+        await page.keyboard.press('Escape');
+        await page.locator('#search').fill(ref);
+        await page.getByRole('button',{name:'Practise →'}).first().tap();
+        const setup=page.locator('#questionView .shared-context');
+        assert.equal(await setup.count(),Number(shared));
+        if(shared)await setup.locator('canvas').waitFor({state:'visible'});
+        const canvases=page.locator('#questionView > .pdf-pane canvas');
+        assert.equal(await canvases.count(),parts);
+        for(const c of await canvases.all()){
+          await c.waitFor({state:'visible'});
+          assert(await c.evaluate(n=>n.width>0&&n.height>0));
+        }
+      }
       assert.deepEqual(errors,[]);
       await page.close();
       console.log('PASS at '+width+' px');
