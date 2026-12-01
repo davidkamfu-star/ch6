@@ -20,7 +20,7 @@ def getlines(doc,p):return lines(doc[p-1])
 def norm(s):
  s=re.sub(r'\s+','',s)
  s=re.sub(r'\(\d+(?:\.\d+)?%\)$','',s)
- return re.sub(r'^(CE|AL)/(I{1,2})/(\d{2})/',r'\1/\3/\2/',s)
+ return re.sub(r'\b(CE|AL)/(I{1,2})/(\d{2})/',r'\1/\3/\2/',s)
 def locate(doc,p,ref,n):
  for bbox,t,spans in getlines(doc,p):
   x=norm(t)
@@ -50,6 +50,10 @@ def labels(ls):
   m=option.match(t)
   if m:out.append((m[1], next((q['color'] for q in s if q['text'].strip()),-1)))
  return out
+# Labels embedded in artwork and a repeated B in one worked solution.
+# Scope by unit and item as exam references recur across the archive.
+reviewed = {('13',4,'CE/03/II/9'):'B',('15–17',14,'CE/08/II/39'):'D',
+            ('51–53',13,'AL/08/I/3aiii'):'C'}
 teacher=fitz.open(root/catalog['teacher'])
 grades=collections.Counter()
 output={}
@@ -71,6 +75,8 @@ for ui,u in enumerate(catalog['units']):
   mc=collections.Counter(l for l,_ in mine)==dict.fromkeys('ABCD',1)
   red={l for l,c in theirs if (c>>16)>180 and (c>>8&255)<75 and (c&255)<75}
   key=next(iter(red)) if qp is not None and tp is not None and mc and collections.Counter(l for l,_ in theirs)==dict.fromkeys('ABCD',1) and len(red)==1 else ''
+  item=(u['unit'],i,ref)
+  if item in reviewed:mc,key=True,reviewed[item]
   grades['auto' if key else 'choose-self' if mc else 'written']+=1
   out.append([q,a,'mc' if mc else 'written',key])
  output[u['unit']]=out

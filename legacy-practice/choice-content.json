@@ -1,0 +1,897 @@
+{
+ "7:9": {
+  "options": [
+   "X: Na · Y: S",
+   "X: Mg · Y: Br",
+   "X: Al · Y: Cl",
+   "X: Si · Y: O"
+  ],
+  "ref": "CE/97/II/2"
+ },
+ "7:10": {
+  "options": [
+   "X: 1 · Y: 3",
+   "X: 1 · Y: 5",
+   "X: 2 · Y: 8",
+   "X: 3 · Y: 5"
+  ],
+  "ref": "CE/99/II/4"
+ },
+ "8:2": {
+  "options": [
+   "X: carbon · Y: oxygen",
+   "X: silicon · Y: oxygen",
+   "X: oxygen · Y: sodium",
+   "X: oxygen · Y: chlorine"
+  ],
+  "ref": "CE/06/II/1"
+ },
+ "9:10": {
+  "options": [
+   "W",
+   "X",
+   "Y",
+   "Z"
+  ],
+  "ref": "CE/98/II/33",
+  "edits": [
+   [
+    "a simple molecules solid",
+    "a simple molecular solid"
+   ]
+  ]
+ },
+ "10 & 11:7": {
+  "options": [
+   "Tube: I · Observation: no change",
+   "Tube: II · Observation: brown coating on zinc",
+   "Tube: III · Observation: no change",
+   "Tube: IV · Observation: grey coating on zinc"
+  ],
+  "ref": "CE/98/II/19"
+ },
+ "13:1": {
+  "options": [
+   "Iron wire: pink · Copper wire: blue",
+   "Iron wire: blue · Copper wire: pink",
+   "Iron wire: pink · Copper wire: no colour",
+   "Iron wire: blue · Copper wire: no colour"
+  ],
+  "ref": "CE/93/II/21"
+ },
+ "12:2": {
+  "options": [
+   "x",
+   "5½x",
+   "7x",
+   "11x"
+  ],
+  "ref": "CE/90/II/10"
+ },
+ "12:3": {
+  "options": [
+   "x/3",
+   "2x/3",
+   "3x/2",
+   "3x"
+  ],
+  "ref": "CE/98/II/2"
+ },
+ "12:4": {
+  "options": [
+   "(2/3)n atoms",
+   "2n atoms",
+   "3n atoms",
+   "6n atoms"
+  ],
+  "ref": "CE/06/II/18"
+ },
+ "14:7": {
+  "options": [
+   "Solution: ammonium chloride · Observation: white precipitate",
+   "Solution: lead(II) nitrate · Observation: yellow precipitate",
+   "Solution: potassium dichromate · Observation: orange precipitate",
+   "Solution: iron(III) sulphate · Observation: brown precipitate"
+  ],
+  "ref": "CE/98/II/25"
+ },
+ "61–64:3": {
+  "options": [
+   "Solution: ammonium chloride · Observation: white precipitate",
+   "Solution: lead(II) nitrate · Observation: yellow precipitate",
+   "Solution: potassium dichromate · Observation: orange precipitate",
+   "Solution: iron(III) sulphate · Observation: brown precipitate"
+  ],
+  "ref": "CE/98/II/25",
+  "edits": [
+   [
+    "brown precipitatae",
+    "brown precipitate"
+   ]
+  ]
+ },
+ "15–17:12": {
+  "options": [
+   "0.5 M NaOH(aq): higher pH · 0.5 M NH₃(aq): lower pH",
+   "0.5 M NaOH(aq): higher electrical conductivity · 0.5 M NH₃(aq): lower electrical conductivity",
+   "0.5 M NaOH(aq): forms precipitate with FeSO₄ solution · 0.5 M NH₃(aq): does not form precipitate with FeSO₄ solution",
+   "0.5 M NaOH(aq): larger temperature rise when completely neutralised by 1 M HCl · 0.5 M NH₃(aq): smaller temperature rise when completely neutralised by 1 M HCl"
+  ],
+  "ref": "CE/09/II/37"
+ },
+ "18:3": {
+  "options": [
+   "2.0 M KOH(aq): 20.0 cm³ · 2.0 M H₂SO₄(aq): 40.0 cm³",
+   "2.0 M KOH(aq): 30.0 cm³ · 2.0 M H₂SO₄(aq): 30.0 cm³",
+   "2.0 M KOH(aq): 40.0 cm³ · 2.0 M H₂SO₄(aq): 20.0 cm³",
+   "2.0 M KOH(aq): 45.0 cm³ · 2.0 M H₂SO₄(aq): 15.0 cm³"
+  ],
+  "ref": "CE/00/II/11"
+ },
+ "18:17": {
+  "options": [
+   "Mg → MgCl₂ → MgCO₃ (dilute HCl, then Na₂CO₃ solution)",
+   "Mg → MgSO₄ → MgCO₃ (dilute H₂SO₄, then CaCO₃ solid)",
+   "Mg → Mg(NO₃)₂ → MgCO₃ (concentrated HNO₃, then ammonium carbonate solution)",
+   "Mg → MgCl₂ → MgCO₃ (heat in oxygen, then water and carbon dioxide)"
+  ],
+  "ref": "CE/87/II/26"
+ },
+ "21:19": {
+  "options": [
+   "Homologous series: alkanes · General formula: CₙH₂ₙ",
+   "Homologous series: alkenes · General formula: CₙH₂ₙ₊₂",
+   "Homologous series: alkanols · General formula: CₙH₂ₙOH",
+   "Homologous series: alkanoic acid · General formula: CₙH₂ₙ₊₁CO₂H"
+  ],
+  "ref": "CE/03/II/8"
+ },
+ "22:0": {
+  "options": [
+   "Carbon dioxide: 0.01 mol · Water: 0.03 mol",
+   "Carbon dioxide: 0.02 mol · Water: 0.03 mol",
+   "Carbon dioxide: 0.02 mol · Water: 0.06 mol",
+   "Carbon dioxide: 0.04 mol · Water: 0.06 mol"
+  ],
+  "ref": "CE/92/II/6"
+ },
+ "22:16": {
+  "options": [
+   "Process I: chemical change · Process II: physical change",
+   "Process I: chemical change · Process II: chemical change",
+   "Process I: physical change · Process II: physical change",
+   "Process I: physical change · Process II: chemical change"
+  ],
+  "ref": "CE/10/II/2"
+ },
+ "22:18": {
+  "options": [
+   "Process: fractional distillation · X: an alkane",
+   "Process: fractional distillation · X: an alkene",
+   "Process: cracking · X: an alkane",
+   "Process: cracking · X: an alkene"
+  ],
+  "ref": "CE/93/II/29"
+ },
+ "23:12": {
+  "options": [
+   "X: H · Name of polymer: polyethene",
+   "X: Cl · Name of polymer: polyvinyl chloride",
+   "X: CH₃ · Name of polymer: Perspex",
+   "X: C₆H₅ · Name of polymer: polystyrene"
+  ],
+  "ref": "CE/95/II/22"
+ },
+ "30:12": {
+  "options": [
+   "C(s) → CO₂(g); compare C",
+   "NO₃⁻(aq) → NO₂(g); compare N",
+   "SO₃²⁻(aq) → SO₄²⁻(aq); compare S",
+   "MnO₄⁻(aq) → Mn²⁺(aq); compare Mn"
+  ],
+  "ref": "CE/97/II/8"
+ },
+ "30:24": {
+  "options": [
+   "2H₂O + 2K → 2KOH + H₂ · Underlined: K",
+   "Fe₂(SO₄)₃ + 2KI → 2FeSO₄ + K₂SO₄ + I₂ · Underlined: KI",
+   "2H₂S + SO₂ → 3S + 2H₂O · Underlined: SO₂",
+   "NaClO + SO₂ + H₂O → NaCl + H₂SO₄ · Underlined: SO₂"
+  ],
+  "ref": "CE/93/II/16"
+ },
+ "30:26": {
+  "options": [
+   "CuSO₄ + Zn → ZnSO₄ + Cu · Underlined: CuSO₄",
+   "2FeCl₂ + Cl₂ → 2FeCl₃ · Underlined: FeCl₂",
+   "Pb(OH)₂ + 2HNO₃ → Pb(NO₃)₂ + 2H₂O · Underlined: Pb(OH)₂",
+   "MgCO₃ + 2HCl → MgCl₂ + CO₂ + H₂O · Underlined: MgCO₃"
+  ],
+  "ref": "CE/95/II/10"
+ },
+ "30:27": {
+  "options": [
+   "SO₂ + H₂S → 3S + 2H₂O · Underlined: SO₂",
+   "Pb(NO₃)₂ + H₂SO₄ → PbSO₄ + 2HNO₃ · Underlined: Pb(NO₃)₂",
+   "2HCl + MgO → MgCl₂ + H₂O · Underlined: HCl",
+   "2KBr + Cl₂ → 2KCl + Br₂ · Underlined: KBr"
+  ],
+  "ref": "CE/98/II/22"
+ },
+ "30:28": {
+  "options": [
+   "Cu²⁺ + 2OH⁻ → Cu(OH)₂ · Underlined: Cu²⁺",
+   "SO₂ + 2Mg → 2MgO + S · Underlined: SO₂",
+   "2NH₃ + 3CuO → 3Cu + N₂ + 3H₂O · Underlined: NH₃",
+   "Zn + 2AgNO₃ → Zn(NO₃)₂ + 2Ag · Underlined: Zn"
+  ],
+  "ref": "CE/99/II/9"
+ },
+ "30:49": {
+  "options": [
+   "Gas: hydrogen · Colour: pale green",
+   "Gas: hydrogen · Colour: yellow",
+   "Gas: sulphur dioxide · Colour: pale green",
+   "Gas: sulphur dioxide · Colour: yellow"
+  ],
+  "ref": "CE/97/II/29"
+ },
+ "30:54": {
+  "options": [
+   "X: ammonia · Y: potassium iodide",
+   "X: chlorine · Y: potassium nitrate",
+   "X: carbon dioxide · Y: sodium hydroxide",
+   "X: sulphur dioxide · Y: iron(II) sulphate"
+  ],
+  "ref": "CE/98/II/12"
+ },
+ "30:65": {
+  "options": [
+   "Gas X: sulphur dioxide · Solution Y: bromine water",
+   "Gas X: sulphur dioxide · Solution Y: calcium hydroxide",
+   "Gas X: carbon dioxide · Solution Y: bromine water",
+   "Gas X: carbon dioxide · Solution Y: calcium hydroxide"
+  ],
+  "ref": "CE/90/II/27"
+ },
+ "30:69": {
+  "options": [
+   "x: aq · y: aq · z: aq",
+   "x: aq · y: ℓ · z: g",
+   "x: s · y: aq · z: g",
+   "x: s · y: ℓ · z: g"
+  ],
+  "ref": "CE/90/II/7"
+ },
+ "30:70": {
+  "options": [
+   "x: aq · y: g · z: aq",
+   "x: aq · y: g · z: ℓ",
+   "x: aq · y: aq · z: ℓ",
+   "x: ℓ · y: g · z: aq"
+  ],
+  "ref": "CE/00/II/16"
+ },
+ "30:71": {
+  "options": [
+   "x: s · y: aq · z: aq",
+   "x: s · y: ℓ · z: aq",
+   "x: aq · y: aq · z: s",
+   "x: aq · y: ℓ · z: s"
+  ],
+  "ref": "CE/03/II/23"
+ },
+ "30:78": {
+  "options": [
+   "x: 1 · y: 2 · z: 1",
+   "x: 1 · y: 3 · z: 2",
+   "x: 2 · y: 3 · z: 2",
+   "x: 2 · y: 2 · z: 3"
+  ],
+  "ref": "CE/98/II/27"
+ },
+ "30:79": {
+  "options": [
+   "x: 2 · y: 1 · z: 1",
+   "x: 4 · y: 3 · z: 2",
+   "x: 6 · y: 2 · z: 3",
+   "x: 6 · y: 3 · z: 3"
+  ],
+  "ref": "CE/99/II/21"
+ },
+ "30:80": {
+  "options": [
+   "x: 1 · y: 2 · z: 2",
+   "x: 2 · y: 4 · z: 4",
+   "x: 3 · y: 6 · z: 6",
+   "x: 4 · y: 8 · z: 8"
+  ],
+  "ref": "CE/01/II/24"
+ },
+ "30:81": {
+  "options": [
+   "x: 1 · y: 2 · z: 1",
+   "x: 1 · y: 4 · z: 2",
+   "x: 2 · y: 4 · z: 2",
+   "x: 3 · y: 6 · z: 3"
+  ],
+  "ref": "CE/06/II/08"
+ },
+ "29 & 31:2": {
+  "options": [
+   "Metal X: Fe · Metal Y: Cu",
+   "Metal X: Mg · Metal Y: Ag",
+   "Metal X: Ag · Metal Y: Zn",
+   "Metal X: Cu · Metal Y: Pb"
+  ],
+  "ref": "CE/91/II/9"
+ },
+ "29 & 31:7": {
+  "options": [
+   "X: carbon · Y: silver · Z: silver nitrate solution",
+   "X: zinc · Y: magnesium · Z: magnesium sulphate solution",
+   "X: carbon · Y: carbon · Z: copper(II) sulphate solution",
+   "X: zinc · Y: carbon · Z: silver nitrate solution"
+  ],
+  "ref": "CE/02/II/10"
+ },
+ "29 & 31:8": {
+  "options": [
+   "Mass of anode: increases · Colour intensity: no change",
+   "Mass of anode: decreases · Colour intensity: no change",
+   "Mass of anode: increases · Colour intensity: decreases",
+   "Mass of anode: decreases · Colour intensity: decreases"
+  ],
+  "ref": "CE/04/II/24"
+ },
+ "32:16": {
+  "options": [
+   "Cathode: magnesium · Anode: oxygen",
+   "Cathode: magnesium · Anode: bromine",
+   "Cathode: hydrogen · Anode: bromine",
+   "Cathode: hydrogen · Anode: oxygen"
+  ],
+  "ref": "CE/93/II/19"
+ },
+ "32:17": {
+  "options": [
+   "Gas X: chlorine · Gas Y: hydrogen",
+   "Gas X: chlorine · Gas Y: oxygen",
+   "Gas X: hydrogen · Gas Y: chlorine",
+   "Gas X: oxygen · Gas Y: hydrogen"
+  ],
+  "ref": "CE/96/II/30"
+ },
+ "32:19": {
+  "options": [
+   "Cathode: hydrogen · Anode: chlorine",
+   "Cathode: chlorine · Anode: hydrogen",
+   "Cathode: hydrogen · Anode: oxygen",
+   "Cathode: oxygen · Anode: hydrogen"
+  ],
+  "ref": "CE/00/II/5"
+ },
+ "32:22": {
+  "options": [
+   "Cathode: hydrogen liberated · Anode: chlorine liberated",
+   "Cathode: copper deposited · Anode: chlorine liberated",
+   "Cathode: copper dissolved · Anode: copper deposited",
+   "Cathode: copper deposited · Anode: copper dissolved"
+  ],
+  "ref": "CE/97/II/7"
+ },
+ "32:26": {
+  "options": [
+   "Electrolyte: 0.1 M CuCl₂ · Cathode: platinum · Anode: platinum",
+   "Electrolyte: 0.1 M CuCl₂ · Cathode: copper · Anode: copper",
+   "Electrolyte: 5 M HCl · Cathode: platinum · Anode: platinum",
+   "Electrolyte: 5 M HCl · Cathode: copper · Anode: copper"
+  ],
+  "ref": "CE/05/II/31"
+ },
+ "32:27": {
+  "options": [
+   "Anode: copper ring · Cathode: nickel rod · Electrolyte: Ni²⁺(aq)",
+   "Anode: nickel rod · Cathode: copper ring · Electrolyte: Ni²⁺(aq)",
+   "Anode: copper ring · Cathode: nickel rod · Electrolyte: Cu²⁺(aq)",
+   "Anode: nickel rod · Cathode: copper ring · Electrolyte: Cu²⁺(aq)"
+  ],
+  "ref": "CE/90/II/23"
+ },
+ "32:28": {
+  "options": [
+   "Solution X: iron(II) sulphate solution · Anode: iron ring · Cathode: nickel rod",
+   "Solution X: iron(II) sulphate solution · Anode: nickel rod · Cathode: iron ring",
+   "Solution X: nickel(II) sulphate solution · Anode: iron ring · Cathode: nickel rod",
+   "Solution X: nickel(II) sulphate solution · Anode: nickel rod · Cathode: iron ring"
+  ],
+  "ref": "CE/95/II/11"
+ },
+ "32:29": {
+  "options": [
+   "Anode: copper object · Cathode: nickel · Electrolyte: CuSO₄(aq)",
+   "Anode: copper object · Cathode: nickel · Electrolyte: NiSO₄(aq)",
+   "Anode: nickel · Cathode: copper object · Electrolyte: CuSO₄(aq)",
+   "Anode: nickel · Cathode: copper object · Electrolyte: NiSO₄(aq)"
+  ],
+  "ref": "CE/09/II/38"
+ },
+ "38:1": {
+  "options": [
+   "(1) and (2) only",
+   "(3) and (4) only",
+   "(1), (3) and (4) only",
+   "(2), (3) and (4) only"
+  ],
+  "ref": "CE/91/II/32"
+ },
+ "38:7": {
+  "options": [
+   "L/40",
+   "L/20",
+   "25 L",
+   "50 L"
+  ],
+  "ref": "CE/01/II/27"
+ },
+ "38:35": {
+  "options": [
+   "x: 1 · y: 1",
+   "x: 1 · y: 2",
+   "x: 2 · y: 1",
+   "x: 2 · y: 3"
+  ],
+  "ref": "CE/96/II/19"
+ },
+ "44:0": {
+  "options": [
+   "Reagent A: dehydrating agent · Product Q: ethene",
+   "Reagent A: dehydrating agent · Product Q: ethane",
+   "Reagent A: oxidizing agent · Product Q: sodium ethanoate",
+   "Reagent A: oxidizing agent · Product Q: ethanoic acid"
+  ],
+  "ref": "CE/87/II/27"
+ },
+ "44:15": {
+  "options": [
+   "Alkanol: methanol · Alkanoic acid: ethanoic acid",
+   "Alkanol: methanol · Alkanoic acid: propanoic acid",
+   "Alkanol: ethanol · Alkanoic acid: ethanoic acid",
+   "Alkanol: ethanol · Alkanoic acid: propanoic acid"
+  ],
+  "ref": "CE/99/II/26"
+ },
+ "46:5": {
+  "options": [
+   "Hydrophilic head: Na⁺ · Hydrophobic tail: CH₃(CH₂)₁₆–",
+   "Hydrophilic head: –COO⁻ · Hydrophobic tail: CH₃(CH₂)₁₆–",
+   "Hydrophilic head: Na⁺ · Hydrophobic tail: CH₃(CH₂)₁₆COO⁻",
+   "Hydrophilic head: CH₃(CH₂)₁₆COO⁻ · Hydrophobic tail: Na⁺"
+  ],
+  "ref": "CE/92/II/23"
+ },
+ "54 & 55:6": {
+  "options": [
+   "Products: NO and H₂O · ΔH: negative",
+   "Products: NO and H₂O · ΔH: positive",
+   "Products: NO₂ and H₂O · ΔH: negative",
+   "Products: NO₂ and H₂O · ΔH: positive"
+  ],
+  "ref": "CE/91/II/19"
+ },
+ "61–64:0": {
+  "options": [
+   "Gas: ammonia · Property: has an irritating smell",
+   "Gas: methane · Property: dissolves readily in water",
+   "Gas: carbon monoxide · Property: can burn in air",
+   "Gas: nitrogen monoxide · Property: changes from colourless to brown when exposed to air"
+  ],
+  "ref": "CE/04/II/10",
+  "edits": [
+   [
+    "gases in INCORRECT",
+    "gases is INCORRECT"
+   ]
+  ]
+ },
+ "61–64:6": {
+  "options": [
+   "X: sulphur dioxide · Y: sodium iodide solution",
+   "X: ethene · Y: acidified potassium permanganate solution",
+   "X: chlorine · Y: litmus solution",
+   "X: carbon dioxide · Y: calcium hydroxide solution"
+  ],
+  "ref": "CE/06/II/17"
+ },
+ "13:4": {
+  "options": [
+   "Iron nail in tap water, in contact with tin",
+   "Iron nail in tap water, in contact with copper",
+   "Iron nail in tap water, in contact with zinc",
+   "Iron nail in tap water, in contact with lead"
+  ],
+  "ref": "CE/03/II/9"
+ },
+ "9:3": {
+  "options": [
+   "Lattice A",
+   "Lattice B",
+   "Lattice C",
+   "Lattice D"
+  ],
+  "art": [
+   "9q3.webp",
+   190,
+   150
+  ],
+  "ref": "CE/97/II/5"
+ },
+ "10 & 11:2": {
+  "options": [
+   "Mass rises linearly",
+   "Mass rises and levels off",
+   "Mass falls and levels off",
+   "Mass stays constant"
+  ],
+  "art": [
+   "10-11q2.webp",
+   269,
+   200
+  ],
+  "ref": "CE/95/II/27"
+ },
+ "14:13": {
+  "options": [
+   "Gas bottle with concentrated sulphuric acid",
+   "U-tube with calcium oxide",
+   "U-tube with calcium carbonate",
+   "Tube with anhydrous calcium chloride"
+  ],
+  "art": [
+   "14q13.webp",
+   465,
+   150
+  ],
+  "ref": "CE/10/II/5"
+ },
+ "18:4": {
+  "options": [
+   "Temperature rises throughout",
+   "Temperature falls throughout",
+   "Temperature rises, then falls",
+   "Temperature falls, then rises"
+  ],
+  "art": [
+   "18q4.webp",
+   285,
+   210
+  ],
+  "ref": "CE/96/II/10"
+ },
+ "19:30": {
+  "options": [
+   "Temperature falls, then rises",
+   "Temperature follows a rounded peak",
+   "Temperature rises, then falls",
+   "Temperature rises, then stays constant"
+  ],
+  "art": [
+   "19q30.webp",
+   281,
+   230
+  ],
+  "ref": "CE/91/II/13",
+  "edits": [
+   [
+    "hydrochloric with",
+    "hydrochloric acid with"
+   ]
+  ]
+ },
+ "22:10": {
+  "options": [
+   "BrCH₂–C(Br)(CH₃)–CH₃",
+   "CHBr₂–CH(CH₃)–CH₃",
+   "CH₃–CH(Br)–CH(Br)–CH₃",
+   "BrCH₂–CH(CH₃)–CH₂Br"
+  ],
+  "art": [
+   "22q10.webp",
+   277,
+   125
+  ],
+  "ref": "CE/92/II/21"
+ },
+ "22:12": {
+  "options": [
+   "1,1-dichloropropane",
+   "1,2-dichloropropane",
+   "1,3-dichloropropane",
+   "1,3-dichloropropane (also drawn in C)"
+  ],
+  "art": [
+   "22q12.webp",
+   213,
+   96
+  ],
+  "ref": "CE/06/II/16",
+  "note": "The supplied student sheet draws the same structure for C and D. Both are reproduced as printed."
+ },
+ "22:17": {
+  "options": [
+   "Upright collection tube",
+   "Collection tube cooled in ice",
+   "Inverted collection tube",
+   "Collection over water"
+  ],
+  "art": [
+   "22q17.webp",
+   297,
+   153
+  ],
+  "ref": "CE/97/II/23"
+ },
+ "23:5": {
+  "options": [
+   "Small rise to X, then a steeper rise to Y",
+   "No change to X, then a rise to Y",
+   "A straight rising line through X",
+   "Fall to X, then rise to Y"
+  ],
+  "art": [
+   "23q5.webp",
+   320,
+   226
+  ],
+  "ref": "CE/98/II/24"
+ },
+ "23:6": {
+  "options": [
+   "Polystyrene is an electrical insulator.",
+   "Polystyrene can be used as a heat insulator.",
+   "Expanded polystyrene (Styrofoam) is widely used as a packaging material.",
+   "The structure of polystyrene is the repeating unit shown in D."
+  ],
+  "ref": "CE/87/II/50"
+ },
+ "23:13": {
+  "options": [
+   "Alternating CH₂ and CHCl groups",
+   "Pairs of CH₂ groups alternating with pairs of CHCl groups",
+   "A chlorine atom on every backbone carbon",
+   "Alternating CH₂ and CCl₂ groups"
+  ],
+  "art": [
+   "23q13.webp",
+   336,
+   105
+  ],
+  "ref": "CE/10/II/10"
+ },
+ "24:0": {
+  "options": [
+   "O-centred structure",
+   "N-centred structure",
+   "C bonded to three Cl atoms and one Br atom",
+   "C bonded to four Cl atoms"
+  ],
+  "art": [
+   "24q0.webp",
+   191,
+   144
+  ],
+  "ref": "CE/92/II/5"
+ },
+ "29 & 31:4": {
+  "options": [
+   "Zn and Cu in 1 M NaCl(aq)",
+   "Zn and Cu in 1 M ethanol(aq)",
+   "Mg and Cu in 1 M NaCl(aq)",
+   "Mg and Cu in 1 M ethanol(aq)"
+  ],
+  "art": [
+   "29-31q4.webp",
+   332,
+   152
+  ],
+  "ref": "CE/10/II/9"
+ },
+ "36 & 37:0": {
+  "options": [
+   "Straight rise to 0.5 mol O₂",
+   "Straight rise to 1.0 mol O₂",
+   "Curved rise to 1.0 mol O₂",
+   "Curved rise to 2.0 mol O₂"
+  ],
+  "art": [
+   "36-37q0.webp",
+   316,
+   281
+  ],
+  "ref": "CE/91/II/28"
+ },
+ "36 & 37:1": {
+  "options": [
+   "Mass falls along a curve",
+   "Mass falls linearly, then levels off",
+   "Mass remains constant",
+   "Mass rises and levels off"
+  ],
+  "art": [
+   "36-37q1.webp",
+   275,
+   228
+  ],
+  "ref": "CE/93/II/37"
+ },
+ "36 & 37:3": {
+  "options": [
+   "Mass increases more slowly with time",
+   "Mass decreases more slowly with time",
+   "Mass remains constant",
+   "Mass decreases linearly"
+  ],
+  "art": [
+   "36-37q3.webp",
+   278,
+   234
+  ],
+  "ref": "CE/94/II/28"
+ },
+ "36 & 37:4": {
+  "options": [
+   "Mass decreases along a curve",
+   "Mass increases along a curve",
+   "Mass remains constant",
+   "Mass falls, then rises"
+  ],
+  "art": [
+   "36-37q4.webp",
+   242,
+   208
+  ],
+  "ref": "CE/97/II/12"
+ },
+ "39–41:0": {
+  "options": [
+   "Y falls to a nonzero plateau",
+   "Y falls to zero",
+   "Y increases",
+   "Y falls and then increases"
+  ],
+  "art": [
+   "39-41q0.webp",
+   305,
+   245
+  ],
+  "ref": "CE/93/II/38"
+ },
+ "43:2": {
+  "options": [
+   "Cyclohexane ring bearing –CH₂OH",
+   "Three-membered ring containing O, bearing –CH₂OH",
+   "CH₃C(=O)OCH₂CH(OH)CH₂OC(=O)CH₃",
+   "H₂NCH₂CH₂CO₂H"
+  ],
+  "art": [
+   "43q2.webp",
+   332,
+   59
+  ],
+  "ref": "AL/06/I/6c"
+ },
+ "61–64:27": {
+  "options": [
+   "CH₂=CH–CH₂–COOH",
+   "CH₂=CH–CH₂–CH₂OH",
+   "CH₃–CH₂–CH₂–COOH",
+   "CH₃–CH₂–CH₂–CH₂OH"
+  ],
+  "art": [
+   "61-64q27.webp",
+   259,
+   93
+  ],
+  "ref": "CE/10/II/38"
+ },
+ "51–53:13": {
+  "options": [
+   "Equal-height peaks; T₂ starts to the right of zero",
+   "Lower T₂ peak; T₂ starts to the right of zero",
+   "Both start at zero; T₂ is broader and peaks farther right",
+   "Both start at zero; T₂ peaks farther left"
+  ],
+  "art": [
+   "51-53q13.webp",
+   321,
+   138
+  ],
+  "ref": "AL/08/I/3aiii"
+ },
+ "38:46": {
+  "ref": "CE/97/II/9",
+  "edits": [
+   [
+    "gas room temperature",
+    "gas at room temperature"
+   ]
+  ]
+ },
+ "51–53:6": {
+  "ref": "AL/01/II/3a",
+  "edits": [
+   [
+    "in the pressure of argon",
+    "in the presence of argon"
+   ],
+   [
+    "combine toform",
+    "combine to form"
+   ]
+  ]
+ },
+ "51–53:21": {
+  "ref": "AL/98/II/3a",
+  "edits": [
+   [
+    "fisrt order",
+    "first-order"
+   ]
+  ]
+ },
+ "51–53:10": {
+  "ref": "AL/08/II/2a",
+  "edits": [
+   [
+    "takes places",
+    "takes place"
+   ]
+  ]
+ },
+ "61–64:65": {
+  "ref": "AL/11/II/10",
+  "edits": [
+   [
+    "2,4-dintrophenylhydrazine",
+    "2,4-dinitrophenylhydrazine"
+   ]
+  ]
+ },
+ "61–64:61": {
+  "ref": "AL/97/II/5b",
+  "edits": [
+   [
+    "is chiral compound",
+    "is a chiral compound"
+   ]
+  ]
+ },
+ "61–64:62": {
+  "ref": "AL/06/II/5bii,iv",
+  "edits": [
+   [
+    "2 makrs",
+    "2 marks"
+   ]
+  ]
+ },
+ "35:9": {
+  "ref": "AL/10/II/2ai,ii",
+  "edits": [
+   [
+    "the shuffle is in its orbit",
+    "the shuttle is in its orbit"
+   ]
+  ]
+ },
+ "54 & 55:24": {
+  "ref": "AL/09/II/4c",
+  "edits": [
+   [
+    "Given FOUR reasons",
+    "Give FOUR reasons"
+   ]
+  ],
+  "note": "Context from the annotated pack, pp. 445–446: one molecule of B reacts with one molecule of D to form one molecule of E and one molecule of water (B + D → E + H₂O). The student excerpt omits this relationship."
+ }
+}
