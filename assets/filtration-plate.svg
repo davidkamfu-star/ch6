@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="284" viewBox="0 0 460 284" fill="none">
-  <defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#adb8c3" opacity=".52" stroke-width=".8"/></pattern>
+  <defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#a3c5d7" opacity=".52" stroke-width=".8"/></pattern>
   <pattern id="grain" width="8" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#153e88"/></pattern></defs>
-  <rect x="1" y="1" width="458" height="282" rx="3" fill="#f7f5e9"/>
+  <rect x="1" y="1" width="458" height="282" rx="3" fill="#f2fbff"/>
   <rect x="1" y="1" width="458" height="282" rx="3" fill="url(#grid)"/>
-  <circle cx="236" cy="137" r="113" fill="#ffdb69" opacity=".89"/>
+  <circle cx="236" cy="137" r="113" fill="#a7e5ee" opacity=".89"/>
   <g stroke="#173467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M123 250V35q0-4 4-4t4 4v215M99 251h85l9 7H91z" fill="#718baa"/>
     <path d="M129 97h62m-6-3q36-10 81-4m-80 8q36 9 82 1" stroke-width="5"/>
