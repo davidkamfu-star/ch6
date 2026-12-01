@@ -42,26 +42,28 @@ const assert = require('node:assert/strict');
       await page.locator('#browsePanel summary').tap();
       await page.locator('#search').fill('AL/91/I/4b');
       await page.getByRole('button',{name:'Practise →'}).tap();
-      await page.locator('#questionView canvas').first().waitFor({state:'visible'});
+      await page.locator('#questionView > .transcript .transcript-part').first().waitFor();
       await page.locator('#written').fill('Apply Hess’s law.');
       await page.locator('#check').tap();
       await page.locator('#answerView canvas').first().waitFor({state:'visible'});
-      for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3],['CE/94/I/6a',false,2]]){
+      for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3],['CE/94/I/6a',false,2],['CE/09/I/2',false,2]]){
         await page.keyboard.press('Escape');
         await page.locator('#search').fill(ref);
         await page.getByRole('button',{name:'Practise →'}).first().tap();
         const setup=page.locator('#questionView .shared-context');
         assert.equal(await setup.count(),Number(shared));
-        if(shared)await setup.locator('canvas').waitFor({state:'visible'});
-        const canvases=page.locator('#questionView > .pdf-pane canvas');
-        assert.equal(await canvases.count(),parts);
-        for(const c of await canvases.all()){
-          await c.waitFor({state:'visible'});
-          assert(await c.evaluate(n=>{
-            const px=n.getContext('2d').getImageData(0,0,n.width,n.height).data;
-            return px.some((v,i)=>i%4===0 && v<180);
-          }),'Expected visible ink in '+ref);
+        if(shared)await setup.locator('.transcript-part').first().waitFor();
+        const text=page.locator('#questionView > .transcript .transcript-part');
+        await text.first().waitFor();
+        assert.equal(await text.count(),parts);
+        assert.match(await text.allTextContents().then(parts=>parts.join('')),/[a-z]{4}/i);
+        assert.equal(await page.locator('#questionView canvas').count(),0);
+        if(ref==='CE/09/I/2'){
+          const prompt=await text.allTextContents().then(s=>s.join(' '));
+          assert.match(prompt,/expected observation/i);
+          assert.doesNotMatch(prompt,/Bright light|White powder is formed/i);
         }
+        if(ref==='AL/09/II/2a')assert(await text.locator('sub, sup').count()>0);
       }
       assert.deepEqual(errors,[]);
       await page.close();
