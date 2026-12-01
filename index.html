@@ -3,29 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#153882">
+  <meta name="theme-color" content="#173ea5">
   <meta name="description" content="A structured HKDSE Chemistry revision hub with concise notes, by-topic practice, interactive games, 3D models, mistake coaching and progress monitoring.">
   <title>ChemFighter | HKDSE Chemistry Revision</title>
   <link rel="stylesheet" href="assets/palette.css">
-  <link rel="stylesheet" href="assets/home.css?v=desk1">
+  <link rel="stylesheet" href="assets/home.css?v=fieldnotes1">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">⌬</span><span><b>ChemFighter</b><small>HKDSE CHEMISTRY</small></span></a>
+  <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">⌬</span><span><b>ChemFighter</b><small>CHEMISTRY FIELD NOTES</small></span></a>
   <nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="revision-notes.html">Quick Notes</a><a href="#explore">Games &amp; Labs</a><a href="mock-exam.html">Mock Exam</a><a href="#revisionTools">My Progress</a></nav>
 </div></header>
 <main id="main" class="wrap">
   <div class="study-desk">
     <section class="start-panel" aria-labelledby="hubTitle">
-      <p class="eyebrow">CHEMFIGHTER / STUDY DESK</p>
-      <h1 id="hubTitle">Ten minutes?<br>Start with one question.</h1>
+      <p class="eyebrow">FIELD NOTES &nbsp; / &nbsp; HKDSE CHEMISTRY</p>
+      <h1 id="hubTitle">Ten minutes?<br><em>Start with one question.</em></h1>
       <p id="startDetail">Try a past-paper question, check your reasoning, then decide what to practise next.</p>
       <div class="start-actions"><a id="startAction" class="start-action" href="#dailyQuestion">Try one question <span aria-hidden="true">→</span></a><a href="#topics">Browse all topics</a></div>
+      <figure class="field-figure"><img src="assets/filtration-plate.svg" width="460" height="284" alt="Filter paper inside a funnel; a beaker below collects the filtrate."><figcaption>PLATE 01 <span>Gravity filtration</span></figcaption></figure>
     </section>
     <section class="challenge" id="dailyQuestion" aria-labelledby="challengeTitle" tabindex="-1">
-      <div class="challenge-meta"><span>QUICK QUESTION</span><span>2023 HKDSE · 1A · Q1</span></div>
-      <h2 id="challengeTitle">Which of the following mixtures can be separated by filtration?</h2>
+      <div class="challenge-copy"><div class="challenge-meta"><span>ON THE BENCH</span><span>2023 HKDSE · 1A · Q1</span></div>
+      <h2 id="challengeTitle">Which of the following mixtures can be separated by filtration?</h2><p class="challenge-hint">Choose a mixture to check your reasoning.</p></div>
+      <div class="challenge-work">
       <div id="previewChoices" aria-label="Answer choices" role="group">
         <button type="button" data-choice="0"><b>A</b> a mixture of oil and water</button>
         <button type="button" data-choice="1"><b>B</b> a mixture of ethanol and water</button>
@@ -34,7 +36,7 @@
       </div>
       <div id="previewResult" aria-live="polite"></div>
       <a id="continuePreview" href="planet-earth.html?q=2" hidden>Continue this topic →</a>
-      <noscript><a href="planet-earth.html?q=1">Open Planet Earth practice</a></noscript>
+      <noscript><a href="planet-earth.html?q=1">Open Planet Earth practice</a></noscript></div>
     </section>
   </div>
   <section class="section topic-directory" id="topics" aria-labelledby="topicsTitle">
@@ -42,8 +44,8 @@
       <div><p class="eyebrow">01 / EXAM PRACTICE</p><h2 id="topicsTitle">Practise for an exam</h2><p>Open the notes for a quick review, then practise questions from the same topic.</p></div>
       <label class="search"><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Search topics or concepts" aria-label="Search chemistry topics"></label>
     </div>
-    <div class="exam-routes"><a href="mock-exam.html"><b>Timed mock exam →</b><small>36 questions · 45 minutes</small></a><a href="legacy-practice/"><b>HKCEE &amp; A-Level Practice →</b><small>904 questions in 14 topics</small></a></div>
-    <h3 class="index-label">HKDSE topic practice</h3>
+    <div class="exam-routes"><a href="#topicIndex"><span>BY TOPIC</span><b>HKDSE practice →</b><small>Choose from 12 chemistry topics</small></a><a href="mock-exam.html"><span>ON THE CLOCK</span><b>Timed mock exam →</b><small>36 questions · 45 minutes</small></a><a href="legacy-practice/"><span>EXAM ARCHIVE</span><b>HKCEE &amp; A-Level Practice →</b><small>904 questions with worked explanations</small></a></div>
+    <h3 class="index-label" id="topicIndex">HKDSE topic practice</h3>
     <div class="filters" aria-label="Filter chapter groups">
       <button class="selected" type="button" aria-pressed="true" data-filter="all">All topics</button>
       <button type="button" aria-pressed="false" data-filter="foundation">Foundations</button>
