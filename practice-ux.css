@@ -22,3 +22,13 @@
 .study-reader-rail strong{font:750 .76rem/1.3 system-ui;letter-spacing:.06em}
 .study-reader-rail a{display:inline-flex;align-items:center;min-height:36px;color:white;font:650 .83rem system-ui;text-decoration:underline}
 @media print{.study-reader-rail{display:none}}
+
+/* Carry the field-notes identity into the reader without moving its controls. */
+@media screen{
+ .hub-interior.hub-practice .study-reader-rail{background:#f0f3fc;color:#173ea5;border-top:3px solid #173ea5;border-radius:2px}
+ .hub-practice .study-reader-rail strong{font-family:ui-monospace,Consolas,monospace}
+ .hub-practice .study-reader-rail a{color:#173ea5;text-underline-offset:3px}
+ .hub-practice .topic-question-reader :is(.question-title,.question-text){color:#192c48}
+ .hub-interior.hub-practice .practice-layout>.panel:has(.study-reader-rail){border-radius:5px;background:#fff}
+ .hub-practice .topic-question-reader .option{border-radius:5px}
+}
