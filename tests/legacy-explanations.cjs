@@ -20,6 +20,7 @@ for(const unit of units){
       if(notes[id]?.key)assert.equal(row.key,notes[id].key,id);
       if(map[key][i][2]==='mc')assert.match(row.key||map[key][i][3],/^[ABCD]$/,id);
       const markup=(row.work||[]).join('');
+      assert.doesNotMatch(markup.replace(/<[^>]*>/g,''),/[\uE000-\uF8FF\uFFFD]/u,id+' unresolved PDF glyph');
       assert.doesNotMatch(markup,/<(?:script|iframe|foreignObject)|\son[a-z]+\s*=|(?:href|src)="https?:/i,id);
       assert.doesNotMatch(markup.replace(/<[^>]+>/g,''),/(?:CE|AL)\s*\/\s*(?:\d\d|II?)\s*\//,id+' neighbouring exam reference');
     }
