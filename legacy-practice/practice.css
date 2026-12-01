@@ -156,3 +156,14 @@ html:has(#player[open]){overflow:hidden}
  #player .player-paging{background:#e7edf8;border-top:1px solid #98accd}
  #player .reader-head :focus-visible,body>header :focus-visible{outline-color:var(--gold)}
 }
+
+.answer-view:not(:empty){background:white;border:1px solid #aebed2;color:#14263f}
+.worked-solution h3{margin:0 0 .6rem;color:#153882}
+.worked-solution p{line-height:1.55;margin:.55em 0;overflow-wrap:anywhere}
+.worked-solution .method,.worked-solution .reason{max-width:72ch}
+.worked-solution .method{border-left:3px solid #d6a020;padding-left:.75em}
+.worked-solution .worked-key{font-size:.9rem;color:#3c526d}
+.worked-ink{color:#123c79;fill:#123c79;font-weight:650}
+.worked-steps{min-width:0}
+.worked-solution .transcript-part + .transcript-part{border-top:1px solid #c7d2e0;padding-top:.5em}
+.answer-view>.original{margin-top:.85rem}

@@ -18,8 +18,12 @@ hdr = re.compile(r'^\s*\d+[.)]\s*(?:CE|AL)\s*/')
 opening = re.compile(r'^(?:[A-D][.．]|\((?:\d+|[a-z]|[ivx]+)\)|Directions?\s*:|\d+[.)]\s)')
 def norm(t):return re.sub(r'\s+','',t)
 def coord(v):return str(round(v,2))
+def is_answer(span):
+ c=span['color'];return c>>16>150 and (c>>8&255)<100 and (c&255)<100
+
 class Sheet:
- def __init__(self,page):
+ def __init__(self,page,annotated=False):
+    self.annotated=annotated
     self.page = page
     self.lines=[]
     self.heads=[]
@@ -92,6 +96,7 @@ class Sheet:
                     if not txt.strip():continue
                     x,y=s['origin']; rect=s['bbox'];font=s['font']
                     style=(' font-style="italic"' if 'Italic' in font else '')+(' font-weight="bold"' if 'Bold' in font else '')
+                    if self.annotated and is_answer(s):style+=' class="worked-ink"'
                     body.append(f'<text x="{coord(x-box.x0)}" y="{coord(y-box.y0)}" font-size="{coord(s["size"])}" textLength="{coord(rect[2]-rect[0])}" lengthAdjust="spacingAndGlyphs"{style}>{txt}</text>')
             result.append(f'<div class="trans-layout"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" style="width:{coord(box.width*1.35)}px" xml:space="preserve">{"".join(body)}</svg></div>')
             continue
@@ -105,6 +110,7 @@ class Sheet:
                 v=f'<{tag}>{v}</{tag}>'
             if 'Italic' in s['font']:v='<i>'+v+'</i>'
             if 'Bold' in s['font']:v='<b>'+v+'</b>'
+            if self.annotated and is_answer(s):v='<strong class="worked-ink">'+v+'</strong>'
             txt+=v;last=s
         plain=''.join(s['text'] for s in runs).strip()
         if prev is None or opening.match(plain) or baseline-prev>22:flush()
@@ -116,63 +122,64 @@ class Sheet:
     assert expected==actual, (self.page.number+1,expected-actual,actual-expected)
     return ''.join(result)
 
-tot=Counter()
-index={}
-written=set()
-for u in load('catalog.json')['units']:
-    key=u['unit'];meta=packs[u['file']];path=Path(meta['path']); data={};common={}
-    with fitz.open(root/path) as doc:
-        sheets=[Sheet(p) for p in doc]
-        for i,(entry,(parts,*_)) in enumerate(zip(u['entries'],maps[key])):
-            ref,n,p=entry[:3];uid=f'{key}:{i}'
-            if uid in ctx['groups']:
-                pg,a,b,first,last=ctx['groups'][uid];sk=f'{first}-{last}'
-                if sk not in common:common[sk]=sheets[pg-1].excerpt(a,b)
-            if uid in simple or f'{key}:{ref}' in ready:continue
-            result=[];cut=ctx['trim'].get(uid)
-            for pg,a,b in parts:
-                sheet=sheets[pg-1];height=sheet.page.rect.height
-                if cut:
-                    if pg>cut[0]:continue
-                    if pg==cut[0]:b=min(b,cut[1])
-                # Start below this item's header. Also bound legacy full-page fallback regions.
-                if pg==p:
-                    candidates=[r for num,r in sheet.heads if num==n and a*height-10<=r.y0<b*height]
-                    if not candidates:
-                        candidates=[r for r,ss in sheet.lines if abs(r.y0-(a*height+9))<12 and re.search(r'(?:CE|AL)\s*/',''.join(s['text'] for s in ss))]
-                    assert candidates,(key,ref,pg,a,b)
-                    head=candidates[0]
-                    a=max(a,(head.y1-.4)/height)
-                    for _,r in sheet.heads:
-                        if r.y0>head.y1:b=min(b,(r.y0-2)/height)
-                if b>a:
-                    block=sheet.excerpt(a,b)
-                    if block:result.append(block)
-            assert result and re.search(r'[A-Za-z]{2}',re.sub('<[^>]*>','',''.join(result))), (key,ref)
-            data[str(i)]=result;tot['generated']+=1
-    stem=path.name.removesuffix('-questions.pdf')
-    starts=[]
-    batch={}; shared={}; size=0
-    def emit():
-        filename=f'{stem}-{starts[-1]}.json'
-        (out/filename).write_text(json.dumps({'items':batch,'shared':shared},ensure_ascii=False,separators=(',',':'))+'\n')
-        written.add(filename)
-    for i in range(len(u['entries'])):
-        tiles=data.get(str(i),[])
-        group=ctx['groups'].get(f'{key}:{i}')
-        if not tiles and not group:continue
-        sk=f'{group[3]}-{group[4]}' if group else None
-        cost=sum(map(len,tiles))+(len(common[sk]) if sk and sk not in shared else 0)
-        if size and size+cost>280_000:
-            emit();batch={};shared={};size=0
-        if size==0:starts.append(i)
-        if sk:shared[sk]=common[sk]
-        if tiles:batch[str(i)]=tiles
-        size+=cost
-    if size:emit()
-    if starts:index[stem]=starts
-    tot['shared']+=len(common)
-(out/'manifest.json').write_text(json.dumps(index,separators=(',',':'))+'\n')
-for stale in out.glob('u*.json'):
-    if stale.name not in written:stale.unlink()
-print(tot,'in',len(written),'files')
+if __name__ == '__main__':
+    tot=Counter()
+    index={}
+    written=set()
+    for u in load('catalog.json')['units']:
+        key=u['unit'];meta=packs[u['file']];path=Path(meta['path']); data={};common={}
+        with fitz.open(root/path) as doc:
+            sheets=[Sheet(p) for p in doc]
+            for i,(entry,(parts,*_)) in enumerate(zip(u['entries'],maps[key])):
+                ref,n,p=entry[:3];uid=f'{key}:{i}'
+                if uid in ctx['groups']:
+                    pg,a,b,first,last=ctx['groups'][uid];sk=f'{first}-{last}'
+                    if sk not in common:common[sk]=sheets[pg-1].excerpt(a,b)
+                if uid in simple or f'{key}:{ref}' in ready:continue
+                result=[];cut=ctx['trim'].get(uid)
+                for pg,a,b in parts:
+                    sheet=sheets[pg-1];height=sheet.page.rect.height
+                    if cut:
+                        if pg>cut[0]:continue
+                        if pg==cut[0]:b=min(b,cut[1])
+                    # Start below this item's header. Also bound legacy full-page fallback regions.
+                    if pg==p:
+                        candidates=[r for num,r in sheet.heads if num==n and a*height-10<=r.y0<b*height]
+                        if not candidates:
+                            candidates=[r for r,ss in sheet.lines if abs(r.y0-(a*height+9))<12 and re.search(r'(?:CE|AL)\s*/',''.join(s['text'] for s in ss))]
+                        assert candidates,(key,ref,pg,a,b)
+                        head=candidates[0]
+                        a=max(a,(head.y1-.4)/height)
+                        for _,r in sheet.heads:
+                            if r.y0>head.y1:b=min(b,(r.y0-2)/height)
+                    if b>a:
+                        block=sheet.excerpt(a,b)
+                        if block:result.append(block)
+                assert result and re.search(r'[A-Za-z]{2}',re.sub('<[^>]*>','',''.join(result))), (key,ref)
+                data[str(i)]=result;tot['generated']+=1
+        stem=path.name.removesuffix('-questions.pdf')
+        starts=[]
+        batch={}; shared={}; size=0
+        def emit():
+            filename=f'{stem}-{starts[-1]}.json'
+            (out/filename).write_text(json.dumps({'items':batch,'shared':shared},ensure_ascii=False,separators=(',',':'))+'\n')
+            written.add(filename)
+        for i in range(len(u['entries'])):
+            tiles=data.get(str(i),[])
+            group=ctx['groups'].get(f'{key}:{i}')
+            if not tiles and not group:continue
+            sk=f'{group[3]}-{group[4]}' if group else None
+            cost=sum(map(len,tiles))+(len(common[sk]) if sk and sk not in shared else 0)
+            if size and size+cost>280_000:
+                emit();batch={};shared={};size=0
+            if size==0:starts.append(i)
+            if sk:shared[sk]=common[sk]
+            if tiles:batch[str(i)]=tiles
+            size+=cost
+        if size:emit()
+        if starts:index[stem]=starts
+        tot['shared']+=len(common)
+    (out/'manifest.json').write_text(json.dumps(index,separators=(',',':'))+'\n')
+    for stale in out.glob('u*.json'):
+        if stale.name not in written:stale.unlink()
+    print(tot,'in',len(written),'files')
