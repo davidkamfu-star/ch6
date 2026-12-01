@@ -1,0 +1,334 @@
+{
+  "student": {
+    "U01-04 Pastpaper_SE.pdf": {
+      "path": "packs/u01-04-questions.pdf",
+      "sha256": "c80f74e3f3f25b0bf47c6cd64d9f72ed7bd745e4d45d0cd50ce7db6d0fc5078f",
+      "bytes": 116368,
+      "pages": 2
+    },
+    "U05 Pastpaper_SE.pdf": {
+      "path": "packs/u05-questions.pdf",
+      "sha256": "341c81698abd81118121e885a78cf93a173a7d0e72ca1f7eb953fb80c8573658",
+      "bytes": 250725,
+      "pages": 5
+    },
+    "U06 Pastpaper_SE.pdf": {
+      "path": "packs/u06-questions.pdf",
+      "sha256": "10cec89e1e94948056d5ebf2cf3a792ad5107dd81a15d7a3e77b62f67d907c95",
+      "bytes": 163045,
+      "pages": 4
+    },
+    "U07 Pastpaper_SE.pdf": {
+      "path": "packs/u07-questions.pdf",
+      "sha256": "cc61196d5c224e952f53fb12cfc95f0ececa4d0d0a5c977c599e2d0869878d7a",
+      "bytes": 177252,
+      "pages": 4
+    },
+    "U08 Pastpaper_SE.pdf": {
+      "path": "packs/u08-questions.pdf",
+      "sha256": "be1c83525b5626b61d392181c5a560cb3502ec087761c12bdcd93b561f57f168",
+      "bytes": 226616,
+      "pages": 4
+    },
+    "U09 Pastpaper_SE.pdf": {
+      "path": "packs/u09-questions.pdf",
+      "sha256": "25e6dbed2ca032656e7c36cc89e5a82cadfb7559b2be57ff82a9bb0a591ef17e",
+      "bytes": 223263,
+      "pages": 6
+    },
+    "U10+11 Pastpaper_SE.pdf": {
+      "path": "packs/u10-11-questions.pdf",
+      "sha256": "9a098e4461f47694ed680b817d6cd967acc8dc579e9613c0ce5bdeaf885e481f",
+      "bytes": 243794,
+      "pages": 7
+    },
+    "U13 Pastpaper_SE.pdf": {
+      "path": "packs/u13-questions.pdf",
+      "sha256": "51f16cb3593b3f005a3a54372cff8fbf3a3f1bd3b71027988ff2a9d65350281d",
+      "bytes": 334274,
+      "pages": 7
+    },
+    "U12 Pastpaper_SE.pdf": {
+      "path": "packs/u12-questions.pdf",
+      "sha256": "3d38b7034ff5c96893a62aa11c7e9db7d4e6a64925abaa901e3481c1423e980a",
+      "bytes": 324247,
+      "pages": 9
+    },
+    "U14 Pastpaper_SE.pdf": {
+      "path": "packs/u14-questions.pdf",
+      "sha256": "7538c7191324f219c177d9f10b7678ad522fce43e20f0f8983578ea448d0ef88",
+      "bytes": 341873,
+      "pages": 9
+    },
+    "U15-17 Pastpaper_SE.pdf": {
+      "path": "packs/u15-17-questions.pdf",
+      "sha256": "87d8414d35dd0ca309001c0553db133c3761e089eee6642eb3c5d2b1ef298513",
+      "bytes": 164729,
+      "pages": 6
+    },
+    "U18 Pastpaper_SE.pdf": {
+      "path": "packs/u18-questions.pdf",
+      "sha256": "d9c4163820eed9efcde62a39af4c90b78a161363658ad41362340161d29879d3",
+      "bytes": 461718,
+      "pages": 7
+    },
+    "U19 Pastpaper_SE.pdf": {
+      "path": "packs/u19-questions.pdf",
+      "sha256": "d1cc74c471c70be00efd710f9b714ef9be7b0d81d9f0dd8c17482a0f19f93419",
+      "bytes": 720666,
+      "pages": 29
+    },
+    "U20 Pastpaper_SE.pdf": {
+      "path": "packs/u20-questions.pdf",
+      "sha256": "3130c662890f7364e9236ed8f20840f139d0f48c1a44869e2ae2ee35a976edf1",
+      "bytes": 229027,
+      "pages": 11
+    },
+    "U21 Pastpaper_SE.pdf": {
+      "path": "packs/u21-questions.pdf",
+      "sha256": "2378401839a0d020803b1021711f22dabffc2e2919fc058adf4305b6cc1bf03b",
+      "bytes": 183867,
+      "pages": 8
+    },
+    "U22 Pastpaper_SE.pdf": {
+      "path": "packs/u22-questions.pdf",
+      "sha256": "843afe26a30df3e10cc09fcd463081d6ebd26c2eeb9df5e831a05cfeebb395cd",
+      "bytes": 418115,
+      "pages": 19
+    },
+    "U23 Pastpaper_SE.pdf": {
+      "path": "packs/u23-questions.pdf",
+      "sha256": "cd16c7c764cd4d19a599e1f1f56864c5914fdfaa97728c2d74ffc925b6de0d14",
+      "bytes": 349561,
+      "pages": 11
+    },
+    "U24 Pastpaper_SE.pdf": {
+      "path": "packs/u24-questions.pdf",
+      "sha256": "1f56e1f0b6b54ab35b04d1031648c1f16bdc4225aa7f2e0ade8d6fb50238ed29",
+      "bytes": 128669,
+      "pages": 3
+    },
+    "U25-27 Pastpaper_SE.pdf": {
+      "path": "packs/u25-27-questions.pdf",
+      "sha256": "b9c73b49e00c1f9150d60806b6785ae6d3f285a906db5af02e0f2d109bf25485",
+      "bytes": 15913,
+      "pages": 2
+    },
+    "U30 Pastpaper_SE.pdf": {
+      "path": "packs/u30-questions.pdf",
+      "sha256": "62a6dcdc0022882d65dfee7b3357e13a6be604fd98b55cca03e044c7f108a3db",
+      "bytes": 659353,
+      "pages": 36
+    },
+    "U29+31 Pastpaper_SE.pdf": {
+      "path": "packs/u29-31-questions.pdf",
+      "sha256": "48f24e35c1e114efb3ad1f1e35c04ded478055f55eb797381ca59ffb87d55f02",
+      "bytes": 949794,
+      "pages": 18
+    },
+    "U32 Pastpaper_SE.pdf": {
+      "path": "packs/u32-questions.pdf",
+      "sha256": "fd394b19aeefc39e78227963190de8c56f3f467c16074bb6dcf914ef14f1abfa",
+      "bytes": 1028298,
+      "pages": 23
+    },
+    "U33-34 Pastpaper_SE.pdf": {
+      "path": "packs/u33-34-questions.pdf",
+      "sha256": "a420370c741d341eb7c16194b7200e36b09460fad37d0a6091dda8c6c01d0bb6",
+      "bytes": 120594,
+      "pages": 4
+    },
+    "U35 Pastpaper_SE.pdf": {
+      "path": "packs/u35-questions.pdf",
+      "sha256": "0393b8391db4a36c3b9a76cab2839307bbd4ed631a6d2ecf6f7bdb82e8e79fd0",
+      "bytes": 178211,
+      "pages": 7
+    },
+    "U36+37 Pastpaper_SE.pdf": {
+      "path": "packs/u36-37-questions.pdf",
+      "sha256": "c92e24206583c2a77d0ac3ea0dfb134e9f665ad31254e4fc52dc58abf503ab8f",
+      "bytes": 1431999,
+      "pages": 19
+    },
+    "U38 Pastpaper_SE.pdf": {
+      "path": "packs/u38-questions.pdf",
+      "sha256": "222a4511a00fa7d77d5807e59b30f2a4c3f43cc582fe15f5016fdb6377261423",
+      "bytes": 780260,
+      "pages": 22
+    },
+    "U39-41 Pastpaper_SE.pdf": {
+      "path": "packs/u39-41-questions.pdf",
+      "sha256": "cdeb4bdf9701d7b698b2f85db03e05527f8be3c306ac7c0149dd7caf8ec6dbd1",
+      "bytes": 675081,
+      "pages": 15
+    },
+    "U42 Pastpaper_SE.pdf": {
+      "path": "packs/u42-questions.pdf",
+      "sha256": "ed51e2e57b1f365eab575d1af924a309935cb71800b446ee8954f3bc3ed945c4",
+      "bytes": 148394,
+      "pages": 2
+    },
+    "U43 Pastpaper_SE.pdf": {
+      "path": "packs/u43-questions.pdf",
+      "sha256": "c29661e76ba0fd9729b2ccf4ab7b23c90f81d5e0aabaa6fe41b38f40160c4323",
+      "bytes": 196728,
+      "pages": 5
+    },
+    "U44 Pastpaper_SE.pdf": {
+      "path": "packs/u44-questions.pdf",
+      "sha256": "a89cc78c45ca8bc6691792e44c4e6e2d290607a489a1abb5e3b6ac2f26555764",
+      "bytes": 595056,
+      "pages": 18
+    },
+    "U45 Pastpaper_SE.pdf": {
+      "path": "packs/u45-questions.pdf",
+      "sha256": "0903006ad671f292c9c89f380bb752fe65396b1a591627865b09865904149b9b",
+      "bytes": 115763,
+      "pages": 2
+    },
+    "U46 Pastpaper_SE.pdf": {
+      "path": "packs/u46-questions.pdf",
+      "sha256": "ab5e196fe660d738bcb4199d44f9dcd020ed6f78668e3951863927bb54e0b216",
+      "bytes": 537129,
+      "pages": 18
+    },
+    "U47+48 Pastpaper_SE.pdf": {
+      "path": "packs/u47-48-questions.pdf",
+      "sha256": "7bdd8b5622ca88eae525e887da9a589f6c808d84f3020808a220f31c6aa72e6b",
+      "bytes": 166128,
+      "pages": 5
+    },
+    "U51-53 Pastpaper_SE.pdf": {
+      "path": "packs/u51-53-questions.pdf",
+      "sha256": "7fafee2d62cc75a37c8f417d661b157c025ecd95814ba1676c221efedf07913b",
+      "bytes": 937188,
+      "pages": 18
+    },
+    "U54+55 Pastpaper_SE.pdf": {
+      "path": "packs/u54-55-questions.pdf",
+      "sha256": "b5d53399755724a4cad8137fe34cc9fff4538da309672560d7aa9fb6d4eade71",
+      "bytes": 508020,
+      "pages": 16
+    },
+    "U61-64 Pastpaper_SE.pdf": {
+      "path": "packs/u61-64-questions.pdf",
+      "sha256": "8f98f4048929b78d0f8646a88d306b5c762e5c78019a4a04a55a1f5fae0de1f5",
+      "bytes": 916071,
+      "pages": 36
+    }
+  },
+  "answers": [
+    {
+      "start": 2,
+      "end": 33,
+      "path": "packs/answers-002-033.pdf",
+      "sha256": "fa848193f5e549c67a176abbeaa82ca7eae1653d25f4444c2cc2ca66c4b7ea2e",
+      "bytes": 641804
+    },
+    {
+      "start": 34,
+      "end": 65,
+      "path": "packs/answers-034-065.pdf",
+      "sha256": "87c9fa7024f0930ff2b165c13f5c7a66cdb210a55131cc8fbcb1649b8158d65b",
+      "bytes": 653904
+    },
+    {
+      "start": 66,
+      "end": 97,
+      "path": "packs/answers-066-097.pdf",
+      "sha256": "1cd9f70118701209d12be22c0b16e7c690d5da532cf85200e60a104f220694bd",
+      "bytes": 529758
+    },
+    {
+      "start": 98,
+      "end": 129,
+      "path": "packs/answers-098-129.pdf",
+      "sha256": "c021e89e2965367bcbe7069877db8a1ddd75591dba932cfb320d43f0ee852c3a",
+      "bytes": 768617
+    },
+    {
+      "start": 130,
+      "end": 161,
+      "path": "packs/answers-130-161.pdf",
+      "sha256": "ad1175fe54c7d71bcbdb97a6095ff0fea6e2d963759083ba89deeee4d7f85596",
+      "bytes": 792490
+    },
+    {
+      "start": 162,
+      "end": 193,
+      "path": "packs/answers-162-193.pdf",
+      "sha256": "a1943a01357dcf5ba78ffb205c1286ddb31944b5479e403778c5f122a54688f0",
+      "bytes": 650922
+    },
+    {
+      "start": 194,
+      "end": 225,
+      "path": "packs/answers-194-225.pdf",
+      "sha256": "ed4e879628abcb235e093c3d8f92dfc398723b3359c1d697e273a8f617960468",
+      "bytes": 655255
+    },
+    {
+      "start": 226,
+      "end": 257,
+      "path": "packs/answers-226-257.pdf",
+      "sha256": "251fc6ea38e0fbf2fe00574d1c642d388265c2662a463729c7a9613663e3ae1d",
+      "bytes": 1257920
+    },
+    {
+      "start": 258,
+      "end": 289,
+      "path": "packs/answers-258-289.pdf",
+      "sha256": "04841c129d27dfa3ae8ad0bfdad81cf2c5971d7a569f304eb2e73cb9c3396cc6",
+      "bytes": 1171718
+    },
+    {
+      "start": 290,
+      "end": 321,
+      "path": "packs/answers-290-321.pdf",
+      "sha256": "080e5109eeed709e0cfd8309fa2c9faa7842c9134eb331c204be6f5c4db35796",
+      "bytes": 1309495
+    },
+    {
+      "start": 322,
+      "end": 353,
+      "path": "packs/answers-322-353.pdf",
+      "sha256": "4618054f60c7757714dcb9bf09acd02da99fe1907a76dd01fd9d26ca86a3cd4f",
+      "bytes": 1312091
+    },
+    {
+      "start": 354,
+      "end": 385,
+      "path": "packs/answers-354-385.pdf",
+      "sha256": "5b537ac6706401aa03ec2d8d9491f46dee64d912d25101c049d17b3c672f06b1",
+      "bytes": 1095339
+    },
+    {
+      "start": 386,
+      "end": 417,
+      "path": "packs/answers-386-417.pdf",
+      "sha256": "da3bd499a959820f68f2e394909a5c119a444a175debffb21e2b6b5a9e258d79",
+      "bytes": 1076215
+    },
+    {
+      "start": 418,
+      "end": 449,
+      "path": "packs/answers-418-449.pdf",
+      "sha256": "02c1d90016afd19fa37b6ca99fcfbb731c8a0c13b00a45923c182b8f5cb4ebe4",
+      "bytes": 1045408
+    },
+    {
+      "start": 450,
+      "end": 481,
+      "path": "packs/answers-450-481.pdf",
+      "sha256": "1c5fdb2bda58e11a9a25c84ce0c8f94825e6cb51bb91cbb2ecc6130a3884ff47",
+      "bytes": 678172
+    },
+    {
+      "start": 482,
+      "end": 487,
+      "path": "packs/answers-482-487.pdf",
+      "sha256": "e1b68eed9e00064b0fd1a558fa41ec7500e50b914f06650afa298c5fb06b443f",
+      "bytes": 285877
+    }
+  ]
+}

@@ -23,6 +23,7 @@
     $('files').disabled = true;
     return;
   }
+  const hosted = await fetch('packs.json').then(r=>r.ok?r.json():null).catch(()=>null);
   const entries = data.units.flatMap(unit => unit.entries.map(([ref,n,question,answer,answerNumber,answerRef],i) => {
     const [exam,shortYear,paper,original] = ref.split('/');
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
@@ -51,7 +52,21 @@
     responses[entry.id]=record;
     try{localStorage.setItem(saveKey,JSON.stringify(responses))}catch{}
   }
-  const available=entry=>Boolean(entry.starter||pdfUrls.has(entry.unit.file));
+  function onlinePack(file,number){
+    if(file===data.teacher){
+      const part=hosted?.answers.find(x=>x.start<=number&&number<=x.end);
+      return part?{url:new URL(part.path,location.href).href,page:number-part.start+1,
+        first:hosted.answers[0].start,last:hosted.answers[hosted.answers.length-1].end}:null;
+    }
+    const part=hosted?.student[file];
+    return part?{url:new URL(part.path,location.href).href,page:number,first:1,last:part.pages}:null;
+  }
+  function sourcePage(file,number){
+    const local=pdfUrls.get(file);
+    return local?{url:local,page:number,first:1,last:null}:onlinePack(file,number);
+  }
+  const available=entry=>Boolean(entry.starter||pdfUrls.has(entry.unit.file)||hosted?.student[entry.unit.file]);
+
 
 
   for (const [key,title] of Object.entries(topics)) $('topic').add(new Option(title,key));
@@ -63,7 +78,6 @@
   });
   for (const id of ['topic','year','paper']) $(id).addEventListener('change',resetPage);
   $('search').addEventListener('input',resetPage);
-  $('playableOnly').addEventListener('change',resetPage);
   $('clear').addEventListener('click',() => {
     for (const id of ['topic','year','paper','search']) $(id).value='';
     document.querySelector('[data-exam=""]').click();
@@ -103,8 +117,7 @@
   function render(){
     const topic=$('topic').value,year=$('year').value,paper=$('paper').value;
     const query=$('search').value.trim().toLowerCase();
-    const only=$('playableOnly').checked;
-    const matches=entries.filter(e=>(!only||available(e))&&(!exam||e.exam===exam)&&(!topic||e.unit.topic===topic)&&
+    const matches=entries.filter(e=>(!exam||e.exam===exam)&&(!topic||e.unit.topic===topic)&&
       (!year||String(e.year)===year)&&(!paper||e.paper===paper)&&(!query||e.keywords.includes(query)||
       e.ref.toLowerCase().includes(query.replace(/\s/g,''))));
     shown=matches;
@@ -112,7 +125,7 @@
     page=Math.max(0,Math.min(page,totalPages-1));
     const first=page*perPage;
     $('resultCount').textContent=matches.length ? 'Showing '+(first+1)+'–'+Math.min(first+perPage,matches.length)+' of '+matches.length+' entries'
-      : 'No matching questions. Try another filter or uncheck “Show questions ready to practise”.';
+      : 'No matching questions. Try another topic, exam, year or reference.';
     $('results').replaceChildren(...matches.slice(first,first+perPage).map(card));
     $('paging').hidden=totalPages===1;
     $('pageLabel').textContent='Page '+(page+1)+' of '+totalPages;
@@ -128,14 +141,17 @@
       pdf.GlobalWorkerOptions.workerSrc=new URL('./vendor/pdf.worker.min.mjs',location.href).href;
       return pdf;
     });
-    if(!pdfDocuments.has(url))pdfDocuments.set(url,pdfModule.then(pdf=>pdf.getDocument({
-      url, isEvalSupported:false, useSystemFonts:true, disableFontFace:true
-    }).promise));
+    if(!pdfDocuments.has(url)){
+      const loading=pdfModule.then(pdf=>pdf.getDocument({
+        url, isEvalSupported:false, useSystemFonts:true, disableFontFace:true
+      }).promise);
+      pdfDocuments.set(url,loading);
+      loading.catch(()=>pdfDocuments.delete(url));
+    }
     return pdfDocuments.get(url);
   }
   function renderPDF(host,file,parts,label){
-    const url=pdfUrls.get(file);
-    if(!url){
+    if(!sourcePage(file,parts[0][0])){
       host.append(node('p','Load the '+label.toLowerCase()+' PDF to view the source page.','muted'));
       return;
     }
@@ -146,26 +162,33 @@
     const canvas=node('canvas',null,'pdf-canvas'), scroll=node('div',null,'pdf-scroll');
     scroll.tabIndex=0;scroll.setAttribute('aria-label',label+' preview, scroll horizontally when zoomed');
     const link=node('a','Open this page in a PDF tab','pdf-fallback');
+    const refresh=node('button','Retry preview');refresh.type='button';refresh.hidden=true;
     link.target='_blank';link.rel='noopener';
     canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label+' from the original PDF');
-    controls.append(previous,next,toggle,zoomOut,zoomIn);
+    controls.append(previous,next,toggle,zoomOut,zoomIn,refresh);
     scroll.append(canvas);pane.append(controls,state,scroll,link);host.append(pane);
-    let full=false,index=0,currentPage=parts[0][0],doc,drawId=0,zoom=1;
+    let full=false,index=0,currentPage=parts[0][0],drawId=0,zoom=1;
     previous.disabled=next.disabled=toggle.disabled=zoomOut.disabled=zoomIn.disabled=true;
     async function draw(){
       const id=++drawId;
       const [number,start,end]=full?[currentPage,0,1]:parts[index];
       currentPage=number;
-      link.href=url+'#page='+number;
+      const src=sourcePage(file,number);
+      if(!src)return;
+      refresh.hidden=true;link.href=src.url+'#page='+src.page;
       canvas.hidden=true;
       state.textContent=label+' · PDF p. '+number+(!full&&parts.length>1?' · part '+(index+1)+' of '+parts.length:'');
-      previous.disabled=full?number<=1:index===0;
-      next.disabled=full?number>=doc.numPages:index>=parts.length-1;
+      previous.disabled=next.disabled=true;
       toggle.textContent=full?'Show question excerpt':'Show full page';
       zoomIn.disabled=zoom>=3;zoomOut.disabled=zoom<=1;
       if(zoom>1)state.textContent+=' · '+Math.round(zoom*100)+'% zoom';
       try{
-        const page=await doc.getPage(number);
+        const doc=await pdfDocument(src.url);
+        if(id!==drawId||!pane.isConnected)return;
+        previous.disabled=full?number<=src.first:index===0;
+        next.disabled=full?number>=(src.last??doc.numPages):index>=parts.length-1;
+        toggle.disabled=false;
+        const page=await doc.getPage(src.page);
         const natural=page.getViewport({ scale:1 });
         const displayWidth=Math.max(220,Math.min(1000,pane.clientWidth))*zoom;
         const viewport=page.getViewport({scale:Math.min(4,displayWidth*2/natural.width)});
@@ -180,7 +203,10 @@
         canvas.getContext('2d').drawImage(buffer,0,0);
         canvas.hidden=false;
       }catch{
-        if(id===drawId)state.textContent=label+' · PDF p. '+number+' · preview unavailable. Use the PDF tab link below.';
+        if(id===drawId){
+          state.textContent=label+' · PDF p. '+number+' · preview unavailable. Retry or open the PDF tab below.';
+          refresh.hidden=false;
+        }
       }
     }
     previous.onclick=()=>{if(full)currentPage--;else index--;draw()};
@@ -188,10 +214,8 @@
     toggle.onclick=()=>{full=!full;draw()};
     zoomIn.onclick=()=>{zoom=Math.min(3,zoom+.5);draw()};
     zoomOut.onclick=()=>{zoom=Math.max(1,zoom-.5);draw()};
-    link.href=url+'#page='+currentPage;
-    pdfDocument(url).then(d=>{doc=d;if(pane.isConnected){toggle.disabled=false;draw()}}).catch(()=>{
-      state.textContent='The PDF preview could not load. Use the PDF tab link below.';
-    });
+    refresh.onclick=draw;
+    draw();
   }
   function makeTopicCards(){
     const frag=document.createDocumentFragment();
@@ -222,13 +246,20 @@
     }
     const done=countCompleted(entries), n=entries.filter(available).length;
     $('directoryStatus').textContent=done+' of '+entries.length+' checked across all topics. '+
-      (n===entries.length?'Full question archive ready.':n+' questions ready. Load the archive to open the rest.');
+      (n===entries.length?'All questions ready to practise.':n+' questions ready. Load source files to open the rest.');
   }
   function launchSequence(queue,name,focus){
     activeSequence={queue,name};
     priorFocus=focus;
     const jump=$('questionJump');
     jump.replaceChildren(...queue.map((entry,i)=>new Option('Question '+(i+1),String(i))));
+    const grid=$('questionGrid');
+    grid.replaceChildren(...queue.map((entry,i)=>{
+      const li=node('li'), button=node('button',String(i+1),'question-tile');
+      button.type='button';button.onclick=()=>start(entry);
+      li.append(button);return li;
+    }));
+    $('questionChecklist').open=true;
     $('backToList').textContent='Back to topics';
     start(queue.find(entry=>!completed(entry))||queue[0]);
   }
@@ -249,11 +280,18 @@
     $('sequenceCount').textContent=done+' / '+queue.length+' checked';
     $('sequenceProgress').max=queue.length;$('sequenceProgress').value=done;
     $('topicComplete').hidden=done!==queue.length;
+    $('checklistTitle').textContent='All '+queue.length+' questions · '+done+' checked';
     $('nextUnchecked').disabled=!nextPending();
     for(let i=0;i<queue.length;i++){
       const opt=$('questionJump').options[i];
       const state=completed(queue[i])?' · checked':!available(queue[i])?' · needs files':'';
       opt.textContent='Q'+(i+1)+state;
+      const tile=$('questionGrid').children[i].firstElementChild;
+      const checked=completed(queue[i]);
+      tile.dataset.checked=String(checked);
+      tile.setAttribute('aria-label','Question '+(i+1)+' · '+queue[i].ref+' · '+(checked?'checked':'to do'));
+      tile.textContent=(checked?'✓ ':'')+(i+1);
+      if(i===pos)tile.setAttribute('aria-current','step');else tile.removeAttribute('aria-current');
     }
     $('questionJump').value=String(pos);
   }
@@ -428,9 +466,9 @@
       files.forEach(({name,blob})=>registerPDF(name,blob));
       savedFiles=pdfUrls.size>0;
       $('sourceStatus').textContent=savedFiles?pdfUrls.size+' of '+knownFiles.size+' source PDFs restored from this device.':
-        'No source files saved. Select the ZIP to open the full archive.';
+        'No local copies saved.';
     }catch{
-      $('sourceStatus').textContent='Select the ZIP to open the archive. Files may need to be loaded each session.';
+      $('sourceStatus').textContent='Local copies could not be restored. The online question bank is still available.';
     }finally{
       $('files').disabled=false;refreshAfterFiles();
     }

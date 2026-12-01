@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#153882">
   <title>HKCEE &amp; A-Level Practice | ChemFighter</title>
-  <link rel="stylesheet" href="practice.css?v=3">
-  <script src="practice.js?v=3" defer></script>
+  <link rel="stylesheet" href="practice.css?v=4">
+  <script src="practice.js?v=4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to practice</a>
@@ -15,7 +15,7 @@
   <section class="hero" aria-labelledby="title">
     <p class="eyebrow">CHEMISTRY QUESTION ARCHIVE</p>
     <h1 id="title">HKCEE &amp; A-Level Practice</h1>
-    <p>Choose a topic and work through every HKCEE and HKALE question in order. ChemFighter keeps your place and tracks which questions you have checked.</p>
+    <p>Open a topic and start answering. All 904 HKCEE and HKALE questions open here without uploading files. Your checked answers are saved in this browser.</p>
     <p class="scope">These are chapter selections from older exams. Use the current HKDSE topic bank for syllabus coverage and exam format.</p>
   </section>
 
@@ -33,6 +33,11 @@
         <label for="questionJump">Go to question<select id="questionJump"></select></label>
         <button type="button" id="nextUnchecked">Next unchecked →</button>
       </div>
+      <details class="topic-checklist" id="questionChecklist">
+        <summary id="checklistTitle">All questions in this topic</summary>
+        <p class="checklist-key"><span>✓ Checked</span><span>• To do</span></p>
+        <ol class="question-grid" id="questionGrid" aria-label="Questions in topic order"></ol>
+      </details>
       <p id="topicComplete" class="topic-complete" role="status" hidden>Topic complete. You’ve checked every question in this topic.</p>
     </div>
     <div id="questionView" class="question-view"></div>
@@ -52,12 +57,12 @@
     <p class="muted">All 904 questions are grouped into 14 topics. Start a topic, or continue from its next unchecked question.</p>
     <p id="directoryStatus" class="muted" role="status">Loading topics…</p>
     <div class="topic-grid" id="topicGrid"></div>
-    <button type="button" id="starterPractice" class="starter-action" hidden>Try 15 starter questions · no ZIP needed</button>
+    <button type="button" id="starterPractice" class="starter-action" hidden>Try 15 starter questions</button>
   </section>
 
   <details class="panel source" id="archiveSetup">
-    <summary>Load the full archive · 904 questions</summary>
-    <p>Choose the original ZIP or extracted PDFs to open the source questions and worked answers here. You can keep the files on this device so they’re ready next time.</p>
+    <summary>Use your own copies of the source PDFs (optional)</summary>
+    <p>The full question bank is already available above. If you prefer to use your own copies, choose the original ZIP or PDFs. You can keep those copies in this browser.</p>
     <label for="files">Choose ZIP or PDFs</label>
     <input id="files" type="file" accept=".zip,.pdf,application/zip,application/pdf" multiple aria-describedby="sourceStatus">
     <label for="rememberArchive" class="ready-only"><input type="checkbox" id="rememberArchive" checked> Keep source files on this device</label>
@@ -69,7 +74,6 @@
   <details class="panel" id="browsePanel">
     <summary id="browseTitle" tabindex="-1">Search by exam, year or question reference</summary>
     <p class="muted">Use search to find a particular question. For a full topic in order, use the topic cards above.</p>
-    <label class="ready-only"><input type="checkbox" id="playableOnly" checked> Show questions ready to practise</label>
     <div class="exam-choices" aria-label="Exam">
       <button type="button" aria-pressed="true" data-exam="">All exams <strong>904</strong></button>
       <button type="button" aria-pressed="false" data-exam="CE">HKCEE <strong>804</strong></button>
