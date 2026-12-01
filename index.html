@@ -7,7 +7,7 @@
   <meta name="description" content="A structured HKDSE Chemistry revision hub with concise notes, by-topic practice, interactive games, 3D models, mistake coaching and progress monitoring.">
   <title>ChemFighter | HKDSE Chemistry Revision</title>
   <link rel="stylesheet" href="assets/palette.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=desk1">
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -16,29 +16,34 @@
   <nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="revision-notes.html">Quick Notes</a><a href="#explore">Games &amp; Labs</a><a href="mock-exam.html">Mock Exam</a><a href="#revisionTools">My Progress</a></nav>
 </div></header>
 <main id="main" class="wrap">
-  <section class="hero" aria-labelledby="hubTitle">
-    <div class="hero-copy"><p class="eyebrow">HKDSE CHEMISTRY REVISION</p>
-    <h1 id="hubTitle">Your chemistry study hub.</h1>
-    <p>Pick a topic to practise exam questions, or try a virtual experiment to see a concept in action.</p></div>
-    <img class="hero-art" src="assets/lab-flask.svg" width="380" height="240" alt="">
-    <div class="routes">
-      <a class="route" href="#topics"><span class="route-icon" aria-hidden="true">01</span><span><b>Revise by Topic</b><small>12 topics · Notes and practice</small></span><span aria-hidden="true">→</span></a>
-      <a class="route explore" href="world-map.html"><span class="route-icon" aria-hidden="true">02</span><span><b>Explore Chemistry World</b><small>Experiments · 3D models · Games</small></span><span aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
-  <div class="quick-links" aria-label="Revision shortcuts">
-    <a href="revision-notes.html"><span class="shortcut-icon" aria-hidden="true">Aa</span><span><b>Quick Notes</b><small>Recall concepts and equations</small></span><span aria-hidden="true">→</span></a>
-    <a href="mock-exam.html"><span class="shortcut-icon" aria-hidden="true">MC</span><span><b>Timed Mock Exam</b><small>36 questions · 45 minutes</small></span><span aria-hidden="true">→</span></a>
-    <a href="legacy-practice/"><span class="shortcut-icon" aria-hidden="true">CE</span><span><b>HKCEE &amp; A-Level Practice</b><small>904 questions · 14 topics</small></span><span aria-hidden="true">→</span></a>
-    <a href="mistakes.html#revisionCoach"><span class="shortcut-icon" aria-hidden="true">↺</span><span><b>Mistake Coach</b><small>Retry questions you found difficult</small></span><span aria-hidden="true">→</span></a>
+  <div class="study-desk">
+    <section class="start-panel" aria-labelledby="hubTitle">
+      <p class="eyebrow">CHEMFIGHTER / STUDY DESK</p>
+      <h1 id="hubTitle">Ten minutes?<br>Start with one question.</h1>
+      <p id="startDetail">Try a past-paper question, check your reasoning, then decide what to practise next.</p>
+      <div class="start-actions"><a id="startAction" class="start-action" href="#dailyQuestion">Try one question <span aria-hidden="true">→</span></a><a href="#topics">Browse all topics</a></div>
+    </section>
+    <section class="challenge" id="dailyQuestion" aria-labelledby="challengeTitle" tabindex="-1">
+      <div class="challenge-meta"><span>QUICK QUESTION</span><span>2023 HKDSE · 1A · Q1</span></div>
+      <h2 id="challengeTitle">Which of the following mixtures can be separated by filtration?</h2>
+      <div id="previewChoices" aria-label="Answer choices" role="group">
+        <button type="button" data-choice="0"><b>A</b> a mixture of oil and water</button>
+        <button type="button" data-choice="1"><b>B</b> a mixture of ethanol and water</button>
+        <button type="button" data-choice="2"><b>C</b> a mixture of silver chloride and water</button>
+        <button type="button" data-choice="3"><b>D</b> a mixture of sodium chloride and water</button>
+      </div>
+      <div id="previewResult" aria-live="polite"></div>
+      <a id="continuePreview" href="planet-earth.html?q=2" hidden>Continue this topic →</a>
+      <noscript><a href="planet-earth.html?q=1">Open Planet Earth practice</a></noscript>
+    </section>
   </div>
-
   <section class="section topic-directory" id="topics" aria-labelledby="topicsTitle">
     <div class="section-head">
-      <div><p class="eyebrow">01 · EXAM REVISION</p><h2 id="topicsTitle">Revise by Topic</h2><p>Open the notes for a quick review, then practise questions from the same topic.</p></div>
+      <div><p class="eyebrow">01 / EXAM PRACTICE</p><h2 id="topicsTitle">Practise for an exam</h2><p>Open the notes for a quick review, then practise questions from the same topic.</p></div>
       <label class="search"><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Search topics or concepts" aria-label="Search chemistry topics"></label>
     </div>
+    <div class="exam-routes"><a href="mock-exam.html"><b>Timed mock exam →</b><small>36 questions · 45 minutes</small></a><a href="legacy-practice/"><b>HKCEE &amp; A-Level Practice →</b><small>904 questions in 14 topics</small></a></div>
+    <h3 class="index-label">HKDSE topic practice</h3>
     <div class="filters" aria-label="Filter chapter groups">
       <button class="selected" type="button" aria-pressed="true" data-filter="all">All topics</button>
       <button type="button" aria-pressed="false" data-filter="foundation">Foundations</button>
@@ -74,21 +79,24 @@
       <p class="topic-empty" id="topicEmpty">No topic matches that search. Try a chapter name or keyword such as “equilibrium”, “organic” or “redox”.</p>
   </section>
 
+  <section class="section concept-shelf" id="concepts" aria-labelledby="conceptTitle">
+    <div><p class="eyebrow">02 / NOTES &amp; DIAGRAMS</p><h2 id="conceptTitle">Understand a concept</h2><p>Look up an idea before you try another question.</p></div>
+    <nav aria-label="Concept resources"><a href="revision-notes.html"><span>01</span> Chapter notes <b>→</b></a><a href="common-setups.html"><span>02</span> Apparatus diagrams <b>→</b></a><a href="3d-games.html"><span>03</span> Molecular models <b>→</b></a></nav>
+  </section>
   <section class="section world" id="explore" aria-labelledby="labsTitle">
-    <div class="section-head"><div><p class="eyebrow">02 · PLAY &amp; EXPERIMENT</p><h2 id="labsTitle">Explore Chemistry World</h2><p>Investigate reactions, rotate models, and practise concepts through short games.</p></div><a class="button primary" href="world-map.html">Open World Map <span aria-hidden="true">→</span></a></div>
-    <div class="lab-grid">
-      <a class="lab-card" href="3d-games.html"><span class="lab-tag">VISUAL LAB</span><h3>3D Models</h3><p>Rotate molecules and explore reaction mechanisms.</p><b>Open Visual Lab →</b></a>
-      <a class="lab-card" href="3d-games.html?lab=organic"><span class="lab-tag">TOPIC XI</span><h3>Organic Chemistry</h3><p>Practise naming, isomerism and synthesis.</p><b>Open Organic Lab →</b></a>
-      <a class="lab-card" href="ligand-exchange.html"><span class="lab-tag">TOPIC XII</span><h3>Copper Ligand Exchange</h3><p>Follow the colour changes and examine the complex.</p><b>Open Copper Lab →</b></a>
-      <a class="lab-card" href="common-setups.html"><span class="lab-tag">PRACTICAL SKILLS</span><h3>Apparatus Atlas</h3><p>Study set-ups, observations and experimental precautions.</p><b>Browse apparatus →</b></a>
-      <a class="lab-card" href="games.html"><span class="lab-tag">QUICK GAME</span><h3>Chemistry Arcade</h3><p>Play short challenges on recall, equations and practical chemistry.</p><b>Choose a game →</b></a>
-      <a class="lab-card" href="topic-vault.html"><span class="lab-tag">TOPIC MISSIONS</span><h3>Crystal Vault</h3><p>Unlock seals by applying concepts from your chosen topic.</p><b>Enter the vault →</b></a>
-      <a class="lab-card" href="hunter.html"><span class="lab-tag">TOPIC MISSIONS</span><h3>Chem Hunter</h3><p>Follow clues and test your understanding as you go.</p><b>Start a hunt →</b></a>
-    </div>
+    <div class="section-head"><div><p class="eyebrow">03 / EXPERIMENTS &amp; GAMES</p><h2 id="labsTitle">Investigate in the lab</h2><p>Investigate reactions, rotate models, and practise concepts through short games.</p></div><a class="button primary" href="world-map.html"><span>Explore Chemistry World</span> <span aria-hidden="true">→</span></a></div>
+    <a class="mission" href="chem-master-world.html"><div><p class="eyebrow">FEATURED EXPERIMENT / CHANGING COPPER</p><h3>Where did the precipitate go?</h3><p>Add ammonia to the copper(II) sample. Watch a pale-blue precipitate form, then dissolve in excess ammonia to give a deep-blue solution.</p><b>Run the experiment →</b></div><div class="samples" aria-hidden="true"><div><i></i><small>Small amount</small></div><span>→</span><div><i></i><small>Excess</small></div></div></a>
+    <nav class="mission-index" aria-label="More experiments and games">
+      <a href="games.html">Chemistry Arcade <span>Short recall games →</span></a>
+      <a href="topic-vault.html">Crystal Vault <span>Topic missions →</span></a>
+      <a href="hunter.html">Chem Hunter <span>Evidence hunts →</span></a>
+      <a href="3d-games.html?lab=organic">Organic Chemistry <span>Interactive structures →</span></a>
+      <a href="ligand-exchange.html">Copper Ligand Exchange <span>Inspect the complex →</span></a>
+    </nav>
   </section>
 
   <section class="section progress-card" id="revisionTools" aria-labelledby="progressTitle">
-    <div class="section-head"><div><p class="eyebrow">03 · TRACK YOUR REVISION</p><h2 id="progressTitle">My Progress</h2><p>Activity and saved mistakes are stored in this browser.</p></div><a class="button secondary" href="mistakes.html#progressMonitor">View detailed progress →</a></div>
+    <div class="section-head"><div><p class="eyebrow">04 / YOUR REVISION</p><h2 id="progressTitle">My Progress</h2><p>Activity and saved mistakes are stored in this browser.</p></div><a class="button secondary" href="mistakes.html#revisionCoach">Mistake Coach →</a><a class="button secondary" href="mistakes.html#progressMonitor">View detailed progress →</a></div>
     <div class="metric-grid">
       <div class="metric"><b id="weekSessions">0</b><span>sessions this week</span></div>
       <div class="metric"><b id="accuracy">—</b><span>recent accuracy</span></div>
@@ -134,6 +142,7 @@
   }));
   filterTopics();
   if(!window.ChemistryTools)return;
+  function updateReport(){
   const report=ChemistryTools.progressReport(),open=ChemistryTools.countOpen();
   const sessions=report.weekSessions||0,goal=Math.max(1,Number(report.weeklyGoal)||3);
   document.getElementById('weekSessions').textContent=sessions;
@@ -149,8 +158,10 @@
   }else if(sessions){
     document.getElementById('priorityText').textContent='Review recent study activity →';
   }
+  }
+  updateReport();window.addEventListener('chemistry-tools-change',updateReport);window.addEventListener('pageshow',updateReport);
 })();
 </script>
-<script src="practice-ux.js?v=20261008"></script>
+<script src="practice-ux.js?v=desk1"></script>
 </body>
 </html>

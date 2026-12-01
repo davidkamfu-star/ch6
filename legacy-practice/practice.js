@@ -402,6 +402,7 @@
   }
   function start(entry,navigate=true){
     current=entry;
+    if(navigate)try{localStorage.setItem('cf-last-study',JSON.stringify({bank:'archive',topic:entry.unit.topic,id:entry.id}));}catch{}
     const record=response(entry);
     const player=$('player'), source=$('questionView'), choices=$('choiceGrid');
     if(!player.open)player.showModal();
