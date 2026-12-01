@@ -19,6 +19,7 @@
     }));
   } catch {
     $('resultCount').textContent = 'The questions could not load. Please reload the page.';
+    $('directoryStatus').textContent = 'The questions could not load. Please reload the page.';
     $('files').disabled = true;
     return;
   }
@@ -27,17 +28,25 @@
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
     const [questionParts,answerParts,format,archiveKey]=playerMap[unit.unit][i];
     const starter=ready[unit.unit+':'+ref];
-    return {id:unit.unit+':'+i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
+    return {id:unit.unit+':'+i,order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
       keywords:[unit.title,topics[unit.topic],unit.unit,'unit '+unit.unit,names[exam],year,paper&&'paper '+paper,ref].join(' ').toLowerCase()};
   })).sort((a,b) => b.year-a.year || a.exam.localeCompare(b.exam) ||
     a.paper.localeCompare(b.paper) || a.original.localeCompare(b.original, 'en', {numeric:true}));
   const knownFiles = new Map([data.teacher,...data.units.map(u=>u.file)].map(file=>[cleanName(file),file]));
   const pdfUrls = new Map();
-  let exam = '', page = 0, shown = [], current = null, priorFocus = null;
+  const importedBlobs = new Map();
+  const topicQueues = new Map(Object.keys(topics).map(topic=>[topic,entries.filter(entry=>entry.unit.topic===topic)
+    .sort((a,b)=>parseInt(a.unit.unit,10)-parseInt(b.unit.unit,10)||a.order-b.order)]));
+  const starterQueue=[...topicQueues.values()].flat().filter(entry=>entry.starter);
+  const topicCards=new Map();
+  let exam = '', page = 0, shown = [], current = null, priorFocus = null, activeSequence = null;
+
   let responses = {};
   const saveKey='chemistry-legacy-responses-v1';
   try{responses=JSON.parse(localStorage.getItem(saveKey)||'{}')||{}}catch{}
   function response(entry){return responses[entry.id]||{}}
+  function completed(entry){const record=response(entry);return Boolean(record.completed||record.checked)}
+  function countCompleted(queue){return queue.filter(completed).length}
   function save(entry,record){
     responses[entry.id]=record;
     try{localStorage.setItem(saveKey,JSON.stringify(responses))}catch{}
@@ -78,12 +87,12 @@
     else if(ref==='CE/87/II/I')description.append(node('p','The source prints “I” as the question reference.','ref-note'));
     if(answerNumber!==n)description.append(node('p','Annotated edition numbers this item Q'+answerNumber+'.','ref-note'));
     if(entry.starter)description.append(node('p','Ready to practise · no files needed','play-note'));
-    if(response(entry).checked)description.append(node('p','Attempted on this device','play-note'));
+    if(completed(entry))description.append(node('p','Attempted on this device','play-note'));
     const actions=node('div',null,'actions');
     if(available(entry)){
-      const button=node('button',response(entry).checked?'Review attempt →':'Practise →','open');
+      const button=node('button',completed(entry)?'Review attempt →':'Practise →','open');
       button.type='button';
-      button.addEventListener('click',()=>{priorFocus=button;start(entry)});
+      button.addEventListener('click',()=>{activeSequence=null;priorFocus=button;start(entry)});
       actions.append(button);
     }else{
       const link=node('a','Load archive to practise','pdf-label');link.href='#archiveSetup';actions.append(link);
@@ -184,11 +193,87 @@
       state.textContent='The PDF preview could not load. Use the PDF tab link below.';
     });
   }
-  function updateQuestionNav(){
-    const pos=shown.indexOf(current);
-    $('previousQuestion').disabled=pos<=0;
-    $('nextQuestion').disabled=pos<0||pos>=shown.length-1;
+  function makeTopicCards(){
+    const frag=document.createDocumentFragment();
+    for(const [topic,queue] of topicQueues){
+      const card=node('article',null,'topic-card'), title=node('h3',topics[topic]), count=node('p',null,'muted');
+      const meter=node('progress');
+      meter.max=queue.length;meter.setAttribute('aria-label',topics[topic]+' questions checked');
+      const chip=node('span',topic==='IND'||topic==='AN'?'ELECTIVE':'TOPIC '+topic,'tag');
+      const button=node('button','Start topic →','open');
+      button.type='button';
+      button.addEventListener('click',()=>launchSequence(queue,topics[topic],button));
+      card.append(chip,title,count,meter,button);frag.append(card);
+      topicCards.set(topic,{card,count,meter,button});
+    }
+    $('topicGrid').append(frag);
+    $('starterPractice').hidden=false;
+    $('starterPractice').onclick=()=>launchSequence(starterQueue,'Starter questions',$('starterPractice'));
+    updateTopicCards();
   }
+  function updateTopicCards(){
+    for(const [topic,{card,count,meter,button}] of topicCards){
+      const queue=topicQueues.get(topic), done=countCompleted(queue);
+      count.textContent=done+' / '+queue.length+' checked';
+      meter.value=done;
+      card.dataset.complete=String(done===queue.length);
+      button.textContent=done===queue.length?'Review topic →':done?'Continue topic →':'Start topic →';
+      button.setAttribute('aria-label',button.textContent.replace(' →','')+': '+topics[topic]);
+    }
+    const done=countCompleted(entries), n=entries.filter(available).length;
+    $('directoryStatus').textContent=done+' of '+entries.length+' checked across all topics. '+
+      (n===entries.length?'Full question archive ready.':n+' questions ready. Load the archive to open the rest.');
+  }
+  function launchSequence(queue,name,focus){
+    activeSequence={queue,name};
+    priorFocus=focus;
+    const jump=$('questionJump');
+    jump.replaceChildren(...queue.map((entry,i)=>new Option('Question '+(i+1),String(i))));
+    $('backToList').textContent='Back to topics';
+    start(queue.find(entry=>!completed(entry))||queue[0]);
+  }
+  function currentQueue(){return activeSequence?.queue||shown}
+  function nextPending(){
+    if(!activeSequence||!current)return null;
+    const queue=activeSequence.queue, pos=queue.indexOf(current);
+    return [...queue.slice(pos+1),...queue.slice(0,pos)].find(entry=>!completed(entry))||null;
+  }
+  function updateQuestionNav(){
+    const queue=currentQueue(), pos=queue.indexOf(current);
+    $('previousQuestion').disabled=pos<=0;
+    $('nextQuestion').disabled=pos<0||pos>=queue.length-1;
+    $('sequenceStatus').hidden=!activeSequence||pos<0;
+    if(!activeSequence||pos<0)return;
+    const done=countCompleted(queue);
+    $('questionPosition').textContent='Question '+(pos+1)+' of '+queue.length;
+    $('sequenceCount').textContent=done+' / '+queue.length+' checked';
+    $('sequenceProgress').max=queue.length;$('sequenceProgress').value=done;
+    $('topicComplete').hidden=done!==queue.length;
+    $('nextUnchecked').disabled=!nextPending();
+    for(let i=0;i<queue.length;i++){
+      const opt=$('questionJump').options[i];
+      const state=completed(queue[i])?' · checked':!available(queue[i])?' · needs files':'';
+      opt.textContent='Q'+(i+1)+state;
+    }
+    $('questionJump').value=String(pos);
+  }
+  function openArchiveSetup(){
+    const box=$('archiveSetup');
+    box.open=true;
+    $('returnToQuestion').hidden=!current;
+    box.querySelector('summary').focus({preventScroll:true});
+    box.scrollIntoView({block:'start'});
+  }
+  $('returnToQuestion').onclick=()=>{
+    if(!current)return;
+    $('playerTitle').focus({preventScroll:true});
+    $('player').scrollIntoView({block:'start'});
+  };
+  $('questionJump').addEventListener('change',event=>{
+    const entry=activeSequence?.queue[Number(event.target.value)];
+    if(entry)start(entry);
+  });
+  $('nextUnchecked').onclick=()=>{const entry=nextPending();if(entry)start(entry)};
   function showFeedback(record){
     const entry=current, checked=Boolean(record.checked);
     const status=$('answerStatus'), output=$('answerView');
@@ -212,9 +297,20 @@
     const record=response(entry);
     const player=$('player'), source=$('questionView'), choices=$('choiceGrid');
     player.hidden=false;
-    $('playerTitle').textContent=entry.unit.title;
-    $('playerSource').textContent=names[entry.exam]+' · '+entry.ref+' · Student Q'+entry.n;
+    $('playerTitle').textContent=activeSequence?.name||entry.unit.title;
+    $('backToList').textContent=activeSequence?'Back to topics':'Back to questions';
+    $('playerSource').textContent=names[entry.exam]+' · '+entry.ref+' · '+entry.unit.title+' · Student Q'+entry.n;
     source.replaceChildren();choices.replaceChildren();
+    $('responseForm').hidden=!available(entry);
+    if(!available(entry)){
+      const notice=node('div',null,'archive-needed'), load=node('button','Load source files','open');
+      load.type='button';load.onclick=openArchiveSetup;
+      notice.append(node('p','Load the original archive to show this question and its diagrams.'),load);
+      source.append(notice);$('answerStatus').textContent='';$('answerView').replaceChildren();
+      updateQuestionNav();
+      if(navigate){$('playerTitle').focus({preventScroll:true});player.scrollIntoView({block:'start'})}
+      return;
+    }
     if(entry.starter)source.append(node('p',entry.starter.stem));
     else renderPDF(source,entry.unit.file,entry.questionParts,'Question');
     const mc=entry.starter?Boolean(entry.starter.options):entry.format==='mc';
@@ -239,46 +335,119 @@
   $('written').addEventListener('input',()=>{if(current)save(current,{...response(current),written:$('written').value,checked:false})});
   $('responseForm').addEventListener('submit',event=>{
     event.preventDefault();
-    if(!current)return;
+    if(!current||!available(current))return;
     const record=response(current);
     const blank=$('answerChoices').hidden?!record.written?.trim():!record.choice;
     if(blank){$('answerStatus').textContent=$('answerChoices').hidden?'Write your answer first.':'Choose an answer first.';return}
-    const checked={...record,checked:true};
-    save(current,checked);showFeedback(checked);
+    const checked={...record,checked:true,completed:true};
+    save(current,checked);showFeedback(checked);updateTopicCards();updateQuestionNav();
   });
   $('retry').onclick=()=>{
     if(!current)return;
-    save(current,{});
+    save(current,{completed:completed(current)});
     start(current,false);
     const focus=$('answerChoices').hidden?$('written'):$('choiceGrid').querySelector('input');
     focus?.focus({preventScroll:true});
   };
   $('backToList').onclick=()=>{
     $('player').hidden=true;current=null;
+    $('returnToQuestion').hidden=true;
+    if(activeSequence){
+      activeSequence=null;
+      const focus=priorFocus?.isConnected?priorFocus:$('topicDirectoryTitle');
+      focus.focus({preventScroll:true});focus.scrollIntoView({block:'center'});
+      return;
+    }
     const entry=priorFocus?.closest('li');
     const index=Array.from($('results').children).indexOf(entry);
     render();
     const focus=$('results').children[index]?.querySelector('button')||$('browseTitle');
     focus.focus({preventScroll:true});focus.scrollIntoView({block:'center'});
   };
-  $('previousQuestion').onclick=()=>{const entry=shown[shown.indexOf(current)-1];if(entry)start(entry)};
-  $('nextQuestion').onclick=()=>{const entry=shown[shown.indexOf(current)+1];if(entry)start(entry)};
+  $('previousQuestion').onclick=()=>{const entry=currentQueue()[currentQueue().indexOf(current)-1];if(entry)start(entry)};
+  $('nextQuestion').onclick=()=>{const entry=currentQueue()[currentQueue().indexOf(current)+1];if(entry)start(entry)};
 
   function cleanName(name){return name.split(/[\\/]/).pop().trim().normalize('NFC').toLowerCase()}
   const maxPDF=24*1024*1024, maxZip=80*1024*1024;
+  function discardPDF(name){
+    const old=pdfUrls.get(name);
+    if(!old)return;
+    URL.revokeObjectURL(old);
+    pdfDocuments.get(old)?.then(doc=>doc.destroy()).catch(()=>{});
+    pdfDocuments.delete(old);
+    pdfUrls.delete(name);
+  }
+  function registerPDF(name,blob){
+    if(!knownFiles.has(cleanName(name))||!(blob instanceof Blob)||blob.size>maxPDF||blob.type!=='application/pdf')return false;
+    const standard=knownFiles.get(cleanName(name));
+    discardPDF(standard);
+    pdfUrls.set(standard,URL.createObjectURL(blob));
+    return true;
+  }
   function addPDF(name,bytes){
     if(!knownFiles.has(cleanName(name))||bytes.length>maxPDF||
         new TextDecoder().decode(bytes.subarray(0,5))!=='%PDF-')return false;
-    const standard=knownFiles.get(cleanName(name));
-    if(pdfUrls.has(standard)){
-      const old=pdfUrls.get(standard);
-      URL.revokeObjectURL(old);
-      pdfDocuments.get(old)?.then(doc=>doc.destroy()).catch(()=>{});
-      pdfDocuments.delete(old);
-    }
-    pdfUrls.set(standard,URL.createObjectURL(new Blob([bytes],{type:'application/pdf'})));
+    const blob=new Blob([bytes],{type:'application/pdf'});
+    if(!registerPDF(name,blob))return false;
+    importedBlobs.set(knownFiles.get(cleanName(name)),blob);
     return true;
   }
+
+  const archiveDB='chemfighter-legacy-archive-v1', storeName='source-pdfs';
+  let savedFiles=false;
+  function openStore(){
+    return new Promise((resolve,reject)=>{
+      const request=indexedDB.open(archiveDB,1);
+      request.onupgradeneeded=()=>request.result.createObjectStore(storeName,{keyPath:'name'});
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=()=>reject(request.error);
+      request.onblocked=()=>reject(new Error('Archive storage is temporarily unavailable.'));
+    });
+  }
+  async function archiveStore(mode,action){
+    const db=await openStore();
+    try{
+      return await new Promise((resolve,reject)=>{
+        const tx=db.transaction(storeName,mode);
+        const result=action(tx.objectStore(storeName));
+        tx.oncomplete=()=>resolve(result?.result);
+        tx.onabort=tx.onerror=()=>reject(tx.error||new Error('Archive storage failed.'));
+      });
+    }finally{db.close()}
+  }
+  function refreshAfterFiles(){
+    render();updateTopicCards();
+    if(current)start(current,false);
+    $('clearArchive').hidden=!savedFiles&&!pdfUrls.size;
+    $('returnToQuestion').hidden=!current;
+  }
+  async function restoreArchive(){
+    $('files').disabled=true;
+    try{
+      const files=await archiveStore('readonly',store=>store.getAll());
+      files.forEach(({name,blob})=>registerPDF(name,blob));
+      savedFiles=pdfUrls.size>0;
+      $('sourceStatus').textContent=savedFiles?pdfUrls.size+' of '+knownFiles.size+' source PDFs restored from this device.':
+        'No source files saved. Select the ZIP to open the full archive.';
+    }catch{
+      $('sourceStatus').textContent='Select the ZIP to open the archive. Files may need to be loaded each session.';
+    }finally{
+      $('files').disabled=false;refreshAfterFiles();
+    }
+  }
+  $('clearArchive').onclick=async()=>{
+    $('clearArchive').disabled=true;$('files').disabled=true;
+    try{
+      if(savedFiles)await archiveStore('readwrite',store=>store.clear());
+      savedFiles=false;
+      for(const name of pdfUrls.keys())discardPDF(name);
+      $('sourceStatus').textContent='Source files removed. Your checked answers are still saved.';
+    }catch{
+      $('sourceStatus').textContent='Saved source files could not be removed. Try again.';
+    }finally{
+      $('clearArchive').disabled=false;$('files').disabled=false;refreshAfterFiles();
+    }
+  };
   async function inflate(bytes,expected){
     let decompressor;
     try {decompressor = new DecompressionStream('deflate-raw')}
@@ -335,18 +504,29 @@
     input.disabled=true;
     $('sourceStatus').textContent='Loading PDFs in this browser…';
     let added=0, error='';
+    importedBlobs.clear();
     try{
       for(const file of files){
         if(/\.zip$/i.test(file.name))added+=await loadZip(file);
         else if(knownFiles.has(cleanName(file.name))&&file.size<=maxPDF&&addPDF(file.name,new Uint8Array(await file.arrayBuffer())))added++;
       }
     }catch(e){error=e instanceof RangeError?'The ZIP could not be read. Try selecting the extracted PDFs.':e.message}
-    const status=pdfUrls.size+' of '+knownFiles.size+' source PDFs loaded.';
+    let cacheMessage='';
+    if(importedBlobs.size&&$('rememberArchive').checked){
+      try{
+        await archiveStore('readwrite',store=>{
+          for(const [name,blob] of importedBlobs)store.put({name,blob});
+        });
+        savedFiles=true;
+        cacheMessage=' Saved on this device.';
+      }catch{cacheMessage=' Loaded for this session only; device storage is unavailable.'}
+    }
+    importedBlobs.clear();
+    const status=pdfUrls.size+' of '+knownFiles.size+' source PDFs loaded.'+cacheMessage;
     $('sourceStatus').textContent=error ? error+' '+status : added ? status : 'No matching PDFs found. Use the original ZIP or its extracted PDFs. '+status;
     input.value='';
     input.disabled=false;
-    resetPage();
-    if(current&&available(current))start(current,false);
+    page=0;refreshAfterFiles();
   });
-  render();
+  makeTopicCards();render();restoreArchive();
 })();
