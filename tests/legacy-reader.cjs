@@ -46,7 +46,7 @@ const assert = require('node:assert/strict');
       await page.locator('#written').fill('Apply Hess’s law.');
       await page.locator('#check').tap();
       await page.locator('#answerView canvas').first().waitFor({state:'visible'});
-      for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3]]){
+      for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3],['CE/94/I/6a',false,2]]){
         await page.keyboard.press('Escape');
         await page.locator('#search').fill(ref);
         await page.getByRole('button',{name:'Practise →'}).first().tap();
@@ -57,7 +57,10 @@ const assert = require('node:assert/strict');
         assert.equal(await canvases.count(),parts);
         for(const c of await canvases.all()){
           await c.waitFor({state:'visible'});
-          assert(await c.evaluate(n=>n.width>0&&n.height>0));
+          assert(await c.evaluate(n=>{
+            const px=n.getContext('2d').getImageData(0,0,n.width,n.height).data;
+            return px.some((v,i)=>i%4===0 && v<180);
+          }),'Expected visible ink in '+ref);
         }
       }
       assert.deepEqual(errors,[]);

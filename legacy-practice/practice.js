@@ -147,7 +147,7 @@
     });
     if(!pdfDocuments.has(url)){
       const loading=pdfModule.then(pdf=>pdf.getDocument({
-        url, isEvalSupported:false, useSystemFonts:true, disableFontFace:true
+        url, isEvalSupported:false, useSystemFonts:true, disableFontFace:false
       }).promise);
       pdfDocuments.set(url,loading);
       loading.catch(()=>pdfDocuments.delete(url));

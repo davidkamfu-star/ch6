@@ -34,7 +34,14 @@ for unit in catalog['units']:
                     end = (stop-2)/pg.rect.height
                 assert 0 < top < end < 1
                 if i and any(n == p and b > top for n,a,b in player[key][i-1][0]):
-                    trim[f'{key}:{i-1}'] = [p,round(top,5)]
+                    cutoff = top
+                    for num,a,b in player[key][i-1][0]:
+                        if num == p and a < cutoff < b:
+                            clip = fitz.Rect(0,a*pg.rect.height,pg.rect.width,cutoff*pg.rect.height)
+                            pix = pg.get_pixmap(clip=clip, colorspace=fitz.csGRAY)
+                            if min(pix.samples, default=255) > 230:
+                                cutoff = a
+                    trim[f'{key}:{i-1}'] = [p,round(cutoff,5)]
                 for j in range(i + bool(marker), i+last-first+1):
                     groups[f'{key}:{j}'] = [p,round(top,5),round(end,5),first,last]
 (root/'question-context.json').write_text(json.dumps({'groups':groups,'trim':trim},ensure_ascii=False,indent=1)+'\n')
