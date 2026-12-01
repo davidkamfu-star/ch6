@@ -12,7 +12,7 @@
   const perPage = 16;
   let data, playerMap, ready, context;
   try {
-    [data,playerMap,ready,context] = await Promise.all(['catalog.json','player-map.json','ready.json','question-context.json'].map(async file=>{
+    [data,playerMap,ready,context] = await Promise.all(['catalog.json','player-map.json','ready.json?v=text2','question-context.json'].map(async file=>{
       const response=await fetch(file);
       if(!response.ok)throw new Error('Practice data could not load');
       return response.json();
@@ -24,7 +24,7 @@
     return;
   }
   const hosted = await fetch('packs.json').then(r=>r.ok?r.json():null).catch(()=>null);
-  const reading = await fetch('reading.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({}));
+  const reading = await fetch('reading.json?v=text2').then(r=>r.ok?r.json():{}).catch(()=>({}));
   const entries = data.units.flatMap(unit => unit.entries.map(([ref,n,question,answer,answerNumber,answerRef],i) => {
     const [exam,shortYear,paper,original] = ref.split('/');
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
@@ -257,9 +257,16 @@
         const ps=Array.from(last.children).slice(-4);
         if(ps.length===4&&ps.every((p,i)=>p.tagName==='P'&&p.textContent.trim().startsWith('ABCD'[i]+'.'))){
           ps.forEach((p,i)=>{
-            const span=$('choiceGrid').querySelectorAll('.choice-label > span')[i];
-            if(!span)return;
-            span.replaceChildren(...p.childNodes);p.remove();
+            const body=$('choiceGrid').querySelectorAll('.choice-body')[i];
+            if(!body)return;
+            // Remove only the printed letter and dot, even when split over styled spans.
+            let prefix=p.textContent.match(/^\s*[A-D]\.\s*/)[0].length;
+            const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+            while(prefix && walker.nextNode()){
+              const t=walker.currentNode,remove=Math.min(prefix,t.length);
+              t.deleteData(0,remove);prefix-=remove;
+            }
+            body.replaceChildren(...p.childNodes);p.remove();
           });
         }
       }
@@ -442,7 +449,7 @@
     return solutionFiles.get(name);
   }
   async function explanationFor(entry){
-    const index=await solutionFile('index.json');
+    const index=await solutionFile('index.json?v=text2');
     const chunk=index[entry.unit.unit]?.filter(([first])=>first<=entry.order).pop();
     if(!chunk)throw Error('Missing explanation');
     const row=(await solutionFile(chunk[1]))[entry.order];
@@ -486,6 +493,7 @@
         source.append(fig);
       }
       if(text.after)source.append(node('p',text.after,'typed-stem'));
+      if(text.sourceNote)source.append(node('p',text.sourceNote,'source-note'));
     }else showTranscript(source,entry);
     {
       const original=node('details',null,'original'), summary=node('summary','View original question');
@@ -498,10 +506,9 @@
     $('written').value=record.written||'';
     if(mc){
       'ABCD'.split('').forEach((letter,i)=>{
-        const label=node('label',null,'choice-label'),radio=node('input'),content=node('span');
+        const label=node('label',null,'choice-label'),radio=node('input'),content=node('span',entry.reading?.options?.[i]||'','choice-body');
         radio.type='radio';radio.name='answer';radio.value=letter;radio.checked=record.choice===letter;
-        content.append(node('b',letter),document.createTextNode(entry.reading?.options?.[i]?' · '+entry.reading.options[i]:''));
-        label.append(radio,content);choices.append(label);
+        label.append(radio,node('b',letter+'.','choice-letter'),content);choices.append(label);
       });
     }
     $('check').textContent=mc?'Check answer':'Compare with worked answer';

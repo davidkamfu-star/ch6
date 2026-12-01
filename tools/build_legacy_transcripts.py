@@ -13,7 +13,7 @@ out = root / 'transcripts'
 out.mkdir(exist_ok=True)
 maps,ctx,packs = load('player-map.json'),load('question-context.json'),load('packs.json')['student']
 simple,ready = load('reading.json'),load('ready.json')
-codes = str.maketrans({'\uf0ae':'→','\uf02d':'−','\uf044':'Δ','\uf09f':'•','\uf09e':'•'})
+codes = str.maketrans({'\uf0ae':'→','\uf02d':'−','\uf044':'Δ','\uf09f':'•','\uf09e':'•','\uf0b4':'×','\uf0cd':'×'})
 hdr = re.compile(r'^\s*\d+[.)]\s*(?:CE|AL)\s*/')
 opening = re.compile(r'^(?:[A-D][.．]|\((?:\d+|[a-z]|[ivx]+)\)|Directions?\s*:|\d+[.)]\s)')
 def norm(t):return re.sub(r'\s+','',t)

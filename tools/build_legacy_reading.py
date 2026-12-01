@@ -70,6 +70,6 @@ with fitz.open(root/'packs/u01-04-questions.pdf') as doc:
     for name,rect in [('gas-label',(272,97,348,171)),('particles',(97,334,377,516))]:
         page.get_pixmap(matrix=fitz.Matrix(2,2),clip=fitz.Rect(rect)).save(figures/(name+'.png'))
 result['1–4:0']={'stem':'The hazard warning label shown below is found on a compressed gas cylinder.','figure':'gas-label','alt':'Hazard label showing a flame.','after':'Which of the following gases may be contained in the cylinder?','options':['hydrogen','oxygen','chlorine','argon']}
-result['1–4:1']={'stem':'Which of the following diagrams can represent a mixture of two compounds?','after':'Filled and open circles represent different elements.','figure':'particles','alt':'Four particle diagrams labelled A to D. Filled and open circles represent different elements.','options':['Diagram A','Diagram B','Diagram C','Diagram D']}
+result['1–4:1']={'stem':'Which of the following diagrams can represent a mixture of two compounds?','after':'The filled and open circles represent two different elements: nitrogen and oxygen.','figure':'particles','alt':'Four particle diagrams labelled A to D. The filled and open circles represent two different elements: nitrogen and oxygen.','options':['Diagram A','Diagram B','Diagram C','Diagram D']}
 (root/'reading.json').write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n')
 print(f'{len(result)} readable items')
