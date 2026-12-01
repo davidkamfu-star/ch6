@@ -1,0 +1,33 @@
+name: Safari study desk acceptance
+on:
+  push:
+    branches: [qa/safari-study-desk]
+permissions:
+  contents: read
+jobs:
+  safari:
+    name: Safari on ${{ matrix.platform }}
+    runs-on: macos-15
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macOS, ios]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test deployed study desk using Apple Safari
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -eu
+          udid=""
+          if [ "$PLATFORM" = ios ]; then
+            udid=$(xcrun simctl list devices available -j | python3 -c "import sys,json; print(next(d['udid'] for rt,ds in json.load(sys.stdin)['devices'].items() if '.iOS-' in rt for d in ds if 'iPhone' in d['name']))")
+            xcrun simctl bootstatus "$udid" -b
+            open -a Simulator
+          fi
+          sudo /usr/bin/safaridriver --enable
+          /usr/bin/safaridriver --version
+          /usr/bin/safaridriver -p 4444 > "$RUNNER_TEMP/safari-driver.log" 2>&1 &
+          for n in {1..20}; do curl -sf http://localhost:4444/status && break; sleep 1; done
+          python3 tests/safari-study.py "$PLATFORM" "$udid"
