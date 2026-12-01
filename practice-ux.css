@@ -15,3 +15,6 @@
 .practice-guide button:disabled{opacity:.5;cursor:not-allowed}
 .practice-guide a:focus-visible,.practice-guide button:focus-visible{outline:3px solid #6caa9d;outline-offset:2px}
 @media(max-width:760px){.practice-guide{padding:12px 14px}.practice-guide .guide-links{width:100%}.practice-guide a,.practice-guide button{flex:1;text-align:center;white-space:nowrap}}
+
+.topic-question-reader{height:clamp(240px,54svh,620px);overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;padding:2px 5px 4px 2px}
+@media print{.topic-question-reader{height:auto;overflow:visible}}

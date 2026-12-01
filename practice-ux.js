@@ -52,6 +52,21 @@
   function questionPage(pair,number){var arcade=document.createElement("a");arcade.textContent="◆ Play this topic";arcade.href="topic-vault.html?topic="+number;document.querySelector(".hub-section-links")?.append(arcade);var hunt=arcade.cloneNode(false);hunt.href="hunter.html?topic="+number;hunt.textContent="◎ Hunt this topic";arcade.after(hunt);
     var map=document.getElementById('questionNav'),header=document.querySelector('.topbar,header');
     if(!map||!header)return;
+    // Keep the action row stationary when diagrams and explanations change height.
+    var pager=document.getElementById('nextButton'), card=pager?.closest('article');
+    if(card){
+      var actions=pager;
+      while(actions.parentElement!==card)actions=actions.parentElement;
+      var reader=make('div','topic-question-reader');
+      reader.tabIndex=0;reader.setAttribute('role','region');
+      reader.setAttribute('aria-label','Question and answer choices');
+      card.insertBefore(reader,card.firstChild);
+      while(reader.nextElementSibling && reader.nextElementSibling!==actions)reader.append(reader.nextElementSibling);
+      function newQuestion(){reader.scrollTop=0}
+      map.addEventListener('click',newQuestion);
+      pager.addEventListener('click',newQuestion);
+      document.getElementById('previousButton')?.addEventListener('click',newQuestion);
+    }
     var strip=make('nav','practice-guide');strip.setAttribute('aria-label','Question practice shortcuts');
     var status=make('span','guide-status');status.innerHTML='<small>TOPIC MASTERY</small>Choose a question to begin';
     var links=make('div','guide-links');
