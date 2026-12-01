@@ -10,9 +10,9 @@
   };
   const names = {CE:'HKCEE', AL:'HKALE'};
   const perPage = 16;
-  let data, playerMap, ready, context;
+  let data, playerMap, ready, context, reviewed;
   try {
-    [data,playerMap,ready,context] = await Promise.all(['catalog.json','player-map.json','ready.json?v=text2','question-context.json'].map(async file=>{
+    [data,playerMap,ready,context,reviewed] = await Promise.all(['catalog.json','player-map.json?v=wording1','ready.json?v=text2','question-context.json','choice-content.json?v=wording1'].map(async file=>{
       const response=await fetch(file);
       if(!response.ok)throw new Error('Practice data could not load');
       return response.json();
@@ -33,7 +33,8 @@
     const questionParts=cutoff?rawParts.flatMap(([p,a,b])=>p>cutoff[0]||p===cutoff[0]&&a>=cutoff[1]?[]:[[p,a,p===cutoff[0]?Math.min(b,cutoff[1]):b]]):rawParts;
     const shared=context.groups[id];
     const starter=ready[unit.unit+':'+ref];
-    return {id,shared,reading:starter||reading[unit.unit+':'+i],order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
+    const review=reviewed[id]?.ref===ref?reviewed[id]:null;
+    return {id,shared,review,reading:starter||reading[unit.unit+':'+i],order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
       keywords:[unit.title,topics[unit.topic],unit.unit,'unit '+unit.unit,names[exam],year,paper&&'paper '+paper,ref].join(' ').toLowerCase()};
   })).sort((a,b) => b.year-a.year || a.exam.localeCompare(b.exam) ||
     a.paper.localeCompare(b.paper) || a.original.localeCompare(b.original, 'en', {numeric:true}));
@@ -251,8 +252,17 @@
       if(!blocks?.length||blocks.some(b=>!b))throw Error('Missing text');
       // The build script escapes the source text and emits only local question markup.
       box.innerHTML=blocks.map(b=>'<section class="transcript-part">'+b+'</section>').join('');
+      if(!shared && entry.review?.edits){
+        for(const [before,after] of entry.review.edits){
+          const walker=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);
+          while(walker.nextNode()){
+            const t=walker.currentNode;
+            if(t.data.includes(before)){t.data=t.data.replace(before,after);break}
+          }
+        }
+      }
       // Move a simple A–D list into the actual radio labels; diagram or table choices stay aligned.
-      if(!shared && entry.format==='mc'){
+      if(!shared && entry.format==='mc' && !entry.review?.options){
         const last=box.lastElementChild;
         const ps=Array.from(last.children).slice(-4);
         if(ps.length===4&&ps.every((p,i)=>p.tagName==='P'&&p.textContent.trim().startsWith('ABCD'[i]+'.'))){
@@ -415,7 +425,10 @@
       if(!stillHere())return;
       if(!row.standalone)output.append(source);
       const key=row.key||entry.starter?.key||entry.archiveKey;
-      if(key && entry.format==='mc'){
+      if(entry.format==='mc' && !record.choice && record.written?.trim()){
+        status.textContent='Your earlier written response is saved. Choose Retry to answer this as multiple choice.';
+        panel.append(node('p','Your earlier response: '+record.written));
+      }else if(key && entry.format==='mc'){
         const correct=record.choice===key;
         status.textContent=(correct?'Correct.':'Not quite.')+' The answer is '+key+'.';
         status.dataset.result=correct?'correct':'retry';
@@ -495,6 +508,13 @@
       if(text.after)source.append(node('p',text.after,'typed-stem'));
       if(text.sourceNote)source.append(node('p',text.sourceNote,'source-note'));
     }else showTranscript(source,entry);
+    if(entry.review?.note)source.append(node('p',entry.review.note,'source-note'));
+    if(entry.review?.edits?.length){
+      const note=node('details',null,'original');
+      note.append(node('summary','Wording corrections'));
+      for(const [before,after] of entry.review.edits)note.append(node('p','“'+before+'” → “'+after+'”'));
+      source.append(note);
+    }
     {
       const original=node('details',null,'original'), summary=node('summary','View original question');
       original.append(summary);source.append(original);
@@ -506,7 +526,15 @@
     $('written').value=record.written||'';
     if(mc){
       'ABCD'.split('').forEach((letter,i)=>{
-        const label=node('label',null,'choice-label'),radio=node('input'),content=node('span',entry.reading?.options?.[i]||'','choice-body');
+        const label=node('label',null,'choice-label'),radio=node('input'),content=node('span',entry.review?.options?.[i]||entry.reading?.options?.[i]||'','choice-body');
+        if(entry.review?.art){
+          const [file,w,h]=entry.review.art;
+          const frame=node('span',null,'choice-figure'),img=node('img');
+          frame.style.aspectRatio=w+'/'+h;
+          frame.style.maxWidth=Math.min(w,320)+'px';
+          img.src='figures/options/'+file;img.alt='';img.style.top=(-100*i)+'%';
+          frame.append(img);content.append(frame);
+        }
         radio.type='radio';radio.name='answer';radio.value=letter;radio.checked=record.choice===letter;
         label.append(radio,node('b',letter+'.','choice-letter'),content);choices.append(label);
       });
