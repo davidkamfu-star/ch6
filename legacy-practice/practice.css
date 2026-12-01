@@ -1,0 +1,46 @@
+:root{color-scheme:light;--ink:#14284a;--muted:#50617b;--blue:#214dab;--navy:#102a6a;--line:#d8e2f1;--paper:#f4f7fc;--gold:#ffda7d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--blue)}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #a4560b;outline-offset:3px}
+button,input,select{font:inherit}
+.wrap{width:min(1080px,calc(100% - 40px));margin-inline:auto}
+.skip{position:absolute;left:12px;top:-80px;background:#fff;padding:10px;z-index:2}.skip:focus{top:8px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.nav,.result-head,.paging{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nav{padding:12px 0}.brand{font-size:1.14rem;font-weight:800;color:var(--navy);text-decoration:none}
+.brand span{display:inline-grid;place-items:center;color:var(--gold);background:var(--navy);border-radius:8px;width:35px;height:35px;margin-right:5px}
+nav{display:flex;gap:16px}nav a{font-size:.9rem;font-weight:700}
+.hero{background:linear-gradient(120deg,#102a6a,#2356b6);color:#fff;margin-top:22px;padding:clamp(20px,5vw,45px);border-radius:18px}
+.eyebrow{margin:0 0 8px;color:var(--blue);font-size:.73rem;font-weight:800;letter-spacing:.09em}.hero .eyebrow{color:var(--gold)}
+h1,h2,h3{line-height:1.15;margin:0}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.04em}h2{font-size:clamp(1.35rem,3vw,2rem)}
+.hero>p:not(.eyebrow){max-width:65ch;margin:12px 0 0}.hero .scope{font-size:.9rem;color:#e4edff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:clamp(14px,3vw,24px);margin-top:15px}
+.source p:not(.eyebrow){margin:5px 0 9px;color:var(--muted)}
+label{font-weight:700}.source label{display:block;margin-top:12px}
+select,input[type=search],input[type=file]{max-width:100%;color:var(--ink)}
+input[type=file]::file-selector-button{border:1px solid var(--line);background:#edf3ff;color:var(--navy);padding:8px;font-weight:700;border-radius:8px;margin-right:8px;cursor:pointer}
+#sourceStatus{font-size:.88rem}
+.exam-choices,.filters{display:grid;gap:9px;margin-top:14px}
+.exam-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.filters{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr)}
+button,.open{border:1px solid var(--line);background:#edf3ff;color:var(--navy);border-radius:8px;min-height:44px;padding:7px 10px;font-size:.9rem;font-weight:750;cursor:pointer}
+button[aria-pressed=true],.open{background:var(--blue);border-color:var(--blue);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+button strong{display:block;font-size:1.25rem}
+.filters label{display:grid;gap:4px;min-width:0;font-size:.85rem}
+.filters select,.filters input{width:100%;min-height:44px;border:1px solid #aebdd6;background:#fff;border-radius:7px;padding:6px 8px}
+.result-head{margin:12px 0}.result-head p{margin:0;color:var(--muted);font-weight:700}
+.results{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.result{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:9px}
+.result p{margin:4px 0 0;font-size:.87rem;color:var(--muted)}.result h3{font-size:1rem}
+.tag{display:inline-block;background:#edf3ff;color:var(--navy);padding:2px 6px;border-radius:5px;font-size:.76rem;font-weight:800;margin-right:5px}
+.result .ref-note{font-size:.8rem}
+.actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.open,.pdf-label{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:6px 9px}
+.open.answer{color:var(--navy);background:#edf3ff;border-color:var(--line)}
+.pdf-label{font-size:.81rem;color:#415577;border:1px dashed #bdcbe2;border-radius:6px}
+.paging{margin-top:14px;justify-content:center}
+.notes summary{font-weight:800;cursor:pointer}.notes ul{margin-bottom:0}.notes li+li{margin-top:5px}
+footer{padding:17px 0 24px;color:var(--muted);font-size:.86rem}
+@media(max-width:680px){.wrap{width:calc(100% - 24px)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.result{align-items:flex-start;flex-direction:column}.actions{width:100%}.exam-choices button{padding-inline:5px}}

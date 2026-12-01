@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#153882">
+  <title>HKCEE &amp; A-Level Practice | ChemFighter</title>
+  <link rel="stylesheet" href="practice.css">
+  <script src="practice.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to practice</a>
+<header><div class="wrap nav"><a class="brand" href="../index.html"><span aria-hidden="true">⌬</span> ChemFighter</a><nav aria-label="Main navigation"><a href="../index.html#topics">HKDSE Topics</a><a href="../mock-exam.html">Mock Exam</a></nav></div></header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow">CHEMISTRY QUESTION ARCHIVE</p>
+    <h1 id="title">HKCEE &amp; A-Level Practice</h1>
+    <p>Find extra chemistry questions by exam, topic, year or paper. Start with the student PDF, then open the corresponding page in the annotated edition.</p>
+    <p class="scope">These are chapter selections from older exams. Use the current HKDSE topic bank for syllabus coverage and exam format.</p>
+  </section>
+
+  <section class="panel source" aria-labelledby="sourceTitle">
+    <div><p class="eyebrow">01 · YOUR PRACTICE FILES</p><h2 id="sourceTitle">Load the archive</h2><p>Select the original ZIP, or select the extracted PDFs together. Files stay in this browser. The index is available before loading.</p></div>
+    <label for="files">Choose ZIP or PDFs</label>
+    <input id="files" type="file" accept=".zip,.pdf,application/zip,application/pdf" multiple aria-describedby="sourceStatus">
+    <p id="sourceStatus" role="status">No PDFs loaded yet.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="browseTitle">
+    <p class="eyebrow">02 · FIND QUESTIONS</p>
+    <h2 id="browseTitle">Browse the question index</h2>
+    <div class="exam-choices" aria-label="Exam">
+      <button type="button" aria-pressed="true" data-exam="">All exams <strong>904</strong></button>
+      <button type="button" aria-pressed="false" data-exam="CE">HKCEE <strong>804</strong></button>
+      <button type="button" aria-pressed="false" data-exam="AL">HK A-Level (HKALE) <strong>100</strong></button>
+    </div>
+    <div class="filters">
+      <label>Topic<select id="topic"><option value="">All topics</option></select></label>
+      <label>Year<select id="year"><option value="">All years</option></select></label>
+      <label>Paper<select id="paper"><option value="">All papers</option><option value="I">Paper I</option><option value="II">Paper II</option><option value="unknown">Not stated</option></select></label>
+      <label>Find a chapter or reference<input id="search" type="search" placeholder="e.g. electrolysis or CE/95/II/26"></label>
+    </div>
+    <div class="result-head"><p id="resultCount" role="status">Loading index…</p><button id="clear" type="button">Clear filters</button></div>
+    <ol id="results" class="results" aria-label="Matching questions"></ol>
+    <div id="paging" class="paging" hidden><button id="prev" type="button">← Previous</button><span id="pageLabel"></span><button id="next" type="button">Next →</button></div>
+  </section>
+
+  <details class="panel notes">
+    <summary>Coverage, answer links and reference notes</summary>
+    <ul>
+      <li><strong>HKCEE:</strong> 804 entries, with available years from 1982 to 2010. <strong>HKALE:</strong> 100 entries, with available years from 1985 to 2011. The archive does not contain every exam paper.</li>
+      <li><strong>36 student chapter packs.</strong> An entry is one numbered item in a chapter pack and may contain several parts. Some original references recur across chapters.</li>
+      <li><strong>Answers:</strong> Page links point to the supplied annotated edition. It contains embedded answers or worked notes, and is not identified as an official marking scheme. Question numbering may differ between editions.</li>
+      <li><strong>Source labels:</strong> One HKALE equilibrium entry gives only the year, and a few source labels use inconsistent notation. The index flags the exceptions where relevant.</li>
+      <li><strong>PDF navigation:</strong> If your viewer opens on page 1, go to the PDF page printed on the result card.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><b>ChemFighter</b> · Extra chemistry practice</footer>
+</body>
+</html>
