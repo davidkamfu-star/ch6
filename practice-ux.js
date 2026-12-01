@@ -19,42 +19,101 @@
   function last(number){try{var n=Number(localStorage.getItem('chemistry-last-question-'+number));return Number.isInteger(n)&&n>=0?n:0}catch(e){return 0}}
   function make(tag,cls,text){var node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node}
   function home(){
-    var cards=document.querySelectorAll('.chapter-card'),best=null;
-    cards.forEach(function(card,i){
-      var pair=topics[i],actions=card.querySelector('.chapter-actions'),copy=card.querySelector('.chapter-copy');
-      if(!pair||!actions||!copy)return;
-      var notes=actions.querySelector('a:first-child'),practice=actions.querySelector('a:last-child');
-      if(notes)notes.textContent='Read notes';
-      if(practice)practice.textContent='Practice questions →';
-      var state=data(pair[1]),count=checked(state),savedIndex=last(i+1),total=pair[2],pct=Math.min(100,Math.round(count/total*100));
-      var progress=make('span','chapter-progress');
-      var status=make('span','mastery-status '+(count>=total?'complete':count?'started':''));
-      var dot=make('i'),label=make('span','',count>=total?'Practice complete · correct & recheck':count?'In progress · '+count+' of '+total+' checked':'Not started · '+total+' questions');
-      status.appendChild(dot);status.appendChild(label);
-      var track=make('span','topic-progress-track'),fill=make('i');fill.style.width=pct+'%';track.appendChild(fill);
-      progress.appendChild(status);progress.appendChild(track);copy.appendChild(progress);
-      if(count||savedIndex){
-        practice.href=pair[0]+'?q='+(savedIndex+1);
-        if(!best||savedIndex>0&&best.index===0||count>best.count)best={name:copy.querySelector('b').textContent,url:practice.href,count:count,index:savedIndex};
-      }
-    });
-    if(best){
-      var section=document.querySelector('#topics .section-head');
-      if(section){
-        var banner=make('div','practice-resume');
-        var box=make('div');box.appendChild(make('strong','', 'Continue '+best.name));
-        box.appendChild(make('small','',best.count+' checked · saved position Q'+(best.index+1)));
-        var link=make('a','', 'Resume questions →');link.href=best.url;
-        banner.appendChild(box);banner.appendChild(link);section.insertAdjacentElement('afterend',banner);
-      }
+    const cards=Array.from(document.querySelectorAll('.chapter-card'));
+    const main=document.getElementById('startAction'), detail=document.getElementById('startDetail');
+    if(!main)return;
+    const key0=topics[0][1], choices=Array.from(document.querySelectorAll('#previewChoices button'));
+    const memo=new Map();
+    function read(k){return memo.get(k)||data(k)}
+    function put(k,v){try{localStorage.setItem(k,JSON.stringify(v));memo.delete(k)}catch{memo.set(k,v)}}
+    let archiveIndex, generation=0;
+    function nextAt(ids,from,done){
+      const start=Math.max(0,ids.indexOf(from));
+      for(let j=0;j<ids.length;j++){const at=(start+j)%ids.length;if(!done(ids[at]))return at}
+      return -1;
     }
+    async function sync(){
+      const rev=++generation, recent=read('cf-last-study'), candidates=[];
+      cards.forEach((card,i)=>{
+        const [path,key,total]=topics[i],state=read(key),ids=Array.from({length:total},(_,j)=>j);
+        const known=ids.some(j=>state[j]!=null),done=j=>state[j]?.checked===true;
+        const count=ids.filter(done).length,preferred=recent.bank==='dse'&&recent.topic===i+1;
+        const index=nextAt(ids,preferred?recent.id:last(i+1),done);
+        const link=card.querySelector('.chapter-actions a:last-child'),copy=card.querySelector('.chapter-copy');
+        const url=path+'?q='+((index<0?0:index)+1);
+        link.href=url;
+        let progress=copy.querySelector('.mastery-status');
+        if(!progress){progress=make('span','mastery-status');copy.append(progress)}
+        progress.textContent=count+' / '+total+' checked';
+        if(preferred||known||last(i+1)>0)candidates.push({name:copy.querySelector('b').textContent,count,total,index,url,preferred});
+        if(i===0)document.getElementById('continuePreview').href=url;
+      });
+      const records=read('chemistry-legacy-responses-v1');
+      if(recent.bank==='archive'||Object.keys(records).length){
+        try{
+          if(!archiveIndex)archiveIndex=fetch('assets/archive-resume.json').then(r=>{if(!r.ok)throw Error();return r.json()}).catch(e=>{archiveIndex=null;throw e});
+          const archive=await archiveIndex;
+          if(rev!==generation)return;
+          for(const [topic,group] of Object.entries(archive)){
+            const ids=group.units.flatMap(([unit,n])=>Array.from({length:n},(_,i)=>unit+':'+i));
+            const preferred=recent.bank==='archive'&&recent.topic===topic;
+            if(!preferred&&!ids.some(id=>records[id]))continue;
+            const done=id=>!!(records[id]?.checked||records[id]?.completed),count=ids.filter(done).length;
+            const index=nextAt(ids,preferred?recent.id:null,done);
+            candidates.push({name:'Archive · '+group.title,count,total:ids.length,index,preferred,url:'legacy-practice/?question='+encodeURIComponent(ids[Math.max(0,index)])});
+          }
+        }catch{/* HKDSE and the live challenge remain usable offline. */}
+      }
+      candidates.sort((a,b)=>Number(b.index>=0)-Number(a.index>=0)||Number(b.preferred)-Number(a.preferred)||b.count-a.count);
+      const best=candidates[0];main.href=best?best.url:'#dailyQuestion';
+      main.firstChild.nodeValue=(best?(best.index<0?'Review practice':'Continue practice'):'Try one question')+' ';
+      detail.textContent=best?best.name+' · '+best.count+' of '+best.total+' checked. '+(best.index<0?'Topic complete.':'Next: question '+(best.index+1)+'.'):'Try a past-paper question, check your reasoning, then decide what to practise next.';
+    }
+    function feedback(){
+      const record=read(key0)[0],answered=record?.checked===true&&Number.isInteger(record.selected)&&record.selected>=0&&record.selected<4;
+      const output=document.getElementById('previewResult');
+      choices.forEach((b,i)=>{
+        b.setAttribute('aria-disabled',String(answered));
+        delete b.dataset.result;
+        if(answered&&(i===2||record.selected===i))b.dataset.result=i===2?'correct':'wrong';
+      });
+      output.replaceChildren();
+      if(answered){
+        output.append(make('strong','',record.selected===2?'Correct · C':'Your choice: '+'ABCD'[record.selected]+' · Correct answer: C'),
+          document.createTextNode((['Oil and water are both liquids. ','Ethanol mixes with water. ','','Dissolved sodium chloride passes through filter paper. '][record.selected])+'Silver chloride is insoluble. It stays on the filter paper as the residue; water passes through as the filtrate.'));
+      }
+      document.getElementById('continuePreview').hidden=!answered;
+    }
+    choices.forEach((button,i)=>button.addEventListener('click',()=>{
+      const state=read(key0);if(state[0]?.checked)return;
+      state[0]={index:0,selected:i,checked:true};put(key0,state);
+      put('cf-last-study',{bank:'dse',topic:1,id:0});put('chemistry-last-question-1',0);
+      const tools=window.ChemistryTools;
+      if(tools)try{
+        const target=new URL(topics[0][0],location.href),id=target.pathname+'#1',correct=i===2;
+        if(!correct){
+          const list=tools.mistakes(),prev=list.find(x=>x.id===id),now=new Date().toISOString();
+          const rec={...prev,id,topic:'Planet Earth',number:1,question:document.getElementById('challengeTitle').textContent,
+            source:'DSE/23/1A/1',reason:'Wrong answer',selected:{letter:'ABCD'[i],text:button.textContent.slice(1).trim()},
+            href:target.pathname+'?q=1',mastered:false,attempts:(prev?.attempts||0)+1,savedAt:prev?.savedAt||now,lastTried:now};
+          tools.writeMistakes([rec,...list.filter(x=>x.id!==id)]);
+        }
+        tools.logSession({type:'question',topic:'Planet Earth',label:'Filtration · homepage practice',score:correct?1:0,total:1,relatedId:id});
+      }catch{/* The inline feedback also works without persistent storage. */}
+      feedback();sync();
+    }));
+    function refresh(){feedback();sync()}
+    window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);refresh();
   }
   function questionPage(pair,number){var arcade=document.createElement("a");arcade.textContent="◆ Play this topic";arcade.href="topic-vault.html?topic="+number;document.querySelector(".hub-section-links")?.append(arcade);var hunt=arcade.cloneNode(false);hunt.href="hunter.html?topic="+number;hunt.textContent="◎ Hunt this topic";arcade.after(hunt);
     var map=document.getElementById('questionNav'),header=document.querySelector('.topbar,header');
     if(!map||!header)return;
     // Keep the action row stationary when diagrams and explanations change height.
     var pager=document.getElementById('nextButton'), card=pager?.closest('article');
+    var readerLabel;
     if(card){
+      card.classList.add('study-question');
+      card.style.scrollMarginTop=(header.offsetHeight+12)+'px';
       var actions=pager;
       while(actions.parentElement!==card)actions=actions.parentElement;
       var reader=make('div','topic-question-reader');
@@ -62,6 +121,9 @@
       reader.setAttribute('aria-label','Question and answer choices');
       card.insertBefore(reader,card.firstChild);
       while(reader.nextElementSibling && reader.nextElementSibling!==actions)reader.append(reader.nextElementSibling);
+      var rail=make('div','study-reader-rail');
+      readerLabel=make('strong','');var hub=make('a','','Study hub ↗');hub.href='index.html';
+      rail.append(readerLabel,hub);reader.before(rail);
       function newQuestion(){reader.scrollTop=0}
       map.addEventListener('click',newQuestion);
       pager.addEventListener('click',newQuestion);
@@ -82,9 +144,11 @@
     function update(){
       var list=buttons();if(!list.length)return;
       var index=currentIndex(),done=list.filter(function(button){return button.classList.contains('correct')||button.classList.contains('wrong')}).length;
+      if(readerLabel)readerLabel.textContent='TOPIC PRACTICE  /  Q'+(index+1)+' OF '+list.length;
       status.innerHTML='<small>TOPIC MASTERY</small>Q'+(index+1)+' of '+list.length+' · '+done+' checked · '+(list.length-done)+' remaining';
       next.disabled=done>=list.length;
       try{
+        if(!document.hidden)localStorage.setItem('cf-last-study',JSON.stringify({bank:'dse',topic:number,id:index}));
         localStorage.setItem('chemistry-last-question-'+number,String(index));
         var url=new URL(location.href);url.searchParams.set('q',String(index+1));
         if(url.href!==location.href)history.replaceState(null,'',url);
@@ -119,7 +183,10 @@
     },true);
     var requested=Number(new URLSearchParams(location.search).get('q'));
     var target=buttons().find(function(button){return Number(button.dataset.i)===requested-1});
-    if(target)target.click();
+    if(target){
+      target.click();
+      requestAnimationFrame(()=>card?.scrollIntoView({block:'start',behavior:'instant'}));
+    }
     var queued=false;
     var observer=new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;update()})});
     observer.observe(map,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
