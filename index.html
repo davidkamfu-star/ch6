@@ -3,378 +3,237 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#6746d0">
+  <meta name="theme-color" content="#153882">
   <meta name="description" content="A structured HKDSE Chemistry revision hub with concise notes, by-topic practice, interactive games, 3D models, mistake coaching and progress monitoring.">
   <title>ChemFighter | HKDSE Chemistry Revision</title>
-  <link rel="stylesheet" href="student-tools.css?v=20260907b">
   <style>
-    :root{
-      --ink:#122f39;--navy:#071d2a;--navy2:#0d3541;--teal:#18a78e;--mint:#8de3cc;
-      --blue:#428fd0;--violet:#7668d7;--gold:#e2aa42;--coral:#e56d70;--paper:#fbfdfb;
-      --soft:#edf5f2;--muted:#667c81;--line:#dce6e2;--white:#fff;--shadow:0 20px 55px rgba(8,39,48,.09)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:16px}
-    a,button,input{font:inherit}
-    a,button{-webkit-tap-highlight-color:transparent}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(24,167,142,.35);outline-offset:3px}
-    .topbar{min-height:74px;padding:0 clamp(18px,5vw,72px);display:flex;align-items:center;gap:28px;border-bottom:1px solid rgba(18,47,57,.1);background:rgba(255,255,255,.95);position:sticky;top:0;z-index:50;backdrop-filter:blur(15px)}
-    .brand{display:flex;align-items:center;gap:11px;color:var(--navy);text-decoration:none;white-space:nowrap}
-    .brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--mint);font-size:21px;box-shadow:0 8px 20px rgba(7,29,42,.18)}
-    .brand-copy{display:grid;gap:2px}
-    .brand-copy b{font-size:.83rem;letter-spacing:.13em}
-    .brand-copy small{color:#789093;font-size:.7rem;font-weight:800;letter-spacing:.08em}
-    .topbar nav{display:flex;align-items:center;gap:5px;margin-left:auto}
-    .topbar nav a{padding:10px 12px;border-radius:999px;color:#536c72;text-decoration:none;font-size:.84rem;font-weight:800;white-space:nowrap}
-    .topbar nav a:hover,.topbar nav a.active{background:#e9f6f2;color:#087b68}
-    .progress-link{display:flex!important;align-items:center;gap:7px;background:var(--navy)!important;color:#fff!important}
-    .progress-link i{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--teal);font-size:.7rem;font-style:normal}
-
-    main{overflow:hidden}
-    .dashboard{max-width:1450px;margin:0 auto;padding:34px clamp(18px,5vw,72px) 18px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.65fr);gap:18px}
-    .start-card{min-height:410px;padding:clamp(28px,4.5vw,58px);border-radius:28px;background:radial-gradient(circle at 84% 10%,rgba(72,143,208,.32),transparent 30%),linear-gradient(125deg,#061b28,#0b3541 62%,#0c605b);color:#fff;position:relative;overflow:hidden;box-shadow:0 25px 65px rgba(7,29,42,.18)}
-    .start-card:after{content:"";position:absolute;width:340px;height:340px;right:-170px;bottom:-210px;border:1px solid rgba(141,227,204,.3);border-radius:50%;box-shadow:0 0 0 55px rgba(141,227,204,.045),0 0 0 110px rgba(141,227,204,.025)}
-    .eyebrow{margin:0 0 17px;color:var(--mint);font-size:.74rem;font-weight:900;letter-spacing:.18em}
-    .start-card h1{max-width:810px;margin:0;font:400 clamp(2.65rem,5vw,4.85rem)/.99 Georgia,serif;letter-spacing:-.052em}
-    .start-card h1 em{color:#8fd2ff;font-weight:400}
-    .start-card>p{max-width:670px;margin:22px 0 27px;color:#c6dbd7;font-size:1rem;line-height:1.65}
-    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 17px;border:1px solid transparent;border-radius:12px;text-decoration:none;font-size:.88rem;font-weight:900}
-    .button.primary{background:var(--teal);color:#fff;box-shadow:0 10px 28px rgba(24,167,142,.28)}
-    .button.secondary{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff}
-    .button span{margin-left:15px}
-    .learning-loop{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:710px;margin-top:34px;position:relative;z-index:2}
-    .learning-loop div{padding:11px 12px;border:1px solid rgba(255,255,255,.12);border-radius:11px;background:rgba(255,255,255,.055)}
-    .learning-loop b{display:block;color:#fff;font-size:.8rem}
-    .learning-loop span{display:block;margin-top:4px;color:#aecaC6;font-size:.7rem;line-height:1.35}
-
-    .progress-card{padding:25px;border:1px solid var(--line);border-radius:28px;background:#fff;box-shadow:var(--shadow)}
-    .progress-card-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-    .progress-card-header p{margin:0;color:#248b78;font-size:.73rem;font-weight:900;letter-spacing:.13em}
-    .level-chip{padding:7px 9px;border-radius:999px;background:#edf7f4;color:#177664;font-size:.72rem;font-weight:900}
-    .progress-card h2{margin:18px 0 3px;color:var(--navy);font:400 1.7rem Georgia,serif}
-    .progress-card>.sub{margin:0;color:var(--muted);font-size:.84rem;line-height:1.45}
-    .metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:21px 0}
-    .metric{padding:14px;border:1px solid #e1e9e6;border-radius:13px;background:#fbfdfc}
-    .metric b{display:block;color:var(--navy);font-size:1.55rem;line-height:1}
-    .metric span{display:block;margin-top:6px;color:#728589;font-size:.72rem;font-weight:750;line-height:1.3}
-    .week-line{display:flex;justify-content:space-between;color:#61777c;font-size:.75rem;font-weight:800}
-    .week-track{height:8px;margin:9px 0 18px;border-radius:8px;background:#e6eeeb;overflow:hidden}
-    .week-track i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--teal),#68d3b7);transition:width .5s ease}
-    .smart-start{display:block;padding:14px;border-radius:12px;background:#fff7e9;color:#6b5526;text-decoration:none}
-    .smart-start span{display:block;color:#a07822;font-size:.69rem;font-weight:900;letter-spacing:.12em}
-    .smart-start b{display:block;margin-top:6px;font-size:.88rem;line-height:1.4}
-
-    .section{max-width:1450px;margin:0 auto;padding:42px clamp(18px,5vw,72px)}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:20px}
-    .kicker{margin:0 0 8px;color:#168872;font-size:.72rem;font-weight:900;letter-spacing:.15em}
-    .section h2{margin:0;color:var(--navy);font:400 clamp(2rem,3.2vw,3.15rem)/1.08 Georgia,serif;letter-spacing:-.035em}
-    .section-head>p{max-width:520px;margin:0;color:var(--muted);font-size:.9rem;line-height:1.55}
-    .mode-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
-    .mode-card{min-height:195px;padding:19px;border:1px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);text-decoration:none;display:flex;flex-direction:column;transition:.2s ease;box-shadow:0 8px 25px rgba(10,45,53,.035)}
-    .mode-card:hover{transform:translateY(-4px);border-color:#87cbbb;box-shadow:0 16px 35px rgba(10,45,53,.09)}
-    .mode-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf7f3;color:#087e69;font-size:.78rem;font-weight:950;letter-spacing:.03em}
-    .mode-card:nth-child(2) .mode-icon{background:#eaf3fb;color:#327dbb}.mode-card:nth-child(3) .mode-icon{background:#f0edff;color:#6758c5}.mode-card:nth-child(4) .mode-icon{background:#fff0eb;color:#c65d49}.mode-card:nth-child(5) .mode-icon{background:#fff6df;color:#9e751b}.mode-card:nth-child(6) .mode-icon{background:#eef4f2;color:#385e62}
-    .mode-card h3{margin:24px 0 7px;color:var(--navy);font:400 1.23rem Georgia,serif}
-    .mode-card p{margin:0;color:#6b7e82;font-size:.79rem;line-height:1.5}
-    .mode-card b{margin-top:auto;padding-top:15px;color:#168872;font-size:.75rem}
-
-    .topic-directory{margin-top:12px;padding-top:58px;border-top:1px solid var(--line)}
-    .topic-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-    .search{display:flex;align-items:center;gap:9px;min-width:270px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff}
-    .search span{color:var(--teal);font-weight:900}
-    .search input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:.85rem}
-    .filters{display:flex;gap:7px;overflow:auto;padding:2px}
-    .filters button{padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:#64797e;font-size:.75rem;font-weight:850;cursor:pointer;white-space:nowrap}
-    .filters button.selected{border-color:var(--navy);background:var(--navy);color:#fff}
-    .chapter-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
-    .topic-key{display:flex;justify-content:flex-end;gap:12px;margin:13px 0 -8px;color:#6d8185;font-size:.72rem}.topic-key b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-right:4px;border-radius:7px;background:#edf6f3;color:#187866}.topic-key span:last-child b{background:var(--navy);color:#fff}
-    .chapter-group{padding:18px;border:1px solid var(--line);border-radius:20px;background:#fff}
-    .group-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}
-    .group-head b{color:var(--navy);font-size:.88rem}
-    .group-head span{color:#7b8d90;font-size:.7rem;font-weight:850;letter-spacing:.08em}
-    .chapter-list{display:grid;gap:8px}
-    .chapter-card{--accent:var(--teal);padding:13px;border:1px solid #e3eae7;border-radius:13px;background:#fcfefd;display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;transition:.18s ease}
-    .chapter-card:hover{border-color:color-mix(in srgb,var(--accent) 58%,#dce6e2);background:color-mix(in srgb,var(--accent) 4%,#fff)}
-    .chapter-card[hidden]{display:none}
-    .chapter-number{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent);font-size:.72rem;font-weight:950}
-    .chapter-copy b{display:block;color:var(--navy);font-size:.84rem;line-height:1.25}
-    .chapter-copy span{display:block;margin-top:4px;color:#74878b;font-size:.68rem;line-height:1.3}
-    .chapter-actions{display:flex;gap:4px}
-    .chapter-actions a{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:9px;text-decoration:none;font-size:.67rem;font-weight:900}
-    .chapter-actions a:first-child{background:#edf6f3;color:#187866}.chapter-actions a:last-child{background:var(--navy);color:#fff}
-    .chapter-group.foundation{--group:#168c76}.chapter-group.application{--group:#3d88c4}.chapter-group.physical{--group:#d5952c}.chapter-group.advanced{--group:#7365cc}
-    .chapter-group .chapter-card{--accent:var(--group)}
-    .topic-empty{display:none;margin:18px 0 0;padding:25px;border:1px dashed #cbdad5;border-radius:15px;color:#708489;text-align:center;font-size:.9rem}
-
-    .featured{max-width:calc(1450px - clamp(36px,10vw,144px));margin:32px auto 0;padding:36px;border-radius:27px;background:linear-gradient(125deg,#071d2a,#0d3945);color:#fff}
-    .featured-head{display:flex;justify-content:space-between;align-items:end;gap:20px}
-    .featured h2{margin:0;color:#fff;font:400 clamp(2rem,3.2vw,3.15rem)/1.08 Georgia,serif;letter-spacing:-.035em}
-    .featured-head p:last-child{max-width:500px;margin:0;color:#b9cfcb;font-size:.88rem;line-height:1.55}
-    .lab-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;margin-top:24px}
-    .lab-card{min-height:220px;padding:22px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(255,255,255,.065);color:#fff;text-decoration:none;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:.2s ease}
-    .lab-card:hover{transform:translateY(-4px);border-color:rgba(141,227,204,.5);background:rgba(255,255,255,.1)}
-    .lab-card.feature{background:linear-gradient(135deg,rgba(24,167,142,.23),rgba(66,143,208,.14))}
-    .lab-tag{align-self:flex-start;padding:6px 8px;border-radius:7px;background:rgba(141,227,204,.12);color:var(--mint);font-size:.66rem;font-weight:900;letter-spacing:.1em}
-    .lab-card h3{margin:30px 0 8px;font:400 1.55rem Georgia,serif}
-    .lab-card p{margin:0;color:#bcd0cc;font-size:.78rem;line-height:1.55}
-    .lab-card b{margin-top:auto;padding-top:18px;color:var(--mint);font-size:.75rem}
-
-    .cycle{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center;padding-bottom:70px}
-    .cycle-copy p:last-child{max-width:500px;color:var(--muted);font-size:.9rem;line-height:1.6}
-    .cycle-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-    .cycle-steps article{min-height:155px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}
-    .cycle-steps span{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--navy);color:var(--mint);font-size:.7rem;font-weight:900}
-    .cycle-steps b{display:block;margin:23px 0 7px;color:var(--navy);font-size:.86rem}
-    .cycle-steps p{margin:0;color:#6c7f83;font-size:.72rem;line-height:1.45}
-    footer{min-height:96px;padding:22px clamp(18px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:#738589;font-size:.75rem}
-    footer b{color:var(--navy);letter-spacing:.12em}
-
-    @media(max-width:1180px){.mode-grid{grid-template-columns:repeat(3,1fr)}.chapter-groups{grid-template-columns:1fr 1fr}.lab-grid{grid-template-columns:1fr 1fr}.lab-card.feature{grid-column:1/-1}.cycle{grid-template-columns:1fr}.cycle-steps{max-width:900px}}
-    @media(max-width:850px){.topbar{gap:12px}.topbar nav{overflow-x:auto}.topbar nav a{padding:9px}.topbar nav a:nth-child(2),.topbar nav a:nth-child(3){display:none}.dashboard{grid-template-columns:1fr}.start-card{min-height:auto}.learning-loop{grid-template-columns:1fr 1fr}.section-head,.featured-head{align-items:flex-start;flex-direction:column}.featured{margin-left:12px;margin-right:12px}.cycle-steps{grid-template-columns:1fr 1fr}}
-    @media(max-width:620px){.topbar{padding:10px 13px}.brand-copy small{display:none}.topbar nav a{font-size:.74rem}.topbar nav a:first-child{display:none}.progress-link{padding:8px!important}.progress-link span{display:none}.dashboard{padding:16px 12px 10px}.start-card{padding:28px 21px;border-radius:20px}.start-card h1{font-size:2.55rem}.start-card>p{font-size:.9rem}.hero-actions{align-items:stretch;flex-direction:column}.button{width:100%}.learning-loop{grid-template-columns:1fr 1fr;margin-top:25px}.section{padding:38px 13px}.mode-grid,.chapter-groups,.lab-grid,.cycle-steps{grid-template-columns:1fr}.section-head{margin-bottom:17px}.topic-toolbar,.search{width:100%}.filters{width:100%}.featured{padding:28px 18px}.lab-card.feature{grid-column:auto}.chapter-actions a:first-child{display:none}.cycle{padding-bottom:50px}footer{align-items:flex-start;flex-direction:column}.metric-grid{grid-template-columns:1fr 1fr}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mode-card,.lab-card,.chapter-card,.week-track i{transition:none}}
+:root{color-scheme:light;--ink:#14284a;--muted:#50617b;--blue:#214dab;--navy:#102a6a;--line:#d8e2f1;--paper:#f4f7fc;--gold:#ffda7d}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #a4560b;outline-offset:3px}
+button,input{font:inherit}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:12px;top:8px;z-index:10;background:#fff;padding:10px;transform:translateY(-150%)}
+.skip:focus{transform:none}
+.site-header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:inline-flex;gap:10px;align-items:center;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:var(--navy);color:var(--gold);font-size:27px}
+.brand b{display:block;font-size:1.2rem;line-height:1.15}
+.brand small{color:var(--muted);font-size:.66rem;font-weight:750;letter-spacing:.075em}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{padding:10px 12px;border-radius:8px;color:var(--navy);font-size:.9rem;font-weight:700}
+nav a:hover{background:#eef3fc}
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:28px;padding:clamp(26px,5vw,62px);border-radius:24px;background:linear-gradient(120deg,#102a6a,#2356b6);color:#fff}
+.eyebrow{margin:0 0 10px;color:var(--blue);font-size:.73rem;font-weight:850;letter-spacing:.105em}
+.hero>.eyebrow{color:var(--gold)}
+.hero h1{max-width:15ch;font-size:clamp(2.45rem,6vw,4.2rem);line-height:1.01;letter-spacing:-.05em;margin:0}
+.hero>p:not(.eyebrow){max-width:53ch;color:#e4edff;margin:18px 0 0}
+.molecule{position:absolute;z-index:-1;right:3%;top:4%;width:min(37%,360px);opacity:.42;pointer-events:none}
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px;max-width:740px}
+.route,.quick-links a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;border-radius:13px}
+.route{background:var(--gold);color:#212e4b;padding:13px;min-height:76px}
+.route.explore{background:#fff;color:var(--navy)}
+.route-icon,.shortcut-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#122b6b;color:#fff;font-size:.79rem;font-weight:800}
+.route small,.quick-links small{display:block;font-size:.83rem;color:#465570}
+.route:hover{box-shadow:0 0 0 3px #b5cafa}
+.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 0}
+.quick-links a{padding:14px;background:#fff;border:1px solid var(--line);min-height:74px}
+.quick-links a:hover,.lab-card:hover{border-color:#6f91d2;background:#f8fbff}
+.shortcut-icon{background:#eaf1ff;color:#23468e}
+.section{padding:clamp(20px,3vw,36px);margin:24px 0;background:#fff;border:1px solid var(--line);border-radius:20px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.section h2{font-size:clamp(1.6rem,4vw,2.5rem);line-height:1.12;letter-spacing:-.035em;margin:0}
+.section-head p:not(.eyebrow){color:var(--muted);margin:8px 0 0}
+.search{display:flex;align-items:center;gap:8px;min-width:0;border:1px solid #b5c6df;border-radius:10px;padding:0 12px;color:var(--blue)}
+.search:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.search input{border:0;background:transparent;outline:none;width:min(255px,100%);min-height:44px;color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.filters button{background:#f0f5fe;border:1px solid var(--line);color:var(--navy);border-radius:8px;padding:8px 11px;min-height:44px;font-size:.84rem;font-weight:700;cursor:pointer}
+.filters .selected{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chapter-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+.chapter-group{border:1px solid var(--line);border-radius:13px;overflow:hidden;--group:#edf3ff}
+.chapter-group.application{--group:#edf8f5}.chapter-group.physical{--group:#f0edff}.chapter-group.advanced{--group:#fff4dc}
+.group-head{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between;align-items:center;background:var(--group);padding:11px 13px}
+.group-head span,.lab-tag{font-size:.7rem;font-weight:800;letter-spacing:.075em;color:#405576}
+.chapter-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:11px 12px;align-items:center}
+.chapter-card+.chapter-card{border-top:1px solid var(--line)}
+.chapter-number{display:grid;place-items:center;background:var(--group);height:32px;border-radius:7px;font-size:.76rem;font-weight:800}
+.chapter-copy>b,.chapter-copy>span{display:block}
+.chapter-copy>span{font-size:.81rem;color:var(--muted)}
+.chapter-actions{display:flex;gap:6px;flex-wrap:wrap}
+.chapter-actions a,.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:8px;padding:7px 10px;background:#edf3ff;color:var(--navy);font-size:.83rem;font-weight:750}
+.chapter-actions a:last-child,.button.primary{background:var(--blue);color:#fff}
+.chapter-actions a:hover,.button:hover{box-shadow:inset 0 0 0 2px #91abda}
+.topic-empty{color:var(--muted)}
+.chapter-progress .mastery-status{display:block;margin-top:4px;font-size:.73rem;color:#355681}
+.topic-progress-track{display:block;height:3px;border-radius:4px;background:#e3eaf6;margin-top:4px;overflow:hidden}
+.topic-progress-track i,.week-track i{display:block;height:100%;background:#3865bf}
+.practice-resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:#f0f5ff;border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:0 0 14px}
+.practice-resume small{display:block;color:var(--muted)}
+.practice-resume a,.next-action{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:800}
+.lab-grid,.metric-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lab-card,.metric{background:#f7f9fe;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.lab-card{display:flex;flex-direction:column}
+.lab-card h3{font-size:1rem;margin:7px 0 3px}
+.lab-card p{margin:0 0 10px;color:var(--muted);font-size:.86rem}
+.lab-card b{margin-top:auto;color:var(--blue);font-size:.83rem}
+.metric b,.metric span{display:block}
+.metric b{font-size:1.55rem;line-height:1.15}
+.metric span,.week-line{font-size:.85rem;color:var(--muted)}
+.week-line{display:flex;justify-content:space-between;margin-top:14px}
+.week-track{height:7px;background:#e4ecfa;border-radius:6px;overflow:hidden;margin:5px 0}
+.week-track i{width:0}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 0 26px;font-size:.84rem;color:var(--muted)}
+@media(max-width:1080px){.chapter-card{grid-template-columns:34px minmax(0,1fr)}.chapter-actions{grid-column:2}}
+@media(max-width:820px){.header-inner,.section-head{align-items:flex-start;flex-direction:column}.header-inner{gap:6px;padding:11px 0}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search{width:100%}.search input{width:100%}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}.hero{margin-top:14px}.hero h1{max-width:12ch}.molecule{opacity:.18;width:54%;right:-12%}.routes,.quick-links,.chapter-groups{grid-template-columns:1fr}.quick-links{gap:7px}.quick-links a{min-height:58px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section{margin:14px 0}.lab-card{padding:11px}.route{min-height:64px}.site-header nav a{padding:7px 8px;min-height:38px}.chapter-card{padding-inline:9px}}
   </style>
-<link rel="stylesheet" href="practice-ux.css?v=2">
-<link rel="stylesheet" href="mastery-theme.css?v=20261003">
-<style>
-.cm-routes{max-width:1306px;margin:24px auto;padding:28px;border:1px solid #e2daf5;border-radius:26px;background:#fff;box-shadow:0 15px 40px #30214b08}
-.cm-route-head p{color:#7150c4;font-size:.72rem;font-weight:900;letter-spacing:.12em;margin:0 0 8px}
-.cm-route-head h2{font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em;color:#292348;margin:0 0 10px}
-.cm-route-head>span{color:#6d6580;font-size:.9rem;line-height:1.5}
-.cm-route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
-.cm-route-grid>a{display:flex;flex-direction:column;min-width:0;padding:22px;border:1px solid #dfd4f6;border-top:4px solid #7852c8;border-radius:16px;background:#f5f0ff;text-decoration:none;color:#302647}
-.cm-route-grid>a:nth-child(2){background:#edf6ff;border-color:#cae2f5;border-top-color:#397eb6}.cm-route-grid>a:nth-child(3){background:#eaf9f1;border-color:#c9e9db;border-top-color:#238568}.cm-route-grid>a:nth-child(4){background:#fff4e5;border-color:#f3dfc2;border-top-color:#a86e21}
-.cm-route-no{font-size:.66rem;font-weight:900;letter-spacing:.09em}
-.cm-route-grid h3{font-size:1.12rem;line-height:1.3;margin:20px 0 8px;letter-spacing:-.02em}
-.cm-route-grid p{font-size:.82rem;line-height:1.6;margin:0 0 20px;color:#5f586c}
-.cm-route-grid b{font-size:.78rem;margin-top:auto;line-height:1.4}
-.cm-route-grid a:hover{box-shadow:0 8px 24px #35244e15}.cm-route-grid a:focus-visible{outline:3px solid #7852c8;outline-offset:4px}
-.colourful-hub .brand-copy b{letter-spacing:.025em;font-size:.95rem}
-#explore,#revisionTools{scroll-margin-top:110px}
-@media(max-width:1400px){.cm-routes{margin:24px clamp(12px,5vw,72px)}}
-@media(max-width:1000px){.cm-route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.colourful-hub .topbar{flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:10px}.colourful-hub .topbar nav{max-width:100%;overflow-x:auto}}
-@media(max-width:600px){.cm-routes{padding:20px 16px;margin:16px 12px}.cm-route-grid{grid-template-columns:1fr}.cm-route-grid>a{padding:18px}.cm-route-grid h3{margin-top:12px}}
-</style>
 </head>
-<body class="colourful-hub">
-  <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">⌬</span><span class="brand-copy"><b>ChemFighter</b><small>HKDSE CHEMISTRY</small></span></a>
-    <nav aria-label="Main navigation">
-      <a class="active" href="index.html" aria-current="page">Home</a>
-      <a href="revision-notes.html">Quick Notes</a>
-      <a href="#topics">Topics</a>
-      <a href="mock-exam.html">36 MC · 45 min</a>
-      <a href="games.html">Games</a>
-      <a href="3d-games.html">3D Lab</a>
-      <a class="progress-link" href="mistakes.html"><span>Progress</span><i id="navMistakes">0</i></a>
-    </nav>
-  </header>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-current="page"><span class="brand-mark" aria-hidden="true">⌬</span><span><b>ChemFighter</b><small>HKDSE CHEMISTRY</small></span></a>
+  <nav aria-label="Main navigation"><a href="#topics">Topics</a><a href="revision-notes.html">Quick Notes</a><a href="#explore">Games &amp; Labs</a><a href="mock-exam.html">Mock Exam</a><a href="#revisionTools">My Progress</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hubTitle">
+    <p class="eyebrow">HKDSE CHEMISTRY REVISION</p>
+    <h1 id="hubTitle">What will you study today?</h1>
+    <p>Pick a topic to practise exam questions, or try a virtual experiment to see a concept in action.</p>
+    <div class="routes">
+      <a class="route" href="#topics"><span class="route-icon" aria-hidden="true">01</span><span><b>Revise by Topic</b><small>12 topics · Notes and practice</small></span><span aria-hidden="true">→</span></a>
+      <a class="route explore" href="#explore"><span class="route-icon" aria-hidden="true">02</span><span><b>Explore Chemistry World</b><small>Experiments · 3D models · Games</small></span><span aria-hidden="true">→</span></a>
+    </div>
+    <div class="molecule" aria-hidden="true"><svg viewBox="0 0 360 230" fill="none"><g stroke="#a5c8ff" stroke-width="3"><path d="M119 106 188 59 259 104 263 178 192 209 125 172Z M188 59 190 10 M119 106 55 70 M259 104 324 69 M263 178 326 205 M125 172 67 209"/></g><g fill="#e0edff"><circle cx="55" cy="70" r="8"/><circle cx="190" cy="10" r="7"/><circle cx="324" cy="69" r="8"/><circle cx="326" cy="205" r="7"/><circle cx="67" cy="209" r="8"/><circle cx="192" cy="209" r="10"/><circle cx="119" cy="106" r="11"/><circle cx="263" cy="178" r="11"/></g><g fill="#ffd87c"><circle cx="188" cy="59" r="16"/><circle cx="259" cy="104" r="13"/><circle cx="125" cy="172" r="15"/></g></svg></div>
+  </section>
 
-  <main>
-    <section class="dashboard" aria-labelledby="hubTitle">
-      <article class="start-card">
-        <p class="eyebrow">YOUR HKDSE CHEMISTRY REVISION HUB</p>
-        <h1 id="hubTitle">Learn. Practise.<br><em>Master chemistry.</em></h1>
-        <p>Pick a topic, build your confidence and see your progress grow. Clear notes, exam questions and interactive labs make every revision session count.</p>
-        <div class="hero-actions">
-          <a class="button primary" id="smartStart" href="revision-notes.html">Continue my mastery plan <span>→</span></a>
-          <a class="button secondary" href="#topics">Choose a topic</a>
-          <a class="button secondary" href="mock-exam.html">36-question mock</a>
-          <a class="button secondary" href="#topics">Revise by Topic</a> <a class="button primary" href="world-map.html">Explore Chemistry World</a>
-        </div>
-        <div class="learning-loop" aria-label="Recommended revision cycle">
-          <div><b>01 · Recall</b><span>Quick chapter notes</span></div>
-          <div><b>02 · Practise</b><span>HKDSE questions</span></div>
-          <div><b>03 · Correct</b><span>Mistake coaching</span></div>
-          <div><b>04 · Recheck</b><span>Mastery over time</span></div>
-        </div>
-      </article>
+  <div class="quick-links" aria-label="Revision shortcuts">
+    <a href="revision-notes.html"><span class="shortcut-icon" aria-hidden="true">Aa</span><span><b>Quick Notes</b><small>Recall concepts and equations</small></span><span aria-hidden="true">→</span></a>
+    <a href="mock-exam.html"><span class="shortcut-icon" aria-hidden="true">MC</span><span><b>Timed Mock Exam</b><small>36 questions · 45 minutes</small></span><span aria-hidden="true">→</span></a>
+    <a href="mistakes.html#revisionCoach"><span class="shortcut-icon" aria-hidden="true">↺</span><span><b>Mistake Coach</b><small>Retry questions you found difficult</small></span><span aria-hidden="true">→</span></a>
+  </div>
 
-      <aside class="progress-card" aria-labelledby="progressTitle">
-        <div class="progress-card-header"><p>MY MASTERY DASHBOARD</p><span class="level-chip" id="levelChip">LEVEL 1</span></div>
-        <h2 id="progressTitle">Start building momentum.</h2>
-        <p class="sub" id="progressMessage">Complete a note, game or question set and your progress will appear here.</p><div class="mastery-gauge"><div class="mastery-ring" id="masteryRing"><b id="masteryMomentum">0%</b></div><div><span>WEEKLY MOMENTUM</span><strong id="masteryFocus">Begin with one chapter and a short recall check.</strong></div></div>
-        <div class="metric-grid">
-          <div class="metric"><b id="weekSessions">0</b><span>sessions this week</span></div>
-          <div class="metric"><b id="accuracy">—</b><span>recent accuracy</span></div>
-          <div class="metric"><b id="streak">0</b><span>day revision streak</span></div>
-          <div class="metric"><b id="openMistakes">0</b><span>questions to revisit</span></div>
-        </div>
-        <div class="week-line"><span>Weekly goal</span><strong id="weeklyGoalText">0 / 3</strong></div>
-        <div class="week-track"><i id="weeklyGoalBar"></i></div>
-        <a class="smart-start" id="priorityLink" href="mistakes.html"><span>RECOMMENDED NEXT</span><b id="priorityText">Open the progress monitor and set a weekly target →</b></a>
-      </aside>
-    </section>
-
-    <section class="cm-routes" aria-labelledby="cmRoutesTitle">
-<div class="cm-route-head"><p>LEARN. PRACTISE. MASTER.</p><h2 id="cmRoutesTitle">What would you like to do?</h2><span>Choose your goal. Your next revision step starts here.</span></div>
-<div class="cm-route-grid">
-<a href="revision-notes.html"><span class="cm-route-no">01 · LEARN</span><h3>Understand a topic</h3><p>Concise notes, key equations and quick recall checks.</p><b>Open chapter notes →</b></a>
-<a href="#topics"><span class="cm-route-no">02 · PRACTISE</span><h3>Build exam confidence</h3><p>Browse all 12 topics or attempt the 45-minute MC mock.</p><b>Choose practice questions →</b></a>
-<a href="#explore"><span class="cm-route-no">03 · EXPLORE</span><h3>See chemistry in action</h3><p>Interactive experiments, 3D molecules and revision games.</p><b>Explore labs and games →</b></a>
-<a href="mistakes.html#progressMonitor"><span class="cm-route-no">04 · IMPROVE</span><h3>Find your next step</h3><p>Review your progress, understand mistakes and plan a retry.</p><b>View my progress →</b></a>
-</div></section>
-<section class="mastery-path" aria-labelledby="masteryPathTitle">
-      <div class="mastery-path-head"><div><p>THE MASTERY ROUTE</p><h2 id="masteryPathTitle">Four steps. One clear next action.</h2></div><span>The Hub identifies the stage that deserves attention now. Attempting questions starts progress; correction and delayed rechecking secure mastery.</span></div>
-      <div class="mastery-steps">
-        <article class="mastery-step" data-stage="learn"><div class="step-top"><span class="step-no">01</span><span class="step-state">NEXT</span></div><b>Learn &amp; recall</b><p>Use concise notes, equations and 60-second retrieval.</p></article>
-        <article class="mastery-step" data-stage="practise"><div class="step-top"><span class="step-no">02</span><span class="step-state">NEXT</span></div><b>Practise</b><p>Answer focused HKDSE questions without notes.</p></article>
-        <article class="mastery-step" data-stage="correct"><div class="step-top"><span class="step-no">03</span><span class="step-state">NEXT</span></div><b>Correct</b><p>Diagnose the exact concept, logic or careless error.</p></article>
-        <article class="mastery-step" data-stage="recheck"><div class="step-top"><span class="step-no">04</span><span class="step-state">NEXT</span></div><b>Recheck</b><p>Return later and prove the knowledge is retained.</p></article>
-      </div>
-    </section>
-
-    <section class="mock-promo" aria-labelledby="mockPromoTitle">
-      <div><p>EXAM PRACTICE · 36 MC</p><h2 id="mockPromoTitle">Put your revision to the test.</h2><span>36 questions · 45 minutes · All 12 topics. Get your score and a topic-by-topic revision report.</span></div>
-      <a href="mock-exam.html">Start a random mock paper →</a>
-    </section>
-
-    <section class="section topic-directory" id="topics" aria-labelledby="topicsTitle">
-      <div class="section-head">
-        <div><p class="kicker">CHAPTER PATHWAY</p><h2 id="topicsTitle">Choose a topic and build mastery.</h2><a class="button secondary" href="topic-vault.html">◆ Play Crystal Vault · Topic Arcade</a> <a class="button secondary" href="hunter.html">◎ Play Chem Hunter</a></div>
-        <div class="topic-toolbar">
-          <label class="search"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search topic or concept" aria-label="Search chemistry topics"></label>
-          <div class="filters" aria-label="Filter chapter groups">
-            <button class="selected" type="button" data-filter="all">All</button>
-            <button type="button" data-filter="foundation">Foundations</button>
-            <button type="button" data-filter="application">Applications</button>
-            <button type="button" data-filter="physical">Physical</button>
-            <button type="button" data-filter="advanced">Advanced</button>
-          </div>
-        </div>
-      </div>
-
-      <p class="topic-key">Choose a chapter, review the notes, then practise questions. Checked answers are saved on this device.</p>
-
+  <section class="section topic-directory" id="topics" aria-labelledby="topicsTitle">
+    <div class="section-head">
+      <div><p class="eyebrow">01 · EXAM REVISION</p><h2 id="topicsTitle">Revise by Topic</h2><p>Open the notes for a quick review, then practise questions from the same topic.</p></div>
+      <label class="search"><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="Search topics or concepts" aria-label="Search chemistry topics"></label>
+    </div>
+    <div class="filters" aria-label="Filter chapter groups">
+      <button class="selected" type="button" aria-pressed="true" data-filter="all">All topics</button>
+      <button type="button" aria-pressed="false" data-filter="foundation">Foundations</button>
+      <button type="button" aria-pressed="false" data-filter="application">Applications</button>
+      <button type="button" aria-pressed="false" data-filter="physical">Physical Chemistry</button>
+      <button type="button" aria-pressed="false" data-filter="advanced">Advanced Connections</button>
+    </div>
       <div class="chapter-groups" id="chapterGroups">
         <section class="chapter-group foundation" data-group="foundation"><div class="group-head"><b>Foundations</b><span>TOPICS I–IV</span></div><div class="chapter-list">
-          <article class="chapter-card" data-search="planet earth atmosphere rocks water"><span class="chapter-number">I</span><span class="chapter-copy"><b>Planet Earth</b><span>Atmosphere · oceans · rocks</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=1" aria-label="Planet Earth notes">Notes</a><a href="planet-earth.html" aria-label="Planet Earth practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="microscopic world i atomic structure bonding formula"><span class="chapter-number">II</span><span class="chapter-copy"><b>Microscopic World I</b><span>Atoms · bonding · formulae</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=2" aria-label="Microscopic World I notes">N</a><a href="microscopic-world-i.html" aria-label="Microscopic World I practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="metals reactivity extraction corrosion"><span class="chapter-number">III</span><span class="chapter-copy"><b>Metals</b><span>Reactivity · extraction · corrosion</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=3" aria-label="Metals notes">N</a><a href="metals.html" aria-label="Metals practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="acids bases salts ph titration neutralisation"><span class="chapter-number">IV</span><span class="chapter-copy"><b>Acids and Bases</b><span>pH · salts · titration</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=4" aria-label="Acids and Bases notes">N</a><a href="acids-and-bases.html" aria-label="Acids and Bases practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="planet earth atmosphere rocks water"><span class="chapter-number">I</span><span class="chapter-copy"><b>Planet Earth</b><span>Atmosphere · oceans · rocks</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=1" aria-label="Planet Earth notes">Read notes</a><a href="planet-earth.html" aria-label="Planet Earth practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="microscopic world i atomic structure bonding formula"><span class="chapter-number">II</span><span class="chapter-copy"><b>Microscopic World I</b><span>Atoms · bonding · formulae</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=2" aria-label="Microscopic World I notes">Read notes</a><a href="microscopic-world-i.html" aria-label="Microscopic World I practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="metals reactivity extraction corrosion"><span class="chapter-number">III</span><span class="chapter-copy"><b>Metals</b><span>Reactivity · extraction · corrosion</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=3" aria-label="Metals notes">Read notes</a><a href="metals.html" aria-label="Metals practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="acids bases salts ph titration neutralisation"><span class="chapter-number">IV</span><span class="chapter-copy"><b>Acids and Bases</b><span>pH · salts · titration</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=4" aria-label="Acids and Bases notes">Read notes</a><a href="acids-and-bases.html" aria-label="Acids and Bases practice">Practise</a></span></article>
         </div></section>
 
         <section class="chapter-group application" data-group="application"><div class="group-head"><b>Applications</b><span>TOPICS V–VII</span></div><div class="chapter-list">
-          <article class="chapter-card" data-search="fossil fuels carbon petroleum combustion polymers"><span class="chapter-number">V</span><span class="chapter-copy"><b>Fossil Fuels and Carbon</b><span>Petroleum · fuels · polymers</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=5" aria-label="Fossil Fuels notes">N</a><a href="fossil-fuels-carbon.html" aria-label="Fossil Fuels practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="microscopic world ii shape polarity intermolecular forces"><span class="chapter-number">VI</span><span class="chapter-copy"><b>Microscopic World II</b><span>Shape · polarity · forces</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=6" aria-label="Microscopic World II notes">N</a><a href="microscopic-world-ii.html" aria-label="Microscopic World II practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="redox reactions cells electrolysis oxidation reduction"><span class="chapter-number">VII</span><span class="chapter-copy"><b>Redox, Cells and Electrolysis</b><span>Oxidation · cells · electrolysis</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=7" aria-label="Redox notes">N</a><a href="redox-reactions-cells-electrolysis.html" aria-label="Redox practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="fossil fuels carbon petroleum combustion polymers"><span class="chapter-number">V</span><span class="chapter-copy"><b>Fossil Fuels and Carbon</b><span>Petroleum · fuels · polymers</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=5" aria-label="Fossil Fuels notes">Read notes</a><a href="fossil-fuels-carbon.html" aria-label="Fossil Fuels practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="microscopic world ii shape polarity intermolecular forces"><span class="chapter-number">VI</span><span class="chapter-copy"><b>Microscopic World II</b><span>Shape · polarity · forces</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=6" aria-label="Microscopic World II notes">Read notes</a><a href="microscopic-world-ii.html" aria-label="Microscopic World II practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="redox reactions cells electrolysis oxidation reduction"><span class="chapter-number">VII</span><span class="chapter-copy"><b>Redox, Cells and Electrolysis</b><span>Oxidation · cells · electrolysis</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=7" aria-label="Redox notes">Read notes</a><a href="redox-reactions-cells-electrolysis.html" aria-label="Redox practice">Practise</a></span></article>
         </div></section>
 
         <section class="chapter-group physical" data-group="physical"><div class="group-head"><b>Physical Chemistry</b><span>TOPICS VIII–X</span></div><div class="chapter-list">
-          <article class="chapter-card" data-search="chemical reactions energy enthalpy hess calorimetry"><span class="chapter-number">VIII</span><span class="chapter-copy"><b>Chemical Reactions and Energy</b><span>Enthalpy · calorimetry · Hess</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=8" aria-label="Energetics notes">N</a><a href="chemical-reactions-energy.html" aria-label="Energetics practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="rate reaction collision kinetics catalyst"><span class="chapter-number">IX</span><span class="chapter-copy"><b>Rate of Reaction</b><span>Collision theory · kinetics</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=9" aria-label="Rate notes">N</a><a href="rate-of-reaction.html" aria-label="Rate practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="chemical equilibrium kc le chatelier dynamic"><span class="chapter-number">X</span><span class="chapter-copy"><b>Chemical Equilibrium</b><span>Kc · Le Chatelier · systems</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=10" aria-label="Equilibrium notes">N</a><a href="chemical-equilibrium.html" aria-label="Equilibrium practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="chemical reactions energy enthalpy hess calorimetry"><span class="chapter-number">VIII</span><span class="chapter-copy"><b>Chemical Reactions and Energy</b><span>Enthalpy · calorimetry · Hess</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=8" aria-label="Energetics notes">Read notes</a><a href="chemical-reactions-energy.html" aria-label="Energetics practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="rate reaction collision kinetics catalyst"><span class="chapter-number">IX</span><span class="chapter-copy"><b>Rate of Reaction</b><span>Collision theory · kinetics</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=9" aria-label="Rate notes">Read notes</a><a href="rate-of-reaction.html" aria-label="Rate practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="chemical equilibrium kc le chatelier dynamic"><span class="chapter-number">X</span><span class="chapter-copy"><b>Chemical Equilibrium</b><span>Kc · Le Chatelier · systems</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=10" aria-label="Equilibrium notes">Read notes</a><a href="chemical-equilibrium.html" aria-label="Equilibrium practice">Practise</a></span></article>
         </div></section>
 
         <section class="chapter-group advanced" data-group="advanced"><div class="group-head"><b>Advanced Connections</b><span>TOPICS XI–XII</span></div><div class="chapter-list">
-          <article class="chapter-card" data-search="chemistry carbon compounds organic functional groups isomerism synthesis mechanism"><span class="chapter-number">XI</span><span class="chapter-copy"><b>Chemistry of Carbon Compounds</b><span>Groups · isomerism · synthesis</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=11" aria-label="Organic chemistry notes">N</a><a href="chemistry-of-carbon-compounds.html" aria-label="Organic chemistry practice">Practise</a></span></article>
-          <article class="chapter-card" data-search="patterns chemical world periodicity oxides transition metals complexes ligand"><span class="chapter-number">XII</span><span class="chapter-copy"><b>Patterns in the Chemical World</b><span>Periodicity · oxides · complexes</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=12" aria-label="Patterns notes">N</a><a href="patterns-in-the-chemical-world.html" aria-label="Patterns practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="chemistry carbon compounds organic functional groups isomerism synthesis mechanism"><span class="chapter-number">XI</span><span class="chapter-copy"><b>Chemistry of Carbon Compounds</b><span>Groups · isomerism · synthesis</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=11" aria-label="Organic chemistry notes">Read notes</a><a href="chemistry-of-carbon-compounds.html" aria-label="Organic chemistry practice">Practise</a></span></article>
+          <article class="chapter-card" data-search="patterns chemical world periodicity oxides transition metals complexes ligand"><span class="chapter-number">XII</span><span class="chapter-copy"><b>Patterns in the Chemical World</b><span>Periodicity · oxides · complexes</span></span><span class="chapter-actions"><a href="revision-notes.html?topic=12" aria-label="Patterns notes">Read notes</a><a href="patterns-in-the-chemical-world.html" aria-label="Patterns practice">Practise</a></span></article>
         </div></section>
       </div>
       <p class="topic-empty" id="topicEmpty">No topic matches that search. Try a chapter name or keyword such as “equilibrium”, “organic” or “redox”.</p>
-    </section>
+  </section>
 
+  <section class="section world" id="explore" aria-labelledby="labsTitle">
+    <div class="section-head"><div><p class="eyebrow">02 · PLAY &amp; EXPERIMENT</p><h2 id="labsTitle">Explore Chemistry World</h2><p>Investigate reactions, rotate models, and practise concepts through short games.</p></div><a class="button primary" href="world-map.html">Open World Map <span aria-hidden="true">→</span></a></div>
+    <div class="lab-grid">
+      <a class="lab-card" href="3d-games.html"><span class="lab-tag">VISUAL LAB</span><h3>3D Models</h3><p>Rotate molecules and explore reaction mechanisms.</p><b>Open Visual Lab →</b></a>
+      <a class="lab-card" href="3d-games.html?lab=organic"><span class="lab-tag">TOPIC XI</span><h3>Organic Chemistry</h3><p>Practise naming, isomerism and synthesis.</p><b>Open Organic Lab →</b></a>
+      <a class="lab-card" href="ligand-exchange.html"><span class="lab-tag">TOPIC XII</span><h3>Copper Ligand Exchange</h3><p>Follow the colour changes and examine the complex.</p><b>Open Copper Lab →</b></a>
+      <a class="lab-card" href="common-setups.html"><span class="lab-tag">PRACTICAL SKILLS</span><h3>Apparatus Atlas</h3><p>Study set-ups, observations and experimental precautions.</p><b>Browse apparatus →</b></a>
+      <a class="lab-card" href="games.html"><span class="lab-tag">QUICK GAME</span><h3>Chemistry Arcade</h3><p>Play short challenges on recall, equations and practical chemistry.</p><b>Choose a game →</b></a>
+      <a class="lab-card" href="topic-vault.html"><span class="lab-tag">TOPIC MISSIONS</span><h3>Crystal Vault</h3><p>Unlock seals by applying concepts from your chosen topic.</p><b>Enter the vault →</b></a>
+      <a class="lab-card" href="hunter.html"><span class="lab-tag">TOPIC MISSIONS</span><h3>Chem Hunter</h3><p>Follow clues and test your understanding as you go.</p><b>Start a hunt →</b></a>
+    </div>
+  </section>
 
-    <section class="section" id="revisionTools" aria-labelledby="modeTitle">
-      <div class="section-head"><div><p class="kicker">CHOOSE HOW TO REVISE</p><h2 id="modeTitle">Choose your next revision move.</h2></div><p>Use the mode that matches your goal today—understand, practise, visualise, challenge yourself or repair a weakness.</p></div>
-      <div class="mode-grid">
-        <a class="mode-card" href="revision-notes.html"><span class="mode-icon">NOTE</span><h3>Quick Notes</h3><p>Core concepts, equations, exam traps and 60-second recall for every chapter.</p><b>Choose a chapter →</b></a>
-        <a class="mode-card" href="#topics"><span class="mode-icon">Q</span><h3>Topic Practice</h3><p>Work through clearly sorted HKDSE questions with immediate checking.</p><b>Browse 12 topics →</b></a>
-        <a class="mode-card" href="3d-games.html"><span class="mode-icon">3D</span><h3>Visual Lab</h3><p>Rotate molecules, inspect mechanisms and explore chemistry spatially.</p><b>Open the laboratory →</b></a>
-        <a class="mode-card" href="games.html"><span class="mode-icon">XP</span><h3>Chemistry Arcade</h3><p>Build speed and recall through curriculum-linked interactive challenges.</p><b>Play a challenge →</b></a>
-        <a class="mode-card" href="mistakes.html#revisionCoach"><span class="mode-icon">FIX</span><h3>Mistake Coach</h3><p>Identify why an answer went wrong and follow a targeted recovery plan.</p><b>Repair weaknesses →</b></a>
-        <a class="mode-card" href="mistakes.html#progressMonitor"><span class="mode-icon">%</span><h3>Progress Monitor</h3><p>Check weekly activity, accuracy, mastery and spaced-review priorities.</p><b>View my progress →</b></a>
-      </div>
-    </section>
-
-    <section class="featured" id="explore" aria-labelledby="labsTitle">
-      <div class="featured-head"><div><p class="kicker">FEATURED INTERACTIVE LABS</p><h2 id="labsTitle">Chemistry you can manipulate.</h2></div><p>Use three-dimensional models and mission-style challenges when flat notes are not enough.</p></div>
-      <div class="lab-grid">
-        <a class="lab-card feature" href="3d-games.html?lab=organic"><span class="lab-tag">TOPIC XI · FULL PATHWAY</span><h3>Organic Chemistry Revision Lab</h3><p>Structures and naming, isomerism, multi-step synthesis, ChemStrike and animated reaction mechanisms.</p><b>Enter the organic laboratory →</b></a>
-        <a class="lab-card" href="ligand-exchange.html"><span class="lab-tag">TOPIC XII · 3D MODEL</span><h3>Copper Ligand Exchange</h3><p>Follow the colour changes, rotate the complex and visualise dative bond formation.</p><b>Open the ligand lab →</b></a>
-        <a class="lab-card" href="common-setups.html"><span class="lab-tag">26 SET-UPS · PRACTICAL SKILLS</span><h3>HKDSE Apparatus Atlas</h3><p>Explore labelled set-ups, observations, graphs, precautions and interactive fault-finding questions.</p><b>Enter the experimental lab →</b></a>
-        <a class="lab-card" href="games.html"><span class="lab-tag">12 TOPICS · GAME MODE</span><h3>Chemistry Arcade</h3><p>Short challenges for recall, classification, equations and practical chemistry.</p><b>Choose a mission →</b></a>
-      </div>
-    </section>
-
-    <section class="section cycle" aria-labelledby="cycleTitle">
-      <div class="cycle-copy"><p class="kicker">A REVISION SYSTEM, NOT A FILE LIST</p><h2 id="cycleTitle">Every mistake becomes a next step.</h2><p>The Hub connects learning, practice and correction. Students can save difficult questions, see repeated weaknesses, practise again and check whether recall is stable later.</p></div>
-      <div class="cycle-steps">
-        <article><span>01</span><b>Learn</b><p>Recall the key rule, equation or structure.</p></article>
-        <article><span>02</span><b>Apply</b><p>Answer a focused HKDSE-style question.</p></article>
-        <article><span>03</span><b>Diagnose</b><p>Record the exact reason for the error.</p></article>
-        <article><span>04</span><b>Master</b><p>Retry now and complete a delayed check.</p></article>
-      </div>
-    </section>
-  </main>
-
-  <footer><span><b>ChemFighter</b> · Structured self-revision</span><span>Quick Notes · Practice · Visual Labs · Progress</span></footer>
-
-  <script src="student-tools.js?v=20260907b"></script>
-  <script>
-  (()=>{
-    'use strict';
-    const cards=[...document.querySelectorAll('.chapter-card')];
-    const groups=[...document.querySelectorAll('.chapter-group')];
-    const search=document.getElementById('topicSearch');
-    const filters=[...document.querySelectorAll('[data-filter]')];
-    let activeFilter='all';
-
-    function filterTopics(){
-      const query=(search.value||'').trim().toLowerCase();
-      let shown=0;
-      groups.forEach(group=>{
-        const groupAllowed=activeFilter==='all'||group.dataset.group===activeFilter;
-        let groupShown=0;
-        group.querySelectorAll('.chapter-card').forEach(card=>{
-          const matches=!query||(card.dataset.search+' '+card.textContent).toLowerCase().includes(query);
-          card.hidden=!(groupAllowed&&matches);
-          if(!card.hidden){groupShown++;shown++}
-        });
-        group.hidden=groupShown===0;
-      });
-      document.getElementById('topicEmpty').style.display=shown?'none':'block';
-    }
-    search.addEventListener('input',filterTopics);
-    filters.forEach(button=>button.addEventListener('click',()=>{
-      activeFilter=button.dataset.filter;
-      filters.forEach(item=>item.classList.toggle('selected',item===button));
-      filterTopics();
-    }));
-
-    if(window.ChemistryTools){
-      const report=ChemistryTools.progressReport();
-      const profile=ChemistryTools.profile();
-      const open=ChemistryTools.countOpen();
-      const goal=Math.max(1,Number(report.weeklyGoal)||3);
-      const level=Math.floor((Number(profile.xp)||0)/100)+1;
-      document.getElementById('navMistakes').textContent=open;
-      document.getElementById('levelChip').textContent='LEVEL '+level+' · '+(Number(profile.xp)||0)+' XP';
-      document.getElementById('weekSessions').textContent=report.weekSessions||0;
-      document.getElementById('accuracy').textContent=report.accuracy===null?'—':report.accuracy+'%';
-      document.getElementById('streak').textContent=report.streak||0;
-      document.getElementById('openMistakes').textContent=open;
-      document.getElementById('weeklyGoalText').textContent=(report.weekSessions||0)+' / '+goal;
-      document.getElementById('weeklyGoalBar').style.width=Math.min(100,Math.round((report.weekSessions||0)/goal*100))+'%';
-      if(report.weekSessions){
-        document.getElementById('progressTitle').textContent=report.weekSessions>=goal?'Weekly goal reached.':'Keep the revision streak moving.';
-        document.getElementById('progressMessage').textContent=report.weekSessions>=goal?'Good work—use a short retrieval check to keep the knowledge active.':'One focused session is more useful than unfocused rereading.';
+  <section class="section progress-card" id="revisionTools" aria-labelledby="progressTitle">
+    <div class="section-head"><div><p class="eyebrow">03 · TRACK YOUR REVISION</p><h2 id="progressTitle">My Progress</h2><p>Activity and saved mistakes are stored in this browser.</p></div><a class="button secondary" href="mistakes.html#progressMonitor">View detailed progress →</a></div>
+    <div class="metric-grid">
+      <div class="metric"><b id="weekSessions">0</b><span>sessions this week</span></div>
+      <div class="metric"><b id="accuracy">—</b><span>recent accuracy</span></div>
+      <div class="metric"><b id="streak">0</b><span>day revision streak</span></div>
+      <div class="metric"><b id="openMistakes">0</b><span>questions to revisit</span></div>
+    </div>
+    <div class="week-line"><span>Weekly goal</span><strong id="weeklyGoalText">0 / 3</strong></div>
+    <div class="week-track" aria-hidden="true"><i id="weeklyGoalBar"></i></div>
+    <a class="next-action" id="priorityLink" href="mistakes.html#progressMonitor"><b id="priorityText">Set a weekly target →</b></a>
+  </section>
+</main>
+<footer class="wrap"><b>ChemFighter</b><span>HKDSE Chemistry revision</span></footer>
+<script src="student-tools.js?v=20260907b"></script>
+<script>
+(() => {
+  'use strict';
+  const search=document.getElementById('topicSearch');
+  const groups=[...document.querySelectorAll('.chapter-group')];
+  const filters=[...document.querySelectorAll('[data-filter]')];
+  let active='all';
+  function filterTopics(){
+    let shown=0;
+    const query=search.value.trim().toLowerCase();
+    for(const group of groups){
+      let groupShown=0;
+      for(const card of group.querySelectorAll('.chapter-card')){
+        card.hidden=!(active==='all'||group.dataset.group===active)||
+          !(card.dataset.search+' '+card.textContent).toLowerCase().includes(query);
+        if(!card.hidden){shown++;groupShown++}
       }
-      const assessment=ChemistryTools.assessMistakes();
-      if(assessment&&assessment.priority){
-        const focus=assessment.priority.coach&&assessment.priority.coach.focus?assessment.priority.coach.focus:(assessment.priority.topic||'your highest-priority weakness');
-        document.getElementById('priorityText').textContent='Repair '+focus+' →';
-        document.getElementById('smartStart').textContent='Fix my top weakness →';
-        document.getElementById('smartStart').href='mistakes.html';
-      }else if(report.activities&&report.activities.length){
-        document.getElementById('priorityText').textContent='Review recent work and choose the next chapter →';
-      }
+      group.hidden=!groupShown;
     }
-  })();
-  </script>
+    document.getElementById('topicEmpty').hidden=shown>0;
+  }
+  search.addEventListener('input',filterTopics);
+  filters.forEach(button=>button.addEventListener('click',()=>{
+    active=button.dataset.filter;
+    filters.forEach(item=>{
+      item.classList.toggle('selected',item===button);
+      item.setAttribute('aria-pressed',String(item===button));
+    });
+    filterTopics();
+  }));
+  filterTopics();
+  if(!window.ChemistryTools)return;
+  const report=ChemistryTools.progressReport(),open=ChemistryTools.countOpen();
+  const sessions=report.weekSessions||0,goal=Math.max(1,Number(report.weeklyGoal)||3);
+  document.getElementById('weekSessions').textContent=sessions;
+  document.getElementById('accuracy').textContent=report.accuracy==null?'—':report.accuracy+'%';
+  document.getElementById('streak').textContent=report.streak||0;
+  document.getElementById('openMistakes').textContent=open;
+  document.getElementById('weeklyGoalText').textContent=sessions+' / '+goal;
+  document.getElementById('weeklyGoalBar').style.width=Math.min(100,Math.round(sessions/goal*100))+'%';
+  const priority=ChemistryTools.assessMistakes()?.priority;
+  if(priority){
+    document.getElementById('priorityText').textContent='Review '+(priority.coach?.focus||priority.topic||'your saved mistakes')+' →';
+    document.getElementById('priorityLink').href='mistakes.html#revisionCoach';
+  }else if(sessions){
+    document.getElementById('priorityText').textContent='Review recent study activity →';
+  }
+})();
+</script>
 <script src="practice-ux.js?v=20261008"></script>
-<script src="mastery-dashboard.js?v=1"></script>
 </body>
 </html>
