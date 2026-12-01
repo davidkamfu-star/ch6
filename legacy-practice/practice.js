@@ -24,12 +24,13 @@
     return;
   }
   const hosted = await fetch('packs.json').then(r=>r.ok?r.json():null).catch(()=>null);
+  const reading = await fetch('reading.json?v=1').then(r=>r.ok?r.json():{}).catch(()=>({}));
   const entries = data.units.flatMap(unit => unit.entries.map(([ref,n,question,answer,answerNumber,answerRef],i) => {
     const [exam,shortYear,paper,original] = ref.split('/');
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
     const [questionParts,answerParts,format,archiveKey]=playerMap[unit.unit][i];
     const starter=ready[unit.unit+':'+ref];
-    return {id:unit.unit+':'+i,order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
+    return {id:unit.unit+':'+i,reading:starter||reading[unit.unit+':'+i],order:i,starter,questionParts,answerParts,format,archiveKey,unit,ref,exam,year,paper:paper||'unknown',original:original||'',n,question,answer,answerNumber,answerRef,
       keywords:[unit.title,topics[unit.topic],unit.unit,'unit '+unit.unit,names[exam],year,paper&&'paper '+paper,ref].join(' ').toLowerCase()};
   })).sort((a,b) => b.year-a.year || a.exam.localeCompare(b.exam) ||
     a.paper.localeCompare(b.paper) || a.original.localeCompare(b.original, 'en', {numeric:true}));
@@ -166,7 +167,7 @@
     link.target='_blank';link.rel='noopener';
     canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label+' from the original PDF');
     controls.append(previous,next,toggle,zoomOut,zoomIn,refresh);
-    scroll.append(canvas);pane.append(controls,state,scroll,link);host.append(pane);
+    scroll.append(canvas);pane.append(state,scroll,controls,link);host.append(pane);
     let full=false,index=0,currentPage=parts[0][0],drawId=0,zoom=1;
     previous.disabled=next.disabled=toggle.disabled=zoomOut.disabled=zoomIn.disabled=true;
     async function draw(){
@@ -297,6 +298,7 @@
   }
   function openArchiveSetup(){
     const box=$('archiveSetup');
+    if($('player').open)$('player').close();
     box.open=true;
     $('returnToQuestion').hidden=!current;
     box.querySelector('summary').focus({preventScroll:true});
@@ -304,8 +306,7 @@
   }
   $('returnToQuestion').onclick=()=>{
     if(!current)return;
-    $('playerTitle').focus({preventScroll:true});
-    $('player').scrollIntoView({block:'start'});
+    start(current);
   };
   $('questionJump').addEventListener('change',event=>{
     const entry=activeSequence?.queue[Number(event.target.value)];
@@ -334,7 +335,9 @@
     current=entry;
     const record=response(entry);
     const player=$('player'), source=$('questionView'), choices=$('choiceGrid');
-    player.hidden=false;
+    if(!player.open)player.showModal();
+    if(navigate){$('sequenceStatus').open=false;$('readerBody').scrollTop=0;}
+    $('readerPosition').textContent='Question '+(currentQueue().indexOf(entry)+1)+' of '+currentQueue().length;
     $('playerTitle').textContent=activeSequence?.name||entry.unit.title;
     $('backToList').textContent=activeSequence?'Back to topics':'Back to questions';
     $('playerSource').textContent=names[entry.exam]+' · '+entry.ref+' · '+entry.unit.title+' · Student Q'+entry.n;
@@ -346,10 +349,21 @@
       notice.append(node('p','Load the original archive to show this question and its diagrams.'),load);
       source.append(notice);$('answerStatus').textContent='';$('answerView').replaceChildren();
       updateQuestionNav();
-      if(navigate){$('playerTitle').focus({preventScroll:true});player.scrollIntoView({block:'start'})}
+      if(navigate)$('playerTitle').focus({preventScroll:true});
       return;
     }
-    if(entry.starter)source.append(node('p',entry.starter.stem));
+    if(entry.reading){
+      const text=entry.reading;
+      source.append(node('p',text.stem,'typed-stem'));
+      if(text.figure){
+        const fig=node('img',null,'source-figure');fig.src='figures/'+text.figure+'.png';fig.alt=text.alt;
+        source.append(fig);
+      }
+      if(text.after)source.append(node('p',text.after,'typed-stem'));
+      const original=node('details',null,'original'), summary=node('summary','View original question');
+      original.append(summary);source.append(original);
+      original.addEventListener('toggle',()=>{if(original.open&&!original.querySelector('.pdf-pane'))renderPDF(original,entry.unit.file,entry.questionParts,'Question')});
+    }
     else renderPDF(source,entry.unit.file,entry.questionParts,'Question');
     const mc=entry.starter?Boolean(entry.starter.options):entry.format==='mc';
     $('answerChoices').hidden=!mc;
@@ -359,13 +373,13 @@
       'ABCD'.split('').forEach((letter,i)=>{
         const label=node('label',null,'choice-label'),radio=node('input'),content=node('span');
         radio.type='radio';radio.name='answer';radio.value=letter;radio.checked=record.choice===letter;
-        content.append(node('b',letter),document.createTextNode(entry.starter?.options?.[i]?' · '+entry.starter.options[i]:''));
+        content.append(node('b',letter),document.createTextNode(entry.reading?.options?.[i]?' · '+entry.reading.options[i]:''));
         label.append(radio,content);choices.append(label);
       });
     }
     $('check').textContent=mc?'Check answer':'Compare with worked answer';
     showFeedback(record);updateQuestionNav();
-    if(navigate){$('playerTitle').focus({preventScroll:true});player.scrollIntoView({block:'start'})}
+    if(navigate)$('playerTitle').focus({preventScroll:true});
   }
   $('choiceGrid').addEventListener('change',event=>{
     if(current&&event.target.name==='answer')save(current,{...response(current),choice:event.target.value,checked:false});
@@ -388,7 +402,7 @@
     focus?.focus({preventScroll:true});
   };
   $('backToList').onclick=()=>{
-    $('player').hidden=true;current=null;
+    if($('player').open)$('player').close();current=null;
     $('returnToQuestion').hidden=true;
     if(activeSequence){
       activeSequence=null;
@@ -402,6 +416,7 @@
     const focus=$('results').children[index]?.querySelector('button')||$('browseTitle');
     focus.focus({preventScroll:true});focus.scrollIntoView({block:'center'});
   };
+  $('player').addEventListener('cancel',e=>{e.preventDefault();$('backToList').click()});
   $('previousQuestion').onclick=()=>{const entry=currentQueue()[currentQueue().indexOf(current)-1];if(entry)start(entry)};
   $('nextQuestion').onclick=()=>{const entry=currentQueue()[currentQueue().indexOf(current)+1];if(entry)start(entry)};
 

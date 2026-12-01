@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#153882">
   <title>HKCEE &amp; A-Level Practice | ChemFighter</title>
-  <link rel="stylesheet" href="practice.css?v=4">
-  <script src="practice.js?v=4" defer></script>
+  <link rel="stylesheet" href="practice.css?v=5">
+  <script src="practice.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to practice</a>
@@ -19,14 +19,17 @@
     <p class="scope">These are chapter selections from older exams. Use the current HKDSE topic bank for syllabus coverage and exam format.</p>
   </section>
 
-  <section class="panel practice-player" id="player" aria-labelledby="playerTitle" hidden>
+  <dialog class="panel practice-player" id="player" aria-labelledby="playerTitle">
+    <div class="reader-head">
     <div class="result-head">
-      <p class="eyebrow">PRACTICE PLAYER</p>
+      <strong class="reader-position" id="readerPosition"></strong>
       <button type="button" id="backToList">Back to questions</button>
     </div>
     <h2 id="playerTitle" tabindex="-1"></h2>
+    </div>
+    <div class="reader-body" id="readerBody">
     <p id="playerSource" class="muted"></p>
-    <div class="sequence-status" id="sequenceStatus" hidden>
+    <details class="sequence-status" id="sequenceStatus" hidden><summary>Topic checklist &amp; progress</summary>
       <div class="sequence-row"><strong id="questionPosition"></strong><span id="sequenceCount" aria-live="polite"></span></div>
       <progress id="sequenceProgress" value="0" max="1" aria-label="Topic questions checked"></progress>
       <div class="sequence-row">
@@ -39,7 +42,7 @@
         <ol class="question-grid" id="questionGrid" aria-label="Questions in topic order"></ol>
       </details>
       <p id="topicComplete" class="topic-complete" role="status" hidden>Topic complete. You’ve checked every question in this topic.</p>
-    </div>
+    </details>
     <div id="questionView" class="question-view"></div>
     <form id="responseForm">
       <fieldset id="answerChoices" hidden><legend>Choose one answer</legend><div id="choiceGrid"></div></fieldset>
@@ -48,8 +51,9 @@
     </form>
     <p id="answerStatus" role="status"></p>
     <div id="answerView" class="answer-view"></div>
+    </div>
     <div class="paging player-paging"><button id="previousQuestion" type="button">← Previous question</button><button id="nextQuestion" type="button">Next question →</button></div>
-  </section>
+  </dialog>
 
   <section class="panel" id="topicDirectory" aria-labelledby="topicDirectoryTitle">
     <p class="eyebrow">01 · TOPIC PRACTICE</p>

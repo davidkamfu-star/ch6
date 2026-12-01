@@ -104,3 +104,23 @@ progress{display:block;width:100%;height:9px;accent-color:var(--blue)}
 .question-tile{width:100%;min-height:43px;padding:2px;background:white;font-size:.82rem}
 .question-tile[data-checked=true]{background:#e1f3e9;border-color:#abdbc1;color:#145c3a}
 .question-tile[aria-current=step]{outline:2px solid var(--blue);outline-offset:-2px}
+
+/* Only the question body scrolls. Paging controls stay in the same place. */
+html:has(#player[open]){overflow:hidden}
+#player:not([open]){display:none}
+#player[open]{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(820px,100%);height:min(840px,94dvh);max-width:100%;max-height:100%;margin:auto;padding:0;color:var(--ink);overflow:hidden;box-shadow:0 12px 50px #102a6a38}
+#player::backdrop{background:#101f3bd6}
+.reader-head,.reader-body,.player-paging{padding:12px clamp(14px,3vw,28px)}
+.reader-head{border-bottom:1px solid var(--line)}
+.reader-head .result-head{margin:0 0 4px}
+.reader-head h2{font-size:clamp(1.1rem,3vw,1.6rem)}
+.reader-position{color:var(--blue);font-size:.9rem}
+.reader-body{overflow:auto;overscroll-behavior:contain;overflow-anchor:none;min-width:0}
+.reader-body #playerSource{font-size:.85rem;margin:0 0 8px}
+.reader-body .question-view{overflow-wrap:anywhere}
+.typed-stem{font-size:1.08rem;line-height:1.6;white-space:pre-line}
+.source-figure{display:block;max-width:100%;max-height:15rem;object-fit:contain;margin:12px auto}
+.original{font-size:.86rem;color:var(--muted);margin-top:10px}
+#player .player-paging{margin:0;border-top:1px solid var(--line);background:#f7faff;flex-wrap:nowrap;gap:6px}
+#nextQuestion:not(:disabled){background:var(--blue);color:white}
+@media(max-width:600px){#player[open]{height:100dvh;border-radius:0;border:0}.player-paging{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
