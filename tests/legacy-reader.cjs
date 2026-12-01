@@ -20,6 +20,8 @@ const assert = require('node:assert/strict');
       await page.locator('#questionView canvas').first().waitFor({state:'visible'});
       await page.locator('#choiceGrid label').first().tap();
       await page.locator('#check').tap();
+      await page.getByText(/The symbol warns/).waitFor();
+      await page.getByText('Compare with the original annotated answer').tap();
       await page.locator('#answerView canvas').first().waitFor({state:'visible'});
       for(let q=2;q<=5;q++){
         await read.evaluate(n=>{n.scrollTop=n.scrollHeight});
@@ -45,7 +47,8 @@ const assert = require('node:assert/strict');
       await page.locator('#questionView > .transcript .transcript-part').first().waitFor();
       await page.locator('#written').fill('Apply Hess’s law.');
       await page.locator('#check').tap();
-      await page.locator('#answerView canvas').first().waitFor({state:'visible'});
+      await page.locator('#answerView .worked-steps').waitFor();
+      assert.match(await page.locator('#answerView').innerText(),/enthalpy/i);
       for(const [ref,shared,parts] of [['CE/93/II/21',true,1],['AL/09/II/2a',false,3],['CE/94/I/6a',false,2],['CE/09/I/2',false,2]]){
         await page.keyboard.press('Escape');
         await page.locator('#search').fill(ref);

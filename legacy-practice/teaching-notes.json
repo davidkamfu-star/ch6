@@ -1,0 +1,2557 @@
+{
+ "1–4:0": {
+  "ref": "CE/01/II/2",
+  "why": "The symbol warns that the contents can catch fire. Hydrogen is a fuel; oxygen supports combustion but is not itself the fuel. Argon is inert and chlorine is not identified by this flammability warning."
+ },
+ "5:0": {
+  "ref": "CE/95/II/26",
+  "why": "Find Si on the staircase between metals and non-metals in the periodic table. Silicon is a metalloid; Hg and Be are metals, while C is a non-metal."
+ },
+ "5:3": {
+  "ref": "CE/95/II/4",
+  "why": "Weight each isotope by its share of the atoms: 10(0.197) + 11(0.803) = 10.803, or 10.8. Since boron-11 is more abundant, the mean must be nearer 11."
+ },
+ "5:4": {
+  "ref": "CE/03/II/12",
+  "why": "For 100 Ga atoms, about 60.2 are mass 69 and 39.8 are mass 71. Their mean is 69(0.602) + 71(0.398) = 69.796, or 69.8; an unweighted mean of 70 would require equal abundance."
+ },
+ "5:5": {
+  "ref": "CE/06/II/14",
+  "why": "Start at 39. Only 6.8% of the atoms contribute two extra mass units, so the mean is 39 + 2(0.068) = 39.136, or 39.1."
+ },
+ "5:6": {
+  "ref": "CE/04/II/23",
+  "why": "Read all three bars, then take a weighted mean: 206(0.22) + 207(0.23) + 208(0.55) = 207.33. The largest bar belongs to 208, pulling the result above 207."
+ },
+ "6:2": {
+  "ref": "CE/97/II/1",
+  "why": "Chemical reactions involve losing, gaining or sharing outer-shell electrons. Isotopes can have different masses but the same outer electrons, which is why their chemistry is similar."
+ },
+ "6:3": {
+  "ref": "CE/96/II/1",
+  "why": "Mg and Ca each have two outer electrons and tend to form 2+ ions. Calcium has an extra occupied shell, so the atoms do not have identical electronic arrangements."
+ },
+ "7:4": {
+  "ref": "CE/91/II/1",
+  "why": "Use atomic numbers to identify W = Be, X = O, Y = Si and Z = Ca. Both Be and Ca are Group II metals; O is a non-metal and Si is a metalloid."
+ },
+ "8:5": {
+  "ref": "CE/96/II/44",
+  "why": "A covalent compound forms when atoms of different elements share electrons. Nitrogen and oxygen are both non-metals and form nitrogen oxides. Argon has a filled shell; calcium tends to form ions."
+ },
+ "8:6": {
+  "ref": "CE/07/II/12",
+  "why": "Look for two reactive non-metals. Nitrogen and fluorine can share electrons in N–F bonds. Neon has a filled outer shell; mercury is a metal."
+ },
+ "8:7": {
+  "ref": "CE/02/II/36",
+  "why": "Elemental fluorine is F₂, so statement 1 is false. H and F share a pair in HF. Each F⁻ carries one negative charge, so Ca²⁺ needs two F⁻ ions: CaF₂."
+ },
+ "9:0": {
+  "ref": "CE/05/II/7",
+  "why": "Solid iodine consists of separate I₂ molecules. Dispersion forces hold the molecules together; the I–I bond inside each molecule is covalent. Quartz is a network solid and the two salts have ionic lattices."
+ },
+ "9:1": {
+  "ref": "CE/97/II/3",
+  "why": "The relevant property is the attraction between particles. Only weak dispersion forces hold Ar atoms together, so little energy separates them. Being chemically unreactive does not itself determine the boiling point."
+ },
+ "9:2": {
+  "ref": "CE/99/II/34",
+  "why": "Distinguish inside from between: each I₂ molecule contains one covalent I–I bond; weak forces hold neighbouring molecules in the crystal. There is no continuous covalent network."
+ },
+ "9:3": {
+  "ref": "CE/97/II/5",
+  "why": "Look for a repeating array with equal numbers of the two symbols and opposite charges next to each other. NaCl is an extended lattice, not a collection of isolated NaCl pairs."
+ },
+ "9:4": {
+  "ref": "CE/01/II/37",
+  "why": "Match the particles first: helium atoms attract by dispersion forces; diamond has a network of covalent C–C bonds; magnesium oxide has electrostatic attraction between Mg²⁺ and O²⁻."
+ },
+ "10 & 11:0": {
+  "ref": "CE/95/II/5",
+  "why": "To recover lead, oxygen must be removed from PbO. Carbon is above lead in the reactivity series and can act as the reducing agent. Copper is below lead; heating alone is not the extraction method here."
+ },
+ "10 & 11:1": {
+  "ref": "CE/97/II/32",
+  "why": "Compare each metal with carbon in the reactivity series. Carbon can reduce the oxides of lead and iron, both below it. Aluminium binds oxygen too strongly for this extraction method."
+ },
+ "10 & 11:3": {
+  "ref": "CE/00/II/33",
+  "why": "Calcium initially sinks and reacts to give hydrogen and calcium hydroxide. Dissolved hydroxide makes the water alkaline. A brick-red flame is a flame-test observation, not the expected result in cold water."
+ },
+ "10 & 11:4": {
+  "ref": "CE/10/II/23",
+  "why": "ZnO dissolves to give a colourless Zn²⁺ solution. Copper(II) salts are coloured; Ag⁺ forms insoluble AgCl with chloride. Both the colour and the absence of precipitate matter."
+ },
+ "10 & 11:8": {
+  "ref": "CE/06/II/13",
+  "why": "A metal that binds oxygen more strongly generally has a more heat-stable oxide. The persistence of Y's oxide supports Y being more reactive. Ion charge alone cannot rank reactivity; X displacing Y would support the opposite order."
+ },
+ "10 & 11:11": {
+  "ref": "CE/01/II/49",
+  "why": "Down Group I the outer electron is farther from the nucleus and more shielded. It is lost more easily, so lithium is neither the most reactive group member nor the one that loses its electron most easily."
+ },
+ "13:2": {
+  "ref": "CE/09/II/20",
+  "why": "Follow iron through its successive oxidation states: Fe first gives Fe²⁺ and two electrons; Fe²⁺ can then lose another electron to form Fe³⁺. A net three-electron change does not identify the two stages."
+ },
+ "13:3": {
+  "ref": "CE/90/II/49",
+  "why": "Corrosion requires charge to travel between different parts of the iron surface. Dissolved ions make seawater a better electrolyte than fresh water, so the corrosion cell can carry current more readily."
+ },
+ "13:5": {
+  "ref": "CE/87/II/12",
+  "why": "Intact tin covers the iron and excludes water and oxygen. Tin is less reactive than iron, so it does not sacrifice itself to protect exposed iron if the coating is scratched."
+ },
+ "13:6": {
+  "ref": "CE/96/II/8",
+  "why": "Zinc loses electrons more readily than iron. In contact with the steel and seawater it acts as the sacrificial anode, allowing the steel to remain the cathode."
+ },
+ "13:7": {
+  "ref": "CE/99/II/22",
+  "why": "Sacrificial protection needs electrical contact with a metal more reactive than iron. Zinc can oxidise in place of iron even at a scratch. Tin, copper and lead do not provide this protection."
+ },
+ "13:8": {
+  "ref": "CE/00/II/3",
+  "why": "For the food-can comparison, consider contact between acidic food and the lining. Tin is less reactive than zinc and the intact coating separates food from iron. The archive uses the historical exam's simplified wording about toxicity; it is not a general rule about all tin or zinc compounds."
+ },
+ "13:9": {
+  "ref": "CE/09/II/47",
+  "why": "Anodising makes the aluminium object the positive electrode (anode) in an electrolyte such as dilute sulfuric acid. Oxidation thickens its protective oxide film; a negative connection would make the object the cathode."
+ },
+ "13:10": {
+  "ref": "CE/96/II/47",
+  "why": "Anodising grows a thicker aluminium oxide barrier and improves corrosion resistance. Aluminium is oxidised at the anode; reducing its oxide back to metal would remove the very layer that protects it."
+ },
+ "13:11": {
+  "ref": "CE/97/II/41",
+  "why": "A frame needs mechanical strength and resistance to weathering. Aluminium alloys provide strength, and a thin oxide layer limits corrosion. Abundance alone does not explain how a window frame performs."
+ },
+ "13:12": {
+  "ref": "CE/01/II/36",
+  "why": "For the same volume aluminium has less mass, making a lighter can. Its adherent oxide film also protects the surface. The argument does not require aluminium to be stronger than iron."
+ },
+ "12:25": {
+  "ref": "CE/07/II/11",
+  "why": "The coefficients count particles or moles; the letters here are already total masses. Conservation gives d + j = r + y, so y = d + j − r without any extra factor of two."
+ },
+ "14:0": {
+  "ref": "CE/05/II/38",
+  "why": "Copper metal is below hydrogen in the reactivity series and does not displace hydrogen from dilute ethanoic acid. Copper(II) oxide and hydroxide, by contrast, are bases and can neutralise acid."
+ },
+ "14:2": {
+  "ref": "CE/04/II/44",
+  "why": "The bubbles are CO₂. In water citric acid supplies H⁺, which reacts with HCO₃⁻ to form CO₂ and H₂O. Sodium ions remain unchanged, so eliminate every combination containing statement 1."
+ },
+ "14:3": {
+  "ref": "CE/06/II/28",
+  "why": "Separate the solid acid from its aqueous solution. Citric acid has ionisable hydrogen, but the dry solid does not supply the aqueous hydrogen ions needed for the stated magnesium test."
+ },
+ "14:4": {
+  "ref": "CE/05/II/14",
+  "why": "Here basicity means the number of ionisable protons per acid molecule. H₂SO₄ can supply two; HCl, HCOOH and CH₃COOH each supply one. Hydrogens attached to carbon do not count."
+ },
+ "14:5": {
+  "ref": "CE/95/II/46",
+  "why": "CH₃COOH has four H atoms but only the carboxyl group's O–H proton is ionisable in water. Its basicity is one, so the formula supports the second statement only."
+ },
+ "14:6": {
+  "ref": "CE/01/II/23",
+  "why": "H₂PO₄⁻ has charge −1, so Ca²⁺ requires two of these ions: Ca(H₂PO₄)₂. Check the other formulae by balancing Mg²⁺ or the monovalent cations against the indicated phosphate ion."
+ },
+ "14:11": {
+  "ref": "CE/91/II/44",
+  "why": "A suitable drying agent must remove water without consuming the gas of interest. The distinguishing chemistry is acid–base compatibility: ammonia accepts protons, unlike the two acidic gases in the list. Use that distinction to eliminate answers that include ammonia.",
+  "standalone": true
+ },
+ "14:12": {
+  "ref": "CE/02/II/38",
+  "why": "SO₂ is an acidic oxide. Removing water is a physical separation goal, whereas neutralising the SO₂ would remove the substance being studied. Compare each diagram against those two different outcomes.",
+  "standalone": true
+ },
+ "14:15": {
+  "ref": "CE/97/II/9",
+  "why": "Pb²⁺ gives white Pb(OH)₂. It is amphoteric, so it dissolves in excess hydroxide. Mg(OH)₂ is also white but stays precipitated; copper and iron give coloured products."
+ },
+ "14:16": {
+  "ref": "CE/06/II/7",
+  "why": "The first clue is a white hydroxide; the second is that it remains in excess alkali. Mg(OH)₂ fits both. White Zn(OH)₂ would redissolve, and ammonium ions do not give a metal hydroxide."
+ },
+ "18:0": {
+  "ref": "CE/10/I/45",
+  "why": "Neutralisation transfers protons from an acid to a base. In reaction 2 basic MgO consumes ethanoic acid to form a salt and water. Reaction 1 is redox; reaction 3 forms an ester."
+ },
+ "18:1": {
+  "ref": "CE/97/II/13",
+  "why": "Ammonia accepts a proton: NH₃ + H⁺ → NH₄⁺. This releases heat. The ammonium chloride remains dissolved as ions, so neither chlorine nor a white precipitate is expected in solution."
+ },
+ "18:7": {
+  "ref": "CE/96/II/6",
+  "why": "To raise soil pH, neutralise acidity. Calcium hydroxide supplies hydroxide ions and is used for liming; citric acid would lower pH. The question asks for the agricultural material, not just any strong alkali."
+ },
+ "18:8": {
+  "ref": "CE/00/II/18",
+  "why": "Cloudiness means an insoluble substance has formed. Added CO₃²⁻ combines with Mg²⁺ to give solid magnesium carbonate; the other listed ions do not account for this precipitate."
+ },
+ "18:10": {
+  "ref": "CE/03/II/43",
+  "why": "Check which new pair of ions can form an insoluble solid. Aqueous ammonia supplies OH⁻ for Pb(OH)₂; Ca²⁺ and CO₃²⁻ form CaCO₃. The potassium and ammonium salts in mixture 1 stay dissolved."
+ },
+ "18:13": {
+  "ref": "CE/02/II/22",
+  "why": "The required product retains water of crystallisation. Concentrate the solution and allow crystals to form on cooling. Distillation collects solvent; heating the salt to dryness can remove hydration water."
+ },
+ "18:14": {
+  "ref": "CE/98/II/23",
+  "why": "Zinc metal, carbonate and hydroxide all consume acid; gas or water formation drives their reactions. Zinc nitrate and zinc sulfate are both soluble, so mixing zinc nitrate with dilute sulfuric acid gives no net ionic reaction."
+ },
+ "18:15": {
+  "ref": "CE/07/II/38",
+  "why": "Precipitate PbSO₄ by bringing dissolved Pb²⁺ and SO₄²⁻ together. Both reactants in D supply ions throughout the solution; an insoluble sulfate layer on solid lead or its oxide can stop further reaction."
+ },
+ "18:16": {
+  "ref": "CE/10/II/40",
+  "why": "CuO neutralises the acid to make soluble copper(II) sulfate and water. Using excess insoluble oxide consumes the acid; filter off the surplus oxide before crystallising the filtrate."
+ },
+ "19:3": {
+  "ref": "CE/95/II/8",
+  "why": "The dilution is tenfold: transfer 25.0 cm³ of stock with a pipette, then dilute to the mark in a 250 cm³ volumetric flask. A wash bottle supplies distilled water for the transfer and final adjustment."
+ },
+ "19:4": {
+  "ref": "CE/10/II/19",
+  "why": "The pipette fixes the amount of stock transferred. The required concentration also depends on a precise final volume, so make the solution up to the single calibration mark of a 250.0 cm³ volumetric flask."
+ },
+ "19:5": {
+  "ref": "CE/95/II/9",
+  "why": "A burette scale increases downward. Volume delivered is final minus initial reading, not the final reading alone: 32.3 − 7.7 = 24.6 cm³."
+ },
+ "19:7": {
+  "ref": "CE/08/II/43",
+  "why": "The pipette measures a fixed aliquot, the burette measures a variable delivered volume, and the conical flask lets you swirl without losing solution. All three have different jobs."
+ },
+ "19:27": {
+  "ref": "CE/05/II/39",
+  "why": "The 25.0 cm³ is a fixed aliquot that must be transferred accurately. A volumetric pipette delivers that volume; a volumetric flask is calibrated to contain its final volume."
+ },
+ "19:34": {
+  "ref": "CE/92/II/18",
+  "why": "Conductivity falls when mobile ions leave the solution. Ba²⁺ and sulfate form insoluble BaSO₄, while H⁺ and OH⁻ form water. Heating alone would not explain the removal of charge carriers."
+ },
+ "20:1": {
+  "ref": "CE/96/II/13",
+  "why": "Domestic bleach contains an inorganic hypochlorite salt. Ethanol can be made from ethene, and the carbon skeletons of polystyrene and many synthetic detergents can come from petrochemicals."
+ },
+ "20:3": {
+  "ref": "CE/03/II/37",
+  "why": "Read this as the historical Hong Kong town-gas question: hydrogen is a major component and the source describes naphtha as a feedstock. Oxygen is not premixed into the distributed fuel."
+ },
+ "20:5": {
+  "ref": "CE/08/II/14",
+  "why": "Among these fractions diesel contains the largest typical hydrocarbon molecules. Within a homologous alkane series the carbon mass fraction increases with chain length; diesel is the heavier cut."
+ },
+ "20:6": {
+  "ref": "CE/01/II/3",
+  "why": "Melting, evaporation and sublimation all require energy to separate particles. Dissolving NaOH releases heat overall because hydration of its ions releases more energy than the lattice separation costs."
+ },
+ "20:7": {
+  "ref": "CE/05/II/43",
+  "why": "The double arrow shows reversibility. Carbon and water provide the feedstocks, and both CO and H₂ can be oxidised, so the product mixture can act as a fuel."
+ },
+ "20:8": {
+  "ref": "CE/95/II/48",
+  "why": "Earth's surface emits infrared radiation. CO₂ absorbs and re-emits some of that radiation, slowing energy loss to space. Extra CO₂ from burning fossil fuels strengthens the existing greenhouse effect."
+ },
+ "20:9": {
+  "ref": "CE/92/II/44",
+  "why": "Incomplete combustion of petrol forms CO. At engine temperatures nitrogen and oxygen from air can form NO, which can oxidise to NO₂. Sulfur dioxide is not the characteristic petrol exhaust pollutant in this comparison."
+ },
+ "20:10": {
+  "ref": "CE/04/II/37",
+  "why": "Rain washes suspended particles out of the air, and NO₂ reacts with water. CO is only sparingly soluble and ordinary rainfall does not convert it appreciably to hydrogen and carbon dioxide. This gives statements 1 and 3, option B; the annotated archive marks C.",
+  "key": "B"
+ },
+ "20:11": {
+  "ref": "CE/06/II/23",
+  "why": "Of the listed pollutants, NO₂ reacts with water and contributes to acid formation, increasing hydrogen-ion concentration and lowering pH. CO is not an acid-forming oxide under these conditions."
+ },
+ "20:12": {
+  "ref": "CE/90/II/18",
+  "why": "Distinguish damage from acid deposition from exposure to airborne pollutants. Acid deposition can attack stone and remove soil nutrients. Respiratory harm is primarily linked to inhaled pollutants and fine particles rather than contact with the rain itself."
+ },
+ "20:13": {
+  "ref": "CE/08/II/1",
+  "why": "Dissolved CO₂ accounts for the slight natural acidity of ordinary rain. The extra acidity called acid rain mainly comes from sulfur and nitrogen oxides, so identifying CO₂ as a major cause is the incorrect statement."
+ },
+ "20:14": {
+  "ref": "CE/98/II/7",
+  "why": "Link each effect to a pollutant: acidic deposition attacks marble, nitrogen oxides and hydrocarbons contribute to smog, and CO₂ contributes to warming. Increased liver disease is not the standard direct relationship in this comparison."
+ },
+ "20:15": {
+  "ref": "CE/98/II/39",
+  "why": "The converter oxidises CO and unburnt hydrocarbons to CO₂ and, for hydrocarbons, water. It reduces nitrogen oxides to N₂. Thus all three listed exhaust components are targets."
+ },
+ "21:1": {
+  "ref": "CE/01/II/32",
+  "why": "For an open-chain saturated hydrocarbon the formula is CₙH₂ₙ₊₂. C₂H₆ fits; C₃H₆ and C₄H₈ are each two H atoms short and, with straight chains specified, contain a double bond."
+ },
+ "21:5": {
+  "ref": "CE/91/II/24",
+  "why": "Choose the four-carbon chain containing C=C and number from the double bond: but-1-ene. Both bromines are on carbon 3, so each needs a locant: 3,3-dibromobut-1-ene."
+ },
+ "21:6": {
+  "ref": "CE/95/II/15",
+  "why": "Use the longest continuous chain containing the OH-bearing carbon, not the total carbon count. It has three carbons; the OH is on carbon 1 and the methyl branch on carbon 2: 2-methylpropan-1-ol."
+ },
+ "21:7": {
+  "ref": "CE/03/II/17",
+  "why": "Trace through the apparent bend: four carbons belong to one continuous chain containing the alcohol. Number from the nearer end so OH is on carbon 2: butan-2-ol."
+ },
+ "21:9": {
+  "ref": "CE/07/II/8",
+  "why": "Identify the four-carbon parent first. Numbering from the nearer end puts both chloro and methyl on carbon 2; name substituents alphabetically to obtain 2-chloro-2-methylbutane."
+ },
+ "21:10": {
+  "ref": "CE/08/II/6",
+  "why": "The longest chain containing the alcohol has four carbons. Give OH the lower number, 2, and the methyl branch is also on 2. The name is 2-methylbutan-2-ol."
+ },
+ "21:11": {
+  "ref": "CE/09/II/11",
+  "why": "The double bond takes priority over the bromo substituent when numbering. Number the four-carbon chain as but-1-ene; the bromine then sits on carbon 3."
+ },
+ "21:12": {
+  "ref": "CE/10/II/12",
+  "why": "Number the four-carbon chain to give OH locant 2, even though numbering the other way would give the branch a lower number. The methyl branch then falls on carbon 3."
+ },
+ "21:14": {
+  "ref": "CE/95/II/29",
+  "why": "Reduce each molecular formula to its simplest whole-number ratio. C₂H₄ and C₃H₆ both reduce to CH₂. C₂H₆ reduces to CH₃, while C₃H₈ cannot be reduced further."
+ },
+ "21:16": {
+  "ref": "CE/97/II/16",
+  "why": "An alkene requires two carbons to form C=C, so ethene is its first member. Methane, methanol and methanoic acid precede the other three compounds in their respective series."
+ },
+ "22:0": {
+  "ref": "CE/92/II/6",
+  "why": "Each ethanol molecule has two C and six H atoms. Complete combustion therefore gives two CO₂ and three H₂O per ethanol, so 0.010 mol gives 0.020 mol CO₂ and 0.030 mol H₂O."
+ },
+ "22:6": {
+  "ref": "CE/97/II/33",
+  "why": "Methane has no double bond for addition. Bromination replaces a hydrogen on the alkane; propane likewise contains C–H bonds that can undergo substitution."
+ },
+ "22:7": {
+  "ref": "CE/99/II/44",
+  "why": "Light initiates alkane bromination. A bromine atom replaces a hydrogen rather than adding across a double bond. As molecular bromine is consumed, its characteristic colour fades."
+ },
+ "22:8": {
+  "ref": "CE/03/II/33",
+  "why": "Ethane is saturated, so bromination proceeds by substitution and is promoted by light. After one H is replaced, further substitutions are possible, explaining the mixture of organic products."
+ },
+ "22:9": {
+  "ref": "CE/08/II/24",
+  "why": "Successive substitutions replace one or more methane hydrogens with chlorine. Each substitution also produces HCl, so both chloromethane and dichloromethane can occur alongside hydrogen chloride."
+ },
+ "22:10": {
+  "ref": "CE/92/II/21",
+  "why": "Locate C=C in 2-methylpropene. Addition places one Br on each of its two carbons without changing the carbon skeleton, giving CH₂Br–CBr(CH₃)₂."
+ },
+ "22:12": {
+  "ref": "CE/06/II/16",
+  "why": "Chlorine adds across the double bond of propene. Keep the three-carbon chain and place one Cl on each former alkene carbon: CH₃–CHCl–CH₂Cl."
+ },
+ "22:14": {
+  "ref": "CE/94/II/22",
+  "why": "Cracking breaks long hydrocarbons into shorter, more useful molecules. Fraction P already contains small molecules, so it is not the fraction selected for further cracking."
+ },
+ "22:17": {
+  "ref": "CE/97/II/23",
+  "why": "The smaller gaseous hydrocarbons from cracking are poorly soluble in water. Diagram D collects them by displacing water from an inverted tube; an ice bath would instead be useful for condensing liquids."
+ },
+ "22:18": {
+  "ref": "CE/93/II/29",
+  "why": "Fractional distillation separates existing molecules; cracking changes their size. The smaller unsaturated product has a C=C bond and can act as an alkene monomer in the next step."
+ },
+ "22:19": {
+  "ref": "CE/95/II/42",
+  "why": "Cracking rearranges only the atoms already in a hydrocarbon. Both C₂H₄ and C₈H₁₈ are possible fragments. CO contains oxygen, which is absent from the hydrocarbon feed."
+ },
+ "22:20": {
+  "ref": "CE/02/II/9",
+  "why": "In cracking, one large hydrocarbon splits into smaller hydrocarbons. C₄H₁₀ → C₃H₆ + CH₄ conserves four carbons and ten hydrogens. Adding H₂ or removing water is a different process."
+ },
+ "22:21": {
+  "ref": "CE/05/II/2",
+  "why": "Subtract two C₃H₆ molecules from C₁₀H₂₂: 10 − 6 = 4 carbons and 22 − 12 = 10 hydrogens. The remainder is C₄H₁₀, consistent with an alkane."
+ },
+ "22:22": {
+  "ref": "CE/90/II/36",
+  "why": "Ethene has a C=C bond and changes the colours of bromine and acidified permanganate in the intended tests. Ethane lacks that bond. Both gases burn, so combustion alone does not distinguish them reliably."
+ },
+ "22:23": {
+  "ref": "CE/91/II/22",
+  "why": "In the mild oxidation represented by these options, each carbon of C=C gains an OH group. The third carbon stays CH₃, giving CH₃CH(OH)CH₂OH. More vigorous oxidation need not stop at a diol."
+ },
+ "22:24": {
+  "ref": "CE/93/II/32",
+  "why": "Propene's reactive site is the double bond, which permanganate can oxidise. Neither aqueous NaOH nor ethanol alone adds to that double bond under the stated conditions."
+ },
+ "22:25": {
+  "ref": "CE/04/II/28",
+  "why": "Ethene has molar mass 28, close to that of air, so separation by density is poor. It is only slightly soluble in water; collection over water or in a gas syringe avoids relying on density."
+ },
+ "23:0": {
+  "ref": "CE/94/II/41",
+  "why": "The C=C bond can add bromine, accounting for decolourisation, and can open to link monomers in addition polymerisation. The hydrocarbon can also burn in air, so all three statements fit."
+ },
+ "23:1": {
+  "ref": "CE/97/II/18",
+  "why": "Count atoms to get C₃H₆, the molecular formula. It does not show connectivity or the C=C bond; CH₃CH=CH₂ does. The other properties follow from the alkene structure."
+ },
+ "23:3": {
+  "ref": "CE/05/II/4",
+  "why": "Ethene's double bond becomes a single bond as H and Br attach to its two carbons. All atoms of both reactants end up in bromoethane; no atom is displaced, so this is addition."
+ },
+ "23:4": {
+  "ref": "CE/07/II/27",
+  "why": "Moving C=C from position 1 to 2 does not change C₄H₈. Opening the bond gives the repeat –CH(CH₃)–CH(CH₃)–, and that original double bond also explains why permanganate can oxidise the monomer."
+ },
+ "23:5": {
+  "ref": "CE/98/II/24",
+  "why": "Read the graph in two stages. Cracking naphtha gives a smaller molecule X, so relative molecular mass falls. Linking many X molecules into polymer Y makes it rise sharply."
+ },
+ "23:6": {
+  "ref": "CE/87/II/50",
+  "why": "Start from styrene, CH₂=CH–C₆H₅. Only the alkene double bond opens, leaving phenyl groups attached to alternating backbone carbons. A diagram with a different backbone or substituent pattern cannot represent polystyrene."
+ },
+ "23:7": {
+  "ref": "CE/91/II/26",
+  "why": "Take one –CF₂–CF₂– repeat and restore C=C between its two backbone carbons. This gives CF₂=CF₂, tetrafluoroethene; a saturated ethane derivative lacks the necessary double bond."
+ },
+ "23:8": {
+  "ref": "CE/93/II/35",
+  "why": "Each former alkene carbon bears one Cl in the repeat. Restore the C=C without moving either Cl: CHCl=CHCl is 1,2-dichloroethene, not a saturated dichloroethane."
+ },
+ "23:9": {
+  "ref": "CE/00/II/15",
+  "why": "Identify the adjacent backbone carbons: each bears one methyl branch. Re-form their double bond to obtain CH₃CH=CHCH₃, but-2-ene."
+ },
+ "23:10": {
+  "ref": "CE/01/II/17",
+  "why": "PVC has the repeat –CH₂–CHCl–. Reconnecting these two carbons by a double bond gives CH₂=CHCl. Polymerisation changes the bond order but neither adds nor removes chlorine."
+ },
+ "23:11": {
+  "ref": "CE/04/II/15",
+  "why": "Restore the double bond between the two repeat-unit backbone atoms. One is CH₂ and the other bears two methyl groups, so the monomer is CH₂=C(CH₃)₂, methylpropene."
+ },
+ "23:12": {
+  "ref": "CE/95/II/22",
+  "why": "In the pattern –CH₂–CH(X)–, X = CH₃ gives polypropene. Perspex has an ester-containing side group as well as a methyl substituent, so it cannot match that row."
+ },
+ "23:13": {
+  "ref": "CE/10/II/10",
+  "why": "Write the monomer as CH₂=CCl₂. Opening its double bond gives –CH₂–CCl₂– repeats. Keep both chlorine atoms on the same carbon when comparing the drawings."
+ },
+ "23:14": {
+  "ref": "CE/07/II/9",
+  "why": "Expanded polystyrene traps air and cushions impacts while adding little weight. Those properties explain its use as protective packaging; being a polymer alone does not identify the application."
+ },
+ "23:15": {
+  "ref": "CE/98/II/49",
+  "why": "Polyethene is indeed formed by addition, but that describes manufacture. Its flexibility, toughness and chemical resistance explain why it is suitable for a squeeze wash bottle."
+ },
+ "24:2": {
+  "ref": "CE/91/II/29",
+  "why": "O and S each have two bonded atoms and two lone pairs in H₂O and H₂S, so both molecules are bent. The central carbon in CO₂ has two bonding directions and no lone pair: O=C=O is linear."
+ },
+ "30:0": {
+  "ref": "CE/01/II/29",
+  "why": "Treat each OH as −1 and balance to the charge on the whole ion: x − 4 = −2, so Pb is +2. The outside charge is not the oxidation number of lead.",
+  "standalone": true
+ },
+ "30:1": {
+  "ref": "CE/02/II/18",
+  "why": "NH₄⁺ means VO₃ must carry −1. With oxygen at −2, x + 3(−2) = −1 and V is +5. Setting that sum to zero would ignore ammonium.",
+  "standalone": true
+ },
+ "30:2": {
+  "ref": "CE/03/II/24",
+  "why": "The neutral molecule gives 2(+1) + 2x + 7(−2) = 0. The two sulfur atoms together contribute +12, so each has oxidation number +6.",
+  "standalone": true
+ },
+ "30:3": {
+  "ref": "CE/06/II/3",
+  "why": "NH₃ is a neutral ligand; each Cl contributes −1. Charge balance on the neutral formula gives x + 4(0) + 2(−1) = 0, so cobalt is +2.",
+  "standalone": true
+ },
+ "30:4": {
+  "ref": "CE/00/II/30",
+  "why": "In NH₃ the three hydrogens contribute +3, requiring N = −3. Compare this with +2 in NO, an average of +1 in N₂O, and 0 in N₂. The smallest is −3, not zero.",
+  "standalone": true
+ },
+ "30:13": {
+  "ref": "CE/02/II/13",
+  "why": "In PCl₃ phosphorus is +3; in PCl₅ it is +5. Chlorine supplied as Cl₂ changes from 0 to −1. The simultaneous increase and decrease identify electron transfer.",
+  "standalone": true
+ },
+ "30:14": {
+  "ref": "CE/03/II/16",
+  "why": "Cu is +2 in both Cu(OH)₂ and CuO. Losing water changes the formula without reducing copper. For redox classification compare oxidation numbers, not just the number of oxygen atoms.",
+  "standalone": true
+ },
+ "30:15": {
+  "ref": "CE/05/II/8",
+  "why": "NH₃ accepts H⁺ to become NH₄⁺; the nitrate ion stays unchanged. The two nitrogen atoms retain their distinct oxidation numbers, −3 and +5. Proton transfer alone is not redox.",
+  "standalone": true
+ },
+ "30:16": {
+  "ref": "CE/87/II/42",
+  "why": "In 1 Mg loses electrons and Cu²⁺ gains them. In 3 Mn goes from +4 to +2 and chloride becomes Cl₂. In 2 aluminium remains +3 as its amphoteric hydroxide reacts with alkali.",
+  "standalone": true
+ },
+ "30:17": {
+  "ref": "CE/00/II/28",
+  "why": "In CaCO₃, CO₂ and HCO₃⁻ the carbon is +4 throughout; calcium remains +2. The formation of soluble hydrogencarbonate changes the species without transferring electrons.",
+  "standalone": true
+ },
+ "30:18": {
+  "ref": "CE/01/II/22",
+  "why": "In the decomposition of FeSO₄, Fe²⁺ becomes Fe³⁺ and some sulfur changes from +6 in sulfate to +4 in SO₂. Formation of dichromate from chromate leaves Cr at +6.",
+  "standalone": true
+ },
+ "30:23": {
+  "ref": "CE/92/II/4",
+  "why": "Atomic number 9 identifies fluorine. Its atoms are one electron short of a full shell, and F₂ readily takes electrons from another species, making it a strong oxidising agent.",
+  "standalone": true
+ },
+ "30:24": {
+  "ref": "CE/93/II/16",
+  "why": "Track sulfur specifically in the underlined SO₂, not in the other sulfur reactant. It changes from +4 to 0 in elemental sulfur; the fall in oxidation number means reduction.",
+  "standalone": true
+ },
+ "30:25": {
+  "ref": "CE/94/II/17",
+  "why": "An oxidising agent is itself reduced. In SO₂ + 2Mg → 2MgO + S, sulfur falls from +4 to 0 as magnesium rises from 0 to +2. In sulfate-forming reactions sulfur instead rises to +6.",
+  "standalone": true
+ },
+ "30:26": {
+  "ref": "CE/95/II/10",
+  "why": "In copper(II) sulfate it is Cu²⁺ that accepts two electrons to form Cu metal. Zn supplies those electrons and becomes Zn²⁺; sulfate is unchanged.",
+  "standalone": true
+ },
+ "30:27": {
+  "ref": "CE/98/II/22",
+  "why": "Bromide supplies electrons to chlorine: 2Br⁻ → Br₂ + 2e⁻. Its oxidation number rises from −1 to 0. This increase, not a decrease, is why bromide is the reducing agent.",
+  "standalone": true
+ },
+ "30:28": {
+  "ref": "CE/99/II/9",
+  "why": "In option B sulfur in SO₂ is +4 and becomes elemental sulfur, 0. Magnesium supplies the electrons. Track the underlined reactant rather than any species that happens to be reduced elsewhere.",
+  "standalone": true
+ },
+ "30:32": {
+  "ref": "CE/99/II/36",
+  "why": "Elemental chlorine starts at 0. Some ends as Cl⁻ at −1; some ends in ClO₃⁻ at +5. Chlorine is both reduced and oxidised (disproportionation); KOH is not the reducing agent.",
+  "standalone": true
+ },
+ "30:37": {
+  "ref": "CE/99/II/10",
+  "why": "Both halogens are diatomic, have seven outer electrons per atom and form halide ions. Oxidising strength decreases down the group, so chlorine, not bromine, is the stronger oxidant.",
+  "standalone": true
+ },
+ "30:39": {
+  "ref": "CE/00/II/2",
+  "why": "In the school reactivity series, caesium loses its outer electron readily and is a more reactive metal than potassium. Calling it a weaker reducing agent reverses the trend used here.",
+  "standalone": true
+ },
+ "30:40": {
+  "ref": "CE/02/II/39",
+  "why": "Distinguish the halogen from its ion: Cl₂ most readily gains electrons of the three halogens; I⁻ most readily loses electrons of the three halides. Bromine is a volatile liquid, so all statements fit.",
+  "standalone": true
+ },
+ "30:41": {
+  "ref": "CE/05/II/30",
+  "why": "To displace chloride, iodine would have to oxidise Cl⁻. I₂ is a weaker oxidant than Cl₂ and cannot do that. Both the proposed displacement and its explanation are false.",
+  "standalone": true
+ },
+ "30:46": {
+  "ref": "CE/94/II/12",
+  "why": "Iron can give electrons to Ag⁺, depositing Ag and producing iron ions. Copper cannot displace iron here and bromine cannot displace chlorine. Silver chloride precipitation in D involves no oxidation-number change.",
+  "standalone": true
+ },
+ "30:47": {
+  "ref": "CE/95/II/7",
+  "why": "Lead nitrate supplies Pb²⁺ and sodium hydroxide supplies OH⁻. They form insoluble Pb(OH)₂, so mixing has a net chemical effect. The other pairs lack the required displacement or precipitate.",
+  "standalone": true
+ },
+ "30:49": {
+  "ref": "CE/97/II/29",
+  "why": "Hot concentrated sulfuric acid behaves as an oxidising acid. Iron gives Fe³⁺ (yellow solution) and sulfur is reduced to SO₂. The dilute-acid prediction of Fe²⁺ and H₂ does not apply.",
+  "standalone": true
+ },
+ "30:50": {
+  "ref": "CE/97/II/50",
+  "why": "Hydrochloric acid remains a non-oxidising acid in this comparison even when concentrated. Silver is below hydrogen in the reactivity series and does not displace it; both statements are false.",
+  "standalone": true
+ },
+ "30:51": {
+  "ref": "CE/99/II/32",
+  "why": "Permanganate can oxidise the C=C bond of ethene and accept an electron from Fe²⁺ to form Fe³⁺. Cu²⁺ in copper(II) sulfate does not undergo the corresponding oxidation under these conditions.",
+  "standalone": true
+ },
+ "30:53": {
+  "ref": "CE/09/II/24",
+  "why": "The double bond of propene can be oxidised. Iodide can lose electrons to form iodine, and sulfite can be oxidised to sulfate. Each can therefore reduce acidified permanganate.",
+  "standalone": true
+ },
+ "30:54": {
+  "ref": "CE/98/II/12",
+  "why": "CO₂ is an acidic oxide; it consumes OH⁻ to give carbonate or hydrogencarbonate depending on proportions. This acid–base reaction explains the uptake without requiring any change of oxidation number.",
+  "standalone": true
+ },
+ "30:55": {
+  "ref": "CE/99/II/18",
+  "why": "With copper, dilute nitric acid is an oxidising acid: nitrate is reduced instead of hydrogen ions forming H₂. The calcium–water, magnesium–acid and iron–steam cases can all produce hydrogen.",
+  "standalone": true
+ },
+ "30:56": {
+  "ref": "CE/99/II/33",
+  "why": "Aluminium can lose electrons to Ag⁺, depositing silver. Replacing one metal with another is displacement, and the electron transfer is redox. Anodising requires an external electrical circuit.",
+  "standalone": true
+ },
+ "30:57": {
+  "ref": "CE/00/II/14",
+  "why": "Sulfite reduces coloured Br₂ to colourless Br⁻ and becomes sulfate. Iodide would also react, but would form coloured iodine, so loss of the bromine colour alone is not enough.",
+  "standalone": true
+ },
+ "30:58": {
+  "ref": "CE/01/II/40",
+  "why": "Water lets the acid–hydrogencarbonate pair release CO₂. The second pairing also releases a hazardous gas; the third makes iodine rather than a gas. Thus statements 1 and 2 match the observation.",
+  "standalone": true
+ },
+ "30:59": {
+  "ref": "CE/02/II/19",
+  "why": "Copper does not normally displace hydrogen from a dilute non-oxidising acid. Nitric acid is different: nitrate accepts electrons from Cu, and in dilute acid nitrogen monoxide is the expected gaseous product.",
+  "standalone": true
+ },
+ "30:60": {
+  "ref": "CE/02/II/41",
+  "why": "Dissolved SO₂ forms an acidic solution containing mobile ions. It can reduce yellow Fe³⁺ to pale-green Fe²⁺; converting Br⁻ to brown Br₂ would require an oxidising agent instead.",
+  "standalone": true
+ },
+ "30:62": {
+  "ref": "CE/09/II/17",
+  "why": "Zinc loses electrons and hydrogen ions gain them. Hydrogen then reduces CuO to copper and is oxidised to water. Heating enables this second redox reaction; it does not make it thermal decomposition.",
+  "standalone": true
+ },
+ "30:63": {
+  "ref": "CE/09/II/42",
+  "why": "Silver does not liberate hydrogen from the non-oxidising acids listed. Nitric acid can accept electrons from Ag, producing Ag⁺; this is why the nitric-acid choice works.",
+  "standalone": true
+ },
+ "30:64": {
+  "ref": "CE/10/II/47",
+  "why": "Fe²⁺ → Fe³⁺ + e⁻ needs an electron acceptor. Chlorine and acidic nitrate can accept the electron. Bromide tends to donate electrons instead, so it cannot serve that role.",
+  "standalone": true
+ },
+ "30:66": {
+  "ref": "CE/03/II/21",
+  "why": "Sulfite is a reducing agent and changes the colours of iodine, permanganate and Fe³⁺ as it reduces them. Already-reduced Cr³⁺ does not give the corresponding redox colour change in this question.",
+  "standalone": true
+ },
+ "30:67": {
+  "ref": "CE/04/II/32",
+  "why": "Decolourising acidified permanganate means reducing purple MnO₄⁻ to nearly colourless Mn²⁺. Sulfite can supply the electrons by becoming sulfate. Nitrate and chlorine water are not the reducing agents here.",
+  "standalone": true
+ },
+ "30:68": {
+  "ref": "CE/93/II/5",
+  "why": "Ag loses one electron; nitrate nitrogen changes from +5 to +4 in NO₂ and gains one. Add H⁺ and water to balance O and H. Check that both sides of the resulting ionic equation carry +1.",
+  "standalone": true
+ },
+ "30:69": {
+  "ref": "CE/90/II/7",
+  "why": "PbCO₃ is insoluble and precipitates, so x is s. Water is liquid, not aqueous; aqueous denotes a solute dissolved in water. Carbon dioxide is released as gas, giving s, ℓ, g.",
+  "standalone": true
+ },
+ "30:70": {
+  "ref": "CE/00/II/16",
+  "why": "The oxidised zinc is present as hydrated Zn²⁺ in the solution. NO leaves as gas and the water formed is liquid: aq, g, ℓ. Do not use aq for water itself.",
+  "standalone": true
+ },
+ "30:71": {
+  "ref": "CE/03/II/23",
+  "why": "Elemental sulfur forms a solid; water is liquid. Manganese(II) sulfate is soluble and remains in solution. These observations give s, ℓ, aq.",
+  "standalone": true
+ },
+ "30:73": {
+  "ref": "CE/07/II/46",
+  "why": "With concentrated nitric acid the nitrogen product is brown NO₂. Nitrogen falls from +5 in nitrate to +4, accepting one electron per nitrate reduced. Copper is oxidised, but does not displace hydrogen from the acid.",
+  "standalone": true
+ },
+ "30:83": {
+  "ref": "CE/94/II/21",
+  "why": "A violet organic layer indicates iodine dissolved in the organic solvent. Chlorine accepts electrons from iodide, releasing I₂. Bromide would yield bromine, which has a different colour.",
+  "standalone": true
+ },
+ "30:85": {
+  "ref": "CE/96/II/42",
+  "why": "X²⁺ contains 18 electrons, so neutral X has 20: calcium. It occupies Period 4 and gives a brick-red flame. Calcium metal tends to donate electrons, making it a reducing agent.",
+  "standalone": true
+ },
+ "30:87": {
+  "ref": "CE/02/II/06",
+  "why": "Chlorine can oxidise iodide ions to iodine, which gives a brown aqueous mixture in the presence of iodide. Ammonium iodide therefore explains both the initially colourless solution and the colour after oxidation.",
+  "standalone": true
+ },
+ "30:88": {
+  "ref": "CE/06/II/21",
+  "why": "If Fe²⁺ acts as the oxidising agent it must gain electrons. Zinc can supply these, becoming Zn²⁺ as Fe²⁺ is reduced to iron. Dichromate would instead oxidise Fe²⁺.",
+  "standalone": true
+ },
+ "30:89": {
+  "ref": "CE/94/II/34",
+  "why": "Both sulfite and sulfate can give white barium salts, so that observation is inconclusive. Sulfite reduces purple acidified permanganate; sulfate does not. Compare the different colour outcomes.",
+  "standalone": true
+ },
+ "30:90": {
+  "ref": "CE/01/II/47",
+  "why": "Sulfur in sulfite can go from +4 to +6, donating electrons to convert bromine to colourless bromide. Sulfate sulfur is already +6. This difference accounts directly for the distinguishing test.",
+  "standalone": true
+ },
+ "30:91": {
+  "ref": "CE/04/II/18",
+  "why": "Chlorine oxidises Br⁻ to coloured Br₂ but does not displace chloride. An organic solvent alone cannot oxidise either halide; it cannot create a coloured halogen by itself.",
+  "standalone": true
+ },
+ "30:92": {
+  "ref": "CE/90/II/16",
+  "why": "Calcium sulfate is sparingly soluble and coats the limestone. The coating blocks fresh acid from the calcium carbonate underneath, so the gas evolution slows even while reactants remain.",
+  "standalone": true
+ },
+ "30:93": {
+  "ref": "CE/90/II/17",
+  "why": "The absence of H₂ does not mean zinc is unreactive. Zinc still loses electrons; under the stated conditions nitrate acts as the oxidant and is reduced in preference to hydrogen-ion discharge.",
+  "standalone": true
+ },
+ "30:94": {
+  "ref": "CE/93/II/12",
+  "why": "Choose an acid that consumes zinc but leaves copper behind. Dilute sulfuric acid reacts with zinc above hydrogen in the series; copper below hydrogen stays as solid residue in the filter.",
+  "standalone": true
+ },
+ "30:95": {
+  "ref": "CE/99/II/15",
+  "why": "The acid should supply H⁺ without independently oxidising the sample. Nitric acid could consume some reducing agent itself, so the observed permanganate consumption would no longer measure the full sample.",
+  "standalone": true
+ },
+ "29 & 31:1": {
+  "ref": "CE/90/II/24",
+  "why": "A larger separation in electrode tendencies gives a larger potential difference in this comparison. Magnesium readily loses electrons and silver is very unreactive, giving the widest separation of the pairs listed."
+ },
+ "29 & 31:3": {
+  "ref": "CE/96/II/7",
+  "why": "For the smallest voltage choose the metal closest to silver among those listed: copper. A larger difference in electrode potentials gives a larger voltage, so “greatest” in the archive explanation is a slip."
+ },
+ "29 & 31:9": {
+  "ref": "CE/09/II/8",
+  "why": "Zinc can react directly with the acid, producing colourless H₂ bubbles on its surface in the depicted arrangement. Copper does not liberate hydrogen from dilute sulfuric acid by itself, and no blue Cu²⁺ solution is predicted."
+ },
+ "29 & 31:15": {
+  "ref": "CE/01/II/44",
+  "why": "At X, iodide loses electrons and forms brown iodine. The inert electrode only conducts, so its mass does not change. The electrons are consumed by reduction at electrode Y."
+ },
+ "32:0": {
+  "ref": "CE/87/II/10",
+  "why": "In a molten or aqueous electrolyte both positive and negative ions move. Each carries charge even though they travel in opposite directions. Electrons carry current through the external metal wires."
+ },
+ "32:3": {
+  "ref": "CE/02/II/47",
+  "why": "The cathode is defined by reduction: a species accepts electrons there. Therefore the statement about discharge of cations is true, whereas assigning oxidation to the cathode reverses the electrode reactions."
+ },
+ "32:30": {
+  "ref": "CE/96/II/38",
+  "why": "Different stages of electroplating use different baths and cleaning solutions. Wastewater can therefore contain acid, alkali, or complexing agents including cyanide; they need not originate from the same bath."
+ },
+ "33–34:0": {
+  "ref": "CE/87/II/8",
+  "why": "Dissolving ammonium chloride cools the surroundings: the energy needed to separate its ions exceeds that released on hydration. The other listed processes release heat overall."
+ },
+ "33–34:1": {
+  "ref": "CE/97/II/47",
+  "why": "Sodium transfers electrons to water, explaining why H₂ forms. Heat release describes the energy change, not the identity of the gas. Both statements are true but the second does not explain the first."
+ },
+ "33–34:2": {
+  "ref": "CE/01/II/3",
+  "why": "Melting ice, evaporating ethanol and subliming iodine require energy to overcome attractions. Hydration of the ions when solid NaOH dissolves releases enough energy to warm the solution."
+ },
+ "33–34:3": {
+  "ref": "CE/05/II/12",
+  "why": "Option D splits a larger hydrocarbon into smaller ones: cracking requires a net energy input. Contrast that with combustion in option C, which releases energy."
+ },
+ "33–34:4": {
+  "ref": "AL/10/I/3ai",
+  "why": "Decomposing water into its elements requires energy supplied by an electric current. Condensation, freezing and neutralisation all release energy to the surroundings instead."
+ },
+ "36 & 37:5": {
+  "ref": "CE/92/II/48",
+  "why": "As acid is consumed its concentration falls. Fewer hydrogen ions reach and collide effectively with the carbonate surface per second, so the rate decreases; the change in concentration explains the observation."
+ },
+ "36 & 37:15": {
+  "ref": "CE/94/II/43",
+  "why": "A catalyst provides a different route with lower activation energy and is regenerated. It changes how soon the system reaches its endpoint, not the final equilibrium yield at a fixed temperature."
+ },
+ "36 & 37:16": {
+  "ref": "CE/06/II/44",
+  "why": "The catalyst participates in intermediate steps but is regenerated, so its mass is unchanged overall. A solid can catalyse a reaction of gases or liquids, disproving the same-state requirement."
+ },
+ "38:10": {
+  "ref": "CE/05/II/44",
+  "why": "Each Al atom gives one Al³⁺ ion and three electrons. Thus one mole of atoms makes one mole of ions, not three. The 24 dm³ molar-volume rule here applies only to gases, not solid aluminium."
+ },
+ "42:3": {
+  "ref": "CE/08/II/29",
+  "why": "Butane has a larger, more polarisable electron cloud than methane. Stronger dispersion forces require more energy to separate its molecules, explaining the higher boiling point."
+ },
+ "43:2": {
+  "ref": "AL/06/I/6c",
+  "why": "Look for a tetrahedral carbon bonded to four different groups. Only B has that stereocentre; swapping two groups gives a non-superimposable mirror image. A CH₂ carbon cannot meet the four-different-groups test."
+ },
+ "43:3": {
+  "ref": "CE/87/II/45",
+  "why": "C₃H₈O can be an alcohol or ether; C₄H₈ allows different chain or double-bond arrangements. In CH₂=CHCl one end of the double bond has identical H atoms, so there is no E/Z pair."
+ },
+ "44:0": {
+  "ref": "CE/87/II/27",
+  "why": "CO₂ from sodium carbonate identifies P as a carboxylic acid. Ethanol must therefore be oxidised to ethanoic acid. Neutralising that acid with the sodium salt leaves sodium ethanoate as Q."
+ },
+ "44:2": {
+  "ref": "CE/94/II/19",
+  "why": "The primary alcohol group of ethanol can be oxidised; permanganate is reduced from purple MnO₄⁻ to nearly colourless Mn²⁺. Ethane and the ester lack that alcohol group, and ethanoic acid is already the oxidation product."
+ },
+ "44:3": {
+  "ref": "CE/96/II/23",
+  "why": "Under reflux vapour condenses and the liquid returns to the same vessel, allowing prolonged heating. In distillation the condensate would be collected separately."
+ },
+ "44:5": {
+  "ref": "CE/96/II/41",
+  "why": "Propan-1-ol can dissolve organic solutes and its OH group reacts with ethanoic acid to form propyl ethanoate and water. It has no C=C for addition polymerisation, so statements 1 and 3 give B.",
+  "key": "B"
+ },
+ "44:6": {
+  "ref": "CE/01/II/25",
+  "why": "Converting CH₃CH₂OH to CH₃COOH increases the oxidation state of the functional carbon. An oxidising agent accepts the electrons, so the overall transformation is redox."
+ },
+ "44:7": {
+  "ref": "CE/04/II/27",
+  "why": "Compare the formulae: ethanol loses the elements of one H₂O and a C=C bond forms. Removal of water from one molecule is dehydration; addition would consume a double bond."
+ },
+ "44:8": {
+  "ref": "CE/04/II/28",
+  "why": "Ethene is only slightly soluble in water, so it can displace water in a collection vessel; a gas syringe can also collect it. Its molar mass of 28 is too close to that of air for reliable displacement by density."
+ },
+ "44:10": {
+  "ref": "CE/10/II/7",
+  "why": "Use a vertical water condenser. Ethanol vapour cools on its walls and returns to the mixture, so the alcohol can continue reacting during prolonged heating without being lost by evaporation."
+ },
+ "44:11": {
+  "ref": "CE/91/II/30",
+  "why": "Prolonged oxidation of a primary alcohol takes propan-1-ol through propanal to propanoic acid. While the alcohol is oxidised, permanganate is reduced. No alcohol–acid condensation is specified."
+ },
+ "44:12": {
+  "ref": "CE/07/II/23",
+  "why": "The OH group is on the middle carbon, so the full name is propan-2-ol. The alcohol is neutral to litmus and gives propan-2-yl ethanoate with ethanoic acid; simply writing propanol omits the position."
+ },
+ "44:13": {
+  "ref": "CE/92/II/41",
+  "why": "The fruity ester with ethanol points to ethanoic acid. It releases CO₂ from carbonate and partially ionises in water, so it conducts. It does not decolourise permanganate under the usual school test conditions."
+ },
+ "44:15": {
+  "ref": "CE/99/II/26",
+  "why": "Split the ester at the carbonyl carbon–oxygen bond. The O–CH₃ end comes from methanol; the three-carbon chain containing the carbonyl comes from propanoic acid. Count the carbonyl carbon as part of the acid."
+ },
+ "44:17": {
+  "ref": "CE/01/II/50",
+  "why": "Ethanol and ethanoic acid give ethyl ethanoate and water by esterification. Water formation alone does not make a reaction neutralisation: here the second organic reactant is an alcohol."
+ },
+ "44:18": {
+  "ref": "CE/93/II/30",
+  "why": "X separates the volatile components of mixture M according to their boiling points before the vapour is condensed. Do not confuse separation in the column with cooling in the condenser."
+ },
+ "44:21": {
+  "ref": "CE/09/II/27",
+  "why": "Volatile esters often have distinctive smells, explaining fragrance and flavour uses. Some esters also dissolve organic paint ingredients and evaporate afterwards, making them useful solvents."
+ },
+ "46:2": {
+  "ref": "CE/90/II/37",
+  "why": "The head interacts with water while the hydrocarbon tail enters grease. Detergent lowers surface tension so water wets the cloth, then stabilises dispersed grease droplets so they rinse away."
+ },
+ "46:3": {
+  "ref": "CE/96/II/18",
+  "why": "The observable change is the shape of the water drop. Detergent at the surface lowers surface tension, allowing water to wet a larger area. Simply dissolving in water does not explain spreading."
+ },
+ "46:5": {
+  "ref": "CE/92/II/23",
+  "why": "The charged –COO⁻ group interacts strongly with water; the long non-polar CH₃(CH₂)₁₆– tail associates with grease. Na⁺ is the counter-ion, not the head of the surfactant ion."
+ },
+ "46:6": {
+  "ref": "CE/99/II/43",
+  "why": "A soapless detergent lowers surface tension and stabilises grease droplets, so statements 2 and 3 are true. Heating fat with alkali gives salts of fatty acids, which are soaps rather than soapless detergents."
+ },
+ "46:22": {
+  "ref": "CE/00/II/36",
+  "why": "Structure 1 has amide links in its backbone, formed by condensation between functional groups. In 2 the ester is a side group on a carbon chain; 2 and 3 have addition-polymer backbones."
+ },
+ "54 & 55:0": {
+  "ref": "CE/90/II/29",
+  "why": "The question asks what happens during the flash. Lightning supplies enough energy for N₂ and O₂ to form NO. Oxidation to NO₂ and subsequent acid formation occur later."
+ },
+ "54 & 55:3": {
+  "ref": "CE/98/II/37",
+  "why": "Negative ΔH means the forward reaction releases heat. The reversible arrow means ammonia can decompose in the reacting mixture. The equation alone gives no rate information from which to deduce the need for a catalyst."
+ },
+ "54 & 55:5": {
+  "ref": "CE/95/II/19",
+  "why": "The ammonium and nitrate ions supply nitrogen that plants need to make amino acids and proteins. This explains its use as a fertiliser to improve yield, rather than as a pesticide or liming agent."
+ },
+ "54 & 55:6": {
+  "ref": "CE/91/II/19",
+  "why": "In the industrial oxidation stage ammonia forms NO and water; NO₂ arises in a later oxidation. The reaction releases heat, so its enthalpy change is negative."
+ },
+ "61–64:0": {
+  "ref": "CE/04/II/10",
+  "why": "Methane is non-polar and dissolves only slightly in water, so B is the incorrect pairing. Do not confuse the solubility of CH₄ with the high water solubility of NH₃.",
+  "standalone": true
+ },
+ "61–64:1": {
+  "ref": "CE/91/II/12",
+  "why": "A white precipitate alone does not distinguish sulfite from several other ions. Acidified sulfite produces colourless SO₂, a reducing gas which decolourises acidified permanganate. The two observations together are diagnostic here.",
+  "standalone": true
+ },
+ "61–64:3": {
+  "ref": "CE/98/II/25",
+  "why": "Fe³⁺ and OH⁻ form brown Fe(OH)₃. Lead(II) hydroxide is white, ammonium ions do not form a solid hydroxide, and a chromate–dichromate colour change is not an orange precipitate.",
+  "standalone": true
+ },
+ "61–64:4": {
+  "ref": "CE/99/II/20",
+  "why": "Match both formation and colour: Pb²⁺ + 2OH⁻ → Pb(OH)₂(s), white. Iron(III) and copper(II) give brown and blue hydroxides respectively; potassium stays dissolved.",
+  "standalone": true
+ },
+ "61–64:5": {
+  "ref": "CE/05/II/5",
+  "why": "Copper compounds characteristically give a blue-green flame. Match the metal rather than the chloride counter-ion: sodium is yellow, potassium lilac, and calcium brick-red.",
+  "standalone": true
+ },
+ "61–64:19": {
+  "ref": "CE/00/II/18",
+  "why": "The cloud is a precipitate, so pair the added carbonate with an ion that gives an insoluble carbonate. Mg²⁺ + CO₃²⁻ → MgCO₃(s) explains it; potassium and ammonium salts remain soluble.",
+  "standalone": true
+ },
+ "61–64:22": {
+  "ref": "CE/05/II/26",
+  "why": "Sulfite releases SO₂ with acid and carbonate releases CO₂. Neither potassium nor ammonium produces a metal hydroxide precipitate with NaOH. Fe²⁺, by contrast, would produce a hydroxide precipitate.",
+  "standalone": true
+ },
+ "61–64:24": {
+  "ref": "CE/09/II/7",
+  "why": "Red litmus from blue identifies an acidic solution, so [H⁺] exceeds [OH⁻]. Conductivity only shows that mobile ions exist; it does not show that most dissolved particles are ions or that the solute was ionic.",
+  "standalone": true
+ },
+ "61–64:29": {
+  "ref": "CE/08/II/49",
+  "why": "Fractional distillation separates unchanged molecules by boiling point. Turning long chains into smaller alkanes and alkenes breaks covalent bonds and is cracking. Both statements confuse these processes.",
+  "standalone": true
+ },
+ "61–64:30": {
+  "ref": "CE/09/II/15",
+  "why": "Components travel different distances because their attractions to the mobile and stationary phases differ. This separates substances without breaking chemical bonds; the solvent is selected for the mixture.",
+  "standalone": true
+ },
+ "61–64:31": {
+  "ref": "CE/87/II/29",
+  "why": "Water dissolves the sodium salt but leaves sparingly soluble barium sulfite as solid. Filter to separate residue from filtrate. Acid would react with the sulfites instead of simply separating them.",
+  "standalone": true
+ },
+ "61–64:32": {
+  "ref": "CE/96/II/16",
+  "why": "A brown coating can contain several soluble dyes. Paper chromatography separates them into spots because the dyes migrate at different rates; filtration cannot separate dissolved colourings.",
+  "standalone": true
+ },
+ "61–64:33": {
+  "ref": "CE/98/II/26",
+  "why": "X is a soluble solid at room temperature. Concentrate its aqueous solution and allow crystals to separate. Filtration or decantation alone would leave dissolved X in the water.",
+  "standalone": true
+ },
+ "61–64:34": {
+  "ref": "CE/02/II/22",
+  "why": "Crystallisation allows CuSO₄ to separate with water incorporated in the crystal lattice. Concentrate the solution, then cool; heating it completely dry would risk losing its water of crystallisation.",
+  "standalone": true
+ },
+ "61–64:35": {
+  "ref": "CE/04/II/9",
+  "why": "The desired product is water. On distillation, water vaporises and condenses separately while copper and its non-volatile salt remain behind. Filtration alone removes only the metal powder.",
+  "standalone": true
+ },
+ "61–64:36": {
+  "ref": "CE/05/II/9",
+  "why": "Filter first to recover insoluble sand. Distil the filtrate to collect liquid water while leaving the dissolved salt behind. Evaporation without condensation would lose the water.",
+  "standalone": true
+ },
+ "61–64:40": {
+  "ref": "CE/87/II/30",
+  "why": "Compare each spot in M with the standards at the same height in this run. Only one matches P; the other two have no matching reference spot. You can count the unknowns without naming them.",
+  "standalone": true
+ },
+ "61–64:41": {
+  "ref": "CE/07/II/2",
+  "why": "At fixed pressure a pure liquid boils at a characteristic temperature. Liquid ammonia is one compound; petrol, wine and ordinary wax are mixtures, which generally change composition as they boil.",
+  "standalone": true
+ },
+ "5:8": {
+  "ref": "CE/10/II/8",
+  "why": "Let x be the fraction of ²⁶Mg. Then ²⁴Mg contributes 0.90 − x and ²⁵Mg contributes 0.10. The mean is 24(0.90 − x) + 25(0.10) + 26x = 24.3. Therefore 24.1 + 2x = 24.3 and x = 0.10. Check: the fractions of ²⁴Mg, ²⁵Mg and ²⁶Mg are 80%, 10% and 10%; the printed last line mislabels the isotope."
+ },
+ "9:6": {
+  "ref": "CE/01/II/18",
+  "why": "A simple molecular solid needs weak attractions between molecules and no mobile charge carriers. W melts below room temperature, so it is not solid. X melts at 56 °C and is a poor conductor, fitting both clues. Y conducts, while Z has a much higher melting point.",
+  "key": "B"
+ },
+ "23:2": {
+  "ref": "CE/03/II/31",
+  "why": "Propene’s C=C can be oxidised by permanganate and can open during addition polymerisation. Incomplete combustion is not diagnostic: saturated hydrocarbons do it too. Only statements 2 and 3 identify unsaturation.",
+  "key": "D"
+ },
+ "6:10": {
+  "ref": "CE/98/I/1c",
+  "why": "A freshly cut face is shiny metallic lithium. In air a thin layer of reaction products forms on the surface, hiding its metallic lustre. The observation to write is “the surface turns dull”; oxidation is the explanation."
+ },
+ "7:11": {
+  "ref": "CE/05/I/1a",
+  "why": "Use electron balance first: three Ca atoms each lose two electrons, and two N atoms each gain three. Draw three [Ca]²⁺ and two bracketed nitride ions with complete outer shells, distinguishing transferred electrons. For marble the evidence is a brick-red calcium flame, not just the name of the test."
+ },
+ "13:4": {
+  "ref": "CE/03/II/9",
+  "why": "Compare the nails in electrical contact with another metal in tap water. The iron beside copper (B) supplies electrons to the less reactive metal, speeding up iron oxidation. Zinc would instead sacrifice itself to protect the iron."
+ },
+ "21:21": {
+  "ref": "AL/94/II/8ci",
+  "why": "Follow the longest chain containing the double bond: six carbons. Number from C=C to give hex-1-ene even though the branches then get higher numbers. Two methyl branches remain, on C4 and C5: 4,5-dimethylhex-1-ene."
+ },
+ "24:5": {
+  "ref": "AL/88/I/2ei,ii",
+  "why": "PF₅ has five bonding regions and no central lone pairs: draw three equatorial bonds 120° apart and two axial bonds perpendicular to that plane. SF₆ has six bonding regions: draw four in a square plane and two axial bonds for an octahedron."
+ },
+ "24:6": {
+  "ref": "AL/93/I/1b",
+  "why": "Draw the electron pairs before naming the molecular geometry. SiF₄ has four bonds and no central lone pairs, giving tetrahedral geometry. In OF₂ oxygen has two bonds and two lone pairs: the electron-pair arrangement is tetrahedral but the molecular shape is bent."
+ },
+ "24:7": {
+  "ref": "AL/95/I/2eii",
+  "why": "Use nitrogen as the central atom in F–N=O. On N there are two bonding directions and one lone pair; the double bond counts as one direction. The electron domains are trigonal planar, while the positions of F and O give a bent molecular shape."
+ },
+ "42:5": {
+  "ref": "AL/94/II/8cii",
+  "why": "Split the ester at C(=O)–O. The three-carbon chain attached through oxygen contributes “propyl”; the four-carbon acid fragment, counting the carbonyl carbon, contributes “butanoate”. Name the alcohol-derived group first: propyl butanoate."
+ },
+ "43:5": {
+  "ref": "AL/99/II/6c",
+  "why": "For (i), follow the bonds after rotating the drawing: the connectivity and arrangement are unchanged. In (ii), compare the sides of the double bond to identify cis/trans isomers. In (iii), the structures are mirror images that cannot be superimposed, hence enantiomers."
+ },
+ "43:7": {
+  "ref": "AL/96/II/8b",
+  "why": "Draw HOOC–CH=CH–COOH. Each double-bond carbon carries H and COOH; restricted rotation gives two arrangements. Draw the carboxyl groups on the same side for cis and opposite sides for trans. Rotating the paper does not convert one into the other."
+ },
+ "45:1": {
+  "ref": "AL/96/II/9aiv",
+  "why": "A useful intermediate is cyclohexene. Dehydration of cyclohexanol creates the double bond; mild oxidation then places one OH on each former alkene carbon. The six-carbon ring remains intact throughout, giving the adjacent diol rather than two OH groups on one carbon."
+ },
+ "46:13": {
+  "ref": "AL/00/II/6b",
+  "why": "Keep the long alkyl chain and benzene ring from the starting material. Sulfonation introduces a sulfonic acid group on the ring; neutralisation gives the sulfonate salt. In the structure shown, –SO₃⁻ Na⁺ lies opposite the alkyl group. Draw the bond to sulfur, not to oxygen."
+ },
+ "51–53:0": {
+  "ref": "AL/90/I/Q2di",
+  "why": "The order with respect to each reactant becomes its exponent in the rate law: rate = k[A][B]². Check by doubling one concentration at a time: doubling A doubles the rate, while doubling B multiplies it by four. The powers do not come from the equation coefficients."
+ },
+ "61–64:71": {
+  "ref": "CE/02/I/3c",
+  "why": "Select sodium dichromate. Ethanol is oxidised while dichromate(VI) is reduced to chromium(III). The observable positive result is orange changing to green; give the colour change as well as the reagent."
+ },
+ "9:7": {
+  "ref": "CE/95/II/39",
+  "why": "Molten ZnCl₂ and dissolved MgSO₄ contain ions that are free to move. Ethanol mixed with water does not supply a comparable concentration of charge carriers. The first two conduct appreciably, so the combination is A."
+ },
+ "9:8": {
+  "ref": "CE/05/II/27",
+  "why": "Which observation measures the strength of ionic attractions? The high melting point (statement 2, B) shows that much energy is needed to separate the ions. Conductivity when molten shows that ions can move, not that the bonds were strong. Solubility also depends on interactions with water."
+ },
+ "9:9": {
+  "ref": "CE/01/II/5",
+  "why": "Mercury is a metal with mobile electrons in both solid and liquid states. Lead(II) bromide gains mobile ions only on melting; quartz and sulfur lack comparable mobile charge carriers."
+ },
+ "9:11": {
+  "ref": "CE/99/II/11",
+  "why": "W conducts when molten or dissolved but not when solid. This is the mobile-ion pattern expected of zinc chloride in this comparison: the solid does not have mobile charge carriers. Calling it a giant covalent conductor does not explain the data."
+ },
+ "12:0": {
+  "ref": "CE/03/II/28",
+  "why": "Compare amounts of particles, n = m/M, rather than sample masses. The 50.0 g neon sample contains 50.0/20.2 ≈ 2.48 mol of particles. Neon is monatomic: strictly the counted particles are atoms, although the archive uses “molecules”."
+ },
+ "12:2": {
+  "ref": "CE/90/II/10",
+  "why": "For equal masses, the particle count is inversely proportional to molar mass. CO₂ has molar mass 44 and helium 4, so the helium sample contains 44/4 = 11 times as many particles: 11x helium atoms."
+ },
+ "1–4:1": {
+  "ref": "CE/99/II/1",
+  "why": "Two tests must both pass: there must be two different types of particle, and each type must contain atoms of different elements bonded together. In B both particle types contain nitrogen and oxygen. A diagram with two different elements present need not contain two compounds."
+ },
+ "1–4:2": {
+  "ref": "CE/98/II/44",
+  "lead": "Heating forms iron(II) sulfide, a new compound rather than a physical mixture. It is insoluble and does not retain iron’s attraction to a magnet; with dilute acid the sulfide gives hydrogen sulfide."
+ },
+ "1–4:3": {
+  "ref": "CE/87/II/40",
+  "lead": "Separate the cost of physical separation from chemical reactivity. Helium is scarce in air and boils at an exceptionally low temperature; neither difficulty arises merely because it is inert."
+ },
+ "1–4:4": {
+  "ref": "CE/93/II/10",
+  "lead": "The question asks which salt gives no characteristic flame in the test. Read the metal ion, not the anion or the colour of magnesium metal burning in air."
+ },
+ "5:1": {
+  "ref": "CE/95/II/1",
+  "lead": "Atomic number 18 fixes 18 protons and, in this neutral atom, 18 electrons. Subtract the proton count from 40 nucleons to get 22 neutrons."
+ },
+ "6:5": {
+  "ref": "CE/87/II/I",
+  "lead": "Atomic number 12 gives the arrangement 2,8,2. Look for the same outer-shell count, rather than the same number of shells: atomic number 20 gives 2,8,8,2."
+ },
+ "6:6": {
+  "ref": "CE/08/II/2",
+  "lead": "Group II contains Ca (20) and Sr (38). This single valid pair demonstrates that x + 18 is possible; successive members do not always differ by eight."
+ },
+ "7:0": {
+  "ref": "CE/91/II/4",
+  "lead": "Start from each element’s atomic number, subtract its positive charge or add the magnitude of its negative charge. Compare electron totals after this adjustment; different elements can then be isoelectronic."
+ },
+ "7:1": {
+  "ref": "CE/93/II/1",
+  "lead": "Start from each element’s atomic number, subtract its positive charge or add the magnitude of its negative charge. Compare electron totals after this adjustment; different elements can then be isoelectronic."
+ },
+ "7:3": {
+  "ref": "CE/90/II/3",
+  "lead": "X has 13 electrons as a neutral atom and forms X³⁺. A 2− ion requires three anions for two cations: +6 balances −6. Write the smallest whole-number ratio."
+ },
+ "7:6": {
+  "ref": "CE/94/II/1",
+  "lead": "X has 13 electrons as a neutral atom and forms X³⁺. A 2− ion requires three anions for two cations: +6 balances −6. Write the smallest whole-number ratio."
+ },
+ "7:5": {
+  "ref": "CE/91/II/2",
+  "lead": "The ions have equal and opposite charges of magnitude two, so a single ion of each kind is sufficient. Do not carry the charge magnitudes across as unsimplified subscripts."
+ },
+ "7:7": {
+  "ref": "CE/97/II/30",
+  "lead": "Three SO₄²⁻ ions carry −6 altogether. Each of the two M ions must be 3+, requiring three nitrate ions per M: M(NO₃)₃."
+ },
+ "7:8": {
+  "ref": "CE/00/II/9",
+  "lead": "X has two outer electrons and forms X²⁺. In XY₂ each Y must contribute −1, pointing to a neutral atom with seven outer electrons before it gained one."
+ },
+ "7:12": {
+  "ref": "CE/97/I/6a",
+  "lead": "Track which electrode attracts the coloured ion. Directional migration towards the opposite charge differs from diffusion, which would spread the colour in several directions."
+ },
+ "8:1": {
+  "ref": "CE/08/II/19",
+  "lead": "A water molecule has eight valence electrons but ten electrons in total. Each H contributes one electron to a bond; O contributes one to each of the two O–H bonds."
+ },
+ "10 & 11:2": {
+  "ref": "CE/95/II/27",
+  "lead": "Decomposition removes oxygen gas from the contents of the tube but leaves solid silver behind. The mass decreases to a non-zero plateau when the oxide is used up."
+ },
+ "10 & 11:6": {
+  "ref": "CE/02/II/6",
+  "lead": "For metal displacement, identify which metal enters solution as ions and which ions deposit as solid metal. A coating and the dissolving strip are different observations; the metal losing electrons is the more reactive one."
+ },
+ "10 & 11:7": {
+  "ref": "CE/98/II/19",
+  "lead": "For metal displacement, identify which metal enters solution as ions and which ions deposit as solid metal. A coating and the dissolving strip are different observations; the metal losing electrons is the more reactive one."
+ },
+ "10 & 11:9": {
+  "ref": "CE/07/II/7",
+  "lead": "For metal displacement, identify which metal enters solution as ions and which ions deposit as solid metal. A coating and the dissolving strip are different observations; the metal losing electrons is the more reactive one."
+ },
+ "10 & 11:13": {
+  "ref": "CE/05/I/2",
+  "lead": "Balance the oxygen as O₂ and then the metal atoms. Link a colour change to the actual solid formed, and use the relative ease of oxide decomposition as evidence about reactivity."
+ },
+ "10 & 11:16": {
+  "ref": "CE/95/I/1",
+  "lead": "Rb is below K in Group I. Greater shielding makes the outer electron easier to lose; that explains the more vigorous reaction. Check that the hydroxide formula contains one Rb⁺ per OH⁻."
+ },
+ "13:1": {
+  "ref": "CE/93/II/21",
+  "lead": "Blue identifies where iron has produced Fe²⁺. Pink identifies where oxygen reduction has produced OH⁻; it does not mean copper itself has dissolved."
+ },
+ "13:16": {
+  "ref": "CE/98/I/8b",
+  "lead": "Distinguish the jobs of the coating, the body and the ring-pull. A continuous tin coating blocks water and oxygen, while mechanical properties matter when the ring must bend or tear."
+ },
+ "12:3": {
+  "ref": "CE/98/II/2",
+  "lead": "Count atoms per formula unit and multiply by moles of formula units. Take the ratio to the original sample; the Avogadro constant cancels, so its numerical value is unnecessary."
+ },
+ "12:4": {
+  "ref": "CE/06/II/18",
+  "lead": "Count atoms per formula unit and multiply by moles of formula units. Take the ratio to the original sample; the Avogadro constant cancels, so its numerical value is unnecessary."
+ },
+ "12:8": {
+  "ref": "CE/99/II/17",
+  "lead": "Use the formula to express the mass of X in one mole of compound. Its fraction of the formula mass must equal the experimental mass fraction; the subscript on X multiplies its atomic mass."
+ },
+ "12:9": {
+  "ref": "CE/02/II/3",
+  "lead": "Use the formula to express the mass of X in one mole of compound. Its fraction of the formula mass must equal the experimental mass fraction; the subscript on X multiplies its atomic mass."
+ },
+ "12:12": {
+  "ref": "CE/98/II/10",
+  "lead": "The salt left behind weighs 20.1 − 9.1 = 11.0 g. Divide water mass by 18 and dry salt mass by its molar mass, then compare the two amounts to find the hydration number."
+ },
+ "12:27": {
+  "ref": "CE/10/I/4",
+  "lead": "The lost mass belongs to oxygen. Convert it to moles of oxygen atoms, and use two M atoms per oxygen atom in M₂O before inferring M’s atomic mass."
+ },
+ "14:1": {
+  "ref": "CE/06/II/48",
+  "lead": "A carbonate does react with dilute acid. But sparingly soluble calcium sulfate can form a coating on marble, preventing sustained carbon dioxide evolution with sulfuric acid."
+ },
+ "14:8": {
+  "ref": "CE/90/II/35",
+  "lead": "Test each proposed hydroxide against both reagents in excess. Fe(OH)₂ stays as a solid; dissolving in even one of the reagents rules a candidate out."
+ },
+ "14:9": {
+  "ref": "CE/97/II/37",
+  "lead": "Look for a net reaction with OH⁻: it can neutralise an acid, release NH₃ from NH₄⁺, or form an insoluble metal hydroxide. Simply mixing two soluble alkali-metal salts need not change any ions."
+ },
+ "14:10": {
+  "ref": "CE/02/II/17",
+  "lead": "Look for a net reaction with OH⁻: it can neutralise an acid, release NH₃ from NH₄⁺, or form an insoluble metal hydroxide. Simply mixing two soluble alkali-metal salts need not change any ions."
+ },
+ "14:13": {
+  "ref": "CE/10/II/5",
+  "why": "Hydrogen chloride is acidic, so contact with a basic oxide or carbonate would change its chemical identity. A valid drying step must remove water selectively. This is why being able to absorb moisture is not by itself a sufficient property.",
+  "standalone": true
+ },
+ "14:17": {
+  "ref": "CE/10/II/23",
+  "lead": "A colourless chloride solution is consistent with zinc. Copper(II) would give colour, and silver would form a chloride precipitate; each competing metal fails a different part of the observation."
+ },
+ "14:20": {
+  "ref": "CE/00/I/8cii",
+  "lead": "Separate the statement from its reason: the key physical change when concentrated sulfuric acid mixes with water is strong heat release."
+ },
+ "14:21": {
+  "ref": "CE/03/I/6a",
+  "why": "The relevant proton transfer is NH₄⁺ + OH⁻ → NH₃ + H₂O. Ammonia dissolves readily in water and makes the solution alkaline because some molecules accept a proton from water. Distinguish the neutral ammonia molecule from the positively charged ammonium ion.",
+  "standalone": true
+ },
+ "14:22": {
+  "ref": "CE/04/I/2",
+  "lead": "For each pair give one test and both expected observations. A positive result alone is not enough unless the second substance would behave differently under the same conditions."
+ },
+ "15–17:0": {
+  "ref": "CE/05/II/22",
+  "lead": "Use n = m/M and c = n/V. The volume in the concentration formula is the final solution volume in dm³; the unit conversion is 1 dm³ = 1000 cm³."
+ },
+ "15–17:1": {
+  "ref": "CE/97/II/6",
+  "lead": "Use n = m/M and c = n/V. The volume in the concentration formula is the final solution volume in dm³; the unit conversion is 1 dm³ = 1000 cm³."
+ },
+ "15–17:2": {
+  "ref": "CE/90/II/12",
+  "lead": "Add moles of NaOH from both portions, then divide by the combined volume. An ordinary average of concentrations is justified only for equal volumes."
+ },
+ "15–17:3": {
+  "ref": "CE/91/II/20",
+  "lead": "Find moles of each dissolved salt first. Multiply by the subscript for the ion being counted and, when mixing solutions, sum the contributions before dividing by the final volume."
+ },
+ "15–17:4": {
+  "ref": "CE/07/II/17",
+  "lead": "Find moles of each dissolved salt first. Multiply by the subscript for the ion being counted and, when mixing solutions, sum the contributions before dividing by the final volume."
+ },
+ "15–17:5": {
+  "ref": "CE/06/II/10",
+  "lead": "Find moles of each dissolved salt first. Multiply by the subscript for the ion being counted and, when mixing solutions, sum the contributions before dividing by the final volume."
+ },
+ "15–17:6": {
+  "ref": "CE/10/II/39",
+  "lead": "Find moles of each dissolved salt first. Multiply by the subscript for the ion being counted and, when mixing solutions, sum the contributions before dividing by the final volume."
+ },
+ "15–17:8": {
+  "ref": "CE/90/II/14",
+  "lead": "Distinguish the amount available for neutralisation from the concentration of ions already present. A weak acid or alkali can react stoichiometrically even though it is only partly ionised initially."
+ },
+ "15–17:11": {
+  "ref": "CE/06/II/39",
+  "lead": "Distinguish the amount available for neutralisation from the concentration of ions already present. A weak acid or alkali can react stoichiometrically even though it is only partly ionised initially.",
+  "why": "Mixing equal volumes of 1.0 M HCl and 1.0 M HNO₃ doubles both the moles of H⁺ and the volume. Both are strong monoprotic acids, so [H⁺] and hence pH stay the same in the exam model."
+ },
+ "15–17:12": {
+  "ref": "CE/09/II/37",
+  "lead": "Distinguish the amount available for neutralisation from the concentration of ions already present. A weak acid or alkali can react stoichiometrically even though it is only partly ionised initially."
+ },
+ "15–17:16": {
+  "ref": "CE/09/II/36",
+  "lead": "Distinguish the amount available for neutralisation from the concentration of ions already present. A weak acid or alkali can react stoichiometrically even though it is only partly ionised initially."
+ },
+ "15–17:15": {
+  "ref": "CE/09/II/35",
+  "lead": "Conserve moles of acid A through the preparation of X: 0.20 × 0.040 = 0.0080 mol. Use the final volume of X, not the original aliquot, as the concentration denominator."
+ },
+ "18:2": {
+  "ref": "CE/95/II/12",
+  "lead": "Balance H₂SO₄ + 2OH⁻ → SO₄²⁻ + 2H₂O. Compare concentration × volume for the acid and alkali; neutralisation needs two moles of OH⁻ per mole of sulfuric acid."
+ },
+ "18:3": {
+  "ref": "CE/00/II/11",
+  "lead": "Balance H₂SO₄ + 2OH⁻ → SO₄²⁻ + 2H₂O. Compare concentration × volume for the acid and alkali; neutralisation needs two moles of OH⁻ per mole of sulfuric acid."
+ },
+ "18:4": {
+  "ref": "CE/96/II/10",
+  "lead": "Heat is released per mole neutralised. The temperature change also depends on the total mass being warmed. Compare both quantities; simply adding a larger volume need not raise the temperature more."
+ },
+ "18:5": {
+  "ref": "CE/03/II/30",
+  "lead": "Heat is released per mole neutralised. The temperature change also depends on the total mass being warmed. Compare both quantities; simply adding a larger volume need not raise the temperature more."
+ },
+ "18:6": {
+  "ref": "CE/08/II/37",
+  "lead": "Heat is released per mole neutralised. The temperature change also depends on the total mass being warmed. Compare both quantities; simply adding a larger volume need not raise the temperature more."
+ },
+ "18:11": {
+  "ref": "CE/95/II/14",
+  "lead": "Use water to dissolve the soluble salt while leaving the insoluble oxide. Filtration now separates the two phases; a reagent that consumes the oxide defeats the purpose."
+ },
+ "18:12": {
+  "ref": "CE/96/II/33",
+  "lead": "Use water to dissolve the soluble salt while leaving the insoluble oxide. Filtration now separates the two phases; a reagent that consumes the oxide defeats the purpose."
+ },
+ "18:17": {
+  "ref": "CE/87/II/26",
+  "lead": "Begin with a soluble magnesium salt so Mg²⁺ can mix with CO₃²⁻ throughout the solution. Magnesium carbonate is recovered as the insoluble product of precipitation."
+ },
+ "18:19": {
+  "ref": "CE/08/I/11",
+  "lead": "Excess insoluble CuO uses up the acid and can then be filtered away. Crystallise the filtrate and dry the crystal surfaces without driving off the water of crystallisation."
+ },
+ "19:0": {
+  "ref": "CE/00/II/20",
+  "lead": "Take 1.00 dm³ as a basis. Its mass is 1830 g, of which 0.940 × 1830 g is H₂SO₄. Divide this acid mass by its molar mass; the result is already per dm³."
+ },
+ "19:1": {
+  "ref": "CE/91/II/6",
+  "lead": "Use c₁V₁ = c₂V₂ to find the final total volume. The quantity requested is water added, so subtract the original 100 cm³."
+ },
+ "19:2": {
+  "ref": "CE/95/II/16",
+  "lead": "Use c₁V₁ = c₂V₂ to find the final total volume. The quantity requested is water added, so subtract the original 100 cm³."
+ },
+ "19:8": {
+  "ref": "CE/87/II/7",
+  "lead": "A dibasic acid supplies two acidic protons. Compute the alkali moles from its measured volume, halve them to get the acid moles, and divide by the acid aliquot in dm³."
+ },
+ "19:14": {
+  "ref": "CE/06/II/31",
+  "lead": "A dibasic acid supplies two acidic protons. Compute the alkali moles from its measured volume, halve them to get the acid moles, and divide by the acid aliquot in dm³."
+ },
+ "19:9": {
+  "ref": "CE/93/II/13",
+  "lead": "One mole of Na metal gives one mole of NaOH. Convert the metal mass to moles first, then neutralise that amount of OH⁻ with the appropriate number of acid equivalents."
+ },
+ "19:10": {
+  "ref": "CE/07/II/15",
+  "lead": "Each Li₂O formula unit consumes two protons. The 1.49 g sample is 0.050 mol of oxide, so 0.100 mol of HCl is required: 0.200 dm³ at 0.5 M."
+ },
+ "19:12": {
+  "ref": "CE/95/II/12",
+  "lead": "Calculate equivalents, not just equal volumes: 10 cm³ of 1 M H₂SO₄ supplies the same neutralising capacity as 10 cm³ of 2 M NaOH."
+ },
+ "19:13": {
+  "ref": "CE/03/II/26",
+  "lead": "Two NH₃ molecules accept the two protons from one H₂SO₄. After finding acid molarity, multiply by its molar mass to report the requested g dm⁻³."
+ },
+ "19:15": {
+  "ref": "CE/92/II/29",
+  "lead": "Use the two-to-one hydroxide:sulfuric-acid ratio to find moles of sulfate salt formed. Its concentration uses the combined final volume, not just the acid or alkali volume."
+ },
+ "19:16": {
+  "ref": "CE/99/II/25",
+  "lead": "Use the two-to-one hydroxide:sulfuric-acid ratio to find moles of sulfate salt formed. Its concentration uses the combined final volume, not just the acid or alkali volume."
+ },
+ "19:17": {
+  "ref": "CE/08/II/7",
+  "lead": "Use the two-to-one hydroxide:sulfuric-acid ratio to find moles of sulfate salt formed. Its concentration uses the combined final volume, not just the acid or alkali volume."
+ },
+ "19:18": {
+  "ref": "CE/97/II/14",
+  "lead": "Use the titration to infer the moles of unknown solute, scaling from aliquot to whole sample where necessary. Divide mass by moles for its molar mass, then subtract the known part of the formula to isolate X."
+ },
+ "19:19": {
+  "ref": "CE/94/II/9",
+  "lead": "Use the titration to infer the moles of unknown solute, scaling from aliquot to whole sample where necessary. Divide mass by moles for its molar mass, then subtract the known part of the formula to isolate X."
+ },
+ "19:21": {
+  "ref": "CE/91/II/23",
+  "lead": "The titration counts carbonate units: each consumes two HCl. Dividing hydrated mass by those moles gives the hydrate molar mass. The excess over Na₂CO₃ is water; divide by 18 to get x."
+ },
+ "19:22": {
+  "ref": "CE/99/II/6",
+  "lead": "At complete neutralisation, divide moles of NaOH delivered by moles of acid in the aliquot. The ratio counts the number of acidic protons per molecule and should be a whole number."
+ },
+ "19:23": {
+  "ref": "CE/09/II/10",
+  "lead": "At complete neutralisation, divide moles of NaOH delivered by moles of acid in the aliquot. The ratio counts the number of acidic protons per molecule and should be a whole number."
+ },
+ "19:24": {
+  "ref": "CE/10/II/35",
+  "lead": "At complete neutralisation, divide moles of NaOH delivered by moles of acid in the aliquot. The ratio counts the number of acidic protons per molecule and should be a whole number."
+ },
+ "19:29": {
+  "ref": "CE/05/II/41",
+  "lead": "Find the acid amount in the diluted aliquot using two OH⁻ per H₂SO₄. Undo the tenfold dilution to obtain 5.15 mol dm⁻³ for the original cleaner."
+ },
+ "19:31": {
+  "ref": "CE/94/II/30",
+  "lead": "Read the equivalence volume from the graph first. Use two moles of NaOH per mole of sulfuric acid rather than equating the two volumes or the two molarities."
+ },
+ "19:33": {
+  "ref": "CE/92/II/17",
+  "lead": "A conductivity minimum near zero calls for removal of both sets of mobile ions. Barium sulfate precipitates while acid and hydroxide make water, identifying sulfuric acid."
+ },
+ "20:0": {
+  "ref": "CE/93/II/33",
+  "lead": "Separate a raw material from its products. Fossil fuels are mixtures from ancient organic matter, but processed town gas has a different composition from its feedstock. Use the historical Hong Kong context of the question."
+ },
+ "20:2": {
+  "ref": "CE/98/II/3",
+  "lead": "Separate a raw material from its products. Fossil fuels are mixtures from ancient organic matter, but processed town gas has a different composition from its feedstock. Use the historical Hong Kong context of the question."
+ },
+ "20:16": {
+  "ref": "CE/00/II/27",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:17": {
+  "ref": "CE/00/II/40",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:18": {
+  "ref": "CE/01/II/31",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:19": {
+  "ref": "CE/07/II/26",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:20": {
+  "ref": "CE/09/II/26",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:21": {
+  "ref": "CE/10/II/25",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:22": {
+  "ref": "CE/10/II/27",
+  "lead": "Match each source with the pollutant it emits and the control that actually removes it. Scrubbers absorb acidic gases, electrostatic precipitators collect particles, and catalytic converters change the chemical composition of exhaust."
+ },
+ "20:23": {
+  "ref": "CE/01/I/7b",
+  "lead": "Follow carbon and sulfur separately. Incomplete burning of a hydrocarbon can produce CO and soot; sulfur oxides originate from sulfur in the fuel. Nitrogen oxides may form from air at high engine temperatures."
+ },
+ "20:26": {
+  "ref": "CE/95/I/8a",
+  "lead": "Follow carbon and sulfur separately. Incomplete burning of a hydrocarbon can produce CO and soot; sulfur oxides originate from sulfur in the fuel. Nitrogen oxides may form from air at high engine temperatures."
+ },
+ "20:27": {
+  "ref": "CE/99/I/3",
+  "lead": "Follow carbon and sulfur separately. Incomplete burning of a hydrocarbon can produce CO and soot; sulfur oxides originate from sulfur in the fuel. Nitrogen oxides may form from air at high engine temperatures."
+ },
+ "20:24": {
+  "ref": "CE/00/I/9b",
+  "lead": "Separate sources from sinks: combustion releases CO₂ and photosynthesis removes it. For warming, explain absorption of outgoing infrared radiation rather than simply calling a gas a pollutant."
+ },
+ "20:25": {
+  "ref": "CE/06/I/6",
+  "lead": "Separate sources from sinks: combustion releases CO₂ and photosynthesis removes it. For warming, explain absorption of outgoing infrared radiation rather than simply calling a gas a pollutant."
+ },
+ "20:28": {
+  "ref": "CE/04/I/4",
+  "lead": "Trace an unbroken chain from fuel impurity or hot combustion, to an atmospheric oxide, to acid in precipitation, to the material it damages. Link each proposed control to that oxide."
+ },
+ "20:29": {
+  "ref": "CE/07/I/7",
+  "lead": "Look for a non-volatile residue to identify the dissolved alkali. For liquids leaving no residue, compare miscibility and the other stated observations rather than judging by appearance alone."
+ },
+ "21:0": {
+  "ref": "CE/07/II/30",
+  "lead": "The key distinction is between the ability to form a covalent bond and the ability to build long stable chains. Strong C–C bonds and the availability of four bonding positions help explain carbon’s catenation."
+ },
+ "21:4": {
+  "ref": "CE/04/II/46",
+  "lead": "Covalent molecules can form ions on dissolving. Methanoic acid partially ionises in water, so its solution conducts even though the pure compound is molecular."
+ },
+ "21:13": {
+  "ref": "CE/07/II/4",
+  "lead": "Successive members differ by CH₂, a relative mass of 14. Link their similar chemistry to the shared functional group and their changing physical properties to increasing chain length."
+ },
+ "21:15": {
+  "ref": "CE/95/II/43",
+  "lead": "Successive members differ by CH₂, a relative mass of 14. Link their similar chemistry to the shared functional group and their changing physical properties to increasing chain length."
+ },
+ "21:23": {
+  "ref": "CE/05/I/5",
+  "lead": "Successive members differ by CH₂, a relative mass of 14. Link their similar chemistry to the shared functional group and their changing physical properties to increasing chain length."
+ },
+ "21:17": {
+  "ref": "CE/98/II/17",
+  "lead": "Check each formula against CₙH₂ₙ₊₂. C₄H₁₀ is saturated while the other two can be alkenes. Their shared room-temperature state therefore fits better than a claim that they all have the same reactive group."
+ },
+ "21:19": {
+  "ref": "CE/03/II/8",
+  "lead": "Begin with a familiar example: HCOOH has formula CH₂O₂. A saturated monocarboxylic acid has an alkyl group (or H) attached to COOH; count the carboxyl carbon and both oxygens."
+ },
+ "21:20": {
+  "ref": "CE/05/II/21",
+  "lead": "Begin with a familiar example: HCOOH has formula CH₂O₂. A saturated monocarboxylic acid has an alkyl group (or H) attached to COOH; count the carboxyl carbon and both oxygens."
+ },
+ "22:2": {
+  "ref": "CE/02/II/34",
+  "lead": "In complete combustion, all carbon ends in CO₂ and all hydrogen in H₂O. One C atom gives one CO₂; every pair of H atoms gives one H₂O. Compare moles, not just product masses."
+ },
+ "22:3": {
+  "ref": "CE/06/II/12",
+  "lead": "In complete combustion, all carbon ends in CO₂ and all hydrogen in H₂O. One C atom gives one CO₂; every pair of H atoms gives one H₂O. Compare moles, not just product masses."
+ },
+ "22:4": {
+  "ref": "CE/10/II/14",
+  "lead": "In complete combustion, all carbon ends in CO₂ and all hydrogen in H₂O. One C atom gives one CO₂; every pair of H atoms gives one H₂O. Compare moles, not just product masses."
+ },
+ "22:11": {
+  "ref": "CE/04/II/45",
+  "lead": "Both butenes contain C=C and therefore add bromine. Sharing the formula C₄H₈ alone is insufficient: a cycloalkane can share that formula without an alkene double bond."
+ },
+ "22:16": {
+  "ref": "CE/10/II/2",
+  "lead": "Separate the physical process (separating or condensing unchanged molecules) from cracking. Evidence for new molecules includes formation of small gaseous products and a positive test for unsaturation."
+ },
+ "22:32": {
+  "ref": "CE/07/I/2",
+  "lead": "Separate the physical process (separating or condensing unchanged molecules) from cracking. Evidence for new molecules includes formation of small gaseous products and a positive test for unsaturation."
+ },
+ "22:26": {
+  "ref": "AL/99/I/5a",
+  "lead": "Distinguish initiation, which first makes radicals, from propagation, where a radical is consumed and another forms. Termination removes radicals by pairing unpaired electrons."
+ },
+ "22:35": {
+  "ref": "CE/98/I/2a,b",
+  "lead": "Tie an alkene observation to its C=C bond: addition consumes bromine and oxidation can decolourise permanganate. For an equation keep the carbon skeleton and place new bonds at the former double-bond carbons."
+ },
+ "22:36": {
+  "ref": "CE/02/I/5",
+  "lead": "Tie an alkene observation to its C=C bond: addition consumes bromine and oxidation can decolourise permanganate. For an equation keep the carbon skeleton and place new bonds at the former double-bond carbons."
+ },
+ "23:17": {
+  "ref": "CE/96/I/7bi,ii",
+  "lead": "Follow the scale of the molecules through the process: first separate crude oil into fractions, then crack larger molecules to small alkenes, then join many alkene units into a polymer."
+ },
+ "23:21": {
+  "ref": "CE/99/I/1",
+  "lead": "Compare the two materials for the particular job, not in isolation. Name a property and its consequence: corrosion resistance matters for pipes, optical clarity for lenses, and strength when wet for bags."
+ },
+ "24:1": {
+  "ref": "CE/93/II/3",
+  "lead": "Count electron domains on the central atom before comparing shapes. Two domains give a linear arrangement; a lone pair occupies space without appearing as a vertex in the molecular shape."
+ },
+ "24:3": {
+  "ref": "CE/87/II/49",
+  "lead": "Count electron domains on the central atom before comparing shapes. Two domains give a linear arrangement; a lone pair occupies space without appearing as a vertex in the molecular shape."
+ },
+ "24:4": {
+  "ref": "AL/86/I/1ab",
+  "lead": "Count electron domains on the central atom before comparing shapes. Two domains give a linear arrangement; a lone pair occupies space without appearing as a vertex in the molecular shape."
+ },
+ "25–27:0": {
+  "ref": "AL/08/I/3aii",
+  "lead": "A polar bond is not enough to give a molecular dipole. In trigonal planar BF₃ the three identical bond dipoles point 120° apart and cancel as vectors."
+ },
+ "25–27:1": {
+  "ref": "AL/02/II/1dii",
+  "lead": "NH₃ can form strong hydrogen bonds with water, whereas PH₃ does not make comparable hydrogen bonds. Compare solute–solvent attractions rather than merely counting H atoms."
+ },
+ "30:9": {
+  "ref": "CE/91/II/37",
+  "why": "Use a real compound for each value: N is −3 in NH₃, +2 in NO, +3 in NO₂⁻ and +4 in NO₂. In each case the oxidation numbers sum to the molecular or ionic charge. All four proposed values are therefore possible.",
+  "standalone": true
+ },
+ "30:19": {
+  "ref": "CE/06/II/27",
+  "why": "All three involve electron transfer. In chlorate decomposition oxygen rises from −2 to 0 while chlorine falls from +5 to −1. In the lead reaction Pb(0) and Pb(IV) both become Pb(II). In reaction 3 iodide loses electrons and peroxide gains them.",
+  "standalone": true
+ },
+ "30:38": {
+  "ref": "CE/01/II/8",
+  "why": "The neutral atom is 2,8,7 and the ion is 2,8,8. The extra electron fills the existing third shell; it does not occupy a new shell or alter the proton count.",
+  "standalone": true
+ },
+ "30:43": {
+  "ref": "CE/10/II/22",
+  "why": "Potassium loses its outer electron more readily and is a stronger reducing agent than calcium in this comparison. That does not make it harder or denser: those are separate physical properties. Only statement 1 holds.",
+  "standalone": true
+ },
+ "30:48": {
+  "ref": "CE/97/II/21",
+  "why": "Compare the two chlorine products with Cl₂, where chlorine is 0. Chloride contains Cl at −1 and hypochlorite contains Cl at +1. Simultaneous oxidation and reduction of the same element is disproportionation.",
+  "standalone": true
+ },
+ "30:65": {
+  "ref": "CE/90/II/27",
+  "why": "CO₂ is an acidic oxide but does not reduce bromine water in this comparison. Sulfur dioxide can take part in redox as well as acid–base chemistry. Distinguish unchanged bromine colour from a cloudy precipitate in limewater.",
+  "standalone": true
+ },
+ "30:74": {
+  "ref": "CE/92/II/12",
+  "why": "The dichromate ion contains two Cr atoms at +6. Each gains three electrons on becoming Cr³⁺, so the whole ion gains six. Count per mole of the formula actually given, not per individual chromium atom.",
+  "standalone": true
+ },
+ "30:77": {
+  "ref": "CE/87/II/9",
+  "why": "Use the fixed nitrogen monoxide coefficient and balance the metal’s electron loss against the nitrogen change. Check the resulting coefficients by counting nitrogen, hydrogen and oxygen atoms separately. The matching x, y, z values are 8, 3 and 4.",
+  "standalone": true
+ },
+ "30:78": {
+  "ref": "CE/98/II/27",
+  "why": "The fixed Zn²⁺ on the right requires two positive charges on the left. This sets the ammonium coefficient to two. Conserve its nitrogen and then balance manganese, oxygen and hydrogen: x = 1, y = 2 and z = 1.",
+  "standalone": true
+ },
+ "30:79": {
+  "ref": "CE/99/II/21",
+  "why": "Nitrogen changes from +5 to +2. Two nitrogen atoms require six electrons, supplied by six Fe²⁺ ions each becoming Fe³⁺. Six iron atoms give three Fe₂ units; the hydrogen balance then gives y = 3.",
+  "standalone": true
+ },
+ "30:81": {
+  "ref": "CE/06/II/08",
+  "why": "Two iodide ions supply two electrons on becoming I₂. Each vanadium centre accepts one electron, so x = 2. Account for the removed oxygen atoms using two waters and four protons; both atom totals and net charge then match.",
+  "standalone": true
+ },
+ "30:82": {
+  "ref": "CE/87/II/16",
+  "why": "The dark crystals are a stronger identification clue than brown colour alone: they indicate iodine. The original solute therefore supplied iodide ions. The potassium counter-ion remains unchanged during oxidation.",
+  "standalone": true
+ },
+ "30:84": {
+  "ref": "CE/95/II/17",
+  "why": "Use one clue for each ion. The basic gas described in the first observation points to NH₄⁺. The halogen colour in the second observation supports bromide among the options, giving ammonium bromide.",
+  "standalone": true
+ },
+ "30:99": {
+  "ref": "CE/92/I/2b",
+  "why": "For the iron compound, Fe²⁺ loses one electron to give Fe³⁺. This accounts for the change from pale green to a yellow-brown solution. Zinc also loses electrons to form Zn²⁺, which is colourless. In both cases nitrate is the electron acceptor, so this is different from a non-oxidising acid releasing hydrogen. Separate the colour of the dissolved ion from the reported gas observation.",
+  "standalone": true
+ },
+ "30:100": {
+  "ref": "CE/98/I/2c",
+  "why": "Brown molecular iodine gains two electrons to give colourless iodide. Sulfite sulfur changes from +4 to +6 in sulfate and supplies those two electrons. The one-to-one mole ratio follows from the equal electron changes.",
+  "standalone": true
+ },
+ "30:101": {
+  "ref": "CE/02/I/2bc",
+  "why": "Mn(VII) gains five electrons to form Mn²⁺. Five Fe²⁺ ions each supply one electron and become Fe³⁺. Loss of purple permanganate and the yellow colour of Fe³⁺ are two aspects of the same redox change.",
+  "standalone": true
+ },
+ "30:106": {
+  "ref": "CE/01/I/9c",
+  "why": "Copper metal can lose two electrons to form Cu²⁺; a blue aqueous solution is evidence for that ion. A black solid on the metal surface can be CuO. Distinguish the oxide on the metal from the dissolved ion, and recognise that acidic gas escaping from an apparatus is an exposure hazard.",
+  "standalone": true
+ },
+ "30:111": {
+  "ref": "CE/99/I/9a",
+  "why": "Copper changes from 0 to +2 while sulfur changes from +6 to +4, so one copper atom loses the same two electrons that one sulfur centre gains. For the later observation, SO₂ can itself be oxidised from +4 to +6. That explains why it can reduce a coloured oxidant; acidity and reducing ability are separate properties.",
+  "standalone": true
+ },
+ "30:112": {
+  "ref": "CE/04/I/3b",
+  "why": "One proposed method changes iodine chemically. I₂ gains two electrons and becomes colourless iodide; sulfite supplies the electrons and becomes sulfate. The other method only dissolves molecular iodine: the iodine is still present and can remain when solvent evaporates. The aqueous redox method addresses the coloured species directly and avoids the hazardous organic solvent.",
+  "standalone": true
+ },
+ "29 & 31:0": {
+  "ref": "CE/87/II/11",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:2": {
+  "ref": "CE/91/II/9",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:4": {
+  "ref": "CE/10/II/9",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:6": {
+  "ref": "CE/93/II/17",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:7": {
+  "ref": "CE/02/II/10",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:8": {
+  "ref": "CE/04/II/24",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:10": {
+  "ref": "CE/09/II/9",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:11": {
+  "ref": "CE/10/II/36",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:27": {
+  "ref": "CE/10/I/11",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "29 & 31:29": {
+  "ref": "AL/08/I/2b",
+  "lead": "Trace the electrons from the oxidation site to the reduction site. Conventional current in the wire points the other way. For an inert electrode ask what substance in the electrolyte reacts; the electrode need not itself gain or lose mass."
+ },
+ "32:2": {
+  "ref": "CE/91/II/47",
+  "lead": "Water molecules are polar, but pure water contains very few mobile ions. An electrolyte conducts by ion migration, whereas a wire conducts by electron movement."
+ },
+ "32:7": {
+  "ref": "CE/95/II/40",
+  "lead": "Ask which species is actually reduced to H₂. Merely containing hydrogen does not guarantee hydrogen gas: compare the reactants, electrolyte and available competing reduction processes."
+ },
+ "32:12": {
+  "ref": "CE/91/II/6",
+  "lead": "At the cathode a cation or water accepts electrons; at the anode a species loses them. Use the actual electrolyte and electrode material to identify the products. Then link the product to its observed gas, colour, pH or plating effect."
+ },
+ "32:14": {
+  "ref": "CE/99/II/42",
+  "lead": "At the cathode a cation or water accepts electrons; at the anode a species loses them. Use the actual electrolyte and electrode material to identify the products. Then link the product to its observed gas, colour, pH or plating effect."
+ },
+ "32:15": {
+  "ref": "CE/87/II/14",
+  "lead": "At the cathode a cation or water accepts electrons; at the anode a species loses them. Use the actual electrolyte and electrode material to identify the products. Then link the product to its observed gas, colour, pH or plating effect."
+ },
+ "32:16": {
+  "ref": "CE/93/II/19",
+  "why": "The cathode accepts electrons into a reduction: look for a positive oxidation state falling to zero. The coloured halogen product at the opposite electrode represents bromine at oxidation state zero rather than bromide at −1. The solution contains water as well as dissolved salt, so the metal ion need not become the cathode product.",
+  "standalone": true
+ },
+ "32:17": {
+  "ref": "CE/96/II/30",
+  "why": "Read each electrode label before naming a product. Reduction is electron gain at the cathode; oxidation is electron loss at the anode. A neutral diatomic molecule has oxidation state zero, so compare this with the oxidation state of its precursor.",
+  "standalone": true
+ },
+ "32:18": {
+  "ref": "CE/96/II/31",
+  "why": "Check the three statements independently. An electrode has to conduct electrons and be sufficiently resistant to the substances present. The electrolyte conducts by ion movement. Electrons in the external wire and ions in the liquid are not interchangeable charge carriers.",
+  "standalone": true
+ },
+ "32:27": {
+  "ref": "CE/90/II/23",
+  "lead": "At the cathode a cation or water accepts electrons; at the anode a species loses them. Use the actual electrolyte and electrode material to identify the products. Then link the product to its observed gas, colour, pH or plating effect."
+ },
+ "32:42": {
+  "ref": "CE/94/I/7a",
+  "lead": "At the cathode a cation or water accepts electrons; at the anode a species loses them. Use the actual electrolyte and electrode material to identify the products. Then link the product to its observed gas, colour, pH or plating effect."
+ },
+ "36 & 37:0": {
+  "ref": "CE/91/II/28",
+  "lead": "Decide what is being measured. Gas escaping reduces the mass of an open vessel; gas collected increases in volume. A plateau signals that the measured quantity has stopped changing, not that its value is zero.",
+  "why": "Start at zero product. Two moles of H₂O₂ give one mole of O₂, so 1.0 mol of peroxide can give at most 0.50 mol of oxygen. The product curve flattens as peroxide is consumed."
+ },
+ "36 & 37:1": {
+  "ref": "CE/93/II/37",
+  "lead": "Decide what is being measured. Gas escaping reduces the mass of an open vessel; gas collected increases in volume. A plateau signals that the measured quantity has stopped changing, not that its value is zero.",
+  "why": "The measured mass is platinum, not the gas mixture. Platinum participates as a catalyst and is regenerated. Its mass therefore stays constant; look for the horizontal line at its initial mass."
+ },
+ "36 & 37:3": {
+  "ref": "CE/94/II/28",
+  "lead": "Decide what is being measured. Gas escaping reduces the mass of an open vessel; gas collected increases in volume. A plateau signals that the measured quantity has stopped changing, not that its value is zero."
+ },
+ "36 & 37:4": {
+  "ref": "CE/97/II/12",
+  "lead": "Decide what is being measured. Gas escaping reduces the mass of an open vessel; gas collected increases in volume. A plateau signals that the measured quantity has stopped changing, not that its value is zero.",
+  "why": "As CaCO₃ loses CO₂ the mass of the solid decreases. The residue is CaO, so the curve ends above zero; for complete decomposition about 56% of the starting carbonate mass remains."
+ },
+ "36 & 37:9": {
+  "ref": "CE/92/II/28",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:10": {
+  "ref": "CE/93/II/39",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:12": {
+  "ref": "CE/93/II/49",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount.",
+  "why": "Equal molar acid concentrations need not give equal H⁺ concentrations. HCl is monoprotic, while H₂SO₄ can supply a second proton, though its second ionisation is incomplete. Consequently neither equal [H⁺] nor an equal initial rate follows."
+ },
+ "36 & 37:13": {
+  "ref": "CE/05/II/50",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:17": {
+  "ref": "CE/85/I/5c",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:21": {
+  "ref": "CE/90/I/2b",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:24": {
+  "ref": "CE/94/I/8a",
+  "lead": "On a quantity–time graph the gradient measures rate and the final change measures extent. Concentration, exposed area and catalyst can affect speed; use the limiting reagent to predict the final amount."
+ },
+ "36 & 37:11": {
+  "ref": "CE/93/II/40",
+  "lead": "Choose apparatus for the endpoint that is actually visible. Sulfur makes the reacting mixture cloudy; compare the times to reach the same degree of obscuration under identical viewing conditions."
+ },
+ "38:31": {
+  "ref": "CE/01/II/33",
+  "lead": "The coefficients give mole and gas-volume ratios at equal temperature and pressure. Negative ΔH tells you heat is released, but says nothing by itself about how fast the reaction starts."
+ },
+ "38:33": {
+  "ref": "CE/06/II/41",
+  "lead": "From 150 cm³ at the stated conditions find 0.00625 mol of O₂. Each O₂ corresponds to two X₂O formula units and four X atoms. Relate the measured metal mass to those metal moles."
+ },
+ "38:48": {
+  "ref": "CE/86/I/1c",
+  "lead": "For CₓHᵧ, one mole on complete combustion yields x mol CO₂ and y/2 mol water. Combine the combustion balance with the amount that adds across the unsaturation; do not infer a unique structure from molecular formula alone."
+ },
+ "39–41:0": {
+  "ref": "CE/93/II/38",
+  "lead": "Read slope and plateau separately. When a concentration stops changing at equilibrium the forward and reverse rates are equal; neither reaction has stopped."
+ },
+ "39–41:3": {
+  "ref": "CE/91/II/15",
+  "lead": "Apply each proposed change separately. Heating favours the endothermic direction, and higher pressure favours fewer gaseous particles. Choose conditions for which both effects favour the requested substance."
+ },
+ "39–41:6": {
+  "ref": "CE/87/II/24",
+  "lead": "Apply each proposed change separately. Heating favours the endothermic direction, and higher pressure favours fewer gaseous particles. Choose conditions for which both effects favour the requested substance."
+ },
+ "39–41:7": {
+  "ref": "CE/94/II/29",
+  "lead": "Apply each proposed change separately. Heating favours the endothermic direction, and higher pressure favours fewer gaseous particles. Choose conditions for which both effects favour the requested substance."
+ },
+ "39–41:11": {
+  "ref": "CE/87/I/1b",
+  "lead": "Identify the coloured species as Br₂. Removing H₃O⁺ with OH⁻ shifts the forward reaction, consuming Br₂; the direction of the shift predicts the observed loss of orange colour."
+ },
+ "39–41:12": {
+  "ref": "CE/90/I/5c",
+  "lead": "The stated forward dissolution and ionisation is exothermic. Cooling favours the side containing H⁺, so the colder equilibrium solution has greater acidity."
+ },
+ "39–41:16": {
+  "ref": "CE/91/I/5a",
+  "lead": "For N₂ + 3H₂ ⇌ 2NH₃, changes in mole amounts must stay in the ratio 1:3:2. Subtract reactant changes and add product changes to the initial quantities rather than using the initial ratio as the equilibrium ratio."
+ },
+ "39–41:20": {
+  "ref": "AL/99/II/4a",
+  "lead": "For N₂ + 3H₂ ⇌ 2NH₃, changes in mole amounts must stay in the ratio 1:3:2. Subtract reactant changes and add product changes to the initial quantities rather than using the initial ratio as the equilibrium ratio."
+ },
+ "42:4": {
+  "ref": "CE/09/II/25",
+  "lead": "For methanol distinguish two independent hazards: its vapour can ignite and exposure can cause poisoning. Choose the labels describing those properties, not a label based on methanol merely being an alcohol."
+ },
+ "43:4": {
+  "ref": "CE/90/II/34",
+  "lead": "Enumerate carbon skeletons before adding OH. The straight C₄ chain has two distinct alcohol positions and the branched skeleton has two; reversing the same chain does not create a fifth isomer."
+ },
+ "44:1": {
+  "ref": "CE/91/II/42",
+  "lead": "Identify the reacting functional group before naming the transformation. Dehydration of an alcohol removes H₂O to create a double bond; cracking instead breaks a larger hydrocarbon into smaller molecules."
+ },
+ "44:23": {
+  "ref": "CE/89/I/5b",
+  "lead": "Identify the reacting functional group before naming the transformation. Dehydration of an alcohol removes H₂O to create a double bond; cracking instead breaks a larger hydrocarbon into smaller molecules."
+ },
+ "44:19": {
+  "ref": "CE/93/II/31",
+  "lead": "Identify what the ester hydrolysis produces before comparing boiling points. Methanol is more volatile than propanoic acid, so it is the first product expected in the distillate."
+ },
+ "44:22": {
+  "ref": "CE/10/II/18",
+  "lead": "Compare the functional groups as well as the carbon chain lengths. A small acid can hydrogen-bond effectively with water. An isomeric ester cannot donate the same hydrogen bond and need not have similar solubility."
+ },
+ "44:24": {
+  "ref": "AL/96/II/7b",
+  "lead": "The substitution consumes one alcohol molecule per HCl. Compare 25/74 = 0.338 mol alcohol with 36/36.5 = 0.986 mol acid. Base the theoretical product on the alcohol and compare the 28 g recovered with that theoretical mass."
+ },
+ "44:26": {
+  "ref": "CE/94/I/6b",
+  "lead": "A reflux condenser returns volatile material to the boiling flask; it does not collect a separate distillate. Identify each other apparatus feature by the problem it prevents or the substance it retains."
+ },
+ "44:29": {
+  "ref": "CE/98/I/9a",
+  "lead": "A reflux condenser returns volatile material to the boiling flask; it does not collect a separate distillate. Identify each other apparatus feature by the problem it prevents or the substance it retains."
+ },
+ "44:33": {
+  "ref": "CE/10/I/3",
+  "lead": "The same three-carbon alcohol must first yield an acid on oxidation and then form an ester with it. Work backwards from the acid to a primary alcohol; the colour change comes from reduction of the dichromate reagent."
+ },
+ "45:0": {
+  "ref": "AL/95/II/8bii",
+  "lead": "Convert the terminal alcohol to a three-carbon alkene before placing a substituent at the middle carbon. Keep the carbon skeleton unchanged and track which carbon bears the leaving group before forming propan-2-ol."
+ },
+ "46:8": {
+  "ref": "CE/02/I/9a",
+  "lead": "Identify the species responsible for alkalinity, then follow the fat’s ester links. Hydrolysis in alkali forms salts of fatty acids; distinguish breaking the ester bonds from separating the soap produced."
+ },
+ "46:17": {
+  "ref": "CE/91/I/1b",
+  "lead": "Identify the species responsible for alkalinity, then follow the fat’s ester links. Hydrolysis in alkali forms salts of fatty acids; distinguish breaking the ester bonds from separating the soap produced."
+ },
+ "46:20": {
+  "ref": "CE/09/I/12",
+  "lead": "Identify the species responsible for alkalinity, then follow the fat’s ester links. Hydrolysis in alkali forms salts of fatty acids; distinguish breaking the ester bonds from separating the soap produced."
+ },
+ "47 & 48:3": {
+  "ref": "CE/96/II/12",
+  "lead": "Use periodic position to predict whether the oxide is acidic or basic. A residue giving an alkaline solution points towards a basic metal oxide rather than an acidic non-metal oxide."
+ },
+ "47 & 48:4": {
+  "ref": "CE/96/II/39",
+  "lead": "Use periodic position to predict whether the oxide is acidic or basic. A residue giving an alkaline solution points towards a basic metal oxide rather than an acidic non-metal oxide.",
+  "why": "Atomic number 16 gives sulfur (2,8,6). It forms ionic calcium sulfide and an acidic non-metal oxide. Molten elemental sulfur contains neutral molecules, not the mobile ions needed for ionic conduction."
+ },
+ "47 & 48:7": {
+  "ref": "AL/05/I/1b",
+  "lead": "For the metals, count mobile valence electrons as well as metal atoms. Across the rest of Period 3 the structures change; do not extrapolate the metal trend through molecular non-metals."
+ },
+ "51–53:8": {
+  "ref": "AL/94/I/4e",
+  "lead": "With acid in large excess, its concentration is effectively constant. Time the same small sulfur endpoint in each run so 1/t is proportional to rate; vary the initial thiosulfate concentration independently."
+ },
+ "51–53:13": {
+  "ref": "AL/08/I/3aiii",
+  "lead": "The area under a molecular-energy distribution represents the total number of molecules. At higher temperature the peak becomes lower and shifts right; more of the area lies above the same activation energy."
+ },
+ "51–53:16": {
+  "ref": "AL/04/I/3a",
+  "lead": "Put energy on the vertical axis and reaction progress on the horizontal. For an exothermic step the reverse barrier is larger; its rate constant is therefore more temperature-sensitive in the Arrhenius comparison."
+ },
+ "51–53:22": {
+  "ref": "AL/02/I/7b",
+  "lead": "Compare an otherwise identical catalysed and uncatalysed run. Keep reactant concentrations, temperature and the iodine-detection endpoint the same, so a shorter time measures the effect of Fe³⁺ rather than a changed sample."
+ },
+ "54 & 55:1": {
+  "ref": "CE/95/II/28",
+  "lead": "The Haber reaction is reversible, so the exit stream can contain reactants as well as NH₃. Iron changes how quickly equilibrium is approached, not its position. Separating NH₃ allows the unused gases to be recycled."
+ },
+ "54 & 55:4": {
+  "ref": "CE/00/II/10",
+  "lead": "The Haber reaction is reversible, so the exit stream can contain reactants as well as NH₃. Iron changes how quickly equilibrium is approached, not its position. Separating NH₃ allows the unused gases to be recycled."
+ },
+ "54 & 55:10": {
+  "ref": "CE/03/I/6b",
+  "lead": "The Haber reaction is reversible, so the exit stream can contain reactants as well as NH₃. Iron changes how quickly equilibrium is approached, not its position. Separating NH₃ allows the unused gases to be recycled."
+ },
+ "54 & 55:7": {
+  "ref": "CE/96/II/22",
+  "lead": "Distinguish fermentation from purification. Yeast converts sugar to ethanol and CO₂; an aqueous ethanol product is not pure. Compare the properties of ethanol-containing fuel separately from how it is made."
+ },
+ "54 & 55:21": {
+  "ref": "CE/00/I/8b",
+  "lead": "Distinguish fermentation from purification. Yeast converts sugar to ethanol and CO₂; an aqueous ethanol product is not pure. Compare the properties of ethanol-containing fuel separately from how it is made.",
+  "why": "Ethanol supplies oxygen within the fuel molecules, which can help reduce incomplete-combustion products in the exam comparison. For the manufacturing part, distinguish fermentation of sugar from industrial hydration of ethene."
+ },
+ "54 & 55:11": {
+  "ref": "CE/88/I/1b",
+  "lead": "Keep the nitrogen species in sequence. NO is not NO₂: the first oxidation gives the monoxide, and its later oxidation precedes acid formation. Balance each stated stage separately."
+ },
+ "54 & 55:14": {
+  "ref": "CE/93/I/3a",
+  "why": "Follow nitrogen through the diagram: its oxidation number rises from −3 in ammonia to +2 in NO, then +4 in NO₂ and +5 in nitrate. For a gas-volume calculation compare moles at the same temperature and pressure, and check that the total nitrogen count stays constant.",
+  "standalone": true
+ },
+ "54 & 55:12": {
+  "ref": "CE/96/I/8a",
+  "lead": "Fertiliser supplies nitrogen for amino acids and proteins. Compare the mass fraction of nitrogen delivered per unit mass, as well as the other suitability information provided, rather than counting N atoms alone."
+ },
+ "54 & 55:22": {
+  "ref": "AL/07/I/8",
+  "why": "The product and the stoichiometric starting material have the same total theoretical mass here. Thus percentage yield = 14.6/15.9 × 100% = 91.8%. The catalyst helps the reaction proceed but is not consumed in that stoichiometric mass comparison. Distinguish yield, which uses recovered mass, from atom economy, which uses the balanced equation.",
+  "standalone": true
+ },
+ "54 & 55:24": {
+  "ref": "AL/09/II/4c",
+  "lead": "Percentage yield measures how much of the theoretical product was actually recovered. Atom economy measures how much of the stoichiometric reactant mass belongs to the intended product; it does not use the mass recovered."
+ },
+ "61–64:6": {
+  "ref": "CE/06/II/17",
+  "why": "Check whether the pair contains both an electron donor and an acceptor. In option A, SO₂ and iodide are both reducing species in the school comparison, so neither supplies the complementary oxidising action required for a visible displacement.",
+  "standalone": true
+ },
+ "61–64:9": {
+  "ref": "CE/00/II/6",
+  "why": "Sulfite sulfur is +4 and can lose electrons to become sulfate at +6. Sulfate is already at +6 and does not produce the same oxidant colour change. Two substances that both give the same positive test would not be distinguished by it.",
+  "standalone": true
+ },
+ "61–64:10": {
+  "ref": "CE/03/II/27",
+  "why": "Chloride and hypochlorite both contain chlorine, but its oxidation number is −1 in chloride and +1 in hypochlorite. The latter is an oxidising species, so the ions do not respond identically in the comparison. Acidification of bleach is hazardous and is not a household test.",
+  "standalone": true
+ },
+ "61–64:11": {
+  "ref": "CE/04/II/18",
+  "why": "Chlorine is a stronger oxidant than bromine and can remove electrons from Br⁻. The resulting molecular bromine is coloured, whereas a chloride sample gives no corresponding displacement. The sodium ion is a spectator.",
+  "standalone": true
+ },
+ "61–64:12": {
+  "ref": "CE/07/II/1",
+  "why": "Ag⁺ and Cl⁻ form insoluble white AgCl. Mg²⁺ does not form an insoluble chloride, so the magnesium sulfate solution stays clear in this comparison. That contrast identifies the silver nitrate–magnesium sulfate pair.",
+  "standalone": true
+ },
+ "61–64:18": {
+  "ref": "CE/95/II/17",
+  "why": "Identify each ion independently. A basic gas in the reported observation supports NH₄⁺; the halogen observation supports bromide among the choices. Combining the two ion identities gives ammonium bromide.",
+  "standalone": true
+ },
+ "61–64:20": {
+  "ref": "CE/00/II/22",
+  "why": "Carbonate explains both the alkaline solution and effervescence on neutralisation. The potassium carbonate candidate is soluble; calcium carbonate would not give the initial freely soluble sample. Check solubility before accepting the gas clue.",
+  "standalone": true
+ },
+ "61–64:23": {
+  "ref": "CE/07/II/19",
+  "why": "The question asks which candidate fails to explain a brown solution. Oxidation of iodide, bromide or Fe²⁺ can give a coloured product. Calcium and hydroxide ions offer none of those colour-producing species, so calcium hydroxide is the exception.",
+  "standalone": true
+ },
+ "61–64:13": {
+  "ref": "CE/02/II/32",
+  "why": "Look for a copper-specific observation rather than the initial black colour shared by both solids. Cu²⁺ can give a blue solution; carbon alone cannot. Likewise only a sample containing copper oxide can give copper on reduction. The hydroxide comparison is inconclusive.",
+  "standalone": true
+ },
+ "61–64:16": {
+  "ref": "CE/04/II/38",
+  "why": "A Cu–Zn alloy has a different density from pure gold. Its component metals also differ from gold in reactivity: zinc can be oxidised even by a non-oxidising acid, while gold is unreactive in the stated comparisons. All three listed methods can provide evidence.",
+  "standalone": true
+ },
+ "61–64:26": {
+  "ref": "CE/98/II/29",
+  "why": "Use the negative tests as exclusions: no evidence of a carboxylic acid, an alkene or an easily oxidised alcohol or aldehyde. An ester can fit all those results. CH₃COOCH₂CH₃ also satisfies the four-carbon condition.",
+  "standalone": true
+ },
+ "61–64:27": {
+  "ref": "CE/10/II/38",
+  "why": "The hydrogencarbonate observation calls for a carboxyl group. The rapid permanganate colour change requires an additional oxidisable feature; a saturated carboxylic acid alone would not explain both. Select the structure satisfying both conditions at once.",
+  "standalone": true
+ },
+ "61–64:48": {
+  "ref": "AL/93/II/8a",
+  "why": "Pentanal contains a terminal –CHO group that can be oxidised to a carboxylic acid. Pentan-3-one is a ketone and does not give the corresponding silver mirror. For the alcohol pair, compare the presence of a hydrogen on the OH-bearing carbon: it permits oxidation of the primary alcohol, but is absent from the tertiary one.",
+  "standalone": true
+ },
+ "61–64:49": {
+  "ref": "AL/95/II/7a",
+  "why": "Locate the carbon bearing OH in each drawing. On a tertiary alcohol that carbon has no H to lose to form a carbonyl; its comparison partner can be oxidised. The expected dichromate colour change is orange to green only for the oxidisable alcohol. Represent the change by replacing C–OH and C–H with C=O.",
+  "standalone": true
+ },
+ "61–64:50": {
+  "ref": "AL/96/II/7c",
+  "why": "Both structures contain carbonyls, so a test that merely detects C=O is insufficient. The aldehyde can reduce silver(I) to metallic silver while being oxidised; the ketone does not produce that mirror. A positive result and a contrasting negative observation are both needed.",
+  "standalone": true
+ },
+ "61–64:51": {
+  "ref": "AL/00/I/8a",
+  "why": "Treat each result as a constraint, not as a unique structure. A positive oxidation test can fit more than one functional group; the other tests narrow the possibilities. One acyclic candidate is CH₂=C=CH–CH₂OH: it has four carbons, six hydrogens, one oxygen, an alcohol and carbon–carbon unsaturation.",
+  "standalone": true
+ },
+ "61–64:28": {
+  "ref": "CE/08/II/26",
+  "why": "Trace where vapour and condensed liquid would go. Condensate returning to the original vessel means reflux; collection in a different vessel means distillation. Neither arrangement divides two immiscible liquid layers like a separating funnel does.",
+  "standalone": true
+ },
+ "61–64:37": {
+  "ref": "CE/95/II/14",
+  "why": "Water dissolves sodium chloride while lead(II) oxide remains solid. The two components can then appear in different filtration fractions: oxide in the residue and salt in the filtrate. Filter paper alone cannot separate two dry solids.",
+  "standalone": true
+ },
+ "61–64:38": {
+  "ref": "CE/96/II/33",
+  "why": "Copper(II) sulfate is soluble in water; CuO is not. Water therefore separates the two without changing the oxide. A liquid that also consumes the oxide would destroy this useful solubility difference.",
+  "standalone": true
+ },
+ "61–64:39": {
+  "ref": "CE/07/II/6",
+  "why": "Convert just the copper ions into an insoluble phase: Cu²⁺ + 2OH⁻ → Cu(OH)₂(s). Potassium ions remain in solution. Filtering off the blue solid now separates the two metals.",
+  "standalone": true
+ },
+ "61–64:53": {
+  "ref": "CE/09/I/7",
+  "why": "For (a), nitrate is readily soluble but calcium sulfate is sparingly soluble, leaving sulfate in the residue. For (b), the silver halides distinguish the ions: cream AgBr versus white AgCl. For (c), separate pigment spots on a chromatogram show that the original brown colour came from several dyes.",
+  "standalone": true
+ },
+ "61–64:57": {
+  "ref": "CE/99/I/5",
+  "why": "Two different kinds of separation are needed. Kerosene forms an immiscible layer and can be separated from the aqueous phase. Fe³⁺ is dissolved and will not be caught by filter paper until it is converted to a solid: Fe³⁺ + 3OH⁻ → Fe(OH)₃(s). Filtration then removes the brown precipitate.",
+  "standalone": true
+ },
+ "61–64:42": {
+  "ref": "CE/94/I/8b",
+  "why": "A lilac flame identifies K⁺. The blue solution in the flow chart indicates Cu²⁺, and the brown fumes are consistent with a nitrogen oxide: taken together, the stated observations support nitrate as the anion. Thus the proposed compound is potassium nitrate. In a flame test the colour comes from the metal, and contamination by sodium can mask the lilac emission.",
+  "standalone": true
+ },
+ "61–64:44": {
+  "ref": "CE/10/I/2",
+  "why": "Treat the ammonium and dichromate ions separately. Dichromate(VI) is responsible for the orange colour; ammonium accounts for the basic gas in the reported test. A green solid in the decomposition is consistent with chromium(III) oxide, while the water observation concerns the hydrogen and oxygen balance. A change in chromium oxidation number from +6 to +3 is reduction.",
+  "standalone": true
+ },
+ "61–64:55": {
+  "ref": "CE/07/I/7",
+  "why": "A non-volatile white residue points to sodium hydroxide; water, methanol and hexane do not leave that salt residue. Methanol can hydrogen-bond to water and is miscible with it. Hexane is non-polar and forms a separate layer. These properties distinguish liquids that initially all look colourless.",
+  "standalone": true
+ },
+ "61–64:58": {
+  "ref": "CE/98/I/5",
+  "why": "First classify by acid–base behaviour: two acids, one alkali, and two neutral samples. Chloride forms white AgCl and distinguishes the hydrochloric acid from nitric acid. Among the neutral samples, dissolved sodium chloride conducts well and leaves a solid residue; distilled water does neither appreciably.",
+  "standalone": true
+ },
+ "61–64:59": {
+  "ref": "CE/05/I/12",
+  "why": "Separate cation and anion clues. A sodium flame is yellow; this divides the sodium salts from the ammonium salts. Within the ammonium pair, silver chloride identifies chloride rather than nitrate. Within the sodium pair, a persistent white barium sulfate precipitate identifies sulfate; hypochlorite is the other candidate. No acidification of bleach is needed.",
+  "standalone": true
+ },
+ "61–64:67": {
+  "ref": "AL/08/II/6a",
+  "lead": "Use the formula to constrain candidate structures, then read the IR functional-group evidence and the mass spectrum together. A carbonyl absorption alone cannot distinguish every carbonyl compound; each proposed fragment must fit the structure."
+ },
+ "61–64:70": {
+  "ref": "AL/09/II/5c",
+  "lead": "Use the formula to constrain candidate structures, then read the IR functional-group evidence and the mass spectrum together. A carbonyl absorption alone cannot distinguish every carbonyl compound; each proposed fragment must fit the structure."
+ },
+ "61–64:72": {
+  "ref": "CE/04/I/8c",
+  "why": "The colour change detects oxidation of ethanol: dichromate(VI) is orange and its reduced chromium(III) product is green. The first positive result alone cannot distinguish residual alcohol in the mouth from alcohol in exhaled breath. The exam asks how the predicted persistence of the signal differs; it does not establish a legal or medical conclusion from one observation.",
+  "standalone": true
+ },
+ "30:72": {
+  "ref": "CE/07/II/24",
+  "why": "Balance charge on thiosulfate: the two sulfur atoms together contribute +4, so the average per sulfur is +2, not +3 or +4. Two thiosulfates lose two electrons to form tetrathionate; I₂ takes the electrons to form I⁻. Only statement 2 is correct.",
+  "standalone": true
+ },
+ "42:0": {
+  "ref": "CE/97/II/22",
+  "why": "Identify the ester linkage in CH₃C(=O)OCH₂CH₃. The ethanoate group comes from ethanoic acid and the ethyl group from ethanol: the compound is ethyl ethanoate. Its characteristic fruity smell makes B correct; it does not ionise appreciably in water."
+ },
+ "61–64:15": {
+  "ref": "CE/03/II/42",
+  "why": "Gold is much denser than iron pyrite, and as a metal conducts electricity well and is malleable. Pyrite is brittle and does not share gold’s metallic conductivity. The three comparisons distinguish the samples; the archive’s description of gold as having low density is reversed.",
+  "standalone": true
+ },
+ "6:0": {
+  "ref": "CE/06/II/2",
+  "why": "Noble gases in Group 0 are gases at room temperature. The table is ordered by atomic number; Group II metals become more reactive down the group; and halogen boiling points rise as dispersion forces increase. Only D fits."
+ },
+ "5:2": {
+  "ref": "CE/94/II/2",
+  "why": "Atoms P and R both have six protons: P has atomic number 6, while R has 13 − 7 = 6 protons. Their masses (14 and 13) differ. Equal mass numbers without equal proton numbers would not make a pair of isotopes."
+ },
+ "35:2": {
+  "ref": "AL/92/II/1b",
+  "why": "The formation equation must make exactly one mole: C(graphite) + 2H₂(g) + ½O₂(g) → CH₃OH(l). On combustion, both routes end at CO₂(g) + 2H₂O(l). Hence ΔHf(methanol) = [−393.5 + 2(−285.8)] − (−726.6) = −238.5 kJ mol⁻¹. The subtracted value is the combustion enthalpy, not the formation enthalpy."
+ },
+ "30:75": {
+  "ref": "CE/01/II/19",
+  "why": "Each permanganate ion takes five electrons and each oxalate ion supplies two. Balancing ten electrons pairs 2 MnO₄⁻ with 5 C₂O₄²⁻, so 1.0 mol oxalate needs 0.40 mol permanganate.",
+  "standalone": true
+ },
+ "33–34:5": {
+  "ref": "AL/85/II/2a",
+  "lead": "Calculate heat gained by each solution with q = mcΔT, then compare on the basis of one mole neutralised. The weak acid must ionise as it reacts; that extra enthalpy change is what the comparison isolates."
+ },
+ "33–34:6": {
+  "ref": "AL/04/II/2a",
+  "lead": "Magnesium is limiting because acid is in excess. Convert the temperature rise to heat gained by the solution, change sign for the reaction, and divide by 0.10/M(Mg) moles. A formation enthalpy, in contrast, is defined for one mole formed from elements in their standard states."
+ },
+ "33–34:7": {
+  "ref": "AL/99/I/7b",
+  "lead": "Trace each assumption in q = mcΔT. Heat escaping to the room or the cup makes the measured rise too small. Uncertainty in the thermometer, solution volumes or assumed heat capacity also affects the result."
+ },
+ "33–34:8": {
+  "ref": "AL/03/I/7a",
+  "lead": "Use the Cu²⁺ amount reacted and the corrected temperature rise. Heat absorbed by the solution is positive on warming; the reaction enthalpy is its negative divided by moles reacted. Record units as kJ mol⁻¹."
+ },
+ "35:3": {
+  "ref": "AL/93/II/3b",
+  "lead": "Use the same final combustion products as the common endpoint. The routes differ only in which C₃H₆ isomer you started with. The one releasing more heat on complete combustion started at higher enthalpy and is less thermodynamically stable."
+ },
+ "35:4": {
+  "ref": "AL/95/II/1b",
+  "lead": "Remove the nitrate and hydrogen spectator ions first: the target is Ag⁺(aq) + Cl⁻(aq) → AgCl(s). Combine only the data needed to form or cancel these species. If you reverse an equation, change the sign of its enthalpy."
+ },
+ "35:5": {
+  "ref": "AL/97/II/2c",
+  "lead": "Balance ethanol combustion to one CO₂ per carbon and one water per pair of hydrogens. Add formation of 2CO₂ and 3H₂O, then subtract ethanol combustion: [2(−393.5) + 3(−285.8)] − (−1336.9) = −307.5 kJ mol⁻¹."
+ },
+ "35:8": {
+  "ref": "AL/04/II/2a",
+  "lead": "Use q = mcΔT and divide by moles of Mg for the measured reaction. In the Hess cycle, write each equation in the direction needed to cancel common species and leave exactly one mole of MgCO₃ as the target."
+ },
+ "35:9": {
+  "ref": "AL/10/II/2ai,ii",
+  "standalone": true,
+  "why": "For part (i), conserve atoms, not the number of molecules. Make a tally for each element on both sides and change coefficients only. For part (ii), use ΔH°reaction = ΣνΔH°f(products) − ΣνΔH°f(reactants) separately for each balanced equation. For example, for C(s) + H₂O(g) → CO(g) + H₂(g), using −111 and −242 kJ mol⁻¹ for CO and water vapour gives [−111 + 0] − [0 − 242] = +131 kJ mol⁻¹. Only elements in their standard states have zero formation enthalpy. Check the state of water and quote the result for the equation as written."
+ },
+ "38:22": {
+  "ref": "CE/08/II/32",
+  "why": "Use the final temperature to decide which products still contribute to the gas volume. In this exam model water has condensed at room temperature; count CO₂, N₂ and O₂ only. The given equation supplies the gas-to-reactant mole ratio. Scale it to the stated sample, then multiply the gas moles by 24 dm³ mol⁻¹. Including the water vapour would overestimate the answer.",
+  "standalone": true
+ },
+ "30:104": {
+  "ref": "CE/02/I/7b",
+  "why": "Assign chlorine oxidation numbers in Cl₂, Cl⁻ and ClO⁻: 0, −1 and +1. Some chlorine gains electrons and some loses them; this is disproportionation. The oxidising action of hypochlorite accounts for bleaching and disinfection. Bleach and acid must be kept separate.",
+  "standalone": true
+ },
+ "30:110": {
+  "ref": "CE/90/I/2a",
+  "why": "Track the chlorine atoms rather than assuming any acid reaction makes hydrogen. Chloride is −1; elemental chlorine is 0, so chloride has lost electrons. In the indicator observation distinguish an acid–base colour change from bleaching, which destroys the dye by oxidation. Chlorine is toxic; this reasoning does not require performing the experiment.",
+  "standalone": true
+ },
+ "32:1": {
+  "ref": "CE/87/II/39",
+  "why": "An electrode must conduct electrons; graphite does so because it has delocalised electrons. An inert electrode ideally transfers charge without becoming the main chemical reactant, whereas material cost is a separate practical consideration.",
+  "standalone": true
+ },
+ "32:19": {
+  "ref": "CE/00/II/5",
+  "why": "Separate electrode roles from the signs on the ions. Hydrogen in water has oxidation state +1 and becomes 0 on reduction; a halide is −1 and becomes 0 on oxidation. Use these changes to assign the two named products to opposite electrodes.",
+  "standalone": true
+ },
+ "32:37": {
+  "ref": "CE/01/I/9ab",
+  "why": "The key error is assuming that the dissolved salt is the only source of ions that can react. Water can also be oxidised or reduced. Oxygen changes from −2 to 0 on oxidation of water; chloride would have to change from −1 to 0 to account for a different anode product. The observed gases distinguish competing electrode reactions.",
+  "standalone": true
+ },
+ "32:38": {
+  "ref": "CE/92/I/5",
+  "why": "Use conservation of charge. A negatively charged species loses electrons at the anode; at the cathode reduction of water leaves hydroxide ions in solution. The solution is alkaline because OH⁻ remains, and Na⁺ balances its charge. A membrane permits selected ions to cross while keeping solutions distinct.",
+  "standalone": true
+ },
+ "32:39": {
+  "ref": "CE/98/I/9b",
+  "why": "For sodium and water, the metal is oxidised from 0 to +1, and hydrogen is reduced from +1 to 0. Explain effervescence by gas formation and the alkaline solution by OH⁻. In electrolysis the same gain or loss of electrons occurs at separate electrodes instead of in direct contact.",
+  "standalone": true
+ },
+ "32:40": {
+  "ref": "CE/05/I/9",
+  "why": "The external circuit carries electrons; the solution carries charge by ion migration. Reduction occurs where electrons enter the electrolyte and oxidation where they leave it. Chemical changes in an indicator must be distinguished from a simple change of pH: loss of dye colour can also reflect oxidation.",
+  "standalone": true
+ },
+ "54 & 55:15": {
+  "ref": "CE/01/I/8b",
+  "why": "The fertiliser has two chemically distinct nitrogen atoms: ammonium nitrogen is −3 and nitrate nitrogen is +5. Neutralisation combines ions without changing those numbers. For the quantitative part, count nitrogen atoms in moles of formula units before converting any gaseous amount to volume.",
+  "standalone": true
+ },
+ "54 & 55:16": {
+  "ref": "CE/10/I/11f",
+  "why": "At the cathode, water gains electrons and hydroxide remains. Oxidation occurs at the other electrode; the two half-reactions must transfer equal numbers of electrons. The membrane admits mobile cations while restricting mixing, so the concentration of a species depends on transport as well as its reaction.",
+  "standalone": true
+ },
+ "54 & 55:17": {
+  "ref": "CE/92/I/5",
+  "why": "Use the direction of electron transfer to identify each electrode. Producing one H₂ requires two electrons; convert the electron amount to hydrogen moles by dividing by two, then multiply by the stated molar gas volume. Use matching volume units.",
+  "standalone": true
+ },
+ "54 & 55:18": {
+  "ref": "CE/88/I/2b",
+  "why": "Separate the separation process from later chemical changes in the flow diagram. Hydrogen formation is reduction and halide oxidation is electron loss. Chlorine has oxidation number +1 in hypochlorite but −1 in chloride; that difference explains why the hypochlorite ion can oxidise coloured substances.",
+  "standalone": true
+ },
+ "54 & 55:19": {
+  "ref": "CE/97/I/8a",
+  "why": "Treat the diagram as a charge and atom balance. Identify the electrode that accepts electrons into a reduction and the electrode where electrons are released. Residual sodium and hydroxide ions account for an alkaline product; the disinfecting action of hypochlorite is an oxidation process.",
+  "standalone": true
+ },
+ "61–64:43": {
+  "ref": "CE/97/I/8aiv",
+  "why": "Separate an indicator changing colour because of pH from an indicator dye being destroyed by oxidation. In a redox explanation, identify a species whose oxidation number changes; in a purely acid–base explanation, follow proton transfer. Hypochlorite is an oxidising species and household bleach must not be mixed with acids.",
+  "standalone": true
+ },
+ "30:103": {
+  "ref": "CE/01/I/7c",
+  "why": "Gold is held together by attraction between metal ions and delocalised electrons. Diamond instead has a three-dimensional network of strong covalent bonds. Both need substantial energy to melt. Different-sized atoms in 18-carat gold hinder sliding between layers, making the ring harder. The blue-green solution is consistent with copper in the alloy: Cu → Cu²⁺ + 2e⁻. The gold itself does not account for the colour.",
+  "standalone": true
+ },
+ "30:105": {
+  "ref": "CE/05/I/4",
+  "why": "The two treatment stages solve different problems: changing chromium’s oxidation state does not itself remove it from the water. Each Cr(VI) gains three electrons to become Cr(III). Each sulfur atom in sulfite goes from +4 to +6, losing two electrons. Thus one dichromate ion, containing two chromium atoms, corresponds to three sulfite ions. Finally Cr³⁺ + 3OH⁻ → Cr(OH)₃(s) moves chromium into a separable solid.",
+  "standalone": true
+ },
+ "30:107": {
+  "ref": "CE/96/I/6a",
+  "why": "In (i), Fe²⁺ + 2OH⁻ → Fe(OH)₂(s) explains the green precipitate. Iron stays at +2, so precipitation is not redox. In (ii), purple permanganate accepts electrons while Fe²⁺ becomes Fe³⁺; one Mn(VII) becoming Mn(II) takes five electrons, supplied by five Fe²⁺ ions. In (iii), zinc can supply electrons to Fe²⁺, depositing iron. Here Fe²⁺ gains electrons, so its role is the oxidising agent.",
+  "standalone": true
+ },
+ "30:108": {
+  "ref": "CE/93/I/1",
+  "why": "Atomic numbers 12 and 20 give X = Mg and Y = Ca. Both have two outer electrons. Ca reacts with cold water more readily than Mg; Mg can displace hydrogen from dilute acid while Z does not. The evidence orders them Y > X > Z. For MgCl₂ draw Mg²⁺ and two Cl⁻ ions; draw H₂ as two atoms sharing one pair. In the blue solution Cu²⁺ can gain electrons from Mg: a copper deposit forms as the blue colour fades.",
+  "standalone": true
+ },
+ "30:109": {
+  "ref": "CE/88/I/4b",
+  "why": "Work backwards from the last observation. An acid dissolves copper(II) hydroxide because Cu(OH)₂ + 2H⁺ → Cu²⁺ + 2H₂O; neutral sodium chloride does not. Hence C is sulfuric acid and D is sodium chloride. B supplied OH⁻ for the blue precipitate, so it is sodium hydroxide. A is the oxidising acid, nitric acid: the blue colour records the formation of Cu²⁺ rather than the presence of a blue acid.",
+  "standalone": true
+ },
+ "32:35": {
+  "ref": "CE/02/I/9c",
+  "why": "Read the colour as evidence about the electrolyte next to the electrode. A green universal indicator reading is near neutral; a shift towards blue indicates an increase in hydroxide concentration. Link that to reduction of water rather than movement of electrons through the liquid. In the final part, two independent advantages of microscale work are less chemical consumption and less waste requiring disposal.",
+  "standalone": true
+ },
+ "32:36": {
+  "ref": "CE/90/I/4a",
+  "why": "The gas-producing side A is the cathode: water gains electrons, leaving hydroxide in solution. At B, bromide loses electrons and the coloured substance is molecular bromine, not a coloured bromide ion. Distinguish migration of charged ions in an electric field from movement of neutral bromine-containing solution. Negatively charged ions migrate towards the anode; hydroxide can account for disappearance of colour at the boundary.",
+  "standalone": true
+ },
+ "32:31": {
+  "ref": "CE/03/I/7a",
+  "why": "The ions in solid lead(II) bromide are held in fixed positions; in the melt both ion types are mobile. Pb²⁺ gains two electrons at the cathode, explaining a metallic product. Bromide loses electrons at the other electrode. When the melt solidifies the bulb goes out because ion mobility falls, not because the ions themselves disappear.",
+  "standalone": true
+ },
+ "30:5": {
+  "ref": "CE/04/II/7",
+  "why": "Use the charge of the entire anion. In S₂O₃²⁻ the two sulfur atoms together contribute +4 because three oxygens contribute −6. The average sulfur oxidation number is +2, lower than the sulfur values in the other options. An average need not be the oxidation state of each individual atom.",
+  "standalone": true
+ },
+ "30:6": {
+  "ref": "CE/08/II/5",
+  "why": "In NH₄⁺ the hydrogens contribute +4 altogether; the ion carries +1, so N must be −3. Compare this signed value with the N oxidation numbers in the oxyanions. Lowest means most negative, not closest to zero.",
+  "standalone": true
+ },
+ "30:7": {
+  "ref": "CE/90/II/19",
+  "why": "SCl₂ is neutral and the two chlorine atoms contribute −2, leaving sulfur at +2. In neutral NO, oxygen is −2, so nitrogen is also +2. These two balance calculations identify the matching pair.",
+  "standalone": true
+ },
+ "30:8": {
+  "ref": "CE/09/II/2",
+  "why": "Treat ammonium nitrate as two different ions. Nitrogen is −3 in NH₄⁺ and +5 in NO₃⁻. Its average in N₂O is +1, giving the third value. Combining both nitrogen atoms into a single average in the starting salt would hide an oxidation state.",
+  "standalone": true
+ },
+ "30:10": {
+  "ref": "CE/92/II/8",
+  "why": "Write the sulfur oxidation number below each species in the flow chart. Elemental sulfur to sulfur(IV) changes it by four units; sulfur(IV) to sulfur(VI) changes it by two. Stage I therefore has the larger change.",
+  "standalone": true
+ },
+ "30:11": {
+  "ref": "CE/96/II/25",
+  "why": "Compare changes for one nitrogen atom. A change from −3 to 0 is three units, whereas −3 to +2 is five; the latter crosses zero. This is why step 2, rather than the step with the largest final number, is selected.",
+  "standalone": true
+ },
+ "30:12": {
+  "ref": "CE/97/II/8",
+  "why": "Nitrogen is +5 in NO₃⁻ but +4 in NO₂, a change of one unit. The question compares magnitudes, so count the distance between the oxidation numbers without allowing a negative sign to make a large change appear small.",
+  "standalone": true
+ },
+ "30:20": {
+  "ref": "CE/10/II/24",
+  "why": "In reaction 1 chlorine changes from 0 to −1. In reaction 3 nitrogen falls from +5 to +3 while some oxygen rises to 0. Reaction 2 changes chromate into dichromate but leaves chromium at +6. Only reactions 1 and 3 are redox.",
+  "standalone": true
+ },
+ "30:21": {
+  "ref": "CE/87/II/46",
+  "why": "One or more hydrogen atoms are replaced rather than added across a double bond, so the structural classification is substitution. Bromine also changes from 0 to −1, making redox a valid second classification of the same reaction.",
+  "standalone": true
+ },
+ "30:22": {
+  "ref": "CE/08/II/36",
+  "why": "Limestone gives CaO and CO₂ on decomposition. Calcium remains +2, carbon +4 and oxygen −2. A substance breaking down does not necessarily exchange electrons; unchanged oxidation numbers identify the non-redox option.",
+  "standalone": true
+ },
+ "30:29": {
+  "ref": "CE/04/II/39",
+  "why": "A reducing agent must be capable of losing electrons. Nitrogen at −3 in NH₃ can move to a higher value; H₂ can go from 0 to +1. Fluorine instead tends to gain electrons and form F⁻.",
+  "standalone": true
+ },
+ "30:30": {
+  "ref": "CE/08/II/11",
+  "why": "Look for sulfur itself being oxidised. In the iodine comparison S goes from +4 to +6, supplying electrons that reduce iodine to iodide. Dissolving SO₂ in water alone does not make it an electron donor in that process.",
+  "standalone": true
+ },
+ "30:31": {
+  "ref": "CE/95/II/30",
+  "why": "Carbon goes from +2 in CO to +4 in CO₂ and so CO is the reducing agent. The iron in Fe₂O₃ starts at +3, not +2, and ends at 0. Only the statement about the carbon oxidation-number change is correct.",
+  "standalone": true
+ },
+ "30:33": {
+  "ref": "CE/02/II/7",
+  "why": "Chromate and dichromate both contain Cr(VI) and oxygen at −2. Their different colours do not imply a redox change. The change of species is associated with acidity, and the oxygen oxidation number stays the same.",
+  "standalone": true
+ },
+ "30:34": {
+  "ref": "CE/90/II/1",
+  "why": "The strongest reducing agent is the species most readily oxidised. Sodium gives up its single outer electron particularly readily among the listed Period 3 elements. Do not select a non-metal for its ability to take electrons.",
+  "standalone": true
+ },
+ "30:35": {
+  "ref": "CE/91/II/43",
+  "why": "Iodide loses electrons to give iodine and is oxidised. Chlorine accepts those electrons, becoming chloride. The transfer explains both the displacement and the relative oxidising strengths of the halogens.",
+  "standalone": true
+ },
+ "30:36": {
+  "ref": "CE/95/II/32",
+  "why": "Apply the school group trends to astatine rather than treating every halogen like bromine. A solid is predicted below iodine, and oxidising strength decreases down the group. An ionic sodium halide is still expected, so only statement 2 follows.",
+  "standalone": true
+ },
+ "30:42": {
+  "ref": "CE/09/II/4",
+  "why": "Read a displacement as a comparison: the solid metal has displaced a less reactive metal from its ions. The row for Z includes successful displacement of the other metals, so Z is the strongest electron donor in the table.",
+  "standalone": true
+ },
+ "30:44": {
+  "ref": "CE/91/II/14",
+  "why": "Sulfur rises from +4 in SO₂ to +6 in sulfate. It supplies electrons, reducing Cr(VI) to Cr(III). The green product is associated with Cr³⁺, not a new oxidation state of sulfate.",
+  "standalone": true
+ },
+ "30:45": {
+  "ref": "CE/91/II/21",
+  "why": "The iron is already Fe³⁺. The observed precipitate is explained by Fe³⁺ + 3OH⁻ → Fe(OH)₃(s), which is brown. Iron is not reduced to the green Fe²⁺ hydroxide.",
+  "standalone": true
+ },
+ "30:52": {
+  "ref": "CE/08/II/13",
+  "why": "Mark the two carbons that shared the double bond in propene. In the stated diol comparison the OH groups belong on those adjacent carbons. A structure with OH at opposite ends of the three-carbon chain does not preserve that relationship.",
+  "standalone": true
+ },
+ "30:61": {
+  "ref": "CE/06/II/38",
+  "why": "In NO nitrogen is +2 and in NO₂ it is +4. Oxygen from air can accept the electrons, explaining the change on exposure to air. Do not treat a similar-looking formula elsewhere in the diagram as evidence of unchanged oxidation state.",
+  "standalone": true
+ },
+ "30:76": {
+  "ref": "CE/08/II/4",
+  "why": "Two Mn(VII) atoms become Mn(II), gaining ten electrons between them. Each Sn²⁺ becoming Sn⁴⁺ supplies two electrons. Dividing ten by two gives five Sn²⁺ ions, so x = 5.",
+  "standalone": true
+ },
+ "30:80": {
+  "ref": "CE/01/II/24",
+  "why": "Iodine falls from +5 in iodate to −1 in iodide, so it gains six electrons. In the given basic-medium equation three water molecules and six hydroxide ions also balance oxygen and hydrogen. Their total charge provides a final check.",
+  "standalone": true
+ },
+ "30:86": {
+  "ref": "CE/97/II/9",
+  "why": "A white hydroxide that redissolves in excess hydroxide is amphoteric. Pb(OH)₂ fits, whereas Mg(OH)₂ stays precipitated; copper and iron also fail the colour clues. Use both observations, not just the initial white colour.",
+  "standalone": true
+ },
+ "30:96": {
+  "ref": "CE/05/I/2a",
+  "why": "In silver oxide oxygen is −2 and silver is +1. They become elements with oxidation number zero. Two formula units give four Ag atoms and one O₂ molecule; silver gains electrons while oxygen loses them.",
+  "standalone": true
+ },
+ "30:97": {
+  "ref": "CE/03/I/6c",
+  "why": "The copper changes from +2 in CuO to 0 in elemental copper. Nitrogen changes from −3 in NH₃ to 0 in N₂. The nitrogen-containing species donates the electrons and is therefore the reducing agent, even though copper is the most visible product.",
+  "standalone": true
+ },
+ "30:98": {
+  "ref": "CE/04/I/6c",
+  "why": "In H–O–O–H each oxygen has two lone pairs, two single bonds and oxidation number −1. Reduction to water changes oxygen to −2. The half-equation H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O requires two Fe²⁺ ions as electron donors. Their conversion to Fe³⁺ accounts for the colour change.",
+  "standalone": true
+ },
+ "30:102": {
+  "ref": "CE/97/I/8b",
+  "why": "Cr³⁺ is the plausible green chromium ion here. Going from Cr(VI) to Cr(III) takes three electrons per chromium atom; Fe²⁺ can supply one each as it becomes Fe³⁺. For corrosion protection, distinguish a protective chromium surface coating from chromium incorporated in a resistant steel alloy.",
+  "standalone": true
+ },
+ "61–64:2": {
+  "ref": "CE/96/II/17",
+  "why": "The distinguishing ion is NH₄⁺, not sulfate or nitrate. Ammonium can donate a proton to a base and form ammonia, whereas potassium has no proton to donate. Read the different observation as evidence about the cation.",
+  "standalone": true
+ },
+ "61–64:7": {
+  "ref": "CE/92/II/35",
+  "why": "Fe²⁺ can lose an electron to become Fe³⁺; Fe³⁺ does not give the same response to those oxidants. Their hydroxides are also different colours: Fe(OH)₂ is green and Fe(OH)₃ is brown. This explains why all three comparisons distinguish the ions.",
+  "standalone": true
+ },
+ "61–64:8": {
+  "ref": "CE/92/II/40",
+  "why": "Use differences rather than a common acid property. Both acids supply H⁺, but chloride gives white AgCl with silver ions whereas nitrate does not. Nitrate also has an oxidising role absent from ordinary hydrochloric acid. Thus comparisons 1 and 2 distinguish them.",
+  "standalone": true
+ },
+ "61–64:14": {
+  "ref": "CE/02/II/37",
+  "why": "In solution Fe²⁺ is generally pale green and Fe³⁺ yellow-brown. Only Fe²⁺ undergoes the stated oxidation to Fe³⁺. A further independent distinction is the colour of the hydroxide precipitate. Match each test to its observable result.",
+  "standalone": true
+ },
+ "61–64:17": {
+  "ref": "CE/09/II/23",
+  "why": "Silver and magnesium have very different displacement tendencies. Zinc can donate electrons to Ag⁺ but cannot displace Mg. Chloride also forms insoluble AgCl, whereas magnesium chloride is soluble. Those are the two genuine contrasts.",
+  "standalone": true
+ },
+ "61–64:21": {
+  "ref": "CE/06/II/7",
+  "why": "Mg²⁺ gives white Mg(OH)₂ that remains in excess hydroxide. Zn²⁺ would also give a white precipitate initially, but that precipitate redissolves. The second observation is what distinguishes the two white solids.",
+  "standalone": true
+ },
+ "61–64:25": {
+  "ref": "CE/10/II/43",
+  "why": "Pink phenolphthalein means the original solution is alkaline. An acid can consume OH⁻ and remove the pink colour; chlorine water can also affect the indicator system. Neutral KCl cannot account for that sudden change under the stated conditions.",
+  "standalone": true
+ },
+ "61–64:45": {
+  "ref": "AL/11/I/7b",
+  "why": "For the cations, Pb²⁺ + 2Cl⁻ → PbCl₂(s) explains a white precipitate under the stated conditions; BaCl₂ remains dissolved. For the halides, silver ions give white AgCl from chloride and cream AgBr from bromide. Report both outcomes for each comparison.",
+  "standalone": true
+ },
+ "61–64:46": {
+  "ref": "CE/91/I/4c",
+  "why": "A cream or pale-yellow silver halide points to bromide and a yellow one to iodide. A silver precipitate disappearing on acidification is different: carbonate is consumed, giving CO₂ and water. Persistent white BaSO₄ provides a separate check for sulfate. One colour alone is weaker evidence than this pattern of observations.",
+  "standalone": true
+ },
+ "61–64:47": {
+  "ref": "AL/91/II/9a",
+  "why": "In the first pair benzoic acid is acidic enough to give CO₂ with hydrogencarbonate; phenol is not. In the second, the primary alcohol has a hydrogen on the OH-bearing carbon and can be oxidised to a carbonyl compound. The tertiary alcohol lacks that hydrogen and does not give the same oxidant colour change.",
+  "standalone": true
+ },
+ "61–64:52": {
+  "ref": "CE/96/I/6b",
+  "why": "A is aqueous ammonia: NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ explains the alkaline indicator. B is nitric acid, consistent with the oxidation observation. Of the remaining acids, HCl is a strong electrolyte while ethanoic acid ionises only partly; chloride also forms AgCl, unlike the ethanoate comparison.",
+  "standalone": true
+ },
+ "61–64:54": {
+  "ref": "CE/06/I/4",
+  "why": "White W is explained by Ag⁺(aq) + Cl⁻(aq) → AgCl(s). Filtration separates it from the liquid. The brown hydroxide Y is Fe(OH)₃. A basic-gas observation supports ammonium, whereas intense yellow sodium emission can mask potassium’s lilac flame; a missing visible flame colour need not mean K⁺ is absent.",
+  "standalone": true
+ },
+ "61–64:56": {
+  "ref": "AL/03/II/5a",
+  "why": "A carboxylic acid changes into a charged, water-soluble carboxylate when it loses H⁺. An amine becomes an aqueous ammonium ion when it gains H⁺. Neutral and ionic forms therefore partition differently between organic and aqueous phases. Carbon dioxide formation explains pressure in the illustrated system.",
+  "standalone": true
+ },
+ "61–64:60": {
+  "ref": "AL/05/II/1c",
+  "why": "Start with two insoluble products: AgCl ties the silver solution A to the chloride solution E; BaSO₄ ties E to the sulfate solution B. Brown silver oxide points to the alkaline samples. Its different solubility in ammonia helps separate those two. The pale yellow sulfur observation then identifies thiosulfate as D.",
+  "standalone": true
+ },
+ "61–64:61": {
+  "ref": "AL/97/II/5b",
+  "why": "Distinguish an amine from the nitrogen in a peptide bond: the peptide has an amide –C(=O)–N– as well as terminal functional groups. Hydrolysis breaks the amide bond and restores a carboxyl end and an amino end. One product is glycine, H₂NCH₂CO₂H; keep the side chain on its original α-carbon when drawing the other.",
+  "standalone": true
+ },
+ "61–64:62": {
+  "ref": "AL/06/II/5bii,iv",
+  "why": "A single stereocentre can give two non-superimposable mirror images. Under identical conditions the enantiomers rotate plane-polarised light through equal angles in opposite directions. A matching chromatographic Rf against a reference under the same conditions supports compound identity, but ordinary achiral chromatography need not distinguish the two enantiomers.",
+  "standalone": true
+ },
+ "61–64:63": {
+  "ref": "AL/07/II/4c",
+  "why": "Use the linked ratios: two Cu²⁺ correspond to one I₂, and one I₂ to two thiosulfates. Thus Cu²⁺ and thiosulfate are one-to-one overall. The aliquot accounts for 0.102 × 0.0258 = 0.0026316 mol; the full sample contains ten times that. Copper mass is 0.026316 × 63.5 = 1.67 g, giving 55.7% of the 3.00 g ore. The inference assumes no interfering oxidants or reductants.",
+  "standalone": true
+ },
+ "61–64:64": {
+  "ref": "AL/02/I/5a",
+  "why": "A broad OH absorption and a carbonyl absorption can fit either CH₃CH(OH)COOH or HOCH₂CH(OH)CHO. Each contains a carbon bearing four different groups, as required by optical activity. Carbonate effervescence distinguishes the acid; the aldehyde instead has an aldehyde carbonyl. Preserve the stereocentre when drawing structures.",
+  "standalone": true
+ }
+}
