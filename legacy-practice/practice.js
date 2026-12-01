@@ -221,6 +221,68 @@
     refresh.onclick=draw;
     draw();
   }
+  const transcriptPacks=new Map();
+  let transcriptIndex;
+  async function loadTranscript(entry){
+    const online=hosted?.student[entry.unit.file]?.path;
+    const stem=online?.split('/').pop().replace('-questions.pdf','') ||
+      entry.unit.file.match(/^U[0-9+\-]+/)[0].toLowerCase().replaceAll('+','-');
+    if(!transcriptIndex)transcriptIndex=fetch('transcripts/manifest.json').then(r=>{
+      if(!r.ok)throw Error('Question index unavailable');return r.json();
+    }).catch(e=>{transcriptIndex=null;throw e});
+    const index=await transcriptIndex;
+    const start=index[stem]?.filter(n=>n<=entry.order).pop();
+    if(start===undefined)throw Error('Question text unavailable');
+    const key=stem+'-'+start;
+    if(!transcriptPacks.has(key)){
+      const pending=fetch('transcripts/'+key+'.json').then(r=>{
+        if(!r.ok)throw Error('Transcript unavailable');return r.json();
+      });
+      transcriptPacks.set(key,pending);
+      pending.catch(()=>transcriptPacks.delete(key));
+    }
+    return transcriptPacks.get(key);
+  }
+  function showTranscript(host,entry,shared=false){
+    const box=node('div','Loading question text…','transcript');host.append(box);
+    loadTranscript(entry).then(pack=>{
+      if(!box.isConnected||current!==entry)return;
+      const blocks=shared?[pack.shared[entry.shared[3]+'-'+entry.shared[4]]]:pack.items[entry.order];
+      if(!blocks?.length||blocks.some(b=>!b))throw Error('Missing text');
+      // The build script escapes the source text and emits only local question markup.
+      box.innerHTML=blocks.map(b=>'<section class="transcript-part">'+b+'</section>').join('');
+      // Move a simple A–D list into the actual radio labels; diagram or table choices stay aligned.
+      if(!shared && entry.format==='mc'){
+        const last=box.lastElementChild;
+        const ps=Array.from(last.children).slice(-4);
+        if(ps.length===4&&ps.every((p,i)=>p.tagName==='P'&&p.textContent.trim().startsWith('ABCD'[i]+'.'))){
+          ps.forEach((p,i)=>{
+            const span=$('choiceGrid').querySelectorAll('.choice-label > span')[i];
+            if(!span)return;
+            span.replaceChildren(...p.childNodes);p.remove();
+          });
+        }
+      }
+      for(const svg of box.querySelectorAll('svg')){
+        svg.setAttribute('aria-label','Source figure or aligned data for '+entry.ref);
+        if(svg.viewBox.baseVal.width>200){
+          const wrap=svg.parentElement;
+          const zoom=node('button','Enlarge figure or table','figure-size');zoom.type='button';
+          zoom.setAttribute('aria-expanded','false');
+          zoom.onclick=()=>{
+            const large=wrap.classList.toggle('magnified');
+            zoom.setAttribute('aria-expanded',String(large));
+            zoom.textContent=large?'Fit to screen':'Enlarge figure or table';
+          };
+          wrap.after(zoom);
+        }
+      }
+    }).catch(()=>{
+      if(!box.isConnected||current!==entry)return;
+      box.textContent='The typed text could not load. Showing the original source.';
+      renderAllParts(box,entry.unit.file,shared?[entry.shared.slice(0,3)]:entry.questionParts,'Source');
+    });
+  }
   function renderAllParts(host,file,parts,label){
     if(!parts.length)return;
     parts.forEach((part,i)=>renderPDF(host,file,[part],parts.length>1?label+' · part '+(i+1)+' of '+parts.length:label));
@@ -256,7 +318,7 @@
     $('directoryStatus').textContent=done+' of '+entries.length+' checked across all topics. '+
       (n===entries.length?'All questions ready to practise.':n+' questions ready. Load source files to open the rest.');
   }
-  function launchSequence(queue,name,focus){
+  function launchSequence(queue,name,focus,requested){
     activeSequence={queue,name};
     priorFocus=focus;
     const jump=$('questionJump');
@@ -269,7 +331,7 @@
     }));
     $('questionChecklist').open=true;
     $('backToList').textContent='Back to topics';
-    start(queue.find(entry=>!completed(entry))||queue[0]);
+    start(requested||queue.find(entry=>!completed(entry))||queue[0]);
   }
   function currentQueue(){return activeSequence?.queue||shown}
   function nextPending(){
@@ -364,7 +426,7 @@
       const setup=node('section',null,'shared-context');
       setup.append(node('h3','Shared information for source questions '+first+'–'+last));
       source.append(setup);
-      renderPDF(setup,entry.unit.file,[[page,top,bottom]],'Shared information');
+      showTranscript(setup,entry,true);
     }
     if(entry.reading){
       const text=entry.reading;
@@ -374,11 +436,12 @@
         source.append(fig);
       }
       if(text.after)source.append(node('p',text.after,'typed-stem'));
+    }else showTranscript(source,entry);
+    {
       const original=node('details',null,'original'), summary=node('summary','View original question');
       original.append(summary);source.append(original);
       original.addEventListener('toggle',()=>{if(original.open&&!original.querySelector('.pdf-pane'))renderAllParts(original,entry.unit.file,entry.questionParts,'Question')});
     }
-    else renderAllParts(source,entry.unit.file,entry.questionParts,'Question');
     const mc=entry.starter?Boolean(entry.starter.options):entry.format==='mc';
     $('answerChoices').hidden=!mc;
     $('writtenResponse').hidden=mc;
@@ -596,4 +659,10 @@
     page=0;refreshAfterFiles();
   });
   makeTopicCards();render();restoreArchive();
+  const linked=new URLSearchParams(location.search).get('question');
+  const entry=linked&&entries.find(e=>e.id===linked||e.ref===linked);
+  if(entry){
+    const topic=entry.unit.topic;
+    launchSequence(topicQueues.get(topic),topics[topic],topicCards.get(topic).button,entry);
+  }
 })();

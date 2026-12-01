@@ -126,3 +126,12 @@ html:has(#player[open]){overflow:hidden}
 @media(max-width:600px){#player[open]{height:100dvh;border-radius:0;border:0}.player-paging{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
 
 .shared-context{margin-bottom:1rem;border-bottom:1px solid var(--line);padding-bottom:1rem}.shared-context h3{font-size:1rem;margin:0 0 .5rem}.pdf-pane+.pdf-pane{margin-top:1rem}
+
+.transcript{font-size:1.07rem;line-height:1.62;overflow-wrap:anywhere;color:var(--ink)}
+.transcript-part>p{margin:.65em 0}.transcript-part>p:first-child{margin-top:0}
+.transcript-part+.transcript-part{margin-top:.75em}
+.transcript sub,.transcript sup{line-height:0;font-size:.74em}
+.trans-layout{max-width:100%;overflow-x:auto;margin:.65em 0;background:white}
+.trans-layout svg{display:block;max-width:100%;height:auto;color:#132543;fill:currentColor;font-family:"Times New Roman",serif;user-select:text}
+.trans-layout.magnified svg{max-width:none;min-width:100%}
+.figure-size{margin:0 0 .6em;font-size:.8rem}

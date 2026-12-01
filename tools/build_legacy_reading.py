@@ -13,6 +13,7 @@ def transcribe(page, bounds, number, ref, fmt):
     for b in page.get_text('dict',flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
         for ln in b.get('lines', []):
             for s in ln['spans']:
+                if min((s['color']>>shift)&255 for shift in (0,8,16))>=245 or s.get('alpha',255)==0:continue
                 x,y = s['origin']
                 t = s['text'].strip()
                 if t and top <= y <= bottom:
