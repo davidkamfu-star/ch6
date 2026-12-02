@@ -7,17 +7,67 @@ root = Path(__file__).resolve().parents[1] / 'legacy-practice'
 load = lambda path: json.loads((root / path).read_text())
 packs, units, mappings = load('packs.json'), load('catalog.json')['units'], load('player-map.json')
 result = {}
+def paired_question(lines):
+    """Read each assertion down its PDF column before assembling the A–D options."""
+    texts = [text for _, text in lines]
+    prompt = 'Consider the following statements and choose the best answer:'
+    if prompt not in texts:
+        return
+    start = texts.index(prompt)
+    if texts[start+1:start+3] != ['1st statement', '2nd statement']:
+        return
+    left, right = lines[start+1:start+3]
+    divider = (left[0] + right[0]) / 2
+    statements = [[], []]
+    options = []
+    for center, text in lines[start+3:]:
+        if text.startswith('Directions:'):
+            break
+        label = re.match(r'^([A-D])\.(?:\s+|$)(.*)', text)
+        if label:
+            if label[1] != 'ABCD'[len(options):len(options)+1]:
+                raise ValueError(f'Unexpected option in paired question: {text}')
+            options.append([label[2]])
+        elif options:
+            options[-1].append(text)
+        else:
+            statements[int(center >= divider)].append(text)
+    def join(parts):
+        return re.sub(r'(?<=-) (?=[a-z])', '', ' '.join(parts).strip())
+    pair = list(map(join, statements))
+    choices = list(map(join, options))
+    if not all(pair) or len(choices) != 4 or not all(choices):
+        raise ValueError(f'Incomplete paired question: {pair} {choices}')
+    return {'stem': prompt, 'statementPair': pair, 'options': choices}
+
+def source_line(spans):
+    main = max(spans, key=lambda span: span['size'])
+    pieces = []
+    for span in spans:
+        text = span['text']
+        if span['size'] < main['size'] * .85:
+            upper = span['origin'][1] < main['origin'][1] - .7
+            digits = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻' if upper else '₀₁₂₃₄₅₆₇₈₉₊₋₋'
+            text = text.translate(str.maketrans('0123456789+−–', digits))
+        pieces.append(text)
+    return ''.join(pieces).strip()
+
 def transcribe(page, bounds, number, ref, fmt):
     top, bottom = [v * page.rect.height for v in bounds]
     lines = []
+    pdf_lines = []
     for b in page.get_text('dict',flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)['blocks']:
         for ln in b.get('lines', []):
+            visible = []
             for s in ln['spans']:
                 if min((s['color']>>shift)&255 for shift in (0,8,16))>=245 or s.get('alpha',255)==0:continue
                 x,y = s['origin']
                 t = s['text'].strip()
                 if t and top <= y <= bottom:
                     lines.append((round(y,1),x,s,t))
+                    visible.append(s)
+            if visible:
+                pdf_lines.append(visible)
     lines.sort(key=lambda row:(row[0],row[1]))
     rows = []
     for y,x,s,t in lines:
@@ -29,6 +79,13 @@ def transcribe(page, bounds, number, ref, fmt):
     if re.sub(r'\s+','','%s.%s'%(number,ref)) != re.sub(r'\s+','',header): return
     rows = rows[1:]
     if not rows: return
+    if fmt == 'mc' and any('choose the best answer' in t for _, _, _, t in lines):
+        pair = paired_question([
+            ((spans[0]['bbox'][0] + spans[-1]['bbox'][2]) / 2, source_line(spans))
+            for spans in pdf_lines
+        ])
+        if pair:
+            return pair
     start = rows[0][0]-11
     if any(top < (i['bbox'][1]+i['bbox'][3])/2 < bottom for i in page.get_image_info()):return
     if any(start < d['rect'].y1 and d['rect'].y0 < bottom for d in page.get_drawings()):return
