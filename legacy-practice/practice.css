@@ -178,3 +178,7 @@ html:has(#player[open]){overflow:hidden}
 .lesson-steps dd { margin: .2em 0 0; }
 .option-review { padding-inline-start: 1.4em; }
 .option-review li + li { margin-top: .4em; }
+
+.statement-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26ch),1fr));gap:.8rem 1.5rem;margin:.75rem 0 1rem}
+.statement-pair dt{font-weight:700;margin-bottom:.25rem}
+.statement-pair dd{margin:0;font-size:1.08rem;line-height:1.6}

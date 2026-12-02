@@ -24,7 +24,7 @@
     return;
   }
   const hosted = await fetch('packs.json').then(r=>r.ok?r.json():null).catch(()=>null);
-  const reading = await fetch('reading.json?v=text2').then(r=>r.ok?r.json():{}).catch(()=>({}));
+  const reading = await fetch('reading.json?v=statements1').then(r=>r.ok?r.json():{}).catch(()=>({}));
   const entries = data.units.flatMap(unit => unit.entries.map(([ref,n,question,answer,answerNumber,answerRef],i) => {
     const [exam,shortYear,paper,original] = ref.split('/');
     const year = Number(shortYear) + (Number(shortYear) >= 80 ? 1900 : 2000);
@@ -522,6 +522,15 @@
     if(entry.reading){
       const text=entry.reading;
       source.append(node('p',text.stem,'typed-stem'));
+      if(text.statementPair){
+        const pair=node('dl',null,'statement-pair');
+        text.statementPair.forEach((statement,index)=>{
+          const column=node('div');
+          column.append(node('dt',index===0?'1st statement':'2nd statement'),node('dd',statement));
+          pair.append(column);
+        });
+        source.append(pair);
+      }
       if(text.figure){
         const fig=node('img',null,'source-figure');fig.src='figures/'+text.figure+'.png';fig.alt=text.alt;
         source.append(fig);
