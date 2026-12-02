@@ -173,3 +173,8 @@ html:has(#player[open]){overflow:hidden}
 .choice-figure{display:block;position:relative;overflow:hidden;width:100%;margin-top:.4rem;background:white}
 .choice-figure img{position:absolute;left:0;width:100%;height:400%;max-width:none;display:block}
 .choice-body{min-width:0;overflow-wrap:anywhere}
+
+.lesson-steps dt { font-weight: 700; margin-top: .8em; }
+.lesson-steps dd { margin: .2em 0 0; }
+.option-review { padding-inline-start: 1.4em; }
+.option-review li + li { margin-top: .4em; }
