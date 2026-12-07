@@ -1,8 +1,8 @@
 [
   {
     "path": "app.js",
-    "sha256": "57c17e114266e996d079ff4c910ff5c396334d15db90a8d7533cd64d67390a77",
-    "size": 30391
+    "sha256": "354087e8712319bf3a8af53ccab7a1e517940fcbc395c18f2356a37c2c77faf5",
+    "size": 30556
   },
   {
     "path": "assets/A1-student-0.pdf",
@@ -231,13 +231,13 @@
   },
   {
     "path": "bank-en.json",
-    "sha256": "fb1b4ad93e0b4f5ffd0fca0857ac857064ea3913e88beb33f3e4d12b4a0d827e",
-    "size": 151384
+    "sha256": "910bde6978a5037a3246fc6caf90ab2a5aad0f321739c4237601ed1a7bc8bdfb",
+    "size": 151498
   },
   {
     "path": "bank.json",
-    "sha256": "ba0427e3c6b23565ff55f6d82067458d2664370bda6acf5ba4b3ee07daff7c94",
-    "size": 125995
+    "sha256": "a9daa6d10bac66230429a4ee193138ce178fd22641cfbc8f3d7e8c0e1ac057e0",
+    "size": 126099
   },
   {
     "path": "en/assets/A1-student-0.pdf",
@@ -1806,7 +1806,7 @@
   },
   {
     "path": "index.html",
-    "sha256": "e3977dedcc22a1aff9047fe1fa467c4a83ef689367f0af30811f7c6cad6e5c84",
+    "sha256": "6b49e447838e30926466dc4639ea04b4ba52de7cfd4b692f559728ff957ce738",
     "size": 6774
   },
   {
