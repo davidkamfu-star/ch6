@@ -169,3 +169,26 @@ for (const [lang, filename] of [['zh', 'bank.json'], ['en', 'bank-en.json']]) {
     }
   });
 }
+
+test('browsing a section scopes results while the booklet keeps both selections', () => {
+  for (const name of ['bank.json', 'bank-en.json']) {
+    const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', name)));
+    const sample = data.questions.filter(q => ['A1-14', 'A2-22'].includes(q.topic));
+    const {context, get} = appContext(sample[0]);
+    context.bankData = data;
+    context.sample = sample;
+    get('yearFrom').value = '2012';
+    get('yearTo').value = '2026';
+    vm.runInContext("bank=bankData; chosenTopics=new Set(sample.map(q=>q.topic)); selected=new Set(sample.map(q=>q.id));", context);
+    for (const section of ['A1', 'A2']) {
+      context.tabName = section;
+      const ids = vm.runInContext('section=tabName; filtered().map(q=>q.id)', context);
+      assert.deepEqual(Array.from(ids).sort(), sample.filter(q=>q.section===section).map(q=>q.id).sort());
+    }
+    const all = vm.runInContext('showSelected=true; filtered().map(q=>q.id)', context);
+    assert.deepEqual(Array.from(all).sort(), sample.map(q=>q.id).sort());
+    vm.runInContext('renderSummary()', context);
+    for (const q of sample) assert.ok(get('previewTopics').textContent.includes(q.section+' '+q.topicName));
+    for (const id of ['A1-14','A2-22','A1-13','A2-23']) assert.ok(data.topics.find(t=>t.id===id).focus);
+  }
+});
