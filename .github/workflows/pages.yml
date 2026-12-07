@@ -33,6 +33,7 @@ jobs:
         with:
           path: math-bank
           key: dse-bank-${{ hashFiles('.github/dse-bank-manifest.json') }}
+          restore-keys: dse-bank-
       - name: Keep checked-in question bank code after cache restore
         run: git restore --source=HEAD --worktree -- math-bank
       - name: Restore and verify every question bank asset

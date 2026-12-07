@@ -1,8 +1,8 @@
 [
   {
     "path": "app.js",
-    "sha256": "e82008a9de50767ab4851a40794ae8b79bb558ba12bbb84168bf0f3056ef42c5",
-    "size": 29193
+    "sha256": "fa19ccd0b2050385de2cf5816f81575d5d4fcd00168ef9c2d8e2cac0e9a30df0",
+    "size": 30372
   },
   {
     "path": "assets/A1-student-0.pdf",
@@ -221,13 +221,13 @@
   },
   {
     "path": "bank-en.json",
-    "sha256": "ceeb471110463366e1c23baf7e07fb5241384b924add42ee388e7525e8342ff8",
-    "size": 144865
+    "sha256": "ce0ddf6bb543964759c5521b4f1fe6437d89971673d36e682a5d5d52cc83c904",
+    "size": 150698
   },
   {
     "path": "bank.json",
-    "sha256": "0cb0f8beb35881885849851a6809223c40a56ef57882cd32ff585a033551f860",
-    "size": 119535
+    "sha256": "d0209ed991f6382617124c4c616768fdb2b8dd34532feaf3fe43327c1f33acca",
+    "size": 125137
   },
   {
     "path": "en/assets/A1-student-0.pdf",
@@ -1796,13 +1796,13 @@
   },
   {
     "path": "index.html",
-    "sha256": "d8e0d329e328fe1d6b906896a3ed4ec96a2832c0f9c3f47b940dd1df584d5ee8",
-    "size": 6775
+    "sha256": "3c33e41db15ab7e34cac1b45a6a91d519858a38574e47e51d1fd449ee556b14d",
+    "size": 6767
   },
   {
     "path": "pdf-engine.js",
-    "sha256": "37a7683983bee3293b8ea767a37ae5c44d393981296f9a9d7aaadc807c0562d8",
-    "size": 6357
+    "sha256": "755eeb89876f5157f8c9785194eea475b3be98226fbec530ed156b0dd13832bd",
+    "size": 6708
   },
   {
     "path": "pdf-lib.min.js",

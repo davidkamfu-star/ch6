@@ -39,6 +39,13 @@ async function build({questions,topics,options,readAsset,renderSheet,onProgress=
   onProgress(`正在編排 ${i+1} / ${rows.length} 題…`);
  }
  if(mode==='student'){const divider=doc.addPage([W,H]);divider.drawImage(await doc.embedPng(await renderSheet('marking-divider',{rows,options})),{x:0,y:0,width:W,height:H});position++;for(let i=0;i<rows.length;i++){const q=rows[i];if(!q.marking?.length)throw Error('Missing marking scheme: '+q.id);entries[i].markingStart=position+1;for(const seg of q.marking)await appendSegment(q,seg,i,true);onProgress(`Marking schemes ${i+1} / ${rows.length}`);}}
+ const reviewed = rows.filter(q => q.examReview);
+ for (let start = 0; start < reviewed.length; start += 3) {
+   const page = doc.addPage([W, H]);
+   const notes = reviewed.slice(start, start + 3);
+   const sheet = await renderSheet('exam-review', {notes, options});
+   page.drawImage(await doc.embedPng(sheet), {x: 0, y: 0, width: W, height: H});
+ }
  cover.drawImage(await doc.embedPng(await renderSheet('cover',{rows,options})),{x:0,y:0,width:W,height:H});
  for(let i=0;i<contents.length;i++){
   const subset=entries.slice(i*22,(i+1)*22);contents[i].drawImage(await doc.embedPng(await renderSheet('contents',{entries:subset,options,index:i,total:contents.length})),{x:0,y:0,width:W,height:H});
