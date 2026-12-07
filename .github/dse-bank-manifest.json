@@ -1,7 +1,7 @@
 [
   {
     "path": "app.js",
-    "sha256": "fa19ccd0b2050385de2cf5816f81575d5d4fcd00168ef9c2d8e2cac0e9a30df0",
+    "sha256": "d4b4b672dc642d5ef37c321e5976d2cdf6d4117d71105354fbc8fa41572cde9a",
     "size": 30372
   },
   {
@@ -220,14 +220,19 @@
     "size": 222045
   },
   {
+    "path": "assets/zh-marking-2026.pdf",
+    "sha256": "ae58392fc55baa7b5b0b2b5cc927a664c850ef4a66b5f3028b1b7572f67b8d51",
+    "size": 397340
+  },
+  {
     "path": "bank-en.json",
     "sha256": "ce0ddf6bb543964759c5521b4f1fe6437d89971673d36e682a5d5d52cc83c904",
     "size": 150698
   },
   {
     "path": "bank.json",
-    "sha256": "d0209ed991f6382617124c4c616768fdb2b8dd34532feaf3fe43327c1f33acca",
-    "size": 125137
+    "sha256": "6ad9b45edd4e3a4a8bfa1c7c0b808dbc307e24a35e5d0a792b37c50b28908027",
+    "size": 125995
   },
   {
     "path": "en/assets/A1-student-0.pdf",
@@ -1796,8 +1801,8 @@
   },
   {
     "path": "index.html",
-    "sha256": "3c33e41db15ab7e34cac1b45a6a91d519858a38574e47e51d1fd449ee556b14d",
-    "size": 6767
+    "sha256": "cf1212785000f177571b5344754612ca2985a0196c594160e4b9c30e799fecb7",
+    "size": 6770
   },
   {
     "path": "pdf-engine.js",
