@@ -43,9 +43,9 @@ test('source-booklet topic navigation is excluded without losing real continuati
    assert.match(item.sourceText,file==='bank.json'?/目錄\n上一課題/:/Contents\nPrevious Topic/);
   }
   assert.equal(byId.get('A1-2026-2').student.length,1);
-  assert.equal(byId.get('A1-2026-2').teacher.length,file==='bank.json'?2:1);
+  assert.equal(byId.get('A1-2026-2').teacher.length,2);
   assert.equal(byId.get('B-2026-19').marking.length,2);
-  assert.equal(byId.get('B-2026-19').teacher.length,3);
+  assert.equal(byId.get('B-2026-19').teacher.length,file==='bank.json'?3:4);
   if(file==='bank-en.json')assert.equal(byId.get('B-2026-19').student.length,2);
  }
 });
@@ -154,15 +154,18 @@ test('2026 marking notes follow the selected questions in each language and edit
 });
 
 
-test('every 2026 Chinese question uses its Chinese solution in both editions', () => {
-  const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'bank.json')));
-  const questions = bank.questions.filter(q => q.year === 2026).sort((a, b) => a.number - b.number);
-  const asset = 'assets/zh-marking-2026.pdf';
-  assert.ok(fs.existsSync(path.join(__dirname, '..', asset)));
-  assert.deepEqual(questions.map(q => q.number), Array.from({length: 19}, (_, i) => i + 1));
-  for (const q of questions) {
-    assert.ok(q.marking.every(segment => segment.asset === asset));
-    assert.deepEqual(q.marking.map(segment => segment.page), q.number === 19 ? [18, 19] : [q.number - 1]);
-    assert.deepEqual(q.teacher, [...q.student, ...q.marking]);
-  }
-});
+for (const [lang, filename] of [['zh', 'bank.json'], ['en', 'bank-en.json']]) {
+  test(`both ${lang} editions use the complete 2026 marking reference`, async () => {
+    const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', filename)));
+    const questions = bank.questions.filter(q => q.year === 2026).sort((a, b) => a.number - b.number);
+    const asset = `assets/${lang}-marking-2026.pdf`;
+    const reference = await PDFLib.PDFDocument.load(fs.readFileSync(path.join(__dirname, '..', asset)));
+    assert.equal(reference.getPageCount(), 20);
+    assert.deepEqual(questions.map(q => q.number), Array.from({length: 19}, (_, i) => i + 1));
+    for (const q of questions) {
+      assert.ok(q.marking.every(segment => segment.asset === asset));
+      assert.deepEqual(q.marking.map(segment => segment.page), q.number === 19 ? [18, 19] : [q.number - 1]);
+      assert.deepEqual(q.teacher, [...q.student, ...q.marking]);
+    }
+  });
+}
