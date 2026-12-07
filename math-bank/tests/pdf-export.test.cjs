@@ -121,3 +121,34 @@ test('actual PDF links cover row bottoms and keep destinations after multi-page 
   }
  }
 });
+
+test('2026 marking notes follow the selected questions in each language and edition', async () => {
+  const source = await PDFLib.PDFDocument.create();
+  source.addPage().drawText('Source');
+  const bytes = await source.save();
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aG1cAAAAASUVORK5CYII=', 'base64');
+  for (const file of ['bank.json', 'bank-en.json']) {
+    const bank = JSON.parse(fs.readFileSync(path.join(__dirname, '..', file)));
+    const latest = bank.questions.filter(q => q.year === 2026);
+    assert.equal(latest.length, 19);
+    assert.equal(latest.reduce((sum, q) => sum + q.marks, 0), 105);
+    assert.ok(latest.every(q => q.examReview.marking && q.examReview.performance));
+    assert.ok(bank.questions.filter(q => q.year !== 2026).every(q => !q.examReview));
+    const selected = [...latest.slice(0, 4), bank.questions.find(q => q.year === 2025)];
+    const fixture = selected.map(q => ({...q, student: [segment], teacher: [segment], marking: [segment]}));
+    for (const mode of ['student', 'teacher']) {
+      const notes = [];
+      const result = await engine.build({
+        questions: fixture, topics: bank.topics, options: {...options, mode, language: bank.language},
+        readAsset: async () => bytes,
+        renderSheet: async (kind, data) => {
+          if (kind === 'exam-review') notes.push(data.notes.map(q => q.id));
+          return png;
+        }
+      });
+      assert.deepEqual(notes.map(chunk => chunk.length), [3, 1]);
+      assert.deepEqual(notes.flat(), engine.ordered(fixture, bank.topics, 'topic').filter(q => q.year === 2026).map(q => q.id));
+      assert.equal(result.pages, mode === 'student' ? 15 : 9);
+    }
+  }
+});
