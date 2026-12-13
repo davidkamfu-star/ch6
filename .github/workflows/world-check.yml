@@ -9,3 +9,4 @@ jobs:
       - run: |
           python3 -m http.server 8768 --bind 127.0.0.1 &
           NODE_PATH=/tmp/world-test/node_modules node tests/world.cjs
+          NODE_PATH=/tmp/world-test/node_modules node tests/lagoon.cjs

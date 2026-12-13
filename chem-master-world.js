@@ -85,7 +85,7 @@ function render(){
   hint(task,'A precipitate is a solid. A soluble complex remains in solution.');
  }
  if(state.step===4){
-  if(state.finished){task.append(el('p','You sequenced the observations, traced the coordinate bond and explained why the two reagents behave differently.'),el('p',state.logged?'3 case checks completed. This mission is recorded in My Progress.':'3 case checks completed.'),button('Review the experiment',()=>go(1),'primary'));const a=el('a','Open My Progress →');a.href='mistakes.html#progressMonitor';const p=el('p');p.append(a);task.append(p);}
+  if(state.finished){const island=el('a','Return to Blue Lagoon →');island.href='odyssey.html';task.append(island);task.append(el('p','You sequenced the observations, traced the coordinate bond and explained why the two reagents behave differently.'),el('p',state.logged?'3 case checks completed. This mission is recorded in My Progress.':'3 case checks completed.'),button('Review the experiment',()=>go(1),'primary'));const a=el('a','Open My Progress →');a.href='mistakes.html#progressMonitor';const p=el('p');p.append(a);task.append(p);}
   else{question(task,mission.questions.apply,(i,b)=>answer(i,b,mission.questions.apply,complete,'Close the case'));hint(task,'Compare which reagent can act as a ligand in this experiment.');}
  }
  renderEvidence();renderScene();
