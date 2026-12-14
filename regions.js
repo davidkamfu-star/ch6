@@ -85,8 +85,13 @@ function mission(i){
  const [goal,fields,pass,hint,question,answers,correct,why]=quests[i];
  let s=read(key(i)),practice=!!s.done;
  function fresh(){return {v:fields.map(f=>typeof f[1]==='number'?f[1]:0)}}
- if(practice||!s.v)s=fresh();
- function save(){if(!practice)try{localStorage.setItem(key(i),JSON.stringify(s))}catch{}}
+ const draft=key(i)+'-replay';
+ if(practice)s=read(draft);
+ if(!s.v)s=fresh();
+ function save(){try{
+  if(practice&&s.done)localStorage.removeItem(draft);
+  else localStorage.setItem(practice?draft:key(i),JSON.stringify(s))
+ }catch{}}
  $('unit').textContent='TOPIC '+(i+1)+' / '+topics[i];$('region').textContent=names[i];
  const ui=$('controls'),msg=$('msg');
  const button=(t,fn,parent=ui)=>{let el=document.createElement('button');el.textContent=t;el.onclick=fn;parent.append(el);return el};
@@ -102,9 +107,13 @@ function mission(i){
  let p=review.querySelectorAll('p');
  p[0].textContent='You solved the model'+(s.hint?' with a hint':s.miss?' after feedback':' independently')+'. '+$('readout').textContent;
  p[1].textContent='First answer: “'+answers[s.first]+'”. '+(s.first===correct?'Correct. Explain your reasoning without the model.':why);
+ if(practice){
+ const original=read(key(i));
+ p[1].textContent+=' Original attempt: “'+answers[original.first]+'”.';
+ }
  p[2].textContent=hint+' Review Topic '+(i+1)+', then try the exam practice below.';ui.append(review);
  button(i===11?'Return to map':'Next island →',()=>location.hash=i===11?'map':String(i+2)).className='gold';
- button('Replay without extra XP',()=>{practice=true;s=fresh();draw()});return
+ button('Replay without extra XP',()=>{practice=true;s=fresh();save();draw()});return
  }
  if(s.test){
  answers.forEach((a,j)=>button(a,()=>{

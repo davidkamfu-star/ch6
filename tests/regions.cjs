@@ -15,7 +15,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  await act(p.locator('#pins button').nth(1));await act(p.locator('#launch'));
  const moves=[[1,-2],[2],[2],[-3],[1,1],[1,1],[-2,2],[1,1],[1,1],[1,1],[1]],correct=[1,2,0,1,2,0,1,2,0,1,2];
  async function solve(i){
- await p.waitForURL('**/regions.html#'+(i+2));
+ console.log('Solving',width,i+2);await p.waitForURL('**/regions.html#'+(i+2));
  await p.waitForSelector('.row');
  for(const [j,d] of moves[i].entries())for(let n=0;n<Math.abs(d);n++)await act(p.locator('.row').nth(j).locator('button').nth(d>0?1:0));
  if(!i)await p.reload();
