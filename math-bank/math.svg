@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="136" viewBox="0 0 740 136" fill="none">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 26V0H26" stroke="#cdeaff" opacity=".27"/></pattern><linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".36" stop-color="white"/></linearGradient><mask id="m"><rect width="740" height="136" fill="url(#fade)"/></mask></defs>
+<g mask="url(#m)"><rect width="740" height="136" fill="url(#grid)"/>
+<g stroke="#c3e5ff" opacity=".85"><path d="M330 0V136M235 93H511m-6 -4 6 4-6 4M326 9l4-5 4 5"/>
+<path d="M398 93V32H330M466 93V22" stroke-dasharray="4 5"/>
+<path d="M340 -10 Q410 189 493 2" stroke-width="1.6"/>
+<g transform="translate(591 70) rotate(14)"><path d="M-50 -17L-8 -50 45 -22 49 33 0 56 -52 22Z" stroke-width="1.6" fill="#afdfff" fill-opacity=".13"/><path d="M-50 -17L0 6 45 -22M0 6V56"/><path d="M-8 -50L-7 4 49 33M-7 4L-52 22" stroke-dasharray="4 4"/></g></g>
+<path d="M90 112C230 24 277 171 354 61S491 184 748 21" stroke="#ffd678" stroke-width="2.6"/>
+<g fill="#ffcf59" stroke="white" stroke-width="1.6"><circle cx="354" cy="61" r="4.7"/><circle cx="466" cy="60" r="4.7"/><circle cx="681" cy="57" r="4.7"/></g>
+<g font-family="Georgia,serif" font-style="italic" fill="#ecf6ff"><text x="156" y="60" font-size="24" transform="rotate(-9 156 60)">a² + b² = c²</text><text x="480" y="38" font-size="20">f(x)</text><text x="506" y="111">x</text><text x="314" y="16">y</text><text x="675" y="115" font-size="37">π</text></g></g></svg>

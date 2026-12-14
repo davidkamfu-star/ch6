@@ -64,37 +64,37 @@ test('preflight lists all missing or invalid data before any PDF work',async()=>
 
 function appContext(q){
  const elements=new Map();
- const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:false,disabled:false,textContent:'',innerHTML:'',classList:{add(){},remove(){}}});return elements.get(id);};
- get('mode').value='student';get('sort').value='topic';
- const context=vm.createContext({BankPDF:engine,document:{getElementById:get},localStorage:{setItem(){}},console});
- const source=fs.readFileSync(path.join(__dirname,'..','app.js'),'utf8');
- vm.runInContext(source.slice(0,source.lastIndexOf("$('closeModal').onclick")),context);
+ const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:false,disabled:false,textContent:'',innerHTML:'',showModal(){this.open=true},querySelector(){return {hidden:false}},classList:{add(){},remove(){}}});return elements.get(id);};
+ const context=vm.createContext({BankPDF:engine,URLSearchParams,location:{search:''},document:{body:get('body'),getElementById:get,addEventListener(){}},localStorage:{setItem(){},getItem(){return null}},console});
+ for(const file of ['icons.js','generator.js','app.js']){
+   const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
+   vm.runInContext(file==='app.js'?source.slice(0,source.lastIndexOf('init().catch')):source,context)
+ }
  context.fixture=q;
- vm.runInContext('bank={questions:[fixture],topics:[]};selected=new Set([fixture.id]);',context);
- return {context,get};
+ vm.runInContext("bank={questions:[fixture],topics:[]};map=new Map([[fixture.id,fixture]]);selected=[fixture.id];opts=options({mode:'student'})",context)
+ return {context,get}
 }
 
 test('summary survives missing marking and export recovers for retry',async()=>{
  for(const marking of [undefined,[],null,{}]){
   const {context,get}=appContext(question('missing',{marking}));
-  assert.doesNotThrow(()=>vm.runInContext('renderSummary()',context));
-  await vm.runInContext('exportPdf()',context);
-  assert.equal(vm.runInContext('busy',context),false);
-  assert.equal(get('exportPdf').disabled,false);
-  assert.match(get('exportStatus').textContent,/missing/);
-  // Retry remains possible after another failed attempt.
-  await vm.runInContext('exportPdf()',context);
-  assert.equal(vm.runInContext('busy',context),false);
+  assert.doesNotThrow(()=>vm.runInContext('summary()',context));
+  for(let i=0;i<2;i++){
+    await vm.runInContext('generate()',context);
+    assert.equal(vm.runInContext('busy',context),false);
+    assert.match(get('dialog').innerHTML,/missing/);
+    assert.match(get('dialog').innerHTML,/data-a="retry"/);
+  }
  }
 });
 
-test('errors during initial summary still restore busy state',async()=>{
+test('failure during progress setup restores the busy state and enables retry',async()=>{
  const {context,get}=appContext(question('valid'));
- vm.runInContext("const originalSummary=renderSummary;let attempts=0;renderSummary=()=>{if(attempts++===0)throw Error('summary failed');return originalSummary();};",context);
- await vm.runInContext('exportPdf()',context);
+ vm.runInContext("const originalModal=modal;let attempts=0;modal=(...args)=>{if(attempts++===0)throw Error('summary failed');return originalModal(...args)};",context);
+ await vm.runInContext('generate()',context);
  assert.equal(vm.runInContext('busy',context),false);
- assert.equal(get('exportPdf').disabled,false);
- assert.equal(get('exportStatus').textContent,'summary failed');
+ assert.match(get('dialog').innerHTML,/summary failed/);
+ assert.match(get('dialog').innerHTML,/data-a="retry"/);
 });
 
 test('actual PDF links cover row bottoms and keep destinations after multi-page questions',async()=>{
@@ -177,18 +177,45 @@ test('browsing a section scopes results while the booklet keeps both selections'
     const {context, get} = appContext(sample[0]);
     context.bankData = data;
     context.sample = sample;
-    get('yearFrom').value = '2012';
-    get('yearTo').value = '2026';
-    vm.runInContext("bank=bankData; chosenTopics=new Set(sample.map(q=>q.topic)); selected=new Set(sample.map(q=>q.id));", context);
-    for (const section of ['A1', 'A2']) {
-      context.tabName = section;
-      const ids = vm.runInContext('section=tabName; filtered().map(q=>q.id)', context);
-      assert.deepEqual(Array.from(ids).sort(), sample.filter(q=>q.section===section).map(q=>q.id).sort());
+    vm.runInContext("bank=bankData;map=new Map(bank.questions.map(q=>[q.id,q]));f.topics=sample.map(q=>q.topic);selected=sample.map(q=>q.id)",context)
+    for(const section of ['A1','A2']){
+      context.tabName=section;
+      const ids=vm.runInContext('f.sec=tabName;bank.questions.filter(q=>matches(q)).map(q=>q.id)',context);
+      assert.deepEqual(Array.from(ids).sort(),sample.filter(q=>q.section===section).map(q=>q.id).sort());
+      assert.deepEqual(Array.from(vm.runInContext('chosen().map(q=>q.id)',context)).sort(),sample.map(q=>q.id).sort());
     }
-    const all = vm.runInContext('showSelected=true; filtered().map(q=>q.id)', context);
-    assert.deepEqual(Array.from(all).sort(), sample.map(q=>q.id).sort());
-    vm.runInContext('renderSummary()', context);
-    for (const q of sample) assert.ok(get('previewTopics').textContent.includes(q.section+' '+q.topicName));
-    for (const id of ['A1-14','A2-22','A1-13','A2-23']) assert.ok(data.topics.find(t=>t.id===id).focus);
+    const summary=vm.runInContext('basket()',context);
+    for(const q of sample)assert.ok(summary.includes(q.section+' '+q.topicName));
+    for(const id of ['A1-14','A2-22','A1-13','A2-23'])assert.ok(data.topics.find(t=>t.id===id).focus);
+  }
+});
+
+test('real source PDFs, manual order, page counts and questions-only isolation in both languages', async()=>{
+  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aG1cAAAAASUVORK5CYII=','base64');
+  for(const file of ['bank.json','bank-en.json']){
+    const bank=JSON.parse(fs.readFileSync(path.join(__dirname,'..',file)));
+    const sample=['B-2026-19','A1-2026-7','A2-2026-11'].map(id=>bank.questions.find(q=>q.id===id));
+    const {context}=appContext(sample[0]);
+    context.sample=sample;
+    vm.runInContext('map=new Map(sample.map(q=>[q.id,q]));selected=sample.map(q=>q.id)',context);
+    assert.equal(vm.runInContext('sum(chosen())',context),22);
+    assert.equal(vm.runInContext("sum(suggest(sample,{A1:1,A2:1,B:1},22))",context),22);
+    for(const mode of ['plain','student','teacher']){
+      const seen=[],sources=[],sheets=[];
+      const opts={mode,language:bank.language,sort:'manual',cover:false,breaks:[sample[1].id]};
+      context.testOptions=opts;
+      const result=await engine.build({questions:sample,topics:bank.topics,options:opts,
+        readAsset:async asset=>{sources.push(asset);return fs.readFileSync(path.join(__dirname,'..',asset))},
+        renderSheet:async(kind,data)=>{sheets.push(kind);if(kind==='contents')seen.push(...data.entries.map(q=>q.id));return png}
+      });
+      assert.deepEqual(seen,sample.map(q=>q.id));
+      assert.equal(result.pages,vm.runInContext('opts=options(testOptions);pages(chosen())',context));
+      assert.equal(sources.some(p=>p.includes('marking-2026')),mode!=='plain');
+      assert.equal(sheets.includes('exam-review'),mode!=='plain');
+      assert.ok(!sheets.includes('cover'));
+      const pdf=await PDFLib.PDFDocument.load(result.bytes);
+      assert.equal(pdf.getPageCount(),result.pages);
+      assert.ok(pdf.getPage(0).node.Annots());
+    }
   }
 });
