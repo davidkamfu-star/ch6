@@ -95,6 +95,11 @@ function answer(i,b,q,onPass,label='Continue'){
  const previous=$('continue-step');if(previous)previous.remove();
  if(i===q.correct){const next=button(label,onPass,'primary');next.id='continue-step';$('task').append(next);}
 }
+$('lens').oninput=()=>{if(state.unlocked>=2)chooseView('particle')};
+$('formula').onclick=()=>$('equation').scrollIntoView({block:'center'});
+let doseCount=0;
+$('fresh').onclick=$('dropper').onchange=()=>{doseCount=0;$('dispense').disabled=false;$('dispense').textContent='Add a little';$('liquid').style.background='#98dfff';$('reading').textContent='Pale blue solution'};
+$('dispense').onclick=()=>{doseCount++;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('drop').animate([{transform:'translateY(0)'},{transform:'translateY(36px)'}],350);let dissolved=doseCount===2&&$('dropper').selectedIndex===0;$('liquid').style.background=dissolved?'#2153d6':'linear-gradient(#d9f3fc 40%,#78c9ef 85%)';$('reading').textContent=dissolved?'Solid dissolves. Deep blue solution: NH₃ coordinates to Cu²⁺.':doseCount===1?'Light blue Cu(OH)₂ precipitate forms.':'Light blue precipitate remains in excess aqueous NaOH.';$('dispense').textContent=doseCount===1?'Add excess':'Trial complete';$('dispense').disabled=doseCount===2};
 function dose(n){stop();state.experiment=stage=n;mode='beaker';save();render();feedback(mission.stages[n].observation,'correct');$('task').querySelector('button:not(:disabled)')?.focus()}
 function renderEvidence(){const list=$('evidence');list.replaceChildren();const seen=mission.stages.slice(0,state.experiment+1);for(const item of seen){const li=el('li');li.append(el('b',item.name+': '),document.createTextNode(item.observation));list.append(li)}if(state.unlocked>=3){const li=el('li');li.append(el('b','Bond clue: '),document.createTextNode('Nitrogen donates a lone pair to Cu²⁺.'));list.append(li)}}
 function chooseView(view){
@@ -117,7 +122,7 @@ function renderScene(){
  if(useFlat)drawFlat(s);else draw(s);
 }
 const ligands=[[1,0,0],[0,0,-1],[-1,0,0],[0,0,1],[0,1.2,0],[0,-1.2,0]];
-function project([x,y,z]){const u=x*Math.cos(yaw)-z*Math.sin(yaw),v=x*Math.sin(yaw)+z*Math.cos(yaw),w=y*Math.cos(pitch)-v*Math.sin(pitch),depth=y*Math.sin(pitch)+v*Math.cos(pitch),k=125/(1-depth*.12);return {x:360+u*k,y:220-w*k,z:depth}}
+function project([x,y,z]){const u=x*Math.cos(yaw)-z*Math.sin(yaw),v=x*Math.sin(yaw)+z*Math.cos(yaw),w=y*Math.cos(pitch)-v*Math.sin(pitch),depth=y*Math.sin(pitch)+v*Math.cos(pitch),k=125*Number($("lens").value)/100/(1-depth*.12);return {x:360+u*k,y:220-w*k,z:depth}}
 function draw(s){
  ctx.clearRect(0,0,720,440);if(mode==='beaker'){drawBeaker(s);return}
  if(stage===1){

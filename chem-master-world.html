@@ -7,7 +7,7 @@
 <title>ChemMaster World | The Case of the Changing Copper</title>
 <link rel="stylesheet" href="chem-master-world.css">
 <script defer src="student-tools.js?v=20260907b"></script>
-<script defer src="chem-master-world.js?v=lagoon1"></script>
+<script defer src="chem-master-world.js?v=lagoon4"></script>
 <link rel="stylesheet" href="field.css"></head>
 <body>
 <header><a href="index.html" class="brand"><span aria-hidden="true">⌬</span> ChemMaster World</a><a href="index.html">Back to Hub <span aria-hidden="true">↗</span></a></header>
@@ -33,11 +33,11 @@
 <div class="view-modes" role="group" aria-label="Lab view">
 <button id="beaker" aria-pressed="true">Beaker</button><button id="particle" aria-pressed="false">Particle model</button><button id="diagram" aria-pressed="false">2D diagram</button>
 </div>
-<div class="scene">
+<details><summary>Reagent bench · compare a fresh sample</summary><p>Choose a dropper for a separate portion of copper(II) solution.</p><select id="dropper" aria-label="Test reagent"><option>NH₃(aq)</option><option>NaOH(aq)</option></select><button id="dispense">Add a little</button><button id="fresh">Fresh sample</button><div style="position:relative;width:110px;height:95px;margin:auto;border:3px solid #96d4e2;border-top:0;border-radius:0 0 18px 18px;overflow:hidden"><div id="drop" style="position:absolute;left:50%;width:10px;height:14px;border-radius:50%;background:white"></div><div id="liquid" style="position:absolute;inset:35% 0 0;background:#98dfff;transition:background .5s"></div></div><p id="reading" role="status">Pale blue solution</p></details><div class="scene">
 <canvas id="scene" width="720" height="440" tabindex="0" aria-label="Interactive lab scene. Use arrow keys to rotate the particle model."></canvas>
 <div id="fallback" hidden></div>
 </div>
-<div id="rotation" hidden role="group" aria-label="Rotate particle model"><button data-rotate="-1,0" aria-label="Rotate left">←</button><button data-rotate="1,0" aria-label="Rotate right">→</button><button data-rotate="0,-1" aria-label="Tilt up">↑</button><button data-rotate="0,1" aria-label="Tilt down">↓</button><button id="reset-view">Reset view</button></div>
+<label>Particle zoom <input type="range" id="lens" min="75" max="120" value="100"></label><button id="formula">View equation</button><div id="rotation" hidden role="group" aria-label="Rotate particle model"><button data-rotate="-1,0" aria-label="Rotate left">←</button><button data-rotate="1,0" aria-label="Rotate right">→</button><button data-rotate="0,-1" aria-label="Tilt up">↑</button><button data-rotate="0,1" aria-label="Tilt down">↓</button><button id="reset-view">Reset view</button></div>
 <p id="model-note" class="small"></p>
 <div class="replay" role="group" aria-label="Replay controls"><button id="prev">Previous stage</button><button id="play">Play</button><button id="pause">Pause</button><button id="next">Next stage</button></div>
 <label class="range-label" for="timeline">Stage sequence <span id="stage-count"></span></label>
