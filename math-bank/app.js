@@ -38,21 +38,24 @@ async function init(){
  banks={'zh-Hant':zh,en};setLang(language)
  index=new Map(zh.questions.map(q=>{const e=en.questions.find(t=>t.id===q.id);return [q.id,[q.year,q.section,'Q'+q.number,q.number,q.topicName,q.subtopic,zh.topics.find(t=>t.id===q.topic)?.focus,e.topicName,e.subtopic,en.topics.find(t=>t.id===q.topic)?.focus].join(' ').toLowerCase()]}))
  restore({selected:prev.selected||[],options:prev.options})
+ const section=new URLSearchParams(location.search).get('study')
+ if(['train','plan','stats','mistakes'].includes(section)){Study.action('studyPage',section);return}
  render()
 }
 function renderHeader(){
- const links=[['bank',T('課題題庫',innerWidth<=900?'Bank':'Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen']]
+ const links=[['bank',T('課題題庫',innerWidth<=900?'Bank':'Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen'],['study',T('學習中心','Study'),'GraduationCap']]
  $('top').innerHTML='<div class="bar"><button class="brand" data-a="bank"><b>'+icon('Sigma',26)+'</b>'+T('DSE 數學題庫','DSE Maths')+'</button><nav>'+links.map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')+'</nav><div class="end">'+btn('lang',T('English','繁中'),'Globe','lang')+btn('builder',T('製作試卷','Build paper')+' <strong>'+selected.length+'</strong>','FileText','primary build')+'</div></div>'
- $('mobile').innerHTML=[...links.slice(0,2),['basket',T('已選','Selected')+' ('+selected.length+')','ClipboardList'],links[2]].map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')
+ $('mobile').innerHTML=[...links.slice(0,2),['basket',T('已選','List')+' ('+selected.length+')','ClipboardList'],links[2],links[3]].map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')
 }
 function render(){
  renderHeader()
- $('app').innerHTML=view==='bank'?bankPage():view==='builder'?builder():view==='smart'?smart():archive()
+ $('app').innerHTML=view==='bank'?bankPage():view==='builder'?builder():view==='smart'?smart():view==='study'?Study.panel():archive()
  if(view==='bank')refresh()
  if(view==='smart'&&draft.length)showDraft()
+ if(view==='study')Study.after()
  persist()
 }
-function nav(v){closeDialog();view=v;render();window.scrollTo(0,0)}
+function nav(v){if(view==='study'&&v!=='study')Study.stop();closeDialog();view=v;render();window.scrollTo(0,0)}
 function hero(title,sub){return '<div class="hero"><h1>'+title+'</h1><div>'+sub+'</div></div>'}
 function bankPage(){
  return hero(T('數學必修部分 · 卷一','Mathematics · Paper 1'),'<span>'+icon('CalendarDays',16)+'2012 – 2026</span><span>'+icon('Layers',16)+'35 '+T('個課題','topics')+'</span><span>'+icon('Files',16)+count(bank.questions.length)+'</span>')+
@@ -82,7 +85,7 @@ function card(q){
  const has=selected.includes(q.id),fav=favs.includes(q.id)
  return '<article class="panel card '+(has?'picked':'')+'"><div class="row">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
  (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'"><img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp"></button>':'<p>'+esc(q.subtopic)+'</p>')+
- '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',' pp.')+'</small>'+btn('read',T('查看全題','Full question'),'Expand','text end',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id)+'</div></article>'
+ '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',' pp.')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id)+'</div></article>'
 }
 function refresh(){
  const old=$('side').scrollTop;$('side').innerHTML=filters();$('side').scrollTop=old
@@ -265,6 +268,7 @@ function filterChange(){
 
 }
 document.addEventListener('input',e=>{
+ if(view==='study')Study.input(e.target)
  const el=e.target,id=el.id
  if(id==='query'){f.query=el.value;page=0;updateList();$('topics').innerHTML=topicsHTML();persist()}
  if(id==='topicQuery'){f.topicQuery=el.value;$('topics').innerHTML=topicsHTML();persist()}
@@ -273,6 +277,7 @@ document.addEventListener('input',e=>{
  if(el.closest('#gen')){if(id==='time'&&Number(el.value)>0)$('target').value=Math.max(1,Math.floor(el.value/1.5));readGen();draft=[];$('proposal').innerHTML=T('條件已變更，請重新產生試卷。','Criteria changed. Generate a new draft.')}
 })
 document.addEventListener('change',e=>{
+ if(view==='study')Study.changeField(e.target)
  const {id,value}=e.target
  if(['sort','state','from','to','min','max'].includes(id)){
  f[id]=['sort','state'].includes(id)?value:+value
@@ -295,6 +300,8 @@ document.addEventListener('click',e=>{
  case 'lang':{
  setLang(T('en','zh-Hant'));const url=new URL(location.href);url.searchParams.set('lang',T('zh','en'));history.replaceState({},'',url);draft=draft.map(q=>map.get(q.id));render();break}
  case 'bank':case 'smart':case 'saved':nav(a);break
+ case 'study':Study.action('studyPage','train');break
+ case 'studyPage':case 'resumeStudy':case 'pauseStudy':case 'endStudy':case 'studyLimit':case 'beginStudy':case 'singleStudy':case 'studyDue':case 'studyReview':case 'revealStudy':case 'gradeStudy':case 'studyTurn':case 'studyZoom':case 'learnTab':case 'planStart':case 'planPaper':case 'weakPaper':case 'importStudy':case 'dropStudent':case 'exportStudy':case 'printStudy':Study.action(a,v);break
  case 'builder':stepIndex=1;nav('builder');break
  case 'step':if(+v===0)nav('bank');else if(+v===3)generate();else{stepIndex=+v;nav('builder')}break
  case 'expand':expanded=v==='yes';redraw();break
@@ -341,4 +348,6 @@ document.addEventListener('click',e=>{
  case 'import':$('import').click();break
  }
 })
+window.addEventListener('pagehide',()=>{if(view==='study')Study.stop()})
+window.addEventListener('pageshow',e=>{if(e.persisted&&view==='study')Study.action('studyPage','train')})
 init().catch(e=>{console.error(e);$('app').textContent=T('題庫未能載入，請重新整理。','Could not load questions. Please reload.')})

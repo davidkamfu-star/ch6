@@ -1,8 +1,8 @@
 [
   {
     "path": "app.js",
-    "sha256": "645c9b775a5b53b61c839e6794259ab36b11c7e3db74e6ce4ea7b62053f1f6c2",
-    "size": 38463
+    "sha256": "24ba07762e3e6041ae7808c3b98e07b562fefd8d10c0836a0cb04c73de38d535",
+    "size": 39570
   },
   {
     "path": "assets/A1-student-0.pdf",
@@ -3131,8 +3131,8 @@
   },
   {
     "path": "index.html",
-    "sha256": "f7df36b99d6f30aea5a82213c8a3ebb6c4e654c44c0bdad62ffb02e7ffc4e2bd",
-    "size": 911
+    "sha256": "74f82d3872a5f48942bbb95a1066cad7e870d677c03805af093e3f0da1f978ad",
+    "size": 959
   },
   {
     "path": "math.svg",
@@ -4465,9 +4465,14 @@
     "size": 54014
   },
   {
+    "path": "study.js",
+    "sha256": "95e8d5b1993d0c4668e83fb646574b2edeefddb5d317280b9e375784d3ba41bc",
+    "size": 33945
+  },
+  {
     "path": "style.css",
-    "sha256": "81775b8b15f4bad4dc5a9ed00ff2862a38d498945789f1e74c6f10e4365bd78a",
-    "size": 17229
+    "sha256": "dad7558423e2010361891bacd413ae9a4b5aa3ba53701a01a7fb6a5327721c13",
+    "size": 22470
   },
   {
     "path": "thumbs/A1-2012-1.jpg",

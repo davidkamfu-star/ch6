@@ -65,8 +65,8 @@ test('preflight lists all missing or invalid data before any PDF work',async()=>
 function appContext(q){
  const elements=new Map();
  const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:false,disabled:false,textContent:'',innerHTML:'',showModal(){this.open=true},querySelector(){return {hidden:false}},classList:{add(){},remove(){}}});return elements.get(id);};
- const context=vm.createContext({BankPDF:engine,URLSearchParams,location:{search:''},document:{body:get('body'),getElementById:get,addEventListener(){}},localStorage:{setItem(){},getItem(){return null}},console});
- for(const file of ['icons.js','generator.js','app.js']){
+ const context=vm.createContext({window:{addEventListener(){}},BankPDF:engine,URLSearchParams,location:{search:''},document:{body:get('body'),getElementById:get,addEventListener(){}},localStorage:{setItem(){},getItem(){return null}},console});
+ for(const file of ['icons.js','generator.js','study.js','app.js']){
    const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
    vm.runInContext(file==='app.js'?source.slice(0,source.lastIndexOf('init().catch')):source,context)
  }
@@ -219,3 +219,70 @@ test('real source PDFs, manual order, page counts and questions-only isolation i
     }
   }
 });
+
+function studyFixture(file='bank.json'){
+ const {context}=appContext(question('fixture'));
+ context.bankData=JSON.parse(fs.readFileSync(path.join(__dirname,'..',file)));
+ return vm.runInContext("bank=bankData;map=new Map(bank.questions.map(q=>[q.id,q]));Study",context);
+}
+const msDay=86400000;
+const attempt=(day,score=4)=>({id:'A1-2026-7',at:Date.UTC(2025,0,1)+msDay*day,score,reason:score===4?null:1,note:'Check',seconds:30});
+
+test('retests follow Hong Kong days and require full marks on each scheduled date',()=>{
+ const study=studyFixture(),base=study.day(attempt(0).at);
+ assert.equal(study.day(Date.UTC(2024,11,31,15,59)),base-1);
+ assert.equal(study.day(Date.UTC(2024,11,31,16)),base);
+ const rows=[attempt(0,2),attempt(0)];
+ for(const d of [1,4,11,25]){
+  const s=study.analyse(rows,base+d);
+  assert.equal(s.due.length,1);
+  assert.equal(s.due[0].due,base+d);
+  assert.equal(study.analyse(rows,base+d-1).due.length,0);
+  rows.push(attempt(d));
+ }
+ assert.equal(study.analyse(rows).pending.length,0);
+ rows.push(attempt(26,1));
+ const s=study.analyse(rows,base+27);
+ assert.equal(s.due[0].step,0);
+ assert.equal(s.got,1);
+ assert.equal(s.max,4);
+});
+
+test('imports validate marks, topic bank IDs and reason codes, then sort records',()=>{
+ const study=studyFixture(),raw={type:'dse-maths-learning',version:1,alias:'test',attempts:[attempt(2),attempt(0,1)]};
+ const p=study.validate(raw);
+ assert.equal(p.attempts[0].score,1);
+ assert.equal(study.analyse(p.attempts).got,4);
+ for(const bad of [{id:'unknown'},{score:-1},{score:5},{score:2.5},{reason:10},{reason:null},{at:-1},{seconds:-1},{note:{}}]){
+  assert.throws(()=>study.validate({...raw,attempts:[{...attempt(0,2),...bad}]}));
+ }
+ assert.throws(()=>study.validate({...raw,version:2}));
+});
+
+test('both language banks schedule overdue items first and build the same targeted paper without duplicates',()=>{
+ const papers=[];
+ for(const bank of ['bank.json','bank-en.json']){
+  const study=studyFixture(bank),s=study.analyse([attempt(0,2)]);
+  const paper=study.weakRows(s),plan=study.calendar(s);
+  assert.equal(paper.length,5);
+  assert.equal(paper[0].id,attempt(0).id);
+  assert.equal(new Set(paper.map(x=>x.id)).size,5);
+  assert.ok(paper.every(q=>q.topic===s.topics[0].id));
+  assert.equal(plan.length,7);
+  assert.equal(plan[0].items[0].id,attempt(0).id);
+  const ids=plan.flatMap(x=>x.items.map(q=>q.id));
+  assert.equal(ids.length,new Set(ids).size);
+  assert.ok(plan.every(x=>x.items.reduce((n,q)=>n+q.marks*1.5,0)<=15));
+  assert.equal(study.weakRows(study.analyse([attempt(0)])).length,0);
+  papers.push(Array.from(paper,x=>x.id));
+ }
+ assert.deepEqual(papers[0],papers[1]);
+});
+
+test('practice clock respects paused, expired and untimed states',()=>{
+ const study=studyFixture();
+ assert.equal(study.remaining({left:null,start:Date.now()}),null);
+ assert.equal(study.remaining({left:60000,start:null}),60000);
+ assert.equal(study.remaining({left:10,start:Date.now()-1000}),0);
+});
+
