@@ -1,0 +1,37 @@
+name: Maths Safari acceptance
+on:
+  push:
+    branches: [qa/math-safari-5ab5cb5]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [macOS, iOS]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: math-bank/tests
+      - name: Run native Safari against the deployed bank
+        run: |
+          sw_vers
+          safaridriver --version
+          sudo safaridriver --enable
+          if [[ "${{ matrix.platform }}" == iOS ]]; then
+            xcrun simctl list devices available -j > "$RUNNER_TEMP/phones.json"
+            phone=$(python3 -c 'import json,sys; phones=[p for k,rows in json.load(open(sys.argv[1]))["devices"].items() if "iOS-" in k for p in rows if p["name"].startswith("iPhone")]; print(next((p for p in reversed(phones) if "Pro" not in p["name"] and "Plus" not in p["name"]), phones[-1])["udid"])' "$RUNNER_TEMP/phones.json")
+            xcrun simctl boot "$phone"
+            open -a Simulator --args -CurrentDeviceUDID "$phone"
+            xcrun simctl bootstatus "$phone" -b
+            xcrun simctl list devices booted
+            export PHONE="$phone"
+          fi
+          safaridriver -p 4444 &
+          driver=$!
+          trap 'kill "$driver" || true' EXIT
+          python3 -u math-bank/tests/safari.py "${{ matrix.platform }}"
