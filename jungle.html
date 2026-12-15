@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Acid Jungle · Elemental Guardians</title>
+<link rel="stylesheet" href="jungle.css">
+</head><body>
+<main id="game">
+<div id="world" aria-label="Acid Jungle. Drag to orbit, tap to walk."><canvas id="flat"></canvas></div>
+<header>
+ <a href="regions.html" aria-label="Return to islands" class="map"><svg viewBox="0 0 32 32"><path d="M3 7l9-4 9 4 8-4v22l-8 4-9-4-9 4zM12 3v22M21 7v22"/></svg><span>Islands</span></a>
+ <div class="brand"><small>ELEMENTAL GUARDIANS</small><h1>Acid Jungle</h1></div>
+ <div id="health"><small>LAB <b id="hp"></b></small><meter id="life" value="100" min="0" max="100"></meter></div>
+ <button id="pause" aria-label="Pause and settings"><svg viewBox="0 0 32 32"><path d="M11 7v18M21 7v18" stroke-width="5"/></svg></button>
+</header>
+<div id="banner"><strong id="wave"></strong><span id="goal"></span></div>
+<div id="tags"></div>
+<div id="toast" role="status"></div>
+<div id="guide"><img src="hunter-pip.svg" alt="Pip"><span id="tip"></span></div>
+<footer>
+ <div id="stick" aria-label="Movement joystick"><i></i></div>
+ <div id="hint">WASD · Move<br>Drag · Orbit<br>Space · Jump</div>
+ <button id="act" class="gold"></button>
+ <div id="powers"><button id="jump">Jump</button>
+ <button id="guard"><svg viewBox="0 0 32 32"><path d="M16 3l12 5v8q-2 9-12 13Q6 25 4 16V8z"/></svg><span>Shield</span></button>
+ <button id="pulse"><svg viewBox="0 0 32 32"><path d="M19 2L5 19h10l-2 11 14-18H17z"/></svg><span>Pulse</span></button></div>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><div id="content"></div></dialog>
+<script src="student-tools.js"></script><script src="guardian-report.js"></script>
+<script src="jungle.js"></script><script src="jungle-scene.js"></script>
+</body></html>

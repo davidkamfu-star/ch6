@@ -54,6 +54,8 @@ function select(i){
  $('launch').href=active?'#'+(active+1):'crystal.html';
  $('launch').textContent=(!active&&done(0)?'Review':status(active))+' mission →';
  [...$('pins').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
+ $('defend').hidden=active!==3;
+ if(active===3)$('launch').textContent='Quick puzzle →';
  window.focusIsland?.(active)
 }
 function position(){
@@ -96,7 +98,7 @@ function mission(i){
  const ui=$('controls'),msg=$('msg');
  const button=(t,fn,parent=ui)=>{let el=document.createElement('button');el.textContent=t;el.onclick=fn;parent.append(el);return el};
  const extra={6:'electrolysis-workshop',8:'reaction-rate-lab',11:'chem-master-world'};
- $('links').innerHTML='<a href="revision-notes.html?topic='+(i+1)+'">Topic notes</a><a href="'+paths[i]+'.html">Exam practice</a>'+(extra[i]?'<a href="'+extra[i]+'.html">Extended lab</a>':'');
+ $('links').innerHTML=(i===3?'<a class="gold" href="jungle.html">Defend the lab →</a>':'')+'<a href="revision-notes.html?topic='+(i+1)+'">Topic notes</a><a href="'+paths[i]+'.html">Exam practice</a>'+(extra[i]?'<a href="'+extra[i]+'.html">Extended lab</a>':'');
  function draw(){
  ui.replaceChildren();msg.textContent='';model(i,s.v);
  $('step').textContent=(practice?'REPLAY · ':'')+(s.done?'◆ ISLAND CLEARED':s.test?'02 / APPLY':'01 / INVESTIGATE');
