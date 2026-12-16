@@ -44,7 +44,7 @@ async function displayPage(source,index,zoom){
   const data=seg?await readAsset(seg.asset):source
   if(id!==renderId)return
   if(previewCache.size>=4){let old=previewCache.keys().next().value;previewCache.get(old).then(d=>d.destroy()).catch(()=>{});previewCache.delete(old)}
-  previewCache.set(key,pdf.getDocument({data:data.slice(),cMapUrl:'./vendor/cmaps/',cMapPacked:true,standardFontDataUrl:'./vendor/standard_fonts/',wasmUrl:'./vendor/wasm/',isEvalSupported:false}).promise)
+  previewCache.set(key,pdf.getDocument({data:data.slice(),cMapUrl:new URL('./vendor/cmaps/',document.baseURI).href,cMapPacked:true,standardFontDataUrl:new URL('./vendor/standard_fonts/',document.baseURI).href,wasmUrl:new URL('./vendor/wasm/',document.baseURI).href,isEvalSupported:false}).promise)
  }
  const doc=await previewCache.get(key)
  const p=await doc.getPage((seg?seg.page:index)+1)

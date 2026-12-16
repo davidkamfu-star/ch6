@@ -30,7 +30,13 @@ def restore_assets(root, entries, fetch=fetch_asset,
         # A failed or wrong download must never replace a cached file.
         with tempfile.TemporaryDirectory(dir=target.parent) as folder:
             pending = pathlib.Path(folder) / 'download'
-            fetch(base_url + rel.as_posix(), pending)
+            if rel.as_posix() == 'assets/DSE_A2_24_ZH.pdf':
+                # Restore the bundled Chinese supplement before the same SHA-256 check.
+                with pending.open('wb') as out:
+                    for i in range(4):
+                        out.write((root.parent / '.github' / f'math-a2-zh-{i}.part').read_bytes())
+            else:
+                fetch(base_url + rel.as_posix(), pending)
             if not matches(pending, entry):
                 raise ValueError('Asset checksum mismatch: ' + str(rel))
             pending.replace(target)
@@ -44,7 +50,7 @@ def validate_banks(root, entries):
     identities = []
     for bank in banks:
         questions = bank['questions']
-        if len(questions) != 262 or len(bank['topics']) != 35:
+        if len(questions) != 286 or len(bank['topics']) != 38:
             raise ValueError('Unexpected bank coverage: ' + bank.get('language', '?'))
         identity = {}
         for q in questions:
@@ -57,6 +63,11 @@ def validate_banks(root, entries):
                 for seg in q[kind]:
                     if seg['asset'] not in manifested or not (root / seg['asset']).is_file():
                         raise ValueError('Missing source asset: ' + seg['asset'])
+        for year in range(2012, 2027):
+            section = [q for q in questions if q['year'] == year and q['section'] == 'A2']
+            if (sorted(q['number'] for q in section) != list(range(10, 15))
+                    or sum(q['marks'] for q in section) != 35):
+                raise ValueError(f'Incomplete A2 coverage for {year}')
         identities.append(identity)
     if identities[0] != identities[1]:
         raise ValueError('Chinese and English question identities do not match')
@@ -70,4 +81,4 @@ if __name__ == '__main__':
     restore_assets(root, entries)
     validate_banks(root, entries)
     (root / '.nojekyll').touch()
-    print(f'Verified all {len(entries)} files and both 262-question banks', flush=True)
+    print(f'Verified all {len(entries)} files and both 286-question banks', flush=True)

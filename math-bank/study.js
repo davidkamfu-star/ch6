@@ -70,7 +70,7 @@ const Study=(()=>{
   '<div class="columns"><section class="panel form"><h2>'+T('設定練習','Practice settings')+'</h2><div class="inputs">'+
   select('learnSource',T('題目來源','Source'),[['all',T('全部題庫','All questions')],['filtered',T('題庫篩選結果','Filtered bank')],['chosen',T('已選試卷','Current paper')],['fav',T('我的收藏','Bookmarks')]],source)+
   select('learnTopic',T('分部或課題','Section or topic'),[['',T('不限課題','Any topic')],...secs,...bank.topics.map(t=>[t.id,t.section+' · '+t.name])],topic)+
-  field('learnCount',T('題數','Questions'),qty,'number','min="1" max="262"')+field('learnLimit',T('限時（分鐘，0 代表不限時）','Minutes (0 for untimed)'),limit,'number','min="0" max="999"')+'</div>'+
+  field('learnCount',T('題數','Questions'),qty,'number','min="1" max="'+bank.questions.length+'"')+field('learnLimit',T('限時（分鐘，0 代表不限時）','Minutes (0 for untimed)'),limit,'number','min="0" max="999"')+'</div>'+
   '<div class="quick">'+[5,10,15,30,45,70].map(t=>btn('studyLimit',minutes(t),'',t===limit?'on':'',t)).join('')+'</div><p class="muted" id="poolSize">'+count(pool.length)+T(' 可供選擇。試卷按已選次序，其餘隨機抽題。',' available. Papers keep their order. Other sources are shuffled.')+'</p>'+
   btn('beginStudy',T('開始練習','Start practice'),'PenLine','primary full','',pool.length?'':'disabled')+'<p class="muted">'+T('在紙上列式，可在畫面記下答案。自評時暫停計時，到時會停止作答，保留已寫的答案。','Show working on paper. The timer pauses for self-marking and locks answers when time runs out.')+'</p></section>'+
   '<aside class="panel form"><h2>'+T('今日重測','Due today')+'</h2><div class="stats">'+pill(s.due.length,T('到期','Due'))+pill(s.pending.length,T('待鞏固','Review'))+pill(s.all.length,T('已練題數','Tried'))+'</div>'+
@@ -172,7 +172,7 @@ const Study=(()=>{
   const errors=reasonList().map((label,i)=>({label,n:rows.filter(a=>a.reason===i).length})).filter(r=>r.n).sort((a,b)=>b.n-a.n)
   const totalErr=errors.reduce((n,e)=>e.n+n,0)
   const delta=s.all.filter(x=>x.n>1).map(x=>x.last.score-rows.find(a=>a.id===x.q.id).score)
-  return '<div class="stats">'+pill(s.all.length+' / 262',T('已練題數','Questions'))+pill(rate,T('最近自評得分率','Latest scores'))+pill(rows.length,T('作答次數','Attempts'))+pill(s.topics.length+' / 35',T('已練課題','Topics'))+'</div>'+
+  return '<div class="stats">'+pill(s.all.length+' / '+bank.questions.length,T('已練題數','Questions'))+pill(rate,T('最近自評得分率','Latest scores'))+pill(rows.length,T('作答次數','Attempts'))+pill(s.topics.length+' / '+bank.topics.length,T('已練課題','Topics'))+'</div>'+
   '<p class="muted">'+T('各題取所選時段內最後一次自評，按分數加權。失分原因則統計每次失分。','Each question uses its latest self-assessment in this period, weighted by marks. Error counts include every attempt.')+'</p>'+
   (rows.length?'<div class="reportGrid"><div><h3>'+T('分課題得分','Topic scores')+'</h3>'+s.topics.map(t=>'<div class="topicRate"><div class="row"><b>'+t.section+' · '+esc(t.name)+'</b><small class="end">'+t.got+' / '+t.max+'</small></div><div class="row"><meter value="'+t.got+'" min="0" max="'+t.max+'"></meter><b>'+percent(t.got,t.max)+'</b></div><small>'+count(t.rows.length)+' · '+T('題庫共 ','Bank ')+count(t.total)+(t.rows.length<3?T(' · 樣本較少',' · Limited sample'):'')+'</small></div>').join('')+'</div>'+
   '<div><h3>'+T('失分原因','Error patterns')+'</h3>'+
