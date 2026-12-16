@@ -24,10 +24,33 @@ async function build({questions,topics,options,readAsset,renderSheet,onProgress=
  const rows=options.sort==="manual"?questions:ordered(questions,topics,options.sort);const mode=options.mode||'student';
  const contentsCount=Math.ceil(rows.length/22);const cover=options.cover===false?null:doc.addPage([W,H]);const contents=Array.from({length:contentsCount},()=>doc.addPage([W,H]));
  const pdfs=new Map();let position=Number(!!cover)+contentsCount;const entries=[];const drawn=[];
+ // Group only the selected segments of the retyped papers. A single copy per
+ // source shares embedded font subsets and never imports unselected answers.
+ const groups=new Map(), shared=new Map();
+ for(const q of rows){
+   if(!q.transcript)continue;
+   const segments=mode==='teacher'?q.teacher:mode==='plain'?q.student:[...q.student,...q.marking];
+   for(const seg of segments){
+     if(!groups.has(seg.asset))groups.set(seg.asset,new Set());
+     groups.get(seg.asset).add(seg);
+   }
+ }
+ function bounds(page,seg){
+   const height=page.getHeight();
+   return {left:35,right:560,bottom:height-seg.bottom,top:height-seg.top};
+ }
  async function appendSegment(q,seg,i,marking=false){
    if(!pdfs.has(seg.asset))pdfs.set(seg.asset,PDFDocument.load(await readAsset(seg.asset)));
-   const source=await pdfs.get(seg.asset),sourcePage=source.getPage(seg.page),sourceH=sourcePage.getHeight();
-   const embedded=await doc.embedPage(sourcePage,{left:35,right:560,bottom:sourceH-seg.bottom,top:sourceH-seg.top});const out=doc.addPage([W,H]);const scale=Math.min(1,525/embedded.width,725/embedded.height);out.drawPage(embedded,{x:35,y:H-75-embedded.height*scale,width:embedded.width*scale,height:embedded.height*scale});
+   const source=await pdfs.get(seg.asset);
+   if(groups.get(seg.asset)?.has(seg) && !shared.has(seg)){
+     const batch=[...groups.get(seg.asset)];
+     const pages=batch.map(s=>source.getPage(s.page));
+     const embedded=await doc.embedPages(pages,pages.map((p,j)=>bounds(p,batch[j])));
+     batch.forEach((s,j)=>shared.set(s,embedded[j]));
+   }
+   const sourcePage=source.getPage(seg.page);
+   const embedded=shared.get(seg)||await doc.embedPage(sourcePage,bounds(sourcePage,seg));
+   const out=doc.addPage([W,H]);const scale=Math.min(1,525/embedded.width,725/embedded.height);out.drawPage(embedded,{x:35,y:H-75-embedded.height*scale,width:embedded.width*scale,height:embedded.height*scale});
    const header=await renderSheet('header',{q,index:i+1,options,marking});out.drawImage(await doc.embedPng(header),{x:35,y:H-47,width:525,height:30});drawn.push(out);position++;
  }
  for(let i=0;i<rows.length;i++){

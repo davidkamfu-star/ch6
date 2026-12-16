@@ -50,3 +50,7 @@ dialog.basket[open]{position:fixed;top:auto;bottom:0;width:min(500px,100%);max-h
 
 
 .learn .toolsLearn label select{display:block;width:100%}
+
+.transcript{margin:.55rem 0;border:1px solid #c7d6ed;border-radius:8px;background:white;color:#172d4f}
+.transcript summary{padding:.58rem .85rem;cursor:pointer;font-weight:600;color:#174ac9}
+.transcript>div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.68;max-height:44vh;overflow:auto;user-select:text;-webkit-user-select:text;padding:.5rem 1rem 1rem}

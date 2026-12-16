@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id), key='dse-topic-bank-v1',secs=['A1','A2'
 function load(){try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}}
 const prev=load(),defaultFilter=()=>({sec:'',topics:[],from:2012,to:2026,min:0,max:99,query:'',topicQuery:'',state:'',sort:'year'})
 let language=({zh:'zh-Hant',en:'en'})[new URLSearchParams(location.search).get('lang')]||prev.language||'zh-Hant'
+const fullText = new Map()
 let completed=prev.completed||[],banks,bank,map,index,view='bank',f={...defaultFilter(),...prev.filters},selected=[],opts={},saved=prev.saved||[],favs=prev.favs||[],notes=prev.notes||{},historyUsed=prev.historyUsed||{},page=0,expanded=prev.expanded??true,fold=prev.fold||false,collapsed=false,stepIndex=1,undo=null,result=[],reader=null,files=[],busy=false,draft=[],dialogType='',currentId=prev.currentId||'',genState=prev.gen||{},dragging=null
 const T=(zh,en)=>language==='en'?en:zh,esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
 const icon=(k,w=18)=>k?'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85">'+svgPaths[k]+'</svg>':''
@@ -36,6 +37,12 @@ function restore(recipe){
 async function init(){
  const [zh,en]=await Promise.all(['bank.json','bank-en.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.json())))
  banks={'zh-Hant':zh,en};setLang(language)
+ // Keep exact exam filters independent of numbers and letters in the full text.
+ for(const q of [...zh.questions,...en.questions]){
+  if(!q.transcript)continue
+  const text=Object.values(q.transcript).join(' ').toLowerCase().replace(/\s+/g,' ')
+  fullText.set(q.id,((fullText.get(q.id)||'')+' '+text))
+ }
  index=new Map(zh.questions.map(q=>{const e=en.questions.find(t=>t.id===q.id);return [q.id,[q.year,q.section,'Q'+q.number,q.number,q.topicName,q.subtopic,zh.topics.find(t=>t.id===q.topic)?.focus,e.topicName,e.subtopic,en.topics.find(t=>t.id===q.topic)?.focus].join(' ').toLowerCase()]}))
  restore({selected:prev.selected||[],options:prev.options})
  const section=new URLSearchParams(location.search).get('study')
@@ -67,7 +74,7 @@ function matches(q,topic=true){
  if(q.year<f.from||q.year>f.to||q.marks<f.min||q.marks>f.max)return false
  if(topic&&((f.sec&&q.section!==f.sec)||(f.topics.length&&!f.topics.includes(q.topic))))return false
  if(f.state==='done'&&!completed.includes(q.id)||f.state==='fav'&&!favs.includes(q.id)||f.state==='chosen'&&!selected.includes(q.id)||f.state==='unused'&&selected.includes(q.id))return false
- return f.query.trim().toLowerCase().replace(/(\d{4})年/g,'$1').replace(/第\s*(\d+)\s*題/g,'q$1').replace(/q\s+(\d+)/g,'q$1').split(/[\s,，·]+/).every(w=>!w||(/^q?\d+$|^a[12]$|^b$/.test(w)?index.get(q.id).split(' ').includes(w):index.get(q.id).includes(w)))
+ return f.query.trim().toLowerCase().replace(/(\d{4})年/g,'$1').replace(/第\s*(\d+)\s*題/g,'q$1').replace(/q\s+(\d+)/g,'q$1').split(/[\s,，·]+/).every(w=>!w||(/^(?:q\d+|20\d\d|a[12]|b|\d{1,2})$/.test(w)?index.get(q.id).split(' ').includes(w):index.get(q.id).includes(w)||fullText.get(q.id)?.includes(w)))
 }
 const dateSelect=(a,val)=>'<select id="'+a+'" aria-label="'+(a.endsWith('from')?T('開始年份','From'):T('結束年份','Until'))+'">'+opt(years,val)+'</select>'
 function topicsHTML(){
@@ -84,7 +91,7 @@ function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</spa
 function card(q){
  const has=selected.includes(q.id),fav=favs.includes(q.id)
  return '<article class="panel card '+(has?'picked':'')+'"><div class="row">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
- (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'"><img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp"></button>':'<p>'+esc(q.subtopic)+'</p>')+
+ (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'"><img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp'+(q.transcript?'?v=a2type1':'')+'"></button>':'<p>'+esc(q.subtopic)+'</p>')+
  '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',' pp.')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id)+'</div></article>'
 }
 function refresh(){
@@ -142,6 +149,14 @@ function drawReader(){
  (r.tab==='notes'?'<textarea id="notes" maxlength="4000" placeholder="'+T('輸入筆記，自動儲存在本機。','Notes saved on this device.')+'">'+esc(notes[r.id])+'</textarea>':
  '<div class="viewer"><div id="sheet"></div></div><div class="row center viewerTools">'+ib('zoom',T('縮小','Zoom out'),'ZoomOut',-25)+btn('fit',r.zoom+'%','','text')+ib('zoom',T('放大','Zoom in'),'ZoomIn',25)+ib('turn',T('上一頁','Previous page'),'ChevronLeft',-1)+'<select id="pageNo" aria-label="Page">'+opt(Array.from({length:n},(_,i)=>[i,(i+1)+' / '+n]),r.index)+'</select>'+ib('turn',T('下一頁','Next page'),'ChevronRight',1)+(q?'<a class="ico" target="_blank" rel="noopener" href="'+list[r.index].asset+'#page='+(list[r.index].page+1)+'" title="PDF">'+icon('SquareArrowOutUpRight')+'</a>':ib('onePdf','PDF','Download'))+'</div>')+
  (q?'<div class="row center">'+btn('changeQ',T('上一題','Previous'),'ChevronLeft','outline',-1,pos<=0?'disabled':'')+(pos+1)+' / '+r.ids.length+btn('changeQ',T('下一題','Next'),'ChevronRight','outline',1,pos>=r.ids.length-1?'disabled':'')+'</div>':''),'reader')
+ if(q?.transcript?.[r.tab]){
+  const details=document.createElement('details'), summary=document.createElement('summary'), text=document.createElement('div')
+  details.className='transcript'
+  summary.textContent=r.tab==='student'?T('查看及複製題文','View and copy question text'):T('查看及複製評卷文字','View and copy marking text')
+  text.textContent=q.transcript[r.tab]
+  details.append(summary,text)
+  $('sheet').parentElement.before(details)
+ }
  if(q?.examReview&&r.tab==='marking')$('sheet').insertAdjacentHTML('afterend','<section class="review"><h3>'+T('評分重點','Marking notes')+'</h3><p>'+esc(q.examReview.marking)+'</p><h3>'+T('考生表現','Candidate performance')+'</h3><p>'+esc(q.examReview.performance)+'</p></section>')
  if(q)$('dialog').querySelector('.readerbar').insertAdjacentHTML('beforeend',ib('complete',completed.includes(q.id)?T('取消完成標記','Mark incomplete'):T('標記為已完成','Mark complete'),'CircleCheck',q.id,completed.includes(q.id)?'done':''))
  if(r.tab!=='notes')displayPage(q?list:list.bytes,r.index,r.zoom)
