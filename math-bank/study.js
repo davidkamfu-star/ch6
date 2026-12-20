@@ -65,7 +65,7 @@ const Study=(()=>{
  function home(s){
   const pool=sourceRows()
   const sessions=data.attempts.slice(-4).reverse()
-  return hero(T('今天練哪一課？','What will you practise?'),T('先獨立作答，再按評卷參考自評，最後重做失分題。','Attempt, self-mark and revisit missed marks.'))+
+  return hero(T('今天練哪一課？','What will you practise?'),T('先獨立作答，再按評卷參考自評，最後重做失分題。','Attempt, self-mark and revisit missed marks.')+revisionLink())+
   (data.run?'<div class="panel resume row wrap"><b>'+T('上次練習','Last session')+' · '+count(data.run.pos)+' / '+data.run.ids.length+'</b>'+btn('resumeStudy',data.run.finished?T('查看結果','View results'):T('繼續練習','Resume'),'History','primary end')+'</div>':'')+
   '<div class="columns"><section class="panel form"><h2>'+T('設定練習','Practice settings')+'</h2><div class="inputs">'+
   select('learnSource',T('題目來源','Source'),[['all',T('全部題庫','All questions')],['filtered',T('題庫篩選結果','Filtered bank')],['chosen',T('已選試卷','Current paper')],['fav',T('我的收藏','Bookmarks')]],source)+

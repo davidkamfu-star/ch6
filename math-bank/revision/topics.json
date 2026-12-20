@@ -1,0 +1,686 @@
+{
+  "A1-0": [
+    [
+      "aᵐ × aⁿ = aᵐ⁺ⁿ",
+      "同底相乘，指數相加。冪再乘方，指數相乘。",
+      "化簡 (2x³)² × x⁴。先把括號內每一項平方，得 4x⁶，再乘 x⁴，得 4x¹⁰。",
+      "括號外的平方也作用於係數 2。",
+      "化簡 (3a²)³ ÷ a，已知 a ≠ 0。",
+      "27a⁶ ÷ a = 27a⁵。"
+    ],
+    [
+      "aᵐ × aⁿ = aᵐ⁺ⁿ",
+      "Add the exponents when multiplying powers of the same base. Multiply the exponents when raising a power to a power.",
+      "Simplify (2x³)² × x⁴. Squaring both factors gives 4x⁶. Multiplying by x⁴ gives 4x¹⁰.",
+      "The outer power applies to the coefficient 2 too.",
+      "Simplify (3a²)³ ÷ a for a ≠ 0.",
+      "27a⁶ ÷ a = 27a⁵"
+    ]
+  ],
+  "A1-1": [
+    [
+      "a/b + c/d = (ad + bc)/(bd)",
+      "先列出令分母為零的禁值，再找公分母。",
+      "化簡 2/x − 1/(x + 1)。通分後，分子是 2(x + 1) − x = x + 2，答案為 (x + 2)/[x(x + 1)]，x ≠ 0, −1。",
+      "只可約去公因式，不能約去相加的項。",
+      "化簡 3/(2x) + 1/x，已知 x ≠ 0。",
+      "(3 + 2)/(2x) = 5/(2x)。"
+    ],
+    [
+      "a/b + c/d = (ad + bc)/(bd)",
+      "Exclude values that make a denominator zero, then find a common denominator.",
+      "For 2/x − 1/(x + 1), the new numerator is 2(x + 1) − x = x + 2. The result is (x + 2)/[x(x + 1)] for x ≠ 0, −1.",
+      "Cancel common factors, never individual terms in a sum.",
+      "Simplify 3/(2x) + 1/x for x ≠ 0.",
+      "(3 + 2)/(2x) = 5/(2x)"
+    ]
+  ],
+  "A1-2": [
+    [
+      "ax + b = c   ⇒   x = (c − b)/a",
+      "先清分母，把含目標字母的項放在同一邊，再提出公因式。",
+      "把 x 變為 y = (x + 2)/(x − 1) 的主項。由 yx − y = x + 2 得 x(y − 1) = y + 2，所以 x = (y + 2)/(y − 1)，y ≠ 1。",
+      "除法前要確定除數非零。",
+      "由 p = 4q − rq，以 p 和 r 表 q，r ≠ 4。",
+      "p = q(4 − r)   ⇒   q = p/(4 − r)。"
+    ],
+    [
+      "ax + b = c   ⇒   x = (c − b)/a",
+      "Clear denominators, collect the terms containing the subject and factor them.",
+      "Make x the subject of y = (x + 2)/(x − 1). From yx − y = x + 2 obtain x(y − 1) = y + 2. Thus x = (y + 2)/(y − 1), y ≠ 1.",
+      "Check that any divisor is non-zero.",
+      "Given p = 4q − rq, express q in terms of p and r for r ≠ 4.",
+      "p = q(4 − r)   ⇒   q = p/(4 − r)"
+    ]
+  ],
+  "A1-3": [
+    [
+      "a² − b² = (a − b)(a + b)",
+      "先提取所有項的公因式，再檢查平方差或完全平方。",
+      "分解 3x³ − 12x。先提出 3x，得 3x(x² − 4)，再分解為 3x(x − 2)(x + 2)。",
+      "題目要求完全因式分解時，檢查每個括號。",
+      "完全因式分解 2x² − 18。",
+      "2(x² − 9) = 2(x − 3)(x + 3)。"
+    ],
+    [
+      "a² − b² = (a − b)(a + b)",
+      "Take out the greatest common factor first, then look for a difference of squares or a perfect square.",
+      "Factor 3x³ − 12x. Taking out 3x gives 3x(x² − 4), then 3x(x − 2)(x + 2).",
+      "Check every bracket before calling a factorization complete.",
+      "Factor 2x² − 18 completely.",
+      "2(x² − 9) = 2(x − 3)(x + 3)"
+    ]
+  ],
+  "A1-4": [
+    [
+      "Δ = b² − 4ac",
+      "對二次方程 ax² + bx + c = 0，a ≠ 0。判別式為正、零、負，分別有兩個相異實根、一個重根、沒有實根。",
+      "若 x² − 6x + k = 0 有重根，則 36 − 4k = 0，故 k = 9。原式變成 (x − 3)² = 0。",
+      "「相異」要求 Δ > 0，不能包含等號。",
+      "x² − 6x + k = 0 有相異實根時，k 的範圍是甚麼？",
+      "36 − 4k > 0   ⇒   k < 9。"
+    ],
+    [
+      "Δ = b² − 4ac",
+      "For ax² + bx + c = 0 with a ≠ 0, a positive, zero or negative discriminant gives two distinct real roots, a repeated root or no real roots.",
+      "If x² − 6x + k = 0 has a repeated root, 36 − 4k = 0, giving k = 9. This yields (x − 3)² = 0.",
+      "Distinct real roots require a strict inequality.",
+      "For which k does x² − 6x + k = 0 have two distinct real roots?",
+      "36 − 4k > 0   ⇒   k < 9"
+    ]
+  ],
+  "A1-5": [
+    [
+      "12.45 ≤ x < 12.55",
+      "四捨五入至最接近的單位 u 時，正數的上下界與報稱值相差 u/2。",
+      "長度記作 12.5 cm，準確至 0.1 cm。半個單位是 0.05 cm，故實際長度介乎 12.45 cm（包括）和 12.55 cm（不包括）之間。",
+      "上界會被進位至下一個報稱值。",
+      "質量記作 240 g，準確至 10 g。求實際質量 m 的範圍。",
+      "235 g ≤ m < 245 g。"
+    ],
+    [
+      "12.45 ≤ x < 12.55",
+      "For a positive measurement rounded half up to the nearest unit u, the bounds lie u/2 on either side of the reported value.",
+      "A length is 12.5 cm to the nearest 0.1 cm. Half a unit is 0.05 cm. Include 12.45 cm but exclude 12.55 cm.",
+      "The upper endpoint rounds to the next reported value.",
+      "A mass is 240 g to the nearest 10 g. Give its range.",
+      "235 g ≤ m < 245 g"
+    ]
+  ],
+  "A1-6": [
+    [
+      "1.20 × 0.80 = 0.96",
+      "百分比改變以原值為基準。連續改變要將各次倍率相乘。",
+      "貨價 500 元先升 20%，再減 20%。新價為 500 × 1.2 × 0.8 = 480 元，整體下跌 4%。",
+      "第二次的基數已變成 600 元。",
+      "減價 15% 後售 340 元，求原價。",
+      "340 ÷ 0.85 = 400 元。"
+    ],
+    [
+      "1.20 × 0.80 = 0.96",
+      "Measure each percentage change against its own starting value. Multiply successive factors.",
+      "A price of $500 rises by 20% and then falls by 20%. The final price is $500 × 1.2 × 0.8 = $480, a 4% fall.",
+      "The second change starts from $600.",
+      "After a 15% discount the price is $340. Find the original price.",
+      "$340 ÷ 0.85 = $400."
+    ]
+  ],
+  "A1-7": [
+    [
+      "A : B = 2 : 3   ⇒   A = 2k, B = 3k",
+      "把同一個量的份數統一，便可合併兩個比。",
+      "A : B = 2 : 3，B : C = 4 : 5。將 B 的份數統一為 12，得 A : B : C = 8 : 12 : 15。",
+      "合併時 B 只計一次。",
+      "沿用上例，三者之和為 140，求 C。",
+      "每份為 140 ÷ 35 = 4，故 C = 15 × 4 = 60。"
+    ],
+    [
+      "A : B = 2 : 3   ⇒   A = 2k, B = 3k",
+      "Match the number of parts for the shared quantity before combining ratios.",
+      "For A : B = 2 : 3 and B : C = 4 : 5, use 12 parts for B. Then A : B : C = 8 : 12 : 15.",
+      "Count B only once when adding the parts.",
+      "In the example the total is 140. Find C.",
+      "Each part is 140 ÷ 35 = 4, so C = 15 × 4 = 60."
+    ]
+  ],
+  "A1-8": [
+    [
+      "x + y = 9,   2x + y = 14",
+      "兩式若有相同係數，直接相減可消去一個未知數。",
+      "由第二式減去第一式，得 x = 5。代回 x + y = 9，得 y = 4。驗算 2(5) + 4 = 14。",
+      "相減時整條等式都要減，包括右方常數。",
+      "解 3x + y = 13 及 x + y = 7。",
+      "2x = 6   ⇒   x = 3, y = 4。"
+    ],
+    [
+      "x + y = 9,   2x + y = 14",
+      "If one variable has equal coefficients, subtract the equations to eliminate it.",
+      "Subtract the first equation from the second to get x = 5. Substitute into x + y = 9 to obtain y = 4. Check that 2(5) + 4 = 14.",
+      "Subtract both sides, including the constants.",
+      "Solve 3x + y = 13 and x + y = 7.",
+      "2x = 6   ⇒   x = 3, y = 4"
+    ]
+  ],
+  "A1-9": [
+    [
+      "y = k/√x   ⇔   y√x = k",
+      "先圈出「隨」字後面的完整式子。正變看比值，反變看乘積。當分母是 √x 時，x 必須大於零。",
+      "y 隨 √x 反變。當 x = 9 時 y = 20，故 k = 20 × 3 = 60。當 x 增至 25，y = 60 ÷ 5 = 12，改變量為 12 − 20 = −8。",
+      "12 是新值。「減少 8」與「改變量為 −8」意思相同。",
+      "沿用上例，若 x 由 9 增至 36，求 y 的改變量。",
+      "新值為 60 ÷ 6 = 10，改變量為 10 − 20 = −10。"
+    ],
+    [
+      "y = k/√x   ⇔   y√x = k",
+      "Underline the whole varying expression. Direct variation fixes a ratio. Inverse variation fixes a product. A denominator of √x requires x > 0.",
+      "If y varies inversely as √x and y = 20 at x = 9, then k = 20 × 3 = 60. At x = 25, y = 60 ÷ 5 = 12. The change is 12 − 20 = −8.",
+      "12 is the new value. A change of −8 means a decrease of 8.",
+      "In the example x increases from 9 to 36. Find the change in y.",
+      "The new value is 60 ÷ 6 = 10. The change is 10 − 20 = −10."
+    ]
+  ],
+  "A1-10": [
+    [
+      "−2x < 6   ⇒   x > −3",
+      "同乘或同除以負數時，不等號要反向。「及」取交集，「或」取聯集。",
+      "解 −2x < 6 及 x ≤ 1。第一式得 x > −3，合併得 −3 < x ≤ 1。整數解為 −2、−1、0、1。",
+      "數整數解時，先標明兩端是否包括在內。",
+      "列出 5 − 2x ≥ 1 且 x > 0 的整數解。",
+      "0 < x ≤ 2   ⇒   x = 1, 2。"
+    ],
+    [
+      "−2x < 6   ⇒   x > −3",
+      "Reverse the sign when multiplying or dividing by a negative number. Use intersection for “and” and union for “or”.",
+      "Solve −2x < 6 and x ≤ 1. Combining the conditions gives −3 < x ≤ 1, so the integers are −2, −1, 0 and 1.",
+      "Mark which endpoints are included before counting integers.",
+      "List integer solutions of 5 − 2x ≥ 1 and x > 0.",
+      "0 < x ≤ 2   ⇒   x = 1, 2"
+    ]
+  ],
+  "A1-11": [
+    [
+      "m = (y₂ − y₁)/(x₂ − x₁)",
+      "斜率是縱坐標的改變除以橫坐標的改變。兩個差要沿同一方向計算。",
+      "A(−1, 2) 和 B(3, 10) 的連線斜率為 (10 − 2)/(3 + 1) = 2。中點為 ((−1 + 3)/2, (2 + 10)/2) = (1, 6)。",
+      "鉛垂直線的斜率沒有定義。",
+      "求通過 A、B 兩點的直線方程。",
+      "y − 2 = 2(x + 1)   ⇒   y = 2x + 4。"
+    ],
+    [
+      "m = (y₂ − y₁)/(x₂ − x₁)",
+      "Slope is vertical change divided by horizontal change. Take both differences in the same direction.",
+      "For A(−1, 2) and B(3, 10), the slope is (10 − 2)/(3 + 1) = 2. Averaging the coordinates gives the midpoint (1, 6).",
+      "A vertical line has undefined slope.",
+      "Find the equation of the line through A and B.",
+      "y − 2 = 2(x + 1)   ⇒   y = 2x + 4"
+    ]
+  ],
+  "A1-12": [
+    [
+      "面積比 = 對應邊長比的平方",
+      "相似三角形的對應角相等。先配對相等的角，再按同一順序寫出邊長比。",
+      "兩相似三角形的對應邊長為 4 cm 和 6 cm。小三角形面積為 20 cm²，大三角形面積為 20 × (6/4)² = 45 cm²。",
+      "周界用一次方，面積用二次方。",
+      "兩個相似三角形的面積比為 9 : 25，求周界比。",
+      "√9 : √25 = 3 : 5。"
+    ],
+    [
+      "Area ratio = (length ratio)²",
+      "Match equal angles in similar triangles before writing ratios in a consistent order.",
+      "Corresponding sides measure 4 cm and 6 cm. If the smaller triangle has area 20 cm², the larger has area 20 × (6/4)² = 45 cm².",
+      "Use the scale factor for perimeter and its square for area.",
+      "The areas of similar triangles are in the ratio 9 : 25. Find the perimeter ratio.",
+      "√9 : √25 = 3 : 5"
+    ]
+  ],
+  "A1-13": [
+    [
+      "A = (θ/360°)πr²",
+      "扇形佔整個圓的比例是圓心角除以 360°。求弧長用圓周，求面積用圓面積。",
+      "半徑 6 cm，圓心角 120°。弧長為 12π ÷ 3 = 4π cm，面積為 36π ÷ 3 = 12π cm²。",
+      "扇形周界還包括兩條半徑。",
+      "求上例的扇形周界。",
+      "(12 + 4π) cm。"
+    ],
+    [
+      "A = (θ/360°)πr²",
+      "A sector takes up θ/360° of a circle. Use the circumference for arc length and the circle area for sector area.",
+      "With radius 6 cm and angle 120°, the arc length is 12π ÷ 3 = 4π cm. The area is 36π ÷ 3 = 12π cm².",
+      "The perimeter also includes two radii.",
+      "Find the perimeter of the sector above.",
+      "(12 + 4π) cm"
+    ]
+  ],
+  "A1-14": [
+    [
+      "P(A ∩ B) = P(A) × P(B ∣ A)",
+      "抽取兩次時，先看第一次抽出的物件有沒有放回。",
+      "袋中有 3 個紅球和 2 個藍球。隨機抽兩球，不放回。兩球皆紅的概率為 (3/5) × (2/4) = 3/10。",
+      "不放回時，第二次的總數和可取紅球數都要更新。",
+      "若放回並混勻再抽，兩球皆紅的概率是多少？",
+      "(3/5) × (3/5) = 9/25。"
+    ],
+    [
+      "P(A ∩ B) = P(A) × P(B ∣ A)",
+      "Before a second draw, check whether the first item was replaced.",
+      "Draw twice at random from 3 red and 2 blue balls without replacement. The probability of two reds is (3/5) × (2/4) = 3/10.",
+      "Without replacement, update both the total and the red count.",
+      "What is the probability of two reds with replacement and mixing?",
+      "(3/5) × (3/5) = 9/25"
+    ]
+  ],
+  "A1-15": [
+    [
+      "頻數 = 總數 × 圓心角 ÷ 360°",
+      "圓形圖每個扇形的角度反映該類別佔全體的比例。",
+      "調查 240 名學生，選擇游泳的扇形為 75°。人數是 240 × 75 ÷ 360 = 50。",
+      "百分比的分母是 100，角度比例的分母是 360°。",
+      "若 240 人中有 80 人選足球，對應角度是多少？",
+      "360° × 80 ÷ 240 = 120°。"
+    ],
+    [
+      "Frequency = total × angle / 360°",
+      "The angle of each sector in a pie chart shows its share of the total.",
+      "In a survey of 240 students, swimming occupies 75°. The count is 240 × 75 ÷ 360 = 50.",
+      "Convert a percentage using 100 and an angle using 360°.",
+      "If 80 of the 240 choose football, what angle represents them?",
+      "360° × 80 ÷ 240 = 120°"
+    ]
+  ],
+  "A2-16": [
+    [
+      "y = a + bx²",
+      "「一部分為常數，另一部分隨 x² 正變」表示兩項相加。代入兩組數據，相減消去固定項 a。",
+      "當 x = 1 和 3，y 分別是 7 和 23。列出 a + b = 7 和 a + 9b = 23。相減得 8b = 16，所以 b = 2、a = 5。代回驗算 5 + 2(3²) = 23。",
+      "要計算平方的差 3² − 1²，不能先相減再平方。",
+      "沿用上式，當 y = 55 時，求所有可能的 x 值。",
+      "55 = 5 + 2x²，故 x² = 25。題目沒有正數限制，x = ±5。"
+    ],
+    [
+      "y = a + bx²",
+      "“Partly constant and partly varies as x²” means adding two terms. Substitute two pairs and subtract the equations to eliminate the fixed term a.",
+      "At x = 1 and 3, y is 7 and 23 respectively. Write a + b = 7 and a + 9b = 23. Subtraction gives 8b = 16, so b = 2 and a = 5. Check that 5 + 2(3²) = 23.",
+      "Use the difference of squares 3² − 1². Squaring the difference would give 4 instead of 8.",
+      "Using the same model, find all possible values of x when y = 55.",
+      "55 = 5 + 2x² gives x² = 25. Both x = 5 and x = −5 work."
+    ]
+  ],
+  "A2-17": [
+    [
+      "P(x) = (x − a)Q(x) + r",
+      "把 x = a 代入，含商式的項便消失，餘數是 P(a)。餘數為零時，x − a 是因式。",
+      "P(x) = x³ − 3x + k。若 x + 2 是因式，P(−2) = −8 + 6 + k = 0，得 k = 2。",
+      "除式是 x + 2 時應代入 −2。",
+      "當 k = 2，P(x) 除以 x − 2 的餘數是多少？",
+      "P(2) = 8 − 6 + 2 = 4。"
+    ],
+    [
+      "P(x) = (x − a)Q(x) + r",
+      "Substitute x = a to eliminate the quotient term. The remainder is P(a). If it vanishes, x − a is a factor.",
+      "Let P(x) = x³ − 3x + k. If x + 2 is a factor, P(−2) = −8 + 6 + k = 0, so k = 2.",
+      "Use −2 for the divisor x + 2.",
+      "For k = 2, what is the remainder on division by x − 2?",
+      "P(2) = 8 − 6 + 2 = 4"
+    ]
+  ],
+  "A2-18": [
+    [
+      "y = a(x − h)² + k",
+      "配方後可讀出頂點 (h, k)。當 a > 0 時，最低點的縱坐標是 k。",
+      "y = 2x² − 8x + 5 = 2(x − 2)² − 3。頂點為 (2, −3)，對稱軸為 x = 2。",
+      "先提出二次項係數，補上的平方也要乘該係數。",
+      "水平線 y = c 與上例圖像有兩個相異交點，求 c 的範圍。",
+      "水平線須高於頂點，所以 c > −3。"
+    ],
+    [
+      "y = a(x − h)² + k",
+      "Complete the square to read the vertex (h, k). If a > 0, the minimum value is k.",
+      "Rewrite y = 2x² − 8x + 5 as 2(x − 2)² − 3. The vertex is (2, −3) and the axis is x = 2.",
+      "Factor out the leading coefficient before completing the square.",
+      "For which c does y = c meet this graph at two distinct points?",
+      "The line must lie above the vertex, so c > −3."
+    ]
+  ],
+  "A2-19": [
+    [
+      "(x − h)² + (y − k)² = r²",
+      "分別對 x 和 y 配方，找出圓心 (h, k) 和半徑 r。",
+      "x² + y² − 6x + 4y − 12 = 0 可寫成 (x − 3)² + (y + 2)² = 25。圓心為 (3, −2)，半徑為 5。",
+      "等式右方是半徑的平方。",
+      "點 (6, 2) 在這個圓上嗎？",
+      "是。3² + 4² = 25。"
+    ],
+    [
+      "(x − h)² + (y − k)² = r²",
+      "Complete the squares in x and y to identify the centre (h, k) and radius r.",
+      "Rewrite x² + y² − 6x + 4y − 12 = 0 as (x − 3)² + (y + 2)² = 25. The centre is (3, −2) and the radius is 5.",
+      "Take the square root of the right-hand side to get the radius.",
+      "Is (6, 2) on the circle?",
+      "Yes. Substitution gives 3² + 4² = 25."
+    ]
+  ],
+  "A2-20": [
+    [
+      "PA = PB   ⇔   PA² = PB²",
+      "與兩定點等距的點，其軌跡是連線的垂直平分線。用距離平方可避免根號。",
+      "A(1, 2)、B(5, 2)。令 P(x, y) 與兩點等距，消去相同的 (y − 2)² 後得 (x − 1)² = (x − 5)²，解得 x = 3。",
+      "通過中點還不夠，軌跡必須垂直於 AB。",
+      "與 (2, −1) 及 (2, 7) 等距的點有何軌跡？",
+      "線段鉛垂，中點為 (2, 3)，故軌跡是 y = 3。"
+    ],
+    [
+      "PA = PB   ⇔   PA² = PB²",
+      "Points equidistant from two fixed points form the perpendicular bisector. Compare squared distances to avoid radicals.",
+      "For A(1, 2) and B(5, 2), cancel (y − 2)² from the two squared distances. Then (x − 1)² = (x − 5)² gives x = 3.",
+      "Passing through the midpoint is insufficient. The line must be perpendicular to AB.",
+      "Find the locus of points equidistant from (2, −1) and (2, 7).",
+      "The segment is vertical with midpoint (2, 3), so the locus is y = 3."
+    ]
+  ],
+  "A2-21": [
+    [
+      "IQR = Q₃ − Q₁",
+      "四分位數間距量度中間一半數據的分散程度。箱形圖的箱長代表這個差。",
+      "若下四分位數為 12，上四分位數為 30，則四分位數間距為 18。每項加 5 後，35 − 17 仍等於 18。",
+      "分佈域是最大值減最小值，與箱長不同。",
+      "若原來每項數據變為 3x + 5，新的四分位數間距是多少？",
+      "3 × 18 = 54。平移不改變差距。"
+    ],
+    [
+      "IQR = Q₃ − Q₁",
+      "The interquartile range measures the spread of the middle half. It is the width of the box on a horizontal box plot.",
+      "With lower quartile 12 and upper quartile 30, the IQR is 18. Adding 5 to every value gives 35 − 17, still 18.",
+      "The range uses the two extremes, while the box uses the quartiles.",
+      "If each original value becomes 3x + 5, find the new IQR.",
+      "3 × 18 = 54. The shift cancels."
+    ]
+  ],
+  "A2-22": [
+    [
+      "P(A ∣ B) = P(A ∩ B) / P(B)",
+      "若已知 B 發生，先把樣本空間限於 B，再數當中符合 A 的結果。須有 P(B) > 0。",
+      "40 人中有 18 人乘巴士，其中 6 人戴眼鏡。從乘巴士的學生中隨機選一人，選中戴眼鏡者的概率為 6/18 = 1/3。",
+      "「從乘巴士者中選」會改變分母。",
+      "從全班隨機選一人，選中既乘巴士又戴眼鏡者的概率是多少？",
+      "6/40 = 3/20。"
+    ],
+    [
+      "P(A ∣ B) = P(A ∩ B) / P(B)",
+      "If B is known, restrict the sample space to B before counting outcomes in A. Require P(B) > 0.",
+      "Of 40 students, 18 take the bus and 6 of those wear glasses. Among bus riders the probability of wearing glasses is 6/18 = 1/3.",
+      "The phrase “among bus riders” changes the denominator.",
+      "From the whole class, what is the probability of picking a bus rider who wears glasses?",
+      "6/40 = 3/20"
+    ]
+  ],
+  "A2-23": [
+    [
+      "L × k    →    A × k²    →    V × k³",
+      "相似立體的長度、面積和體積按不同比例改變。若已知體積比，先開立方根。",
+      "小模型和大模型的體積比為 8 : 27。長度比為 2 : 3，故表面面積比為 4 : 9。",
+      "先確定題目已給出或可以證明兩立體相似。",
+      "若上例小模型的表面面積是 40 cm²，求大模型的表面面積。",
+      "40 × 9/4 = 90 cm²。"
+    ],
+    [
+      "L × k    →    A × k²    →    V × k³",
+      "Similar solids have different scale factors for length, area and volume. Take a cube root first when given a volume ratio.",
+      "Volumes are in the ratio 8 : 27. Lengths are in the ratio 2 : 3, so surface areas are in the ratio 4 : 9.",
+      "Check that similarity is given or proved.",
+      "If the smaller surface area is 40 cm², find the larger one.",
+      "40 × 9/4 = 90 cm²"
+    ]
+  ],
+  "A2-35": [
+    [
+      "平均數 = Σfx / Σf",
+      "先用數值乘頻數求總和，再除以總頻數。求中位數時改看累積頻數。",
+      "分數 2、5、8 的頻數分別是 1、2、3。共有 6 項，平均數為 (2 + 10 + 24)/6 = 6。",
+      "三種分數並不代表只有三項觀察值。",
+      "求上例的中位數。",
+      "第 3 和第 4 項為 5 和 8，中位數為 6.5。"
+    ],
+    [
+      "Mean = Σfx / Σf",
+      "Multiply each value by its frequency, then divide the sum by the total frequency. Use cumulative counts for the median.",
+      "Scores 2, 5 and 8 have frequencies 1, 2 and 3. The six observations have mean (2 + 10 + 24)/6 = 6.",
+      "Three distinct scores need not mean three observations.",
+      "Find the median of those six observations.",
+      "Positions 3 and 4 contain 5 and 8. Their mean is 6.5."
+    ]
+  ],
+  "A2-36": [
+    [
+      "∠AOB = 2∠ACB",
+      "同弧所對的圓心角是圓周角的兩倍。先確認兩角所對的是同一段弧。",
+      "O 是圓心，C 在優弧 AB 上。若 ∠ACB = 38°，則較小的 ∠AOB = 76°。又 OA = OB，故 ∠OAB = (180° − 76°)/2 = 52°。",
+      "若 C 改在劣弧上，對應的圓心角是反角。",
+      "若 AB 是直徑，C 為圓上另一點，求 ∠ACB。",
+      "半圓內的圓周角為 90°。"
+    ],
+    [
+      "∠AOB = 2∠ACB",
+      "The angle at the centre is twice the angle at the circumference standing on the same arc.",
+      "Let O be the centre and C lie on the major arc AB. If ∠ACB = 38°, the smaller ∠AOB is 76°. Since OA = OB, ∠OAB = (180° − 76°)/2 = 52°.",
+      "Moving C onto the minor arc changes the corresponding central angle to a reflex angle.",
+      "If AB is a diameter and C is another point on the circle, find ∠ACB.",
+      "The angle in a semicircle is 90°."
+    ]
+  ],
+  "A2-37": [
+    [
+      "平均速率 = 總路程 ÷ 總時間",
+      "在離起點距離對時間圖上，回程的斜率可為負。沿同一路線往返時，總路程要加上回程。",
+      "去程 6 km 用 30 分鐘，休息 15 分鐘，原路返回用 45 分鐘。全程平均速率為 12 ÷ 1.5 = 8 km/h。",
+      "若問全程平均速率，休息時間也要計入。",
+      "若只計移動時間，平均速率是多少？",
+      "12 ÷ (75/60) = 9.6 km/h。"
+    ],
+    [
+      "Average speed = total distance / total time",
+      "On a graph of distance from the start against time, a return leg can slope down. Count the distance in both directions along the same route.",
+      "Travel 6 km in 30 minutes, rest 15 minutes and return along the same route in 45 minutes. The average speed is 12 ÷ 1.5 = 8 km/h.",
+      "Include stops when the question asks for the whole trip.",
+      "What is the average speed while moving?",
+      "12 ÷ (75/60) = 9.6 km/h"
+    ]
+  ],
+  "B-24": [
+    [
+      "u = log₁₀ x,   v = log₁₀ y",
+      "若聯立方程反覆出現相同對數，可先代入新變量，再把答案還原。",
+      "若 log₁₀(xy) = 3，log₁₀(x/y) = 1，且 x, y > 0，則 u + v = 3，u − v = 1。得 u = 2，v = 1，所以 x = 100，y = 10。",
+      "別把對數值當成原本的未知數。",
+      "若 u + v = 4 且 u − v = 2，求 x 和 y。",
+      "u = 3, v = 1   ⇒   x = 1000, y = 10。"
+    ],
+    [
+      "u = log₁₀ x,   v = log₁₀ y",
+      "Substitute new variables for repeated logarithms, solve the resulting system, then recover the original variables.",
+      "If log₁₀(xy) = 3 and log₁₀(x/y) = 1 with x, y > 0, then u + v = 3 and u − v = 1. Thus u = 2, v = 1, giving x = 100 and y = 10.",
+      "A logarithm is an intermediate value. Undo the substitution.",
+      "If u + v = 4 and u − v = 2, find x and y.",
+      "u = 3, v = 1   ⇒   x = 1000, y = 10"
+    ]
+  ],
+  "B-25": [
+    [
+      "y = af(x − h) + k",
+      "原圖像上的點 (p, q) 變成 (p + h, aq + k)。先處理橫坐標，再處理縱坐標。",
+      "原圖像通過 (2, 3)。在 y = −2f(x − 4) + 1 上，對應點為 (2 + 4, −2 × 3 + 1) = (6, −5)。",
+      "括號內的 x − 4 表示向右平移 4 個單位。",
+      "若原圖像有點 (−1, 0)，在同一變換下它移到哪裏？",
+      "(−1 + 4, −2 × 0 + 1) = (3, 1)。"
+    ],
+    [
+      "y = af(x − h) + k",
+      "A point (p, q) moves to (p + h, aq + k). Handle the horizontal and vertical changes separately.",
+      "The original graph passes through (2, 3). On y = −2f(x − 4) + 1, the corresponding point is (2 + 4, −2 × 3 + 1) = (6, −5).",
+      "The input x − 4 shifts the graph four units right.",
+      "Where does (−1, 0) move under that transformation?",
+      "(−1 + 4, −2 × 0 + 1) = (3, 1)"
+    ]
+  ],
+  "B-26": [
+    [
+      "logₐ M + logₐ N = logₐ(MN)",
+      "先列真數必須為正的條件。底數 a > 0 且 a ≠ 1。同底對數相加可合併為乘積的對數。",
+      "解 log₂ x + log₂(x − 2) = 3。由 x > 2 及 x(x − 2) = 8，得 (x − 4)(x + 2) = 0。只有 x = 4 合法。",
+      "最後代回原式檢查真數。",
+      "解 log₃(x − 1) = 2。",
+      "x − 1 = 3² = 9   ⇒   x = 10。"
+    ],
+    [
+      "logₐ M + logₐ N = logₐ(MN)",
+      "Require positive arguments and a base a > 0 with a ≠ 1. Add logarithms of the same base by multiplying the arguments.",
+      "Solve log₂ x + log₂(x − 2) = 3. Require x > 2. Then x(x − 2) = 8 gives (x − 4)(x + 2) = 0. Only x = 4 is valid.",
+      "Check both original logarithm arguments after solving.",
+      "Solve log₃(x − 1) = 2.",
+      "x − 1 = 3² = 9   ⇒   x = 10"
+    ]
+  ],
+  "B-27": [
+    [
+      "Tₙ = arⁿ⁻¹",
+      "等比數列每項乘同一公比。若 a 是首項，從首項到第 n 項只需乘 n − 1 次。",
+      "首項 500，每期增長 10%。第 3 項為 500 × 1.1² = 605。首三項之和為 500 + 550 + 605 = 1655。",
+      "本金若是第 0 年的數值，經過 n 年便要乘 n 次。",
+      "本金 500 元，年複息 10%，3 年後有多少？",
+      "500 × 1.1³ = 665.50 元。"
+    ],
+    [
+      "Tₙ = arⁿ⁻¹",
+      "Each term in a geometric sequence is multiplied by the same ratio. Starting at the first term a, reaching term n takes n − 1 steps.",
+      "Start at 500 and grow by 10% per period. Term 3 is 500 × 1.1² = 605. The first three terms sum to 500 + 550 + 605 = 1655.",
+      "An initial investment at year zero grows for n full periods by year n.",
+      "Invest $500 at 10% compounded annually. How much after three years?",
+      "$500 × 1.1³ = $665.50."
+    ]
+  ],
+  "B-28": [
+    [
+      "P = ax + by",
+      "把限制寫成不等式。在有界且包括邊界的多邊形可行域，線性目標函數的極值可在頂點取得。",
+      "設 x, y ≥ 0 且 x + y ≤ 6。三個頂點為 (0, 0)、(6, 0)、(0, 6)。代入 P = 3x + 2y 得 0、18、12，故最大值是 18。",
+      "若要求整數解，須逐一檢查相鄰的可行整數點。",
+      "改用 P = x + 4y，最大值在哪一點取得？",
+      "三個值為 0、6、24，故在 (0, 6) 取得最大值 24。"
+    ],
+    [
+      "P = ax + by",
+      "Translate constraints into inequalities. On a closed, bounded feasible polygon, a linear objective attains its extremes at vertices.",
+      "For x, y ≥ 0 and x + y ≤ 6, the vertices are (0, 0), (6, 0) and (0, 6). Evaluating P = 3x + 2y gives 0, 18 and 12. The maximum is 18.",
+      "When integers are required, check feasible lattice points. Rounding can break a constraint.",
+      "For P = x + 4y, which point gives the maximum?",
+      "The values are 0, 6 and 24. The maximum is 24 at (0, 6)."
+    ]
+  ],
+  "B-29": [
+    [
+      "d = |Ax₀ + By₀ + C| / √(A² + B²)",
+      "比較圓心到直線的垂直距離 d 和半徑 r。若 d = r，直線便是切線。",
+      "圓 x² + y² = 25 的半徑為 5。圓心 (0, 0) 到直線 3x + 4y − 25 = 0 的距離為 25/5 = 5，故該直線是切線。",
+      "分子要取絕對值，距離不可能是負數。",
+      "直線 3x + 4y − 15 = 0 與上例的圓有多少個交點？",
+      "d = 15/5 = 3 < 5，故有兩個交點。"
+    ],
+    [
+      "d = |Ax₀ + By₀ + C| / √(A² + B²)",
+      "Compare the perpendicular distance d from the centre to the line with the radius r. A tangent has d = r.",
+      "The circle x² + y² = 25 has radius 5. The distance from (0, 0) to 3x + 4y − 25 = 0 is 25/5 = 5, so the line is tangent.",
+      "Take the absolute value in the numerator. A distance cannot be negative.",
+      "How many times does 3x + 4y − 15 = 0 meet the same circle?",
+      "d = 15/5 = 3 < 5, so there are two intersections."
+    ]
+  ],
+  "B-30": [
+    [
+      "tan θ = 垂直高度 ÷ 投影長度",
+      "求斜線與平面的交角時，先把斜線投影到平面上。交角在斜線與投影之間。",
+      "底面為 3 cm × 4 cm 的長方體，高 5 cm。體對角線在底面的投影長 √(3² + 4²) = 5 cm，故 tan θ = 5/5，θ = 45°。",
+      "投影是底面對角線，不能只取一條底邊。",
+      "求這條體對角線的長度。",
+      "√(5² + 5²) = 5√2 cm。"
+    ],
+    [
+      "tan θ = height / projection length",
+      "Project the sloping segment onto the plane. The angle with the plane is the angle between the segment and its projection.",
+      "A cuboid has a 3 cm by 4 cm base and height 5 cm. Its space diagonal projects to a length of √(3² + 4²) = 5 cm. Hence tan θ = 5/5 and θ = 45°.",
+      "The projection is the base diagonal. Using a single edge changes the angle.",
+      "Find the length of the space diagonal.",
+      "√(5² + 5²) = 5√2 cm"
+    ]
+  ],
+  "B-31": [
+    [
+      "∠ABC + ∠ADC = 180°",
+      "圓內接四邊形的對角互補。反過來，若凸四邊形一對對角互補，便可證明四點共圓。",
+      "凸四邊形 ABCD 中，∠ABC = 112°，∠ADC = 68°。兩角相加為 180°，故由圓內接四邊形對角互補的逆定理，A、B、C、D 共圓。",
+      "證明共圓前，不能先假定四點已在同一個圓上。",
+      "若同一四邊形的 ∠BAD = 85°，求 ∠BCD。",
+      "∠BCD = 180° − 85° = 95°。"
+    ],
+    [
+      "∠ABC + ∠ADC = 180°",
+      "Opposite angles in a cyclic quadrilateral are supplementary. The converse proves that a convex quadrilateral is cyclic.",
+      "In convex ABCD, ∠ABC = 112° and ∠ADC = 68°. Their sum is 180°. By the converse of the cyclic quadrilateral theorem, the points are concyclic.",
+      "Do not assume that the points already lie on one circle in a proof of concyclicity.",
+      "If ∠BAD = 85° in the same quadrilateral, find ∠BCD.",
+      "∠BCD = 180° − 85° = 95°"
+    ]
+  ],
+  "B-32": [
+    [
+      "z = (x − μ)/σ",
+      "標準分量度數值離平均數多少個標準差。標準差 σ 必須大於零。",
+      "甲科考 78 分，平均 66，標準差 8，標準分是 1.5。乙科考 82 分，平均 76，標準差 6，標準分是 1。甲科相對表現較高。",
+      "標準分為負只表示低於平均數。",
+      "若 μ = 60，σ = 4，z = −1.5，求原分數。",
+      "x = μ + zσ = 60 − 1.5 × 4 = 54。"
+    ],
+    [
+      "z = (x − μ)/σ",
+      "A standard score measures distance from the mean in standard deviations. Require σ > 0.",
+      "A score of 78 with mean 66 and standard deviation 8 has z = 1.5. A score of 82 with mean 76 and standard deviation 6 has z = 1. The first score is relatively higher.",
+      "A negative standard score indicates a value below the mean.",
+      "Given μ = 60, σ = 4 and z = −1.5, find the raw score.",
+      "x = μ + zσ = 60 − 1.5 × 4 = 54"
+    ]
+  ],
+  "B-33": [
+    [
+      "P(至少一次) = 1 − P(零次)",
+      "獨立重複試驗中，若每次成功概率是 p，n 次均失敗的概率為 (1 − p)ⁿ。",
+      "每次命中概率是 0.3，獨立試射 3 次。至少命中一次的概率為 1 − 0.7³ = 0.657。",
+      "「恰好一次」須另外考慮哪一次成功。",
+      "同樣試射 3 次，恰好命中一次的概率是多少？",
+      "3 × 0.3 × 0.7² = 0.441。"
+    ],
+    [
+      "P(at least one) = 1 − P(none)",
+      "For independent trials with constant success probability p, the chance of n failures is (1 − p)ⁿ.",
+      "Each shot hits with probability 0.3. In three independent shots the probability of at least one hit is 1 − 0.7³ = 0.657.",
+      "For exactly one hit, count which shot succeeds.",
+      "What is the probability of exactly one hit in those three shots?",
+      "3 × 0.3 × 0.7² = 0.441"
+    ]
+  ],
+  "B-34": [
+    [
+      "ⁿCᵣ = n! / [r!(n − r)!]",
+      "先判斷交換次序會否產生新結果。只選組員用組合，分配不同職位要計次序。",
+      "從 6 人選 2 人組隊有 6 × 5 ÷ 2 = 15 種。若要選主席和副主席，則有 6 × 5 = 30 種。",
+      "有不同職位時，交換兩人的職位會產生新結果。",
+      "從 4 女 3 男中選 3 人組隊，至少有一位女生，有多少種選法？",
+      "全部 35 種扣除全男生的 1 種，得 34 種。"
+    ],
+    [
+      "ⁿCᵣ = n! / [r!(n − r)!]",
+      "Ask whether swapping two people changes the outcome. Use combinations for a team and count order for distinct roles.",
+      "A team of two from six can be chosen in 6 × 5 ÷ 2 = 15 ways. A chair and deputy can be appointed in 6 × 5 = 30 ways.",
+      "Swapping two distinct roles creates another outcome.",
+      "Choose three from four girls and three boys. How many teams include at least one girl?",
+      "There are 35 teams in total and one all-boy team, giving 34."
+    ]
+  ]
+}

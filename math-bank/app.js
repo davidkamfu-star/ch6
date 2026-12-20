@@ -45,7 +45,14 @@ async function init(){
  }
  index=new Map(zh.questions.map(q=>{const e=en.questions.find(t=>t.id===q.id);return [q.id,[q.year,q.section,'Q'+q.number,q.number,q.topicName,q.subtopic,zh.topics.find(t=>t.id===q.topic)?.focus,e.topicName,e.subtopic,en.topics.find(t=>t.id===q.topic)?.focus].join(' ').toLowerCase()]}))
  restore({selected:prev.selected||[],options:prev.options})
- const section=new URLSearchParams(location.search).get('study')
+ const url=new URL(location.href)
+ const practice=url.searchParams.get('practice')
+ if(bank.topics.some(t=>t.id===practice)){
+  f={...defaultFilter(),topics:[practice]}
+  url.searchParams.delete('practice')
+  history.replaceState(history.state,'',url)
+ }
+ const section=url.searchParams.get('study')
  if(['train','plan','stats','mistakes'].includes(section)){Study.action('studyPage',section);return}
  render()
 }
@@ -64,8 +71,12 @@ function render(){
 }
 function nav(v){if(view==='study'&&v!=='study')Study.stop();closeDialog();view=v;render();window.scrollTo(0,0)}
 function hero(title,sub){return '<div class="hero"><h1>'+title+'</h1><div>'+sub+'</div></div>'}
+function revisionLink(topic='',compact=false){
+ const target='revision/?lang='+T('zh','en')+(topic?'#'+encodeURIComponent(topic):'')
+ return '<a class="revisionLink'+(compact?' compact':'')+'" href="'+target+'">'+icon('BookOpen',18)+(compact?T('溫習筆記','Review notes'):T('分課題溫習筆記','Topic revision notes'))+icon('ChevronRight',16)+'</a>'
+}
 function bankPage(){
- return hero(T('數學必修部分 · 卷一','Mathematics · Paper 1'),'<span>'+icon('CalendarDays',16)+'2012 – 2026</span><span>'+icon('Layers',16)+bank.topics.length+' '+T('個課題','topics')+'</span><span>'+icon('Files',16)+count(bank.questions.length)+'</span>')+
+ return hero(T('數學必修部分 · 卷一','Mathematics · Paper 1'),'<span>'+icon('CalendarDays',16)+'2012 – 2026</span><span>'+icon('Layers',16)+bank.topics.length+' '+T('個課題','topics')+'</span><span>'+icon('Files',16)+count(bank.questions.length)+'</span>'+revisionLink())+
  '<div id="workspace" class="workspace '+(fold?'fold':'')+(collapsed?' collapsed':'')+'"><aside class="panel side" id="side"></aside><section class="middle"><div class="row headline">'+btn('filters',T('篩選','Filters'),'SlidersHorizontal','filterBtn outline')+'<h2 id="heading"></h2><div class="end">'+
  (collapsed?ib('fold',T('展開試卷','Show basket'),'PanelRight','','wide'):'')+'<select id="sort" aria-label="'+T('排序','Sort')+'">'+opt([['year',T('年份由新至舊','Newest first')],['old',T('年份由舊至新','Oldest first')],['low',T('分數由低至高','Lowest marks')],['high',T('分數由高至低','Highest marks')]],f.sort)+'</select><div class="switch">'+ib('expand',T('顯示題幹','Expanded'),'Rows3','yes',expanded?'on':'')+ib('expand',T('精簡列表','Compact'),'List','no',!expanded?'on':'')+'</div></div></div>'+
  '<div class="search">'+icon('Search',21)+'<input type="search" id="query" aria-label="'+T('搜尋題庫','Search bank')+'" value="'+esc(f.query)+'" placeholder="'+T('搜尋課題、年份或題號，例如 2026 Q19','Topic, year or number, e.g. 2026 Q19')+'"></div><div id="chips"></div><div id="list"></div></section><aside class="panel basket" id="basket"></aside></div>'
@@ -104,6 +115,7 @@ function updateList(){
  const chips=[...(f.sec?[['sec',f.sec]]:[]),...f.topics.map(id=>[id,id.split('-')[0]+' '+bank.topics.find(t=>t.id===id).name]),...(f.from!==2012||f.to!==2026?[['date',f.from===f.to?f.from:f.from+'–'+f.to]]:[]),...(f.state?[['state',$('state').selectedOptions[0].text]]:[]),...(f.min||f.max!==99?[['marks',marks(f.min+'–'+(f.max===99?'∞':f.max))]]:[])]
  $('heading').innerHTML=(f.sec||T('全部題目','Questions'))+' <em>'+n+'</em>'
  $('chips').innerHTML=chips.map(([v,t])=>btn('chip',esc(t),'X','soft',v)).join('')+(chips.length&&f.query?btn('global',T('搜尋全題庫','Search all'),'Search','text'):'')
+ if(f.topics.length===1)$('chips').insertAdjacentHTML('beforeend',revisionLink(f.topics[0],true))
  $('list').innerHTML=n?'<div class="row tools">'+btn('addPage',T('加入本頁','Add page'),'SquareCheckBig','text')+btn('addAll',T('加入全部 '+n+' 題','Add all '+n),'','text')+'<small class="end">'+(page*10+1)+'–'+Math.min(n,page*10+10)+' / '+n+'</small></div>'+result.slice(page*10,page*10+10).map(card).join('')+
  '<div class="row center">'+btn('page',T('上一頁','Previous'),'ChevronLeft','outline',-1,page?'':'disabled')+(page+1)+' / '+(last+1)+btn('page',T('下一頁','Next'),'ChevronRight','outline',1,page<last?'':'disabled')+'</div>':'<div class="panel blank">'+T('沒有符合篩選條件的題目。','No matching questions.')+btn('reset',T('重設篩選','Clear filters'),'RotateCcw','outline')+'</div>'
 }

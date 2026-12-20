@@ -54,3 +54,12 @@ dialog.basket[open]{position:fixed;top:auto;bottom:0;width:min(500px,100%);max-h
 .transcript{margin:.55rem 0;border:1px solid #c7d6ed;border-radius:8px;background:white;color:#172d4f}
 .transcript summary{padding:.58rem .85rem;cursor:pointer;font-weight:600;color:#174ac9}
 .transcript>div{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;line-height:1.68;max-height:44vh;overflow:auto;user-select:text;-webkit-user-select:text;padding:.5rem 1rem 1rem}
+
+/* Topic notes share the selected language and use a separate reading view. */
+.hero>div:has(.revisionLink){flex-wrap:wrap;align-items:center;row-gap:12px}
+.revisionLink{display:inline-flex;align-items:center;gap:7px;min-height:39px;padding:7px 12px;color:#123b9c;background:white;font-size:.93rem;line-height:1.4;font-weight:700;text-decoration:none;border-radius:9px}
+.revisionLink:hover{background:#e7f1ff}
+.revisionLink.compact{background:#e6f6f5;color:#056365}
+.revisionLink.compact:hover{background:#c9eeeb}
+.learn .hero>div:has(.revisionLink){display:flex;gap:14px;max-width:none}
+@media(max-width:650px){.hero:has(.revisionLink),html[lang=en] .hero:has(.revisionLink){background-image:linear-gradient(107deg,#123b9c,#1b52d2 55%,#3878ec);background-size:cover;background-position:center}.revisionLink:not(.compact){white-space:nowrap}.hero .revisionLink{font-size:.87rem}.learn .hero>div:has(.revisionLink){max-width:100%}}
