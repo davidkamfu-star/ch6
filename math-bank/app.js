@@ -47,14 +47,23 @@ async function init(){
  restore({selected:prev.selected||[],options:prev.options})
  const url=new URL(location.href)
  const practice=url.searchParams.get('practice')
+ const item=map.get(url.searchParams.get('item'))
  if(bank.topics.some(t=>t.id===practice)){
   f={...defaultFilter(),topics:[practice]}
   url.searchParams.delete('practice')
+  url.searchParams.delete('item')
   history.replaceState(history.state,'',url)
  }
  const section=url.searchParams.get('study')
  if(['train','plan','stats','mistakes'].includes(section)){Study.action('studyPage',section);return}
  render()
+ if(item && item.topic===practice && result.some(q=>q.id===item.id)){
+  const ref=item.year+' · Q'+item.number+' · '+marks(item.marks)
+  const available=await fetch(item.student[0].asset,{method:'HEAD'}).then(r=>r.ok).catch(()=>false)
+  if(view!=='bank'||dialogType||!result.some(q=>q.id===item.id))return
+  if(available)openQuestion(item.id)
+  else modal(ref,'<h3>'+esc(item.topicName)+'</h3><p>'+esc(item.subtopic)+'</p><p>'+T('這份原卷暫未能在網上顯示。請在完整講義的目錄選擇相同年份及題號，查看試題及評卷。','This source paper is unavailable online. In the full booklet, select this year and question in the contents for the question and marking scheme.')+'</p>'+revisionLink(item.topic,true),'reference')
+ }
 }
 function renderHeader(){
  const links=[['bank',T('課題題庫',innerWidth<=900?'Bank':'Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen'],['study',T('學習中心','Study'),'GraduationCap']]
@@ -102,7 +111,7 @@ function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</spa
 function card(q){
  const has=selected.includes(q.id),fav=favs.includes(q.id)
  return '<article class="panel card '+(has?'picked':'')+'"><div class="row">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
- (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'"><img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp'+(q.transcript?'?v=a2type1':'')+'"></button>':'<p>'+esc(q.subtopic)+'</p>')+
+ (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'">' + (q.transcript?'<img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp?v=a2type1">':T('查看題目','View question')) + '</button>':'<p>'+esc(q.subtopic)+'</p>')+
  '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',' pp.')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id)+'</div></article>'
 }
 function refresh(){

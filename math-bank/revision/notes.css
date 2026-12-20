@@ -93,3 +93,74 @@ details p{background:#eaf8f6;padding:12px 17px;border-radius:10px;color:#005e60}
  .layout,.wrap{display:block;width:100%;margin:0}article{border:none;box-shadow:none}
  .banner{print-color-adjust:exact;-webkit-print-color-adjust:exact}.body{padding:0}section{break-inside:avoid}
 }
+.jump,.jump>*{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.jump{padding:18px 0 0}
+.jump>*{font-size:.91rem;font-weight:650;background:#edf3fd;color:#194892;padding:9px 11px;border-radius:8px}
+.jump .get{color:white;background:#174ec5}
+.jump button:hover,.past a:hover{background:#dceafe}
+.label{font-size:.84rem;font-weight:750;color:#027569;letter-spacing:.07em;text-transform:uppercase;margin:0 0 6px}
+.body h3{font-size:1.27rem;color:#153b80}
+.worked{background:#f2f7fe;border-radius:10px;padding:16px 19px;margin-top:15px}
+.worked strong{color:#1449a8}
+.worked ol{padding:0;list-style:none;counter-reset:steps;margin:12px 0 0}
+.worked li{position:relative;counter-increment:steps;border-top:1px solid #dbe5f2;padding:9px 0 9px 38px;line-height:1.65;font-size:1.05rem}
+.worked li:before,h4 b{display:inline-grid;place-items:center;background:#dbe9fd;color:#164994;border-radius:6px;min-width:29px;min-height:26px;font-size:.83rem;font-weight:bold}
+.worked li:before{content:counter(steps);position:absolute;left:0;top:10px}
+.worked li:last-child{padding-bottom:0;color:#006558;font-weight:650}
+h4{display:flex;align-items:center;gap:10px;font-size:1.04rem;margin:20px 0 6px}
+h4 b{background:#def4ed;color:#006457;padding:1px 6px}
+.task+.task{border-top:1px dashed #d2dfec;margin-top:13px}
+.key{display:none}
+.past{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:15px 0}
+.past a{padding:10px;border:1px solid #cbdaf2;border-radius:6px;color:#164aa1;display:flex;justify-content:space-between;align-items:center;gap:4px}
+.past span{font-size:.85rem;color:#48607e}
+.figure{display:block;width:310px;max-width:100%;margin:12px auto}
+.ratio{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:stretch;text-align:center;line-height:1.12;font-size:.91em}
+.ratio span:first-child{border-bottom:1px solid currentColor;padding:0 .12em}
+.method,#exams{scroll-margin-top:8px}
+@media(max-width:540px){.worked{padding:13px}.jump>*{font-size:.83rem}.worked li{font-size:1rem}.body h3{font-size:1.12rem}}
+@media print{
+ @page{size:A4;margin:17mm 16mm 18mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body,article{background:white;overflow:visible}
+ .jump,details,.booklets,.actions,aside.open{display:none!important}
+ .body .method,.body #exams,.body .key{display:block;break-before:page}
+ .body section{padding:3mm 0 0;break-inside:auto;border:none}
+ body .layout{margin:0}.body{padding:0}
+ .banner{min-height:0;padding:6mm 7mm;border-radius:10px;flex-direction:row!important}
+ h2{font-size:21pt}.formula{font-size:16pt;margin-top:6px}.graph{width:48mm;max-height:32mm}
+ .body p,.worked li{font-size:12pt;line-height:1.52;margin-top:4px}
+ .body h3{font-size:17pt}
+ .label{font-size:10.5pt}
+ .lines{height:28mm;background:repeating-linear-gradient(transparent 0 8.5mm,#bdc9d9 8.5mm 8.7mm)}
+ .intro .lines,#exams .lines{height:46mm}
+ .task+.task{border:none;margin:0}
+ .figure{width:66mm;margin:1mm auto}
+ .worked{padding:3mm 4mm;margin-top:3mm}
+ .worked li{padding:1.5mm 0 1.5mm 10mm;margin:0}
+ .worked li:before{top:1mm}
+ .worked ol{margin-top:2mm}
+ h4{margin:4mm 0 1.5mm;font-size:12pt}
+ .tip{font-size:11.5pt}
+ .past{grid-template-columns:repeat(2,1fr)}
+ .past a{padding:2.6mm 3mm}
+ .key p{padding:3mm 4mm;background:#f2f7fe;border-radius:6px}
+ .key p.tip{margin-top:7mm;background:#fff6e4}
+}
+.outline,.lines{display:none}
+@media print{
+ #note{outline:none!important;border-radius:0}
+ .outline,.lines{display:block}
+ .body .lines{background:none;height:auto}
+ .lines i{display:block;height:9mm;border-bottom:.6pt solid #a2b2c6}
+ .task+.task .lines i{height:11mm}
+ .outline{margin:6mm 0 0;border-top:1pt solid #b0c2d7}
+ .outline p{font-size:11.5pt;line-height:1.6}
+ .intro .outline p{color:#1c468e;line-height:1.8}
+}
+@media print{
+ #exams:has(.past a:nth-child(11)) .past{gap:5px;margin:9px 0}
+ #exams:has(.past a:nth-child(11)) .past a{padding:1.6mm 3mm}
+ #exams:has(.past a:nth-child(11)) .outline{margin-top:2mm}
+}
+.jump .get:hover{background:#103985}
