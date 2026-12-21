@@ -7,6 +7,21 @@ import subprocess
 import tempfile
 
 
+# The checkout owns editable app files. Never replace these with an older
+# deployed copy when an asset cache is cold or a release changes the UI.
+APP_FILES = ('app.js', 'style.css', 'index.html', 'generator.js', 'icons.js',
+             'pdf-engine.js', 'pdf-view.js', 'study.js')
+
+
+def verify_app(root, entries):
+    paths = {entry['path'] for entry in entries}
+    for name in APP_FILES:
+        if name in paths:
+            raise ValueError('Remove checked-in app file from asset manifest: ' + name)
+        if not (root / name).is_file():
+            raise ValueError('Missing checked-in app file: ' + name)
+
+
 def matches(path, entry):
     return (path.is_file() and path.stat().st_size == entry['size']
             and hashlib.sha256(path.read_bytes()).hexdigest() == entry['sha256'])
@@ -40,7 +55,7 @@ def restore_assets(root, entries, fetch=fetch_asset,
             if not matches(pending, entry):
                 raise ValueError('Asset checksum mismatch: ' + str(rel))
             pending.replace(target)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(restore, entries))
 
 
@@ -78,6 +93,7 @@ def validate_banks(root, entries):
 if __name__ == '__main__':
     root = pathlib.Path('math-bank')
     entries = json.loads(pathlib.Path('.github/dse-bank-manifest.json').read_text())
+    verify_app(root, entries)
     restore_assets(root, entries)
     validate_banks(root, entries)
     (root / '.nojekyll').touch()

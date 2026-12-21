@@ -1,4 +1,5 @@
 import hashlib
+import json
 import importlib.util
 import pathlib
 import tempfile
@@ -14,6 +15,17 @@ def entry(name, data):
 
 
 class CacheRestoreTests(unittest.TestCase):
+    def test_deployment_keeps_checked_in_app_and_pins_pdf_runtime(self):
+        repo = pathlib.Path(__file__).resolve().parents[2]
+        root = repo / 'math-bank'
+        manifest = json.loads((repo / '.github/dse-bank-manifest.json').read_text())
+        prepare.verify_app(root, manifest)
+        by_name = {e['path']: e for e in manifest}
+        for name in ('pdf-lib.min.js', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs'):
+            self.assertTrue(prepare.matches(root / name, by_name[name]), name)
+        with self.assertRaisesRegex(ValueError, 'checked-in app file'):
+            prepare.verify_app(root, manifest + [entry('app.js', b'old version')])
+
     def test_partial_cache_with_existing_en_directory_still_restores_runtime(self):
         with tempfile.TemporaryDirectory() as folder:
             root = pathlib.Path(folder)

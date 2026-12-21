@@ -286,3 +286,22 @@ test('practice clock respects paused, expired and untimed states',()=>{
  assert.equal(study.remaining({left:10,start:Date.now()-1000}),0);
 });
 
+
+test('a cached Pages 404 is retried once and only PDF responses are retained', async()=>{
+ const calls=[];
+ const responses=[[404,'missing'],[200,'%PDF-1.7'],[404,'missing'],[404,'missing'],[200,'<html>'],[200,'%PDF-1.7']];
+ const ctx=vm.createContext({T:(_,en)=>en,fetch:async(url,options)=>{
+  calls.push({url,cache:options.cache});
+  const [status,body]=responses.shift();
+  return {status,ok:status===200,arrayBuffer:async()=>Buffer.from(body)};
+ }});
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'..','pdf-view.js'),'utf8'),ctx);
+ const first=await ctx.readAsset('a.pdf');
+ assert.match(calls[1].url,/^a\.pdf\?retry=\d+$/);
+ assert.equal(calls[1].cache,'no-store');
+ assert.equal(await ctx.readAsset('a.pdf'),first);
+ await assert.rejects(ctx.readAsset('b.pdf'),/b\.pdf, 404/);
+ await assert.rejects(ctx.readAsset('b.pdf'),/not a PDF/);
+ assert.equal((await ctx.readAsset('b.pdf')).length,8);
+ assert.equal(calls.length,6);
+});

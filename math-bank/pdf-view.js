@@ -27,8 +27,20 @@ function renderSheet(kind,data){const header=kind==='header',w=header?525:BankPD
  else if(kind==='cover'){const {rows,options:o}=data;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);ctx.fillStyle='#1a47ad';ctx.fillRect(40,45,42,5);font(11,500);ctx.fillText('HKDSE MATHEMATICS · PAPER 1',40,80);font(11);ctx.fillStyle='#485d83';ctx.fillText(T('香港中學文憑考試數學 · 卷一','Hong Kong Diploma of Secondary Education · Mathematics'),40,104);font(o.title.length>30?28:34,600);let y=wrap(ctx,o.title,40,196,500,44,4);font(14);ctx.fillStyle='#485d83';ctx.fillText(o.mode==='teacher'?T('教師版 · 題目及評卷參考','Teacher edition · Questions and marking schemes'):o.mode==='plain'?T('學生版 · 只有題目','Student edition · Questions only'):T('學生版 · 題目在前，評卷參考在後','Student edition · Questions first, marking at the back'),40,y+25);font(12);const names=[...new Set(rows.map(q=>`${q.section} ${q.topicName}`))];y=wrap(ctx,names.join('  /  '),40,y+80,480,23,8);font(12);ctx.fillText(`${rows.length} ${T('題','questions')}　｜　${rows.reduce((n,q)=>n+q.marks,0)} ${T('分','marks')}　｜　${Math.min(...rows.map(q=>q.year))}–${Math.max(...rows.map(q=>q.year))}`,40,660);ctx.fillText(T('姓名  ','Name  ')+(o.name||'______________________'),40,695,250);ctx.fillText(T('班別  ','Class  ')+(o.className||'__________'),325,695,220);ctx.fillText(T('日期  ','Date  ')+(o.date||'______________________'),40,727);if(o.duration)ctx.fillText(o.duration+T(' 分鐘',' min'),325,727);ctx.strokeStyle='#bdcbb4';ctx.beginPath();ctx.moveTo(40,757);ctx.lineTo(555,757);ctx.stroke();font(9);ctx.fillStyle='#7c8d75';ctx.fillText(T('題目保留原小冊子的數學式及圖像；題目旁編號為原冊索引。','Original mathematical notation and diagrams preserved. Source booklet IDs remain visible.'),40,784);}
  else{const {entries,options:o,index,total}=data;ctx.fillStyle='#1a47ad';ctx.fillRect(35,40,525,5);font(25,600);ctx.fillText(T('目錄','Contents'),35,93);font(10);ctx.fillStyle='#8a9a8b';ctx.fillText(`${o.mode==='teacher'?T('教師版','Teacher edition'):T('學生版','Student edition')} · ${T('按題目列可前往相應頁面','Click a question row to jump to its page')}`,35,118);font(10,600);ctx.fillText(T('題目','Question'),35,143);ctx.fillText(T('課題','Topic'),210,143);ctx.textAlign='right';ctx.fillText(T('分數','Marks'),444,143);ctx.fillText(T('題頁','Q page'),500,143);if(o.mode==='student')ctx.fillText(T('評卷','Marking'),553,143);ctx.textAlign='left';entries.forEach((e,j)=>{const y=170+j*27;ctx.fillStyle=j%2?'#fff':'#f2f6ff';ctx.fillRect(35,y-18,525,27);font(10);ctx.fillText(`${String(index*22+j+1).padStart(2,'0')}  ${e.section} · ${e.year} ${T('第 ','Q')}${e.number}${T(' 題','')}`,42,y);font(language==='en'?8:10);ctx.fillText(e.topicName,210,y,186);ctx.textAlign='right';ctx.fillText(e.marks,444,y);ctx.fillStyle='#1a47ad';ctx.fillText(e.start,500,y);if(e.markingStart)ctx.fillText(e.markingStart,551,y);ctx.textAlign='left';});font(9);ctx.fillStyle='#83917d';ctx.fillText(`${T('目錄','Contents')} ${index+1} / ${total}`,35,794);}
  return Promise.resolve(Uint8Array.from(atob(c.toDataURL('image/png').split(',')[1]),c=>c.charCodeAt(0)));}
-async function readAsset(path){if(!assetCache.has(path))assetCache.set(path,fetch(path,{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error(T('題目 PDF 無法讀取，請重試。','Unable to load question PDF. Please try again.'));return new Uint8Array(await r.arrayBuffer());}).catch(e=>{assetCache.delete(path);throw e;}));return assetCache.get(path);}
-
+async function fetchPDF(path){
+ let r=await fetch(path,{cache:'no-cache'})
+ // A Pages rollout can leave a cached 404 after the PDF is available again.
+ if(r.status===404)r=await fetch(path+'?retry='+Date.now(),{cache:'no-store'})
+ if(r.status===404)throw Error(T('網站暫時缺少題目檔案，請稍後按「重試」。已選題目會保留。','This paper is temporarily unavailable. Retry shortly. Your selection is saved.')+' ('+path+', 404)')
+ if(!r.ok)throw Error(T('題目 PDF 無法讀取，請重試。','Unable to load question PDF. Please try again.')+' ('+path+', '+r.status+')')
+ const bytes=new Uint8Array(await r.arrayBuffer())
+ if(!String.fromCharCode(...bytes.subarray(0,1024)).includes('%PDF-'))throw Error(T('收到的檔案並非 PDF，請重試。','The file received was not a PDF. Please retry.')+' ('+path+')')
+ return bytes
+}
+function readAsset(path){
+ if(!assetCache.has(path))assetCache.set(path,fetchPDF(path).catch(e=>{assetCache.delete(path);throw e}))
+ return assetCache.get(path)
+}
 // Render a source segment or the exact generated PDF bytes in the same reader.
 const assetCache=new Map(), previewCache=new Map()
 let renderId=0
