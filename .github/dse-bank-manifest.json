@@ -1,10 +1,5 @@
 [
   {
-    "path": "app.js",
-    "sha256": "f304956ff301de9a5ef709eaafb3eb807376581a65f84266439c84267ad64084",
-    "size": 40532
-  },
-  {
     "path": "assets/A1-student-0.pdf",
     "sha256": "9bff8fd77f5dafd5bece2bf8ef4cfb842cb22c10f56319d48aa51dc0350292d6",
     "size": 486463
@@ -3120,39 +3115,14 @@
     "size": 59361
   },
   {
-    "path": "generator.js",
-    "sha256": "4dc988e3e427d29f8fb4ae78497d145d3038f56d3c90f949557c884bb8fca176",
-    "size": 1124
-  },
-  {
-    "path": "icons.js",
-    "sha256": "30212da19bd066c88f4c02ad15c389c257ff07a6091a472383c4f203b2b8e1ab",
-    "size": 13355
-  },
-  {
-    "path": "index.html",
-    "sha256": "a2213157df6e92e91f441686def2674458da4be4fa1079a46050dec26227eaa7",
-    "size": 975
-  },
-  {
     "path": "math.svg",
     "sha256": "6922f86387a0ffa97648f4e2bcc71cb2e5cc00a566f1b297951e6be54de0cbca",
     "size": 1559
   },
   {
-    "path": "pdf-engine.js",
-    "sha256": "c59ad5ad9ccca2aa65d6483f4ebb2e90edaaeb7f2012365ddbf3a772f2729f77",
-    "size": 7865
-  },
-  {
     "path": "pdf-lib.min.js",
     "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f",
     "size": 525099
-  },
-  {
-    "path": "pdf-view.js",
-    "sha256": "ec9a8611ea15f5375b59dd25ca84bc8be5ef41f41019233b877f2bb8a6e75956",
-    "size": 9326
   },
   {
     "path": "stems/A1-2012-1.webp",
@@ -4463,16 +4433,6 @@
     "path": "stems/B-2026-19.webp",
     "sha256": "6337a021fff10d37c91078ce35d4f3aad02c58985a90a0dd0934aa84fe9705c3",
     "size": 54014
-  },
-  {
-    "path": "study.js",
-    "sha256": "3327b248c49d64d710c487e9e3e21e9229bf8da707b022408ff3efe40b0a3aec",
-    "size": 34003
-  },
-  {
-    "path": "style.css",
-    "sha256": "f6a49dac2262d8fb073702574d6ed24c188774ce037a65e46e537a51d8134d26",
-    "size": 22851
   },
   {
     "path": "thumbs/A1-2012-1.jpg",
@@ -6636,13 +6596,13 @@
   },
   {
     "path": "vendor/pdf.min.mjs",
-    "sha256": "0d29c4871eff0b72f3896825f2673ddf7dfbccf815a7095a5d14f5aa68fab0e5",
-    "size": 491666
+    "sha256": "27fc2a057a00f92a4334ad06e17dbd7259912954e9fb7f76400bcca5fd190a9c",
+    "size": 352645
   },
   {
     "path": "vendor/pdf.worker.min.mjs",
-    "sha256": "7fc442c268d107d656755252cf38c422a88e825b7f0caaac6a5f58364dff4179",
-    "size": 1298206
+    "sha256": "1baa1844c89c80a5b2797c916e75ab29254be46d8e9cb53cb6364d7aad84be36",
+    "size": 1375838
   },
   {
     "path": "vendor/pdfjs-dist-license.txt",
