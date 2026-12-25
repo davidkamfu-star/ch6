@@ -305,3 +305,30 @@ test('a cached Pages 404 is retried once and only PDF responses are retained', a
  assert.equal((await ctx.readAsset('b.pdf')).length,8);
  assert.equal(calls.length,6);
 });
+
+test('bank shortcuts keep full paper order, bilingual previews and all PDF editions',()=>{
+ const paths=new Set(JSON.parse(fs.readFileSync(path.join(__dirname,'../../.github/dse-bank-manifest.json'),'utf8')).map(e=>e.path));
+ for(const [lang,file,prefix] of [['zh-Hant','bank.json',''],['en','bank-en.json','en/']]){
+  const data=JSON.parse(fs.readFileSync(path.join(__dirname,'..',file)));
+  const {context,get}=appContext(data.questions[0]);
+  context.data=data;
+  context.lang=lang;
+  vm.runInContext("bank=data;language=lang;map=new Map(bank.questions.map(q=>[q.id,q]));selected=[];f.sec='A2';expanded=true;renderHeader()",context);
+  assert.match(get('top').innerHTML,/data-a="start"/);
+  const ids=vm.runInContext('selected=latestQuestions();renderHeader();selected',context);
+  assert.deepEqual(Array.from(ids,id=>mapQuestion(id).number),Array.from({length:19},(_,i)=>i+1));
+  function mapQuestion(id){return data.questions.find(q=>q.id===id&&q.year===2026)}
+  assert.equal(vm.runInContext('sum(chosen())',context),105);
+  assert.match(get('top').innerHTML,/data-a="format"/);
+  const cards=vm.runInContext('bank.questions.map(card)',context);
+  data.questions.forEach((q,i)=>{
+   const pathName=prefix+'stems/'+q.id+'.webp';
+   assert.ok(paths.has(pathName),pathName);
+   assert.ok(cards[i].includes('src="'+pathName+'?'),q.id);
+  });
+  const html=vm.runInContext("view='builder';stepIndex=2;renderHeader();builder()",context);
+  for(const mode of ['plain','student','teacher','pair'])assert.ok(html.includes('value="'+mode+'"'));
+  assert.match(get('top').innerHTML,/data-a="step" data-v="3"/);
+  assert.doesNotMatch(vm.runInContext('expanded=false;card(bank.questions[0])',context),/<img/);
+ }
+});
