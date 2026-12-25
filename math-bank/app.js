@@ -66,9 +66,12 @@ async function init(){
  }
 }
 function renderHeader(){
- const links=[['bank',T('課題題庫',innerWidth<=900?'Bank':'Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen'],['study',T('學習中心','Study'),'GraduationCap']]
- $('top').innerHTML='<div class="bar"><button class="brand" data-a="bank"><b>'+icon('Sigma',26)+'</b>'+T('DSE 數學題庫','DSE Maths')+'</button><nav>'+links.map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')+'</nav><div class="end">'+btn('lang',T('English','繁中'),'Globe','lang')+btn('builder',T('製作試卷','Build paper')+' <strong>'+selected.length+'</strong>','FileText','primary build')+'</div></div>'
- $('mobile').innerHTML=[...links.slice(0,2),['basket',T('已選','List')+' ('+selected.length+')','ClipboardList'],links[2],links[3]].map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')
+ const action=!selected.length?btn('start',T('製作試卷','Build paper'),'FilePlus2','primary build'):
+  view==='builder'&&stepIndex===2?btn('step',T('預覽 PDF','Preview PDF'),'Eye','primary build',3):
+  btn('format',T('匯出 PDF','Export PDF')+' <strong>'+selected.length+'</strong>','Download','primary build')
+ const links=[['bank',T('課題題庫','Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen'],['study',T('學習中心','Study'),'GraduationCap']]
+ $('top').innerHTML='<div class="bar"><button class="brand" data-a="bank"><b>'+icon('Sigma',26)+'</b>'+T('DSE 數學題庫','DSE Maths')+'</button><nav>'+links.map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')+'</nav><div class="end">'+btn('lang',T('English','繁中'),'Globe','lang')+action+'</div></div>'
+ $('mobile').innerHTML=[...links.slice(0,2),['basket',T('已選','List')+' ('+selected.length+')','ClipboardList'],links[2],links[3]].map(([a,t,i])=>btn(a,({bank:T('題庫','Bank'),smart:T('出卷','Create'),saved:T('試卷','Papers'),study:T('學習','Study')})[a]||t,i,view===a||a==='basket'&&view==='builder'?'active':'')).join('')
 }
 function render(){
  renderHeader()
@@ -78,17 +81,37 @@ function render(){
  if(view==='study')Study.after()
  persist()
 }
-function nav(v){if(view==='study'&&v!=='study')Study.stop();closeDialog();view=v;render();window.scrollTo(0,0)}
+function nav(v){$('toast').hidden=true;if(view==='study'&&v!=='study')Study.stop();closeDialog();view=v;render();window.scrollTo(0,0)}
 function hero(title,sub){return '<div class="hero"><h1>'+title+'</h1><div>'+sub+'</div></div>'}
 function revisionLink(topic='',compact=false){
  const target='revision/?lang='+T('zh','en')+(topic?'#'+encodeURIComponent(topic):'')
- return '<a class="revisionLink'+(compact?' compact':'')+'" href="'+target+'">'+icon('BookOpen',18)+(compact?T('溫習筆記','Review notes'):T('分課題溫習筆記','Topic revision notes'))+icon('ChevronRight',16)+'</a>'
+ return '<a class="revisionLink'+(compact?' compact':'')+'" href="'+target+'">'+icon('BookOpen',18)+(compact?T('溫習筆記','Review notes'):T('分課題溫習筆記','Revision notes'))+icon('ChevronRight',16)+'</a>'
 }
 function bankPage(){
- return hero(T('數學必修部分 · 卷一','Mathematics · Paper 1'),'<span>'+icon('CalendarDays',16)+'2012 – 2026</span><span>'+icon('Layers',16)+bank.topics.length+' '+T('個課題','topics')+'</span><span>'+icon('Files',16)+count(bank.questions.length)+'</span>'+revisionLink())+
- '<div id="workspace" class="workspace '+(fold?'fold':'')+(collapsed?' collapsed':'')+'"><aside class="panel side" id="side"></aside><section class="middle"><div class="row headline">'+btn('filters',T('篩選','Filters'),'SlidersHorizontal','filterBtn outline')+'<h2 id="heading"></h2><div class="end">'+
- (collapsed?ib('fold',T('展開試卷','Show basket'),'PanelRight','','wide'):'')+'<select id="sort" aria-label="'+T('排序','Sort')+'">'+opt([['year',T('年份由新至舊','Newest first')],['old',T('年份由舊至新','Oldest first')],['low',T('分數由低至高','Lowest marks')],['high',T('分數由高至低','Highest marks')]],f.sort)+'</select><div class="switch">'+ib('expand',T('顯示題幹','Expanded'),'Rows3','yes',expanded?'on':'')+ib('expand',T('精簡列表','Compact'),'List','no',!expanded?'on':'')+'</div></div></div>'+
- '<div class="search">'+icon('Search',21)+'<input type="search" id="query" aria-label="'+T('搜尋題庫','Search bank')+'" value="'+esc(f.query)+'" placeholder="'+T('搜尋課題、年份或題號，例如 2026 Q19','Topic, year or number, e.g. 2026 Q19')+'"></div><div id="chips"></div><div id="list"></div></section><aside class="panel basket" id="basket"></aside></div>'
+ const heading=T('數學必修部分 · 卷一','Mathematics · Paper 1')
+ return `<section class="bankHero">
+   <div class="eyebrow">HKDSE <i></i> 2012 – 2026</div>
+   <h1>${heading}</h1>
+   <div class="heroMeta"><span>${icon('Layers',17)}${bank.topics.length} ${T('個課題','topics')}</span>
+     <span>${icon('Files',17)}${count(bank.questions.length)}</span>${revisionLink()}</div>
+ </section>
+ <div id="workspace" class="workspace${fold?' fold':''}${collapsed?' collapsed':''}">
+  <aside class="panel side" id="side"></aside>
+  <section class="middle" aria-labelledby="heading">
+   <div class="bankSearch">
+    <div class="search">${icon('Search',21)}<input type="search" id="query" aria-label="${T('搜尋題庫','Search bank')}" value="${esc(f.query)}" placeholder="${T('課題、年份或題號','Topic, year or Q no.')}"></div>
+    ${btn('filters',T('篩選','Filters'),'SlidersHorizontal','filterBtn outline')}
+    ${collapsed?ib('fold',T('展開試卷','Show basket'),'PanelRight','','wide outline'):''}
+   </div>
+   <div class="row headline">
+    <div id="sections" class="sections" role="group" aria-label="${T('試卷分部','Paper section')}"></div>
+    <div class="end"><select id="sort" aria-label="${T('排序','Sort')}">${opt([['year',T('年份由新至舊','Newest first')],['old',T('年份由舊至新','Oldest first')],['low',T('分數由低至高','Lowest marks')],['high',T('分數由高至低','Highest marks')]],f.sort)}</select>
+    <div class="switch">${ib('expand',T('顯示題幹','Expanded'),'Rows3','yes',expanded?'on':'')}${ib('expand',T('精簡列表','Compact'),'List','no',!expanded?'on':'')}</div></div>
+   </div>
+   <div id="chips"></div><div class="row tools"><h2 id="heading" aria-live="polite"></h2><div id="bulk" class="end"></div></div>
+   <div id="list"></div>
+  </section><aside class="panel basket" id="basket"></aside>
+ </div>`
 }
 function matches(q,topic=true){
  if(q.year<f.from||q.year>f.to||q.marks<f.min||q.marks>f.max)return false
@@ -99,22 +122,31 @@ function matches(q,topic=true){
 const dateSelect=(a,val)=>'<select id="'+a+'" aria-label="'+(a.endsWith('from')?T('開始年份','From'):T('結束年份','Until'))+'">'+opt(years,val)+'</select>'
 function topicsHTML(){
  const a=bank.questions.filter(q=>matches(q,false))
- return bank.topics.filter(t=>(!f.sec||t.section===f.sec)&&Object.values(banks).some(b=>b.topics.find(o=>o.id===t.id).name.toLowerCase().includes(f.topicQuery.toLowerCase()))).map(t=>btn('topic','<span>'+(!f.sec?'<small>'+t.section+'</small> ':'')+esc(t.name)+(t.focus?' · '+esc(t.focus):'')+'</span><em>'+a.filter(q=>q.topic===t.id).length+'</em>','','topic '+(f.topics.includes(t.id)?'on':''),t.id,'aria-pressed="'+f.topics.includes(t.id)+'"')).join('')||T('沒有相符課題','No topics')
+ return bank.topics.filter(t=>(!f.sec||t.section===f.sec)&&Object.values(banks).some(b=>b.topics.find(o=>o.id===t.id).name.toLowerCase().includes(f.topicQuery.toLowerCase()))).map(t=>btn('topic','<span>'+(!f.sec?'<small class="s'+t.section+'">'+t.section+'</small> ':'')+esc(t.name)+(t.focus?' · '+esc(t.focus):'')+'</span><em>'+a.filter(q=>q.topic===t.id).length+'</em>','','topic '+(f.topics.includes(t.id)?'on':''),t.id,'aria-pressed="'+f.topics.includes(t.id)+'"')).join('')||T('沒有相符課題','No topics')
 }
 function filters(){
- return '<div class="row"><h3>'+icon('SlidersHorizontal')+T('篩選條件','Filters')+'</h3>'+btn('reset',T('重設','Reset'),'','text end')+ib('hideFilters',T('收起篩選','Hide filters'),'PanelLeft','','wide')+'</div><h4>'+T('試卷分部','Section')+'</h4><div class="sections">'+['',...secs].map(s=>btn('sec',s||T('全部','All'),'',s===f.sec?'on':'',s)).join('')+'</div>'+
+ return '<div class="row"><h3>'+icon('SlidersHorizontal')+T('篩選條件','Filters')+'</h3>'+btn('reset',T('重設','Reset'),'','text end')+ib('hideFilters',T('收起篩選','Hide filters'),'PanelLeft','','wide')+'</div>'+
  '<h4>'+T('年份範圍','Years')+'</h4><div class="years">'+dateSelect('from',f.from)+'–'+dateSelect('to',f.to)+'</div><div class="quick">'+[3,5,1].map(n=>btn('recent',n===1?'2026':T('近 '+n+' 年',n+' yrs'),'',f.from===2027-n&&f.to===2026?'on':'',n)).join('')+'</div>'+
- '<details '+(f.min||f.max!==99||f.state?'open':'')+'><summary>'+T('分數及選題狀態','Marks & status')+'</summary><div class="years">'+['min','max'].map((v,i)=>'<select id="'+v+'" aria-label="'+(i?'Max':'Min')+'">'+opt([[i?99:0,i?T('最高','Max'):T('最低','Min')],...Array.from({length:15},(_,j)=>j+1)],f[v])+'</select>').join('')+'</div><select id="state">'+opt([['',T('所有題目','All questions')],['fav',T('我的收藏','Bookmarks')],['done',T('已完成','Completed')],['chosen',T('已選','Selected')],['unused',T('未選','Unselected')]],f.state)+'</select></details>'+
- '<h4>'+T('課題','Topics')+'</h4><div class="search small">'+icon('Search',16)+'<input id="topicQuery" type="search" placeholder="'+T('搜尋課題','Find a topic')+'" value="'+esc(f.topicQuery)+'"></div><div id="topics">'+topicsHTML()+'</div><p class="muted">'+T('A2 已收錄 2012–2026 年每年第 10 至 14 題。2026 年中文題目沿用翻譯版，可查看中文評卷參考。','A2 covers Q10–14 in every paper from 2012 to 2026. The 2026 Chinese questions are translations.')+'</p>'
+ '<details '+(f.min||f.max!==99||f.state?'open':'')+'><summary>'+T('分數及選題狀態','Marks & status')+'</summary><div class="years">'+['min','max'].map((v,i)=>'<select id="'+v+'" aria-label="'+(i?'Max':'Min')+'">'+opt([[i?99:0,i?T('最高','Max'):T('最低','Min')],...Array.from({length:15},(_,j)=>j+1)],f[v])+'</select>').join('')+'</div><select id="state" aria-label="'+T('選題狀態','Selection status')+'">'+opt([['',T('所有題目','All questions')],['fav',T('我的收藏','Bookmarks')],['done',T('已完成','Completed')],['chosen',T('已選','Selected')],['unused',T('未選','Unselected')]],f.state)+'</select></details>'+
+ '<h4>'+T('課題','Topics')+'</h4><div class="search small">'+icon('Search',16)+'<input id="topicQuery" aria-label="'+T('搜尋課題','Find a topic')+'" type="search" placeholder="'+T('搜尋課題','Find a topic')+'" value="'+esc(f.topicQuery)+'"></div><div id="topics">'+topicsHTML()+'</div><p class="muted">'+T('A2 已收錄 2012–2026 年每年第 10 至 14 題。2026 年中文題目沿用翻譯版，可查看中文評卷參考。','A2 covers Q10–14 in every paper from 2012 to 2026. The 2026 Chinese questions are translations.')+'</p>'
 }
 function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</span> <b>'+q.year+' · Q'+q.number+'</b>'}
 function card(q){
  const has=selected.includes(q.id),fav=favs.includes(q.id)
- return '<article class="panel card '+(has?'picked':'')+'"><div class="row">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
- (expanded?'<div class="topicDesc">'+esc(q.subtopic)+'</div><button class="stem" data-a="read" data-v="'+q.id+'">' + (q.transcript?'<img loading="lazy" alt="'+esc(q.subtopic)+'" src="'+(language==='en'?'en/':'')+'stems/'+q.id+'.webp?v=a2type1">':T('查看題目','View question')) + '</button>':'<p>'+esc(q.subtopic)+'</p>')+
- '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',' pp.')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id)+'</div></article>'
+ return '<article class="panel card '+(has?'picked ':'')+(expanded?'expanded':'compactCard')+'"><div class="row questionHead">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
+ (expanded?`<button class="stem" data-a="read" data-v="${q.id}" aria-label="${T('查看全題','Full question')} · ${esc(q.subtopic)}">
+   <span class="stemFallback">${esc(q.subtopic)}</span>
+   <img loading="lazy" decoding="async" width="1288" height="526" alt="${esc(q.subtopic)}" src="${language==='en'?'en/':''}stems/${q.id}.webp?v=a2type1">
+ </button>`:'<p>'+esc(q.subtopic)+'</p>')+
+ '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',q.student.length===1?' page':' pages')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id,'aria-pressed="'+has+'" title="'+(has?T('從試卷移除','Remove from paper'):T('加入試卷','Add to paper'))+'"')+'</div></article>'
 }
+// A missing preview must not prevent opening a question or selecting it for export.
+document.addEventListener('error',e=>{
+ if(e.target.matches?.('.stem img'))e.target.remove()
+},true)
 function refresh(){
+ $('sections').innerHTML=['',...secs].map(s=>btn('sec',s||T('全部','All'),'',s===f.sec?'on':'',s,'aria-pressed="'+(s===f.sec)+'"')).join('')
+ $('sort').value=f.sort
  const old=$('side').scrollTop;$('side').innerHTML=filters();$('side').scrollTop=old
  updateList();$('basket').innerHTML=basket()
 }
@@ -122,10 +154,16 @@ function updateList(){
  result=bank.questions.filter(q=>matches(q)).sort((a,b)=>({old:a.year-b.year,low:a.marks-b.marks,high:b.marks-a.marks}[f.sort]||b.year-a.year)||a.number-b.number)
  const n=result.length,last=Math.max(0,Math.ceil(n/10)-1);page=Math.min(page,last)
  const chips=[...(f.sec?[['sec',f.sec]]:[]),...f.topics.map(id=>[id,id.split('-')[0]+' '+bank.topics.find(t=>t.id===id).name]),...(f.from!==2012||f.to!==2026?[['date',f.from===f.to?f.from:f.from+'–'+f.to]]:[]),...(f.state?[['state',$('state').selectedOptions[0].text]]:[]),...(f.min||f.max!==99?[['marks',marks(f.min+'–'+(f.max===99?'∞':f.max))]]:[])]
- $('heading').innerHTML=(f.sec||T('全部題目','Questions'))+' <em>'+n+'</em>'
+ $('heading').textContent=n?(page*10+1)+'–'+Math.min(n,page*10+10)+' / '+count(n):count(0)
+ $('bulk').innerHTML=n?btn('addPage',n>10?T('加入本頁','Add page'):T('加入全部 '+n+' 題','Add all '+n),'SquareCheckBig','text')+(n>10?btn('addAll',T('加入全部','Add all'),'Plus','text'):''):''
+ if($('query').value!==f.query)$('query').value=f.query
+ if(dialogType==='filters'){
+  $('dialog').querySelector('.modalhead h3').textContent=drawerTitle('filters')
+  $('drawer').nextElementSibling.textContent=T('顯示 '+n+' 題','Show '+count(n))
+ }
  $('chips').innerHTML=chips.map(([v,t])=>btn('chip',esc(t),'X','soft',v)).join('')+(chips.length&&f.query?btn('global',T('搜尋全題庫','Search all'),'Search','text'):'')
  if(f.topics.length===1)$('chips').insertAdjacentHTML('beforeend',revisionLink(f.topics[0],true))
- $('list').innerHTML=n?'<div class="row tools">'+btn('addPage',T('加入本頁','Add page'),'SquareCheckBig','text')+btn('addAll',T('加入全部 '+n+' 題','Add all '+n),'','text')+'<small class="end">'+(page*10+1)+'–'+Math.min(n,page*10+10)+' / '+n+'</small></div>'+result.slice(page*10,page*10+10).map(card).join('')+
+ $('list').innerHTML=n?result.slice(page*10,page*10+10).map(card).join('')+
  '<div class="row center">'+btn('page',T('上一頁','Previous'),'ChevronLeft','outline',-1,page?'':'disabled')+(page+1)+' / '+(last+1)+btn('page',T('下一頁','Next'),'ChevronRight','outline',1,page<last?'':'disabled')+'</div>':'<div class="panel blank">'+T('沒有符合篩選條件的題目。','No matching questions.')+btn('reset',T('重設篩選','Clear filters'),'RotateCcw','outline')+'</div>'
 }
 
@@ -140,9 +178,25 @@ function line(q,i,edit=false){
 }
 function basket(){
  const a=chosen()
- return '<div class="row"><h3>'+icon('ClipboardList',21)+T('我的試卷','Current paper')+'</h3>'+ (a.length?btn('clear',T('清空','Clear'),'','text end'):'')+ib('fold',T('收起','Collapse'),'PanelRight','','wide '+(!a.length?'end':''))+'</div>'+stats(a)+
- (a.length?'<div class="smallnote">'+secs.map(s=>s+' · '+a.filter(q=>q.section===s).length).join('　')+'</div><div class="pickedList">'+a.map((q,i)=>line(q,i)).join('')+'</div><small>'+pages(a)+(opts.mode==='pair'?' / '+pages(a,'teacher'):'')+T(' 頁 · ',' pages · ')+modeName(opts.mode)+'</small><details><summary>'+T('課題分佈','Topics')+'</summary>'+bank.topics.filter(t=>a.some(q=>q.topic===t.id)).map(t=>'<p>'+t.section+' '+t.name+' · '+a.filter(q=>q.topic===t.id).length+'</p>').join('')+'</details>':'<div class="blank"><img src="empty.svg" alt=""><b>'+T('尚未加入題目','No questions yet')+'</b><small>'+T('按「加入試卷」開始選題','Choose Add on any question')+'</small></div>')+
- btn('builder',T('編排試卷','Arrange paper'),'FilePenLine','primary full','',a.length?'':'disabled')+btn('smart',T('智能出卷','Generate paper'),'WandSparkles','outline full')+(a.length?btn('save',T('儲存草稿','Save draft'),'Save','text full'):'')
+ return '<div class="row"><h3>'+icon('ClipboardList',21)+T('目前試卷','Current paper')+'</h3>'+ (a.length?btn('clear',T('清空','Clear'),'','text end'):'')+ib('fold',T('收起','Collapse'),'PanelRight','','wide '+(!a.length?'end':''))+'</div>'+stats(a)+
+ (a.length?`<div class="sectionTotal">${secs.map(s=>'<span class="s'+s+'">'+s+' · '+a.filter(q=>q.section===s).length+'</span>').join('')}</div>
+ <div class="pickedList">${a.map((q,i)=>line(q,i)).join('')}</div>
+ <small class="paperInfo">${pages(a)}${opts.mode==='pair'?' / '+pages(a,'teacher'):''}${T(' 頁 · ',' pages · ')}${modeName(opts.mode)}</small>
+ ${btn('format',T('匯出 PDF','Export PDF'),'Download','primary full')}
+ <div class="paperActions">${btn('builder',T('編排試卷','Arrange'),'FilePenLine','outline')}${btn('save',T('儲存草稿','Save draft'),'Save','outline')}</div>
+ <details><summary>${T('課題分佈','Topics')}</summary>${bank.topics.filter(t=>a.some(q=>q.topic===t.id)).map(t=>'<p>'+t.section+' '+t.name+' · '+a.filter(q=>q.topic===t.id).length+'</p>').join('')}</details>`:
+ `<div class="blank"><img src="empty.svg" alt=""><b>${T('尚未加入題目','No questions yet')}</b>
+ <small>${T('按「加入試卷」選題，或直接加入全卷。','Add questions individually or start with a full paper.')}</small></div>
+ ${btn('latestPaper',T('加入 '+years[0]+' 全卷','Add '+years[0]+' paper'),'FilePlus2','primary full')}
+ ${btn('smart',T('智能出卷','Generate paper'),'WandSparkles','outline full')}`)
+}
+function latestQuestions(){
+ return bank.questions.filter(q=>q.year===years[0]).sort((a,b)=>a.number-b.number).map(q=>q.id)
+}
+function startPaper(){
+ modal(T('製作試卷','Build paper'),btn('browse',T('自行選題','Choose questions'),'LibraryBig','primary full')+
+  btn('latestPaper',T('加入 '+years[0]+' 全卷','Add '+years[0]+' paper'),'FilePlus2','outline full')+
+  btn('smart',T('智能出卷','Generate paper'),'WandSparkles','outline full'),'startPaper')
 }
 function closeDialog(){if(busy)return;$('dialog').close();$('dialog').replaceChildren();reader=null;dialogType='';renderId++;document.body.classList.remove('locked')}
 function modal(title,body,kind){
@@ -150,8 +204,11 @@ function modal(title,body,kind){
  if(!d.open)d.showModal();if(kind==='loading')d.querySelector('button').hidden=true
  document.body.classList.add('locked')
 }
+function drawerTitle(type){
+ return type==='filters'?T('篩選','Filters')+(f.sec?' · '+f.sec:''):T('已選題目','Selected')
+}
 function openDrawer(type){
- modal(type==='filters'?T('篩選','Filters'):T('已選題目','Selected'),'<div id="drawer"></div>'+btn('close',T('完成','Done'),'Check','primary full'),type)
+ modal(drawerTitle(type),'<div id="drawer"></div>'+btn('close',type==='filters'?T('顯示 '+result.length+' 題','Show '+count(result.length)):T('完成','Done'),'Check','primary full'),type)
  $('drawer').append($(type==='filters'?'side':'basket'));$('drawer').firstChild.style.display='block'
 }
 function openQuestion(id){
@@ -183,12 +240,34 @@ function drawReader(){
  if(r.tab!=='notes')displayPage(q?list:list.bytes,r.index,r.zoom)
 }
 function modeName(m){return ({plain:T('學生版 · 只有題目','Student · Questions only'),student:T('溫習版 · 卷末附評卷參考','Revision · Marking at end'),teacher:T('教師版 · 逐題評卷','Teacher · Inline marking'),pair:T('學生版＋教師版 ZIP','Student + Teacher ZIP')})[m]}
+function paperOptions(){
+ const modes=['plain','student','teacher','pair'].map(m=>[m,modeName(m)])
+ const hasDetails=opts.name||opts.className||opts.duration||opts.date
+ return `<h2>${T('試卷設定','Paper settings')}</h2>
+ <div id="opts">
+  <div class="inputs">
+   <label>${T('PDF 版本','PDF edition')}<select id="mode" name="mode">${opt(modes,opts.mode)}</select></label>
+   ${field('title',T('試卷名稱','Title'),opts.title,'text','maxlength="64"')}
+  </div>
+  ${check('cover',T('加入封面及學生資料','Cover and student details'),opts.cover)}
+  ${check('extraSpace',T('每題加一頁作答紙','Extra page per question'),opts.extraSpace)}
+  <details ${hasDetails?'open':''}>
+   <summary>${T('班別、姓名、日期及時間（選填）','Class, name, date and time (optional)')}</summary>
+   <div class="inputs">
+    ${field('className',T('班別','Class'),opts.className)}
+    ${field('name',T('學生姓名','Name'),opts.name)}
+    ${field('date',T('日期','Date'),opts.date,'date')}
+    ${field('duration',T('建議時間（分鐘）','Minutes'),opts.duration,'number','min="1" max="999"')}
+   </div>
+  </details>
+ </div>
+ <p class="muted">${T('保留原題編號、圖表、續頁和可點擊目錄。','Includes source IDs, diagrams, continuation pages and linked contents.')}</p>`
+}
 function builder(){
  const a=chosen(),n=a.length
  return '<div class="titlebar"><h1>'+T('製作試卷','Paper builder')+'</h1>'+btn('save',T('儲存','Save'),'Save','outline end','',n?'':'disabled')+'</div><div class="steps">'+[T('選題','Select'),T('編排','Arrange'),T('格式','Format'),T('預覽及下載','Preview')].map((t,i)=>btn('step','<em>'+(i+1)+'</em>'+t,'',stepIndex===i?'soft':'',i,!n&&i>1?'disabled':'')).join('')+'</div><div class="columns"><section class="panel form">'+
  (stepIndex===1?'<div class="row"><h2>'+T('題目次序','Question order')+'</h2><select id="order" class="end">'+opt([['manual',T('自訂次序','Custom')],['topic',T('按課題','By topic')],['year',T('最新優先','Newest')],['latest',T('課題及年份','Topic & year')]],'manual')+'</select></div><p class="muted">'+T('拖動題目或按上下鍵排序。每題另起一頁，按「作答頁」在該題後加一頁。','Drag or use the up/down controls. Each question starts a page. Space adds a working page.')+'</p>'+a.map((q,i)=>line(q,i,true)).join('')+btn('bank',T('繼續選題','Add questions'),'Plus','outline full'):
- '<h2>'+T('試卷設定','Paper settings')+'</h2><div class="inputs" id="opts">'+field('title',T('試卷名稱','Title'),opts.title,'text','maxlength="64"')+field('className',T('班別','Class'),opts.className)+field('name',T('學生姓名','Name'),opts.name)+field('date',T('日期','Date'),opts.date,'date')+field('duration',T('建議時間（分鐘）','Minutes'),opts.duration,'number','min="1" max="999"')+
- '<label>'+T('PDF 版本','PDF edition')+'<select id="mode" name="mode">'+opt(['plain','student','teacher','pair'].map(m=>[m,modeName(m)]),opts.mode)+'</select></label>'+check('cover',T('加入封面及學生資料','Cover and student details'),opts.cover)+check('extraSpace',T('每題加一頁作答紙','Extra page per question'),opts.extraSpace)+'</div><p class="muted">'+T('保留原題編號、圖表、續頁和可點擊目錄。','Includes source IDs, diagrams, continuation pages and linked contents.')+'</p>')+
+ paperOptions())+
  '</section><aside class="panel form" id="summary">'+summary()+'</aside></div>'
 }
 function summary(){
@@ -296,6 +375,7 @@ function doClose(){
  if(type==='basket')$('workspace').append(node);else $('workspace').prepend(node)
  }
  closeDialog()
+ if(type==='filters')document.querySelector('.middle').scrollIntoView()
  if(type==='reader'){if(view==='builder'&&!selected.length)stepIndex=1;redraw()}
 }
 function filterChange(){
@@ -306,7 +386,10 @@ function filterChange(){
 document.addEventListener('input',e=>{
  if(view==='study')Study.input(e.target)
  const el=e.target,id=el.id
- if(id==='query'){f.query=el.value;page=0;updateList();$('topics').innerHTML=topicsHTML();persist()}
+ if(id==='query'){
+  f.query=el.value;page=0;updateList();$('topics').innerHTML=topicsHTML();persist()
+  if($('workspace').getBoundingClientRect().top<0)$('workspace').scrollIntoView()
+ }
  if(id==='topicQuery'){f.topicQuery=el.value;$('topics').innerHTML=topicsHTML();persist()}
  if(id==='notes'){notes[reader.id]=el.value;persist()}
  if(el.closest('#opts')){opts=options({...opts,[id]:el.type==='checkbox'?el.checked:el.value});$('summary').innerHTML=summary();persist()}
@@ -338,13 +421,21 @@ document.addEventListener('click',e=>{
  case 'bank':case 'smart':case 'saved':nav(a);break
  case 'study':Study.action('studyPage','train');break
  case 'studyPage':case 'resumeStudy':case 'pauseStudy':case 'endStudy':case 'studyLimit':case 'beginStudy':case 'singleStudy':case 'studyDue':case 'studyReview':case 'revealStudy':case 'gradeStudy':case 'studyTurn':case 'studyZoom':case 'learnTab':case 'planStart':case 'planPaper':case 'weakPaper':case 'importStudy':case 'dropStudent':case 'exportStudy':case 'printStudy':Study.action(a,v);break
- case 'builder':stepIndex=1;nav('builder');break
+ case 'start':startPaper();break
+ case 'browse':nav('bank');document.querySelector('.middle').scrollIntoView();break
+ case 'latestPaper':{
+  if(dialogType==='startPaper')closeDialog()
+  if(view!=='bank')nav('bank')
+  change(latestQuestions())
+  if(innerWidth<=900&&dialogType!=='basket')openDrawer('basket')
+  break}
+ case 'format':case 'builder':stepIndex=a==='format'&&selected.length?2:1;nav('builder');break
  case 'step':if(+v===0)nav('bank');else if(+v===3)generate();else{stepIndex=+v;nav('builder')}break
  case 'expand':expanded=v==='yes';redraw();break
- case 'sec':f.sec=v;f.topics=[];f.topicQuery='';filterChange();break
+ case 'sec':if(f.sec!==v||f.topics.length||f.topicQuery){f.sec=v;f.topics=[];f.topicQuery='';$('side').scrollTop=0;filterChange()}break
  case 'topic':f.topics=f.topics.includes(v)?f.topics.filter(t=>t!==v):[...f.topics,v];filterChange();break
  case 'global':f={...defaultFilter(),query:f.query};filterChange();break
- case 'reset':f=defaultFilter();$('query').value='';filterChange();break
+ case 'reset':f=defaultFilter();if($('side'))$('side').scrollTop=0;filterChange();break
  case 'recent':f.from=2027-v;f.to=2026;filterChange();break
  case 'chip':if(v==='sec'){f.sec='';f.topics=[]}else if(v==='date'){f.from=2012;f.to=2026}else if(v==='marks'){f.min=0;f.max=99}else if(v==='state')f.state='';else f.topics=f.topics.filter(t=>t!==v);filterChange();break
  case 'hideFilters':fold=true;render();break
@@ -357,7 +448,9 @@ document.addEventListener('click',e=>{
  case 'pick':case 'remove':change([v],selected.includes(v));break
  case 'undo':if(undo){selected=undo;undo=null;$('toast').hidden=true;redraw()}break
  case 'clear':if(confirm(T('清空所有已選題目？','Clear all questions?')))change(selected,true);break
- case 'addPage':case 'addAll':change((a==='addAll'?result:result.slice(page*10,page*10+10)).map(q=>q.id));break
+ case 'addPage':case 'addAll':
+ if(a==='addAll'&&result.length>40&&!confirm(T('把篩選結果全部 '+result.length+' 題加入試卷？大型 PDF 需要較長時間製作。','Add all '+result.length+' questions? Large PDFs can take longer to generate.')))break
+ change((a==='addAll'?result:result.slice(page*10,page*10+10)).map(q=>q.id));break
  case 'up':case 'down':move(v,selected.indexOf(v)+(a==='up'?-1:1));break
  case 'space':opts.breaks=opts.breaks.includes(v)?opts.breaks.filter(id=>id!==v):opts.breaks.concat(v);redraw();break
  case 'close':doClose();break

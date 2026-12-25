@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" fill="none">
+ <defs>
+  <linearGradient id="binding" x2=".2" y2="1"><stop stop-color="#85dfff"/><stop offset="1" stop-color="#3c91f9"/></linearGradient>
+  <linearGradient id="paper" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d7efff"/></linearGradient>
+  <linearGradient id="edge" x2="1" y2=".2"><stop stop-color="#bddbff"/><stop offset=".55" stop-color="#fcffff"/><stop offset="1" stop-color="#a0c7ff"/></linearGradient>
+  <linearGradient id="ruler" x2=".75" y2="1"><stop stop-color="#fff19a"/><stop offset=".52" stop-color="#ffcf4a"/><stop offset="1" stop-color="#ff9f20"/></linearGradient>
+  <pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#4386da" opacity=".35" stroke-width="1.1"/></pattern>
+  <path id="star" d="M0-9Q1-1 8 0Q1 1 0 9Q-1 1-8 0Q-1-1 0-9"/>
+  <g id="ring" stroke-linecap="round" stroke-width="5"><circle cx="0" cy="2" r="4" fill="#3765bd"/><path d="M-13 8C-18-7 0-14 0 0" stroke="#2852bc"/><path d="M-13 6C-17-7-1-13 0-1" stroke="#ffd45e" stroke-width="4"/></g>
+ </defs>
+ <path d="M2 179C101 102 173 214 302 125S522 24 642 49" stroke="#8dddfb" stroke-dasharray="4 6" stroke-width="1.5"/>
+ <path d="M125 207C271 163 315 32 474 40S595 123 675 38" stroke="#a6ceff" stroke-opacity=".5"/>
+ <g fill="#daedff" font-family="Georgia,serif" font-style="italic">
+  <text x="77" y="92" transform="rotate(-10 77 92)" font-size="25">a² + b² = c²</text>
+  <text x="493" y="67" transform="rotate(9 493 67)" font-size="34">π</text>
+  <text x="191" y="170" transform="rotate(8 191 170)" font-size="23">√x</text>
+ </g>
+ <g transform="translate(533 107) rotate(10)" stroke="#a1d8ff" stroke-width="1.7" stroke-linejoin="round"><path d="M-29-12 1-27 32-12V23L1 39-29 23Z" fill="#82d6ff" fill-opacity=".12"/><path d="M-29-12 1 3 32-12M1 3V39"/><path d="M-29 23 1 8 32 23M1 8V-27" stroke-dasharray="4 3"/></g>
+ <g fill="#ffd857"><use href="#star" x="217" y="38"/><use href="#star" x="580" y="60"/><use href="#star" x="471" y="162"/><circle cx="146" cy="137" r="3"/></g>
+ <g transform="translate(265 56) matrix(.98 -.26 .28 .92 0 0)">
+  <rect x="-15" y="15" width="169" height="155" rx="11" fill="#092f9a" opacity=".45"/>
+  <rect x="-15" y="9" width="169" height="155" rx="11" fill="#163eae"/>
+  <rect x="-15" y="6" width="169" height="155" rx="10" fill="url(#binding)"/>
+  <rect x="-6" y="2" width="155" height="153" rx="8" fill="url(#edge)"/>
+  <path d="M2 151H141M2 147H141" stroke="#98b9ed"/>
+  <rect x="-6" width="155" height="143" rx="8" fill="url(#paper)"/>
+  <rect x="12" y="9" width="126" height="121" rx="4" fill="url(#grid)"/>
+  <path d="M20 95H134L128 91M76 125V14L72 20" stroke="#4181cb" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M25 36Q74 185 126 23" stroke="#195ae4" stroke-width="4.8" stroke-linecap="round"/>
+  <g fill="#ffb827" stroke="white" stroke-width="1.5"><circle cx="51" cy="95" r="5"/><circle cx="96" cy="95" r="5"/><circle cx="74" cy="108" r="5"/></g>
+  <use href="#ring" y="16"/><use href="#ring" y="37"/><use href="#ring" y="58"/><use href="#ring" y="79"/><use href="#ring" y="100"/><use href="#ring" y="121"/>
+ </g>
+ <g transform="translate(221 83) rotate(13)" stroke-linejoin="round">
+  <path d="M0 0V91H100Z M18 41V74H54Z" stroke="#c87412" stroke-width="6" fill-rule="evenodd" fill="#e98b15" transform="translate(0 4)"/>
+  <path d="M0 0V91H100Z M18 41V74H54Z" fill="url(#ruler)" stroke="#ffdf74" stroke-width="5" fill-rule="evenodd"/>
+  <path d="M6 91v-9m8 9v-6m8 6v-9m8 9v-6m8 6v-9m8 9v-6m8 6v-9m8 9v-6m8 6v-9m8 9v-6m8 6v-6" stroke="#b46313" stroke-width="2"/>
+ </g>
+ <g transform="translate(475 28) rotate(32)">
+  <path d="M-11 10V132L0 155 11 132V10Z" fill="#113993" opacity=".35" transform="translate(4 5)"/>
+  <rect x="-10" width="20" height="26" rx="6" fill="#ff8876"/>
+  <path d="M-10 20H10V132L0 154-10 132Z" fill="#ffe0ae"/>
+  <path d="M-10 22H10V132L4 129 0 132-5 129-10 132Z" fill="#ffa213"/>
+  <path d="M-10 22H4V129L0 132-5 129-10 132Z" fill="#ffdc50"/>
+  <path d="M-10 22H-5V129L-10 132Z" fill="#fff1a2"/>
+  <path d="M-5 144H5L0 154Z" fill="#182d68"/>
+  <rect x="-11" y="14" width="22" height="11" rx="1" fill="url(#edge)"/>
+ </g>
+ <use href="#star" x="397" y="18" fill="white"/><use href="#star" x="72" y="140" fill="white"/>
+</svg>
