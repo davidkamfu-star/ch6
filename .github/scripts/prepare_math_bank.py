@@ -90,11 +90,46 @@ def validate_banks(root, entries):
         raise ValueError('Missing PDF export library')
 
 
+
+def restore_paper2(root):
+    """Recreate the exact bilingual sheets and scan pages from checked-in parts."""
+    import re
+    source = root.parent / '.github' / 'math-p2'
+    target = root / 'paper2' / 'media'
+    target.mkdir(parents=True, exist_ok=True)
+    index = json.loads((source / 'index.json').read_text())
+    restored = set()
+    for part, record in index.items():
+        if not re.fullmatch(r'p2-[0-9]{3}\.part', part):
+            raise ValueError('Invalid Paper 2 bundle name')
+        data = (source / part).read_bytes()
+        if hashlib.sha256(data).hexdigest() != record['sha256']:
+            raise ValueError('Paper 2 bundle mismatch: ' + part)
+        offset = 0
+        for name, length in record['files']:
+            if not re.fullmatch(r'20[0-9]{2}(?:-[0-9]{2}(?:ZH|EN)\.webp|(?:ZH|EN)[0-9]+\.jpg)', name):
+                raise ValueError('Invalid Paper 2 media name')
+            if name in restored or length <= 0 or offset + length > len(data):
+                raise ValueError('Invalid Paper 2 media entry: ' + name)
+            (target / name).write_bytes(data[offset:offset + length])
+            offset += length
+            restored.add(name)
+        if offset != len(data):
+            raise ValueError('Unused Paper 2 bundle bytes: ' + part)
+    sheets = {f'{year}-{number:02}{lang}.webp'
+              for year in range(2012, 2027) for number in range(1, 46)
+              for lang in ('ZH', 'EN')}
+    if not sheets.issubset(restored) or len(restored) != 1770:
+        raise ValueError('Incomplete Paper 2 coverage')
+    print('Verified 675 bilingual Paper 2 questions and 420 scan pages', flush=True)
+
+
 if __name__ == '__main__':
     root = pathlib.Path('math-bank')
     entries = json.loads(pathlib.Path('.github/dse-bank-manifest.json').read_text())
     verify_app(root, entries)
     restore_assets(root, entries)
     validate_banks(root, entries)
+    restore_paper2(root)
     (root / '.nojekyll').touch()
     print(f'Verified all {len(entries)} files and both 286-question banks', flush=True)

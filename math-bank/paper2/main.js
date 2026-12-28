@@ -1,0 +1,261 @@
+'use strict';
+(() => {
+const {items:Q,topics,tips,sample,assets}=DATA;
+const byId=Object.fromEntries(Q.map(q=>[q.id,q])),years=[...new Set(Q.map(q=>q.y))].reverse();
+const $=s=>document.querySelector(s),app=$('#app'),pop=$('#pop');
+const key='wongsir.math.p2.v1'+(sample?'.demo':'');
+let db={},volatile=false;
+try{db=JSON.parse(localStorage.getItem(key))||{}}catch{volatile=true}
+db.log=db.log||{}; db.sessions=db.sessions||{};
+let en=(new URLSearchParams(location.search).get('lang')||db.lang)==='en';
+let mode='year',year=2026,level=0,topic=0,skill='',mock='mix',page='home',s=db.sessions[db.last],grid=false;
+const t=(a,b)=>en?b:a,lang=()=>t('ZH','EN'),name=i=>topics[i][+en],pad=n=>String(n).padStart(2,'0');
+const btn=(a,label,c='',attr='')=>'<button type="button" data-do="'+a+'" class="'+c+'" '+attr+'>'+label+'</button>';
+const icon=(key,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({
+ year:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h2m4 0h2M8 17h2',
+ topic:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ mock:'M21 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 2h6m-3 3V2m0 12 4-4',
+ wrong:'M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 7M9 14l2 2 5-6',
+ arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6',
+ zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6M10 7v6',
+ flag:'M5 22V3h14l-3 5 3 5H5',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+ check:'m4 12 5 5L20 6',x:'M6 6l12 12M18 6 6 18'
+})[key]+'"/></svg>';
+function save(){
+ db.lang=t('zh','en');
+ try{localStorage.setItem(key,JSON.stringify(db))}catch{volatile=true}
+ if(volatile)$('#alert').textContent=t('此瀏覽器無法儲存，離開頁面後進度或會遺失。','Storage unavailable. Progress may be lost when you leave.');
+}
+const art=`<svg viewBox="0 0 420 200" aria-hidden="true" class="art">
+<defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#bfdeff" opacity=".28" fill="none"/></pattern></defs>
+<rect width="420" height="200" fill="url(#mesh)"/><g fill="none" stroke-linejoin="round">
+<path d="M20 133H400m-8-5 8 5-8 5M210 185V10l-5 8m5-8 5 8" stroke="#bddfff" stroke-width="1.8"/>
+<path d="M80 133 210 38 322 133Z" fill="#80c7ff" fill-opacity=".15" stroke="#92deff" stroke-width="2.3"/>
+<path d="M80 133 210 38 322 133" stroke="#c2e7ff" stroke-dasharray="5 5" stroke-width="2"/>
+<path d="M50 20 Q193 298 359 21" stroke="#ffce54" stroke-width="4"/>
+<circle cx="210" cy="133" r="95" stroke="#bde4ff" stroke-width="1.7"/>
+<path d="M198 133v-12h12" stroke="#fff" stroke-width="2"/></g>
+<g fill="#ffda67" stroke="#2144a8" stroke-width="2"><circle cx="80" cy="133" r="6"/><circle cx="210" cy="38" r="6"/><circle cx="322" cy="133" r="6"/></g>
+<g fill="white" font-family="Georgia,serif" font-size="18" font-style="italic"><text x="62" y="155">A</text><text x="222" y="35">C</text><text x="330" y="155">B</text><text x="390" y="157">x</text><text x="191" y="19">y</text></g></svg>`;
+function head(){
+ document.documentElement.lang=t('zh-Hant','en');
+ document.title=t('卷二互動練習','Paper 2 practice')+' · HKDSE Maths';
+ $('header').innerHTML='<div class="wrap row">'+btn('home','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../index.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+btn('lang',t('English','繁中'),'soft')+'</div></div>';
+}
+const log=q=>db.log[q.id],wrong=()=>Q.filter(q=>log(q)?.wrong);
+const count=arr=>arr.filter(log).length,marks=arr=>arr.filter(q=>log(q)&&!log(q).wrong).length;
+const meter=(a,b)=>'<div class="bar"><i style="width:'+100*a/(b||1)+'%"></i></div>';
+const modes=()=>({year:t('逐年操卷','By year'),topic:t('課題練習','By topic'),mock:t('限時模擬','Timed mock'),wrong:t('錯題重溫','Mistakes')});
+const levelText=()=>[t('全卷','Full paper'),'Level 2','Level 3','Level 4'];
+const paths=()=>[t('逐題批改，可隨時跳題。','Instant feedback. Jump to any question.'),t('Q1–10　先練基本運算。','Q1–10 · Start with core calculations.'),t('Q11–30　集中應用及幾何。','Q11–30 · Practise applications and geometry.'),t('Q31–45　挑戰綜合題。','Q31–45 · Tackle mixed problems.')];
+const group=()=>Q.filter(q=>q.y===year&&(!level||(level===1?q.n<=10:level===2?q.n>10&&q.n<=30:q.n>30)));
+const topicQs=()=>Q.filter(q=>q.t===topic&&(!skill||q.ZH.label===skill)).sort((a,b)=>a.n-b.n||b.y-a.y);
+const nQs=n=>t(n+' 題',n+(n===1?' question':' questions'));
+function home(){
+ const pending=Object.values(db.sessions).filter(x=>!x.done).sort((a,b)=>b.time-a.time);
+ const tried=count(Q),w=wrong().length;
+ app.innerHTML=`<section class="banner"><div class="eyebrow">HKDSE MATHEMATICS　/　PAPER 2</div><h1>${t('卷二互動練習','Paper 2 practice')}</h1>
+ <p>${sample?t('2026 試用版','2026 trial'):'2012 – 2026'}　·　${nQs(Q.length)}　·　${t('19 個課題','19 topics')}</p>${art}</section>
+ ${pending.length?'<div class="resume row">'+icon('book')+'<div><b>'+t('繼續上次練習','Resume')+' · '+title(pending[0])+'</b><small>'+answered(pending[0])+' / '+pending[0].ids.length+t(' 已作答',' answered')+(pending[0].mode==='mock'?t(' · 計時中',' · Timer running'):'')+'</small></div>'+btn('resume:'+pending[0].key,t('繼續','Resume')+icon('arrow',17),'right primary')+'</div>':''}
+ <nav>${Object.entries(modes()).map(([k,v])=>btn('mode:'+k,icon(k)+v+(k==='wrong'&&w?' ('+w+')':''),mode===k?'active':'','aria-pressed="'+(mode===k)+'"')).join('')}</nav>
+ <div class="columns"><section class="card" id="picker"></section><aside class="card">
+ <h2>${t('我的進度','My progress')}</h2><div class="stats"><div><strong>${tried}</strong> / ${Q.length}<small>${t('已練習','Attempted')}</small></div>
+ <div><strong>${tried?Math.round(100*marks(Q)/tried)+'%':'—'}</strong><small>${t('最近一次答對率','Latest accuracy')}</small></div></div>
+ ${meter(tried,Q.length)}<p class="fine">${t('按每題最後一次批改計算，紀錄儲存在此瀏覽器。','Based on the last marked attempt for each question. Saved in this browser.')}</p>
+ ${btn('mode:wrong',icon('wrong')+t('重練錯題','Retry mistakes')+' · '+w,'full soft')}
+ ${Object.keys(db.sessions).length?'<hr><h3>'+t('練習紀錄','Sessions')+'</h3>'+Object.values(db.sessions).sort((a,b)=>b.time-a.time).map(x=>btn('resume:'+x.key,'<span>'+title(x)+'</span><b>'+(x.done?x.ids.filter(id=>x.a[id]===byId[id].answer).length+'/'+x.ids.length+' · '+t('成績','Result'):answered(x)+'/'+x.ids.length)+'</b>','session')).join(''):''}
+ </aside></div><footer>WONG SIR　 /　HKDSE MATHEMATICS　 ·　${t('個人溫習','Private study')}</footer>`;
+ picker();
+}
+function picker(){
+ let body='',qs=[];
+ if(mode==='year'){
+  qs=group();
+  body=`<h2>${t('選擇年份','Choose a year')}</h2><div class="years">${years.map(y=>btn('year:'+y,y+(y===year?icon('check',16):''),year===y?'chosen':'')).join('')}</div>
+  <h3>${t('練習範圍','Practice range')}</h3><div class="levels">${levelText().map((a,i)=>btn('level:'+i,a,level===i?'chosen':'')).join('')}</div>
+  <p>${paths()[level]}</p><small>${t('按題號分段的溫習建議，並非官方分級。','Suggested question ranges, not official difficulty ratings.')}</small>`;
+ }else if(mode==='topic'){
+  qs=topicQs();
+  const labs=[...new Map(Q.filter(q=>q.t===topic).map(q=>[q.ZH.label,q[lang()].label]))];
+  body='<h2>'+t('選擇課題','Choose a topic')+'</h2><label>'+t('課題','Topic')+'<select id="topic">'+topics.map((_,i)=>'<option value="'+i+'" '+(topic===i?'selected':'')+'>'+pad(i+1)+'　'+name(i)+' ('+Q.filter(q=>q.t===i).length+')</option>').join('')+'</select></label><label>'+t('考點','Skill')+'<select id="skill"><option value="">'+t('全部考點','All skills')+'</option>'+labs.map(([z,v])=>'<option value="'+z+'" '+(skill===z?'selected':'')+'>'+v+'</option>').join('')+'</select></label><p>'+t('由較前題號開始，循序練習。','Start with earlier question numbers and work up.')+'</p>';
+ }else if(mode==='mock'){
+  qs=Q.slice(0,45);
+  body='<h2>'+t('45 題限時模擬','45-question mock')+'</h2><label>'+t('試卷','Paper')+'<select id="mock">'+[['mix',t('混合年份 · 每個題號抽一題','Mixed years · one per question number')],...years.map(y=>[y,y])].filter(a=>!sample||a[0]!=='mix').map(([v,n])=>'<option value="'+v+'" '+(String(mock)===String(v)?'selected':'')+'>'+n+'</option>').join('')+'</select></label><h3>75 '+t('分鐘','minutes')+'</h3><p>'+t('可改答案、標記及跳題。交卷後才顯示詳解，未答計零分。離開頁面仍會計時，到時自動交卷。','Change answers, flag and skip. Solutions unlock after submission. Blanks score zero. The clock runs while away and submits at the deadline.')+'</p>';
+ }else{
+  qs=wrong();
+  body='<h2>'+t('錯題重溫','Mistake review')+'</h2><p>'+(qs.length?t('重答正確後，該題會自動移出錯題簿。','A correct retry clears that question.'):t('暫時沒有錯題。完成練習後，答錯及交卷時未答的題目會在這裏出現。','No mistakes yet. Incorrect and submitted blank answers will appear here.'))+'</p>';
+ }
+ const existing=db.sessions[sessionKey()];
+ const keep=existing&&!existing.done;
+ $('#picker').innerHTML=body+(qs.length||keep?'<div class="start row"><div><strong>'+nQs(keep?existing.ids.length:qs.length)+'</strong><small>'+(keep?answered(existing)+' '+t('已作答','answered'):mode==='mock'?t('交卷後批改','Marked at the end'):t('逐題批改','Instant feedback'))+'</small></div>'+btn('start',(keep?t('繼續練習','Continue'):mode==='mock'?t('開始計時','Start timer'):t('開始練習','Start practice'))+icon('arrow',18),'primary right')+'</div>':btn('mode:year',t('選擇年份','Choose a year'),'primary'))+
+ (mode==='wrong'?qs.map(q=>btn('retry:'+q.id,q.y+' Q'+q.n+' · '+q[lang()].label+icon('arrow',16),'session')).join(''):'');
+}
+function sessionKey(){return mode==='year'?'y'+year+'-'+level:mode==='topic'?'t'+topic+'-'+(skill||'all'):mode}
+function title(x){
+ return x.mode==='year'?x.year+' · '+levelText()[x.level]:x.mode==='topic'?(x.skill?Q.find(q=>q.ZH.label===x.skill)[lang()].label:name(x.topic)):x.mode==='mock'?(x.mock==='mix'?t('混合','Mixed'):x.mock)+' · '+modes().mock:modes().wrong;
+}
+const answered=x=>Object.keys(x.a).length;
+function start(one){
+ const k=one?'r'+one:sessionKey();
+ if(db.sessions[k]&&!db.sessions[k].done)return resume(k);
+ let arr=one?[byId[one]]:mode==='year'?group():mode==='topic'?topicQs():mode==='wrong'?wrong():Array.from({length:45},(_,i)=>{
+  const pool=Q.filter(q=>q.n===i+1&&(mock==='mix'||q.y===+mock));return pool[Math.floor(Math.random()*pool.length)]});
+ if(!arr.length)return;
+ if(db.sessions[k]?.done){const old=db.sessions[k]; old.key='history-'+old.time;db.sessions[old.key]=old;
+ const archive=Object.values(db.sessions).filter(x=>x.key.startsWith('history-')).sort((a,b)=>b.time-a.time);
+ for(const x of archive.slice(20))delete db.sessions[x.key];
+ }
+ s={key:k,mode,year,level,topic,skill,mock,ids:arr.map(q=>q.id),a:{},flag:{},i:0,time:Date.now(),done:false,until:mode==='mock'?Date.now()+75*60000:0};
+ db.sessions[k]=s;resume(k);
+}
+function resume(k){
+ s=db.sessions[k];db.last=k;mode=s.mode;year=s.year;level=s.level;topic=s.topic;skill=s.skill;mock=s.mock;
+ grid=false;page=s.done?'result':'quiz';if(!s.done)s.time=Date.now();save();render(true);
+}
+const mark=(id,a)=>{db.log[id]={wrong:a!==byId[id].answer,answer:a||'',time:Date.now()}};
+function finish(x,expired=false){
+ if(x.done)return;
+ x.done=true;x.expired=expired;x.time=Date.now();
+ x.ids.forEach(id=>{if(x.mode==='mock'||!x.a[id])mark(id,x.a[id])});
+ save();
+ if(x===s&&page==='quiz'){pop.close();page='result';render(true)}
+ else if(page==='home')render();
+}
+function tick(){
+ for(const x of Object.values(db.sessions)){
+  if(x.done||!x.until)continue;
+  const seconds=Math.ceil((x.until-Date.now())/1000);
+  if(seconds<=0){finish(x,true);continue}
+  if(x===s&&$('#time'))$('#time').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
+ }
+}
+const src=file=>assets[file]||'media/'+file;
+const sheet=q=>src(q.id+lang()+'.webp');
+function frame(q,what){
+ const v=q[lang()],[l,r,top,end,d,b]=v.box;
+ let x,y,w,h;
+ if(what==='q'){x=l-15;y=top-10;w=Math.max(420,r-l+31);h=Math.min(d-1,end+12)-y}
+ else if(what==='diagram'){x=77;y=d-2;w=1045;h=b-y+2}
+ else{x=77;y=b+1;w=1045;h=v.end-y}
+ const alt=what==='q'?t('題目及選項','Question and choices'):what==='diagram'?t('註解圖','Annotated diagram'):t('逐步詳解','Worked steps');
+ return '<button data-do="zoom:'+what+'" class="frame '+what+'" aria-label="'+alt+' · '+t('放大','Zoom')+'" style="--ratio:'+100*h/w+'%;--width:'+Math.round(w*.74)+'px"><img draggable="false" alt="'+q.y+' Q'+q.n+' '+alt+'" style="width:'+119900/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%" src="'+sheet(q)+'"></button>';
+}
+function explain(q){
+ const tip=tips[q.tip],v=q[lang()],ok=s.a[q.id]===q.answer;
+ return `<div id="feedback" tabindex="-1"><div class="verdict ${ok?'good':'bad'}">${icon(ok?'check':'x')}${ok?t('答對了','Correct'):s.a[q.id]?t('你選了 ','You chose ')+s.a[q.id]:t('未作答','Unanswered')}<b class="right">${t('答案','Answer')}　${q.answer}</b></div>
+ <small>${t('考核概念','Concept')}　·　${name(q.t)}</small><h2>${v.label}</h2>
+ <div class="tip"><b>${t('快捷方法','Shortcut')}</b><p>${tip[en?2:0]}</p></div>
+ <h3>${t('圖解與步驟','Diagram and steps')}</h3><small>${t('按圖放大，可左右滑動閱讀。','Tap to enlarge, then swipe to read.')}</small>
+ ${frame(q,'diagram')}${frame(q,'steps')}
+ <div class="tip warning"><b>${t('常見錯誤','Common trap')}</b><p>${tip[en?3:1]}</p></div>
+ ${q.note?'<details><summary>'+t('教材修訂紀錄','Source correction')+'</summary><p>'+q.note[en?1:2]+'</p></details>':''}
+ </div>`;
+}
+function board(){
+ return '<div class="grid">'+s.ids.map((id,i)=>btn('jump:'+i,(i+1)+(s.flag[id]?'⚑':''),(s.a[id]?'filled ':'')+(s.done?(s.a[id]===byId[id].answer?'yes':'no'):'')+(i===s.i?' here':''),'aria-label="'+byId[id].y+' Q'+byId[id].n+'"')).join('')+'</div>';
+}
+function quiz(){
+ const id=s.ids[s.i],q=byId[id],a=s.a[id],timed=s.mode==='mock'&&!s.done,shown=s.done||(!timed&&a),v=q[lang()];
+ const last=s.i===s.ids.length-1;
+ app.innerHTML=`<div class="row summary"><b>${title(s)}</b>${timed?'<strong class="clock" id="time"></strong>':''}${btn(s.done?'results':'finish',s.done?t('成績','Results'):t('交卷','Submit paper'),'right soft')}</div>
+ ${meter(answered(s),s.ids.length)}
+ <div class="row toolbar">${btn('grid',icon('topic',18)+(s.i+1)+' / '+s.ids.length,'plain','aria-expanded="'+grid+'"')}<small>${answered(s)} ${t('已答','answered')}</small>
+ ${btn('flag',icon('flag',18)+(s.flag[id]?t('已標記','Flagged'):t('標記','Flag')),s.flag[id]?'right gold':'right plain')}</div>
+ ${grid?'<section class="card map"><p>'+t('按練習次序跳題。⚑ 為已標記。','Jump by practice position. ⚑ marks flagged items.')+'</p>'+board()+'</section>':''}
+ <article class="card question"><div class="row"><h2>${q.y}　Q${q.n}</h2>${btn('scan',t('原卷','Original')+' p.'+v.p,'right plain')}${btn('zoom:q',icon('zoom',18)+t('放大','Zoom'),'plain','aria-label="'+t('放大題目','Zoom question')+'"')}</div>
+ ${frame(q,'q')}
+ <div class="choices">${['A','B','C','D'].map(c=>btn('pick:'+c,c,shown?(q.answer===c?'yes':a===c?'no':''):s.pick===c||timed&&a===c?'selected':'',(shown?'disabled ':'')+'aria-pressed="'+(c===(a||s.pick))+'"')).join('')}</div>
+ ${shown?explain(q):timed?'<small>'+t('選擇即儲存，交卷前可更改。','Saved on selection. Change any time before submission.')+'</small>':''}
+ </article>
+ <div class="dock row">${btn('prev',icon('back',18)+t('上一題','Back'),'plain',s.i?'':'disabled')}
+ ${!timed&&!shown?btn('next',t('跳過','Skip'),'plain')+btn('check',t('提交答案','Check answer'),'primary right',s.pick?'':'disabled'):btn('next',(last?(s.done?t('看成績','Results'):answered(s)<s.ids.length?t('檢查未答','Find blank'):t('交卷','Submit paper')):t('下一題','Next'))+icon('arrow',18),'primary right')}</div>`;
+}
+function results(){
+ const right=s.ids.filter(id=>s.a[id]===byId[id].answer).length,n=s.ids.length;
+ const errors=s.ids.filter(id=>s.a[id]!==byId[id].answer);
+ app.innerHTML=`<section class="card result"><div class="eyebrow">${title(s)}</div><h1>${s.expired?t('時間到，已自動交卷','Time up · Auto-submitted'):t('練習成績','Your result')}</h1><div class="score">${right} / ${n}</div>
+ <p>${t('答對','Correct')} ${right}　·　${t('答錯','Incorrect')} ${answered(s)-right}　·　${t('未答','Blank')} ${n-answered(s)}</p>
+ <div class="row wrapline">${btn('jump:0',t('逐題看詳解','Review answers'),'primary')}${errors.length?btn('jump:'+s.ids.indexOf(errors[0]),t('首題失分','First error'),'soft'):''}${btn('home',t('返回首頁','Home'),'plain')}</div>
+ <hr><h3>${t('選題查閱詳解','Select a question to review')}</h3><p>${t('綠色為答對，橙色為答錯或未答。','Green indicates correct. Orange indicates incorrect or blank.')}</p>${board()}
+ ${errors.length?'<hr><h3>'+t('建議重溫','Review these skills')+'</h3>'+errors.map(id=>btn('jump:'+s.ids.indexOf(id),byId[id].y+' Q'+byId[id].n+' · '+byId[id][lang()].label+icon('arrow',16),'session')).join(''):''}
+ </section>`;
+}
+function render(top=false){
+ head();app.className=page==='home'?'wrap':'wrap narrow';
+ if(page==='home')home();else if(page==='quiz')quiz();else results();
+ if(top)window.scrollTo(0,0);
+}
+function modal(kind){
+ const q=byId[s.ids[s.i]],v=q[lang()],scan=kind==='scan';
+ pop.className='visual';
+ pop.innerHTML='<div class="row modalhead"><b>'+q.y+' Q'+q.n+'</b>'+btn('scale','＋ / −','right soft')+btn('close',icon('x'),'plain','aria-label="'+t('關閉','Close')+'"')+'</div><div class="pan"><div class="inside">'+(scan?'<img src="'+src(q.y+lang()+v.p+'.jpg')+'" alt="'+q.y+' Q'+q.n+'"><i style="top:'+v.top+'%;height:'+v.h+'%"></i>':frame(q,kind))+'</div></div>';
+ if(scan){$('.inside img').onload=()=>{if(pop.open&&$('.pan'))$('.pan').scrollTop=$('.inside').offsetHeight*v.top/100-25}}pop.showModal();const pane=$('.pan');pane.scrollTop=scan?$('.inside').offsetHeight*v.top/100-25:0;
+}
+function ask(){
+ const blanks=s.ids.length-answered(s);
+ pop.className='confirm';
+ pop.innerHTML='<h2>'+t('確認交卷？','Submit paper?')+'</h2><p>'+t('已答 ','Answered ')+answered(s)+' / '+s.ids.length+(blanks?t('。尚有 '+blanks+' 題未答，會計零分。','. '+blanks+' blank answers will score zero.'):'')+'</p><div class="row wrapline">'+btn('close',t('繼續作答','Keep working'),'soft')+(blanks?btn('blank',t('找未答','Find blank'),'plain'):'')+btn('confirm',t('確認交卷','Submit'),'primary right')+'</div>';
+ pop.showModal();
+}
+function go(i){
+ s.i=i;delete s.pick;grid=false;page='quiz';if(!s.done)s.time=Date.now();save();render(true);tick();
+}
+function blank(){const i=s.ids.findIndex(id=>!s.a[id]);if(i>=0)go(i);else ask()}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('[data-do]');if(!button||button.disabled)return;
+ const [a,v]=button.dataset.do.split(':');
+ if(page==='quiz'&&!s.done&&s.until&&Date.now()>=s.until){tick();return}
+ if(a==='lang'){en=!en;save();render();tick();return}
+ if(a==='home'){page='home';render(true);return}
+ if(a==='mode'){mode=v;home();if(button.closest('aside'))$('nav').scrollIntoView();return}
+ if(a==='year'||a==='level'){if(a==='year')year=+v;else level=+v;picker();return}
+ if(a==='start')return start();
+ if(a==='retry')return start(v);
+ if(a==='resume')return resume(v);
+ if(a==='close')return pop.close();
+ if(a==='scale'||(pop.open&&a==='zoom')){
+  const pan=$('.pan'),f=$('.inside'),middle=(pan.scrollTop+pan.clientHeight/2)/f.offsetHeight;
+  f.classList.toggle('fit');pan.scrollTop=f.offsetHeight*middle-pan.clientHeight/2;return
+ }
+ if(a==='scan'||a==='zoom')return modal(a==='scan'?a:v);
+ if(a==='jump')return go(+v);
+ if(a==='results'){page='result';render(true);return}
+ if(a==='finish')return ask();
+ if(a==='confirm'){pop.close();finish(s);return}
+ if(a==='blank'){pop.close();return blank()}
+ const id=s.ids[s.i];
+ if(a==='prev')return go(Math.max(0,s.i-1));
+ if(a==='next'){
+  if(s.i<s.ids.length-1)return go(s.i+1);
+  if(s.done){page='result';render(true);return}
+  if(!s.a[id]&&s.ids.every(x=>x===id||s.a[x]))return ask();
+  return blank();
+ }
+ if(a==='grid'){grid=!grid;quiz();tick();return}
+ if(a==='flag')s.flag[id]=!s.flag[id];
+ if(a==='pick'&&!s.done){
+  if(s.until)s.a[id]=v;else if(!s.a[id])s.pick=v;
+ }
+ if(a==='check'&&!s.done&&!s.until&&s.pick&&!s.a[id]){
+  s.a[id]=s.pick;mark(id,s.pick);delete s.pick;
+ }
+ if(!s.done)s.time=Date.now();save();quiz();tick();
+ if(a==='check'&&$('#feedback')){
+  const f=$('#feedback');f.focus({preventScroll:true});
+  if(f.getBoundingClientRect().top>innerHeight*.55)window.scrollBy(0,f.getBoundingClientRect().top-innerHeight*.28);
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='topic'){topic=+e.target.value;skill=''}
+ else if(e.target.id==='skill')skill=e.target.value;
+ else if(e.target.id==='mock')mock=e.target.value;
+ else return;
+ picker();
+});
+document.addEventListener('visibilitychange',tick);
+window.addEventListener('pageshow',tick);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')$('#alert').textContent=t('圖檔未能載入，請確認已完整解壓。','Image missing. Extract the entire ZIP first.')},true);
+if(sample)mock='2026';
+render();tick();setInterval(tick,500);
+if(volatile)save();
+})();

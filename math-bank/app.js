@@ -94,6 +94,7 @@ function bankPage(){
    <h1>${heading}</h1>
    <div class="heroMeta"><span>${icon('Layers',17)}${bank.topics.length} ${T('個課題','topics')}</span>
      <span>${icon('Files',17)}${count(bank.questions.length)}</span>${revisionLink()}</div>
+   <a class="revisionLink" style="margin-top:12px" href="paper2/index.html?lang=${T('zh','en')}">${T('卷二互動練習','Paper 2 practice')} ${icon('ChevronRight',16)}</a>
  </section>
  <div id="workspace" class="workspace${fold?' fold':''}${collapsed?' collapsed':''}">
   <aside class="panel side" id="side"></aside>
