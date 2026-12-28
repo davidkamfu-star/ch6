@@ -11,3 +11,8 @@ dialog{border:0;border-radius:16px;padding:22px;color:var(--ink);max-width:94vw}
 .stats{justify-content:space-between;gap:12px}.stats>div{min-width:39%}.frame img{-webkit-user-drag:none;-webkit-touch-callout:none;user-select:none}
 @media(max-width:650px){.question>.row{gap:2px}.question>.row button{padding:6px;font-size:14px}.question>.row h2{font-size:16px}.modalhead .soft{padding:6px 16px}.resume div{overflow-wrap:anywhere}}
 @media(max-width:380px){.question>.row button{font-size:13px;padding:4px}.question>.row h2{font-size:14px}.question>.row svg{width:15px}.dock button{font-size:13px}.dock .primary{padding-inline:9px}.toolbar small{font-size:12px}.toolbar button{font-size:14px}}
+.pdfTools{border-top:1px solid var(--line);margin-top:20px}
+.pdfTools>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.pdfTools button{padding-inline:6px}
+.confirm progress{display:block;width:100%;margin:0 0 18px;accent-color:var(--blue)}
+.confirm p{overflow-wrap:anywhere}

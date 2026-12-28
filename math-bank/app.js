@@ -15,8 +15,20 @@ const check=(name,label,on=false)=>'<label class="check"><input type="checkbox" 
 const sum=rows=>rows.reduce((n,q)=>n+q.marks,0), count=n=>n+T(' 題',n===1?' question':' questions'), marks=n=>n+T(' 分',' marks'),minutes=n=>n+T(' 分鐘',' min')
 const chosen=()=>selected.map(id=>map.get(id)).filter(Boolean)
 const defaultTitle=()=>T('數學課題練習','Mathematics Topic Practice')
+function localizedTitle(value){
+ const title=String(value||'').trim().slice(0,64)
+ if(!title||['數學課題練習','Mathematics Topic Practice'].includes(title))return defaultTitle()
+ // Translate standard titles in older drafts without rewriting custom titles.
+ const match=title.match(/^(?:(\d{4})\s+)?HKDSE\s*(?:數學卷一|Math(?:ematics|s) Paper 1)$/i)
+ return match?((match[1]?match[1]+' ':'')+'HKDSE '+T('數學卷一','Mathematics Paper 1')):title
+}
+function paperFilename(mode){
+ const title=localizedTitle(opts.title).replace(/[\\/:*?"<>|\x00-\x1f]/g,'_')
+ const edition={plain:'Student',student:'Revision',teacher:'Teacher',pair:'Student_Teacher'}[mode]
+ return title+'_'+T('ZH','EN')+'_'+edition+(mode==='pair'?'.zip':'.pdf')
+}
 function options(o={}){
- return {title:String(o.title||defaultTitle()).slice(0,64),name:String(o.name||'').slice(0,36),className:String(o.className||'').slice(0,36),date:String(o.date||'').slice(0,10),duration:Math.max(0,Math.min(999,+o.duration||0))||'',cover:o.cover!==false,extraSpace:!!o.extraSpace,breaks:Array.isArray(o.breaks)?o.breaks.filter(id=>map.has(id)):[],mode:['plain','student','teacher','pair'].includes(o.mode)?o.mode:'plain',sort:'manual'}
+ return {title:localizedTitle(o.title),name:String(o.name||'').slice(0,36),className:String(o.className||'').slice(0,36),date:String(o.date||'').slice(0,10),duration:Math.max(0,Math.min(999,+o.duration||0))||'',cover:o.cover!==false,extraSpace:!!o.extraSpace,breaks:Array.isArray(o.breaks)?o.breaks.filter(id=>map.has(id)):[],mode:['plain','student','teacher','pair'].includes(o.mode)?o.mode:'plain',sort:'manual'}
 }
 function persist(){
  try{localStorage.setItem(key,JSON.stringify({selected,language,options:opts,filters:f,expanded,fold,saved,favs,notes,completed,currentId,historyUsed,gen:genState}))}
@@ -28,7 +40,7 @@ function toast(s,action=false){
 function setLang(lang){
  language=lang;bank=banks[lang];map=new Map(bank.questions.map(q=>[q.id,q]))
  document.documentElement.lang=lang;document.title=T('DSE 數學題庫','DSE Maths Studio')
- if(['數學課題練習','Mathematics Topic Practice'].includes(opts.title))opts.title=defaultTitle()
+ opts.title=localizedTitle(opts.title)
 }
 function restore(recipe){
  const rows=[...new Set(recipe.selected)].map(id=>map.get(id)).filter(Boolean)
@@ -278,11 +290,12 @@ function summary(){
 async function generate(){
  if(busy||!selected.length)return
  busy=true;files=[];try{modal(T('正在製作 PDF','Preparing PDF'),'<p id="progress">…</p>','loading')
+ opts.title=localizedTitle(opts.title)
  const rows=chosen()
  for(const mode of opts.mode==='pair'?['plain','teacher']:[opts.mode])BankPDF.validateQuestions(rows,{mode,language})
  for(const mode of opts.mode==='pair'?['plain','teacher']:[opts.mode]){
  const pdf=await BankPDF.build({questions:rows,topics:bank.topics,options:{...opts,mode,language},renderSheet,readAsset,onProgress:t=>$('progress').textContent=modeName(mode)+' · '+(language==='en'?t.replace('正在編排','Building').replace('題…','…').replace('正在儲存','Saving'):t)})
- files.push({...pdf,mode,name:opts.title.replace(/[\\/:*?"<>|]/g,'_')+'_'+mode+'.pdf'})
+ files.push({...pdf,mode,name:paperFilename(mode)})
  }
  busy=false;reader={file:0,index:0,zoom:100};drawReader()
  }catch(e){busy=false;modal(T('未能產生 PDF','PDF generation failed'),'<p>'+esc(e.message)+'</p>'+btn('retry',T('重試','Retry'),'RefreshCw','outline'),'error')}
@@ -462,7 +475,7 @@ document.addEventListener('click',e=>{
  case 'changeQ':r.id=r.ids[r.ids.indexOf(r.id)+Number(v)];r.index=0;drawReader();break
  case 'retry':generate();break
  case 'onePdf':case 'download':{
- const file=files[r.file];if(a==='download'&&files.length===2)download(zipPapers(files.map(o=>[o.name,o.bytes])),opts.title+'.zip','application/zip');else download(file.bytes,file.name)
+ const file=files[r.file];if(a==='download'&&files.length===2)download(zipPapers(files.map(o=>[o.name,o.bytes])),paperFilename('pair'),'application/zip');else download(file.bytes,file.name)
  selected.forEach(id=>historyUsed[id]=Date.now());persist();break}
  case 'preset':{
  readGen();const [,time,A1,A2,B]=presets()[v];Object.assign(genState,{preset:v,time,A1,A2,B,target:Math.floor(time/1.5),useSelected:v==='5'});draft=[];render();break}

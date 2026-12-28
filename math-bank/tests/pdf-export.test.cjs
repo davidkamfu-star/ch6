@@ -65,7 +65,7 @@ test('preflight lists all missing or invalid data before any PDF work',async()=>
 function appContext(q){
  const elements=new Map();
  const get=id=>{if(!elements.has(id))elements.set(id,{value:'',checked:false,disabled:false,textContent:'',innerHTML:'',showModal(){this.open=true},querySelector(){return {hidden:false}},classList:{add(){},remove(){}}});return elements.get(id);};
- const context=vm.createContext({window:{addEventListener(){}},BankPDF:engine,URLSearchParams,location:{search:''},document:{body:get('body'),getElementById:get,addEventListener(){}},localStorage:{setItem(){},getItem(){return null}},console});
+ const context=vm.createContext({window:{addEventListener(){}},BankPDF:engine,URLSearchParams,location:{search:''},document:{documentElement:{},body:get('body'),getElementById:get,addEventListener(){}},localStorage:{setItem(){},getItem(){return null}},console});
  for(const file of ['icons.js','generator.js','study.js','app.js']){
    const source=fs.readFileSync(path.join(__dirname,'..',file),'utf8');
    vm.runInContext(file==='app.js'?source.slice(0,source.lastIndexOf('init().catch')):source,context)
@@ -330,5 +330,46 @@ test('bank shortcuts keep full paper order, bilingual previews and all PDF editi
   for(const mode of ['plain','student','teacher','pair'])assert.ok(html.includes('value="'+mode+'"'));
   assert.match(get('top').innerHTML,/data-a="step" data-v="3"/);
   assert.doesNotMatch(vm.runInContext('expanded=false;card(bank.questions[0])',context),/<img/);
+ }
+});
+
+test('Paper 1 restores standard titles in the active language and distinguishes downloads',()=>{
+ const {context}=appContext(question('sample'));
+ const run=source=>vm.runInContext(source,context);
+ run("banks={en:bank,'zh-Hant':bank};setLang('en');opts=options({title:'2026 HKDSE 數學卷一'})");
+ assert.equal(run('opts.title'),'2026 HKDSE Mathematics Paper 1');
+ assert.equal(run("paperFilename('plain')"),'2026 HKDSE Mathematics Paper 1_EN_Student.pdf');
+ assert.equal(run("paperFilename('teacher')"),'2026 HKDSE Mathematics Paper 1_EN_Teacher.pdf');
+ assert.equal(run("paperFilename('pair')"),'2026 HKDSE Mathematics Paper 1_EN_Student_Teacher.zip');
+ assert.equal(run("setLang('zh-Hant');paperFilename('student')"),'2026 HKDSE 數學卷一_ZH_Revision.pdf');
+ assert.equal(run("opts=options({title:'Class A/B 測驗'});setLang('en');opts.title"),'Class A/B 測驗');
+ assert.equal(run("paperFilename('plain')"),'Class A_B 測驗_EN_Student.pdf');
+});
+
+test('Paper 2 keeps bilingual year and topic selections intact with isolated student crops',()=>{
+ const read=file=>fs.readFileSync(path.join(__dirname,'../paper2',file),'utf8');
+ const {DATA,Paper2PDF}=vm.runInNewContext(read('bank.js')+'\n'+read('pdf.js')+'\n;({DATA,Paper2PDF})');
+ assert.equal(DATA.items.length,675);
+ const years=[...new Set(DATA.items.map(q=>q.y))];
+ const groups=[...years.map(y=>DATA.items.filter(q=>q.y===y)),
+  ...DATA.topics.map((_,i)=>DATA.items.filter(q=>q.t===i).sort((a,b)=>a.n-b.n||b.y-a.y))];
+ for(const items of groups)for(const lang of ['EN','ZH'])for(const teacher of [false,true]){
+  const {pages,entries,offset}=Paper2PDF.plan(items,lang,teacher);
+  assert.deepEqual(entries.map(e=>e.q.id),items.map(q=>q.id));
+  assert.equal(offset,Math.ceil(items.length/23));
+  for(const [i,page] of pages.entries()){
+   assert.ok(page.length>=1&&page.length<=(teacher?1:2));
+   let last=0;
+   for(const e of page){
+    assert.equal(e.page,offset+i);
+    assert.equal(e.index,page[0].index);
+    const v=e.q[lang];
+    assert.ok(e.start<=v.box[2]&&e.stop>v.box[3]);
+    assert.ok(teacher?e.stop>=v.end:e.stop<v.box[4]);
+    assert.ok(e.y>=last);
+    last=e.y+e.height+(teacher?0:60);
+    assert.ok(last<=1611);
+   }
+  }
  }
 });

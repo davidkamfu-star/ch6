@@ -89,6 +89,42 @@ function picker(){
  const keep=existing&&!existing.done;
  $('#picker').innerHTML=body+(qs.length||keep?'<div class="start row"><div><strong>'+nQs(keep?existing.ids.length:qs.length)+'</strong><small>'+(keep?answered(existing)+' '+t('已作答','answered'):mode==='mock'?t('交卷後批改','Marked at the end'):t('逐題批改','Instant feedback'))+'</small></div>'+btn('start',(keep?t('繼續練習','Continue'):mode==='mock'?t('開始計時','Start timer'):t('開始練習','Start practice'))+icon('arrow',18),'primary right')+'</div>':btn('mode:year',t('選擇年份','Choose a year'),'primary'))+
  (mode==='wrong'?qs.map(q=>btn('retry:'+q.id,q.y+' Q'+q.n+' · '+q[lang()].label+icon('arrow',16),'session')).join(''):'');
+ if(!sample&&qs.length&&(mode==='year'||mode==='topic')){
+  $('#picker').insertAdjacentHTML('beforeend','<section class="pdfTools"><h3>'+t('匯出 PDF','Export PDF')+' · '+nQs(qs.length)+'</h3><small>'+
+   t('學生版只含試題。教師版每題後附圖解及逐步詳解。','Student copies contain questions only. Teacher copies include worked solutions after each question.')+
+   '</small><div>'+btn('pdf:student',t('學生版 PDF','Student PDF'),'soft')+btn('pdf:teacher',t('教師版 PDF','Teacher PDF'),'soft')+'</div></section>');
+ }
+}
+async function exportPaper(teacher){
+ if(pop.open)return;
+ const items=mode==='year'?group():topicQs();
+ if(!items.length)return;
+ const scope=mode==='year'?year+(level?' · '+levelText()[level]:''):name(topic)+(skill?' · '+items[0][lang()].label:'');
+ const range=mode==='year'?year+(level?'_Level'+(level+1):''):'Topic'+pad(topic+1)+(skill?'_Skill'+pad($('#skill').selectedIndex):'');
+ const filename='HKDSE_Maths_P2_'+range+'_'+lang()+'_'+(teacher?'Teacher':'Student')+'.pdf';
+ const job=new AbortController();
+ const cancel=()=>job.abort();
+ pop.className='confirm';pop.innerHTML='<h2>'+t('正在製作 PDF','Preparing PDF')+'</h2><p role="status"></p><progress></progress>'+btn('close',t('取消','Cancel'),'full');
+ const status=pop.querySelector('p'),bar=pop.querySelector('progress');
+ status.textContent=scope;bar.max=items.length;bar.value=0;
+ pop.addEventListener('close',cancel,{once:true});pop.showModal();
+ try{
+  if(typeof Paper2PDF==='undefined'||!window.PDFLib?.PDFDocument)throw Error('PDF library unavailable');
+  const bytes=await Paper2PDF.build({items,lang:lang(),teacher,scope,source:sheet,signal:job.signal,
+   progress:(n,total)=>{bar.value=n;status.textContent=scope+' · '+n+' / '+total}});
+  if(job.signal.aborted||!pop.open)return;
+  const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+  pop.innerHTML='<h2>'+t('PDF 已備妥','PDF ready')+'</h2><p></p><div class="row"><a class="primary">'+t('再次下載','Download again')+'</a>'+btn('close',t('完成','Done'),'right')+'</div>';
+  pop.querySelector('p').textContent=filename;
+  const link=pop.querySelector('a');link.href=url;link.download=filename;
+  pop.addEventListener('close',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true});
+  link.click();
+ }catch(e){
+  if(job.signal.aborted||!pop.open)return;
+  console.error('Paper 2 export',e);
+  pop.innerHTML='<h2>'+t('無法匯出 PDF','PDF export failed')+'</h2><p>'+
+   t('請檢查網絡連線，重新整理頁面後再試。','Check your connection, refresh the page and try again.')+'</p>'+btn('close',t('關閉','Close'),'full');
+ }
 }
 function sessionKey(){return mode==='year'?'y'+year+'-'+level:mode==='topic'?'t'+topic+'-'+(skill||'all'):mode}
 function title(x){
@@ -209,6 +245,7 @@ document.addEventListener('click',e=>{
  if(a==='home'){page='home';render(true);return}
  if(a==='mode'){mode=v;home();if(button.closest('aside'))$('nav').scrollIntoView();return}
  if(a==='year'||a==='level'){if(a==='year')year=+v;else level=+v;picker();return}
+ if(a==='pdf')return exportPaper(v==='teacher');
  if(a==='start')return start();
  if(a==='retry')return start(v);
  if(a==='resume')return resume(v);
