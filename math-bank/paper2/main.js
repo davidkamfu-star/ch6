@@ -17,7 +17,7 @@ function syncMarks(){
 window.addEventListener('storage',e=>{if(e.key===key)syncMarks()});
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMarks()});
 let en=(new URLSearchParams(location.search).get('lang')||db.lang)==='en';
-let mode='year',year=2026,level=0,topic=0,skill='',mock='mix',page='home',s=db.sessions[db.last],grid=false;
+let mode='year',year=2026,level=0,topic=0,skill='',mock='mix',page='home',s=db.sessions[db.last];
 const t=(a,b)=>en?b:a,lang=()=>t('ZH','EN'),name=i=>topics[i][+en],pad=n=>String(n).padStart(2,'0');
 const btn=(a,label,c='',attr='')=>'<button type="button" data-do="'+a+'" class="'+c+'" '+attr+'>'+label+'</button>';
 const icon=(key,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({
@@ -160,7 +160,7 @@ function start(one){
 }
 function resume(k){
  s=db.sessions[k];db.last=k;mode=s.mode;year=s.year;level=s.level;topic=s.topic;skill=s.skill;mock=s.mock;
- grid=false;page=s.done?'result':'quiz';if(!s.done)s.time=Date.now();save();render(true);
+ page=s.done?'result':'quiz';if(!s.done)s.time=Date.now();save();render(true);
 }
 const mark=(id,a)=>MathRecords.mark(db,id,a,byId[id].answer);
 function finish(x,expired=false){
@@ -205,14 +205,25 @@ function explain(q){
 function board(){
  return '<div class="grid">'+s.ids.map((id,i)=>btn('jump:'+i,(i+1)+(s.flag[id]?'⚑':''),(s.a[id]?'filled ':'')+(s.done?(s.a[id]===byId[id].answer?'yes':'no'):'')+(i===s.i?' here':''),'aria-label="'+byId[id].y+' Q'+byId[id].n+'"')).join('')+'</div>';
 }
+function openGrid(){
+ // Opening and closing a long list must not displace the question underneath.
+ pop.className='questionPicker';
+ pop.innerHTML=`<div class="row"><h2>${t('選擇試題','Questions')}</h2>
+  ${btn('close',icon('x'),'right plain','aria-label="'+t('關閉','Close')+'"')}</div>
+  <p>${t('按練習次序跳題。⚑ 為已標記。','Jump by practice position. ⚑ marks flagged items.')}</p>${board()}`;
+ const current=pop.querySelector('.here');
+ current?.setAttribute('aria-current','step');
+ current?.setAttribute('autofocus','');
+ pop.showModal();
+ if(current)pop.scrollTop=current.offsetTop-(pop.clientHeight-current.offsetHeight)/2
+}
 function quiz(){
  const id=s.ids[s.i],q=byId[id],a=s.a[id],timed=s.mode==='mock'&&!s.done,shown=s.done||(!timed&&a),v=q[lang()];
  const last=s.i===s.ids.length-1;
  app.innerHTML=`<div class="row summary"><b>${title(s)}</b>${timed?'<strong class="clock" id="time"></strong>':''}${btn(s.done?'results':'finish',s.done?t('成績','Results'):t('交卷','Submit paper'),'right soft')}</div>
  ${meter(answered(s),s.ids.length)}
- <div class="row toolbar">${btn('grid',icon('topic',18)+(s.i+1)+' / '+s.ids.length,'plain','aria-expanded="'+grid+'"')}<small>${answered(s)} ${t('已答','answered')}</small>
+ <div class="row toolbar">${btn('grid',icon('topic',18)+(s.i+1)+' / '+s.ids.length,'plain','aria-haspopup="dialog"')}<small>${answered(s)} ${t('已答','answered')}</small>
  ${btn('flag',icon('flag',18)+(s.flag[id]?t('已標記','Flagged'):t('標記','Flag')),s.flag[id]?'right gold':'right plain')}</div>
- ${grid?'<section class="card map"><p>'+t('按練習次序跳題。⚑ 為已標記。','Jump by practice position. ⚑ marks flagged items.')+'</p>'+board()+'</section>':''}
  <article class="card question"><div class="row"><h2>${q.y}　Q${q.n}</h2>${btn('scan',t('原卷','Original')+' p.'+v.p,'right plain')}${btn('zoom:q',icon('zoom',18)+t('放大','Zoom'),'plain','aria-label="'+t('放大題目','Zoom question')+'"')}</div>
  ${frame(q,'q')}
  <div class="choices">${['A','B','C','D'].map(c=>btn('pick:'+c,c,shown?(q.answer===c?'yes':a===c?'no':''):s.pick===c||timed&&a===c?'selected':'',(shown?'disabled ':'')+'aria-pressed="'+(c===(a||s.pick))+'"')).join('')}</div>
@@ -249,7 +260,13 @@ function ask(){
  pop.showModal();
 }
 function go(i){
- s.i=i;delete s.pick;grid=false;page='quiz';if(!s.done)s.time=Date.now();save();render(true);tick();
+ const inQuiz=page==='quiz';
+ const top=inQuiz?window.scrollY:0;
+ s.i=i;delete s.pick;page='quiz';if(!s.done)s.time=Date.now();save();render(!inQuiz);tick();
+ if(inQuiz){
+  const card=$('.question'),target=Math.min(top,Math.max(0,window.scrollY+card.getBoundingClientRect().top-8));
+  if(Math.abs(window.scrollY-target)>1)window.scrollTo({top:target,behavior:'instant'})
+ }
 }
 function blank(){const i=s.ids.findIndex(id=>!s.a[id]);if(i>=0)go(i);else ask()}
 document.addEventListener('click',e=>{
@@ -271,7 +288,10 @@ document.addEventListener('click',e=>{
   f.classList.toggle('fit');pan.scrollTop=f.offsetHeight*middle-pan.clientHeight/2;return
  }
  if(a==='scan'||a==='zoom')return modal(a==='scan'?a:v);
- if(a==='jump')return go(+v);
+ if(a==='jump'){
+  if(pop.open){pop.close();if(+v===s.i)return}
+  return go(+v)
+ }
  if(a==='results'){page='result';render(true);return}
  if(a==='finish')return ask();
  if(a==='confirm'){pop.close();finish(s);return}
@@ -284,22 +304,34 @@ document.addEventListener('click',e=>{
   if(!s.a[id]&&s.ids.every(x=>x===id||s.a[x]))return ask();
   return blank();
  }
- if(a==='grid'){grid=!grid;quiz();tick();return}
+ if(a==='grid')return openGrid();
  if(a==='flag'){
   s.flag[id]=!s.flag[id];
   if(!sample&&s.mode!=='mock'&&s.flag[id])try{MathRecords.bookmark({id,p:2},true)}catch{volatile=true}
  }
  if(a==='pick'&&!s.done){
-  if(s.until)s.a[id]=v;else if(!s.a[id])s.pick=v;
+  // Keep the question, image and focused choice mounted on every tap.
+  if(s.until){
+   s.a[id]=v;
+   const count=answered(s);
+   $('.bar i').style.width=100*count/s.ids.length+'%';
+   $('.toolbar small').textContent=count+' '+t('已答','answered');
+  }else{
+   if(s.a[id])return;
+   s.pick=v;$('.dock [data-do="check"]').disabled=false
+  }
+  for(const option of app.querySelectorAll('.choices button')){
+   const selected=option===button;
+   option.classList.toggle('selected',selected);
+   option.setAttribute('aria-pressed',String(selected))
+  }
+  s.time=Date.now();save();tick();return
  }
  if(a==='check'&&!s.done&&!s.until&&s.pick&&!s.a[id]){
   s.a[id]=s.pick;mark(id,s.pick);delete s.pick;
  }
  if(!s.done)s.time=Date.now();save();quiz();tick();
- if(a==='check'&&$('#feedback')){
-  const f=$('#feedback');f.focus({preventScroll:true});
-  if(f.getBoundingClientRect().top>innerHeight*.55)window.scrollBy(0,f.getBoundingClientRect().top-innerHeight*.28);
- }
+ if(a==='check')$('#feedback')?.focus({preventScroll:true});
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='topic'){topic=+e.target.value;skill=''}
