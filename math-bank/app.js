@@ -106,6 +106,7 @@ function bankPage(){
    <h1>${heading}</h1>
    <div class="heroMeta"><span>${icon('Layers',17)}${bank.topics.length} ${T('個課題','topics')}</span>
      <span>${icon('Files',17)}${count(bank.questions.length)}</span>${revisionLink()}</div>
+   <a class="revisionLink" style="margin:12px 6px 0 0" href="geometry/?lang=${T('zh','en')}">${T('3D 幾何研習室','3D Geometry Lab')} ${icon('ChevronRight',16)}</a>
    <a class="revisionLink" style="margin-top:12px" href="paper2/index.html?lang=${T('zh','en')}">${T('卷二互動練習','Paper 2 practice')} ${icon('ChevronRight',16)}</a>
  </section>
  <div id="workspace" class="workspace${fold?' fold':''}${collapsed?' collapsed':''}">
@@ -144,6 +145,10 @@ function filters(){
  '<h4>'+T('課題','Topics')+'</h4><div class="search small">'+icon('Search',16)+'<input id="topicQuery" aria-label="'+T('搜尋課題','Find a topic')+'" type="search" placeholder="'+T('搜尋課題','Find a topic')+'" value="'+esc(f.topicQuery)+'"></div><div id="topics">'+topicsHTML()+'</div><p class="muted">'+T('A2 已收錄 2012–2026 年每年第 10 至 14 題。2026 年中文題目沿用翻譯版，可查看中文評卷參考。','A2 covers Q10–14 in every paper from 2012 to 2026. The 2026 Chinese questions are translations.')+'</p>'
 }
 function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</span> <b>'+q.year+' · Q'+q.number+'</b>'}
+function geometryLink(q){
+ if(!['B-2026-17','B-2023-17','B-2026-19'].includes(q.id))return ''
+ return '<a class="revisionLink compact" style="margin:0 0 10px" target="_blank" rel="noopener" href="geometry/?lang='+T('zh','en')+'&amp;q='+q.year+'-'+q.number+'">'+T('3D 互動解題','3D walkthrough')+icon('ChevronRight',16)+'</a>'
+}
 function card(q){
  const has=selected.includes(q.id),fav=favs.includes(q.id)
  return '<article class="panel card '+(has?'picked ':'')+(expanded?'expanded':'compactCard')+'"><div class="row questionHead">'+qref(q)+'<span class="tag">'+esc(q.topicName)+'</span><span class="end mark">'+marks(q.marks)+'</span>'+ib('fav',T('收藏','Bookmark')+' '+q.id,'Bookmark',q.id,fav?'gold':'')+'</div>'+
@@ -151,7 +156,7 @@ function card(q){
    <span class="stemFallback">${esc(q.subtopic)}</span>
    <img loading="lazy" decoding="async" width="1288" height="526" alt="${esc(q.subtopic)}" src="${language==='en'?'en/':''}stems/${q.id}.webp?v=a2type1">
  </button>`:'<p>'+esc(q.subtopic)+'</p>')+
- '<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',q.student.length===1?' page':' pages')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id,'aria-pressed="'+has+'" title="'+(has?T('從試卷移除','Remove from paper'):T('加入試卷','Add to paper'))+'"')+'</div></article>'
+ geometryLink(q)+'<div class="row cardfoot"><small>'+icon('Files',15)+q.student.length+T(' 頁',q.student.length===1?' page':' pages')+'</small>'+btn('singleStudy',T('練習','Try'),'PenLine','text end',q.id)+btn('read',T('查看全題','Full question'),'Expand','text',q.id)+btn('pick',has?T('已加入','Added'):T('加入試卷','Add'),has?'Check':'Plus',has?'primary':'soft',q.id,'aria-pressed="'+has+'" title="'+(has?T('從試卷移除','Remove from paper'):T('加入試卷','Add to paper'))+'"')+'</div></article>'
 }
 // A missing preview must not prevent opening a question or selecting it for export.
 document.addEventListener('error',e=>{
