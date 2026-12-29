@@ -723,7 +723,7 @@ function sweepModel(target){
  const start=performance.now(),initial=v,[lo,hi]=bounds[q],points=target?[initial,target]:[initial,hi,lo,initial];
  $('#sweep').innerHTML=ico('stop');$('#sweep').setAttribute('aria-pressed','true');
  function tick(now){
-  let f=(now-start)/(target?1500:4100);
+  let f=Math.max(0,now-start)/(target?1500:4100);
   if(f>=points.length-1){v=points.at(-1);stopSweep()}
   else{let i=Math.floor(f);v=Math.round(points[i]+(points[i+1]-points[i])*(1-Math.cos(Math.PI*(f-i)))/2);sweep=requestAnimationFrame(tick)}
   if(mode==='guide'||mode==='isolate')cam=model().view;
