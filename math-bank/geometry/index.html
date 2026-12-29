@@ -11,9 +11,14 @@ button,select,input{font:inherit;cursor:pointer;color:inherit}button,a{touch-act
 @media(max-width:405px){#bank{display:none}#bank+#lang{margin-left:auto}.controls button{font-size:12px;padding:5px 7px}.tools .tag{letter-spacing:0;font-size:11px}.play{gap:6px}.play input{flex-basis:50px}.brand{font-size:17px}.math{padding:10px}nav svg{display:none}}
 #warning{color:#915001;font-size:14px}.play #sweep{padding:5px 9px}.play{column-gap:10px}#sweep svg{width:16px}
 @media(max-width:455px){.play{column-gap:6px}.play #sweep{padding:4px 7px}.play button svg{display:none}.play #sweep svg{display:block}.play button{font-size:12px}}
+#sets{display:flex;gap:5px;align-items:center;margin:14px 0 10px;color:#506584;font-size:14px}#sets .on{color:#134dc6;background:#dfeaff}#sets button{padding:7px 13px}#sets b{margin-right:9px}#cases{margin:0 0 17px}#cases.four{grid-template-columns:repeat(4,1fr);gap:10px}.four .topic{padding:10px;gap:9px}.four .topic svg{width:45px}.four .topic small{font-size:12px}
+#moveX{flex-basis:100%;display:flex;align-items:center;gap:10px}#moveX[hidden]{display:none}#moveX input{width:auto;min-width:70px}#moveX b{color:#ffce55;min-width:4.8em}#moveX button{white-space:nowrap}
+@media(max-width:1150px){.four .topic{font-size:14px}.four .topic svg{width:38px}}
+@media(min-width:781px) and (max-width:985px){.four .topic svg{display:none}}
+@media(max-width:780px){#sets{display:none}}
 </style></head>
 <body><header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true"><rect width="44" height="44" fill="#1655d9" rx="13"/><path d="M7 29 19 7 37 28 22 36Z" fill="#92dcff" stroke="#fff" stroke-width="1.6"/><path d="M7 29 19 7 22 36Z" fill="#418aff" stroke="white" stroke-width="1.4"/><path d="M19 7 37 28 22 36Z" fill="#ffd66c" stroke="white" stroke-width="1.4"/></svg><div><small>HKDSE MATHS</small><div id="brand"></div></div></div><nav></nav><a id="bank"></a><button id="lang"></button></div></header>
-<main class="wrap"><div id="cases"></div><select id="choose"></select>
+<main class="wrap"><div id="sets"></div><div id="cases"></div><select id="choose"></select>
 <div class="workspace"><div><section class="stage">
 <div class="tools"></div><svg id="scene" role="img" tabindex="0"></svg><div class="controls"></div><div class="play"></div></section>
 <details id="prompt"><summary></summary><p></p></details></div>
@@ -23,14 +28,14 @@ button,select,input{font:inherit;cursor:pointer;color:inherit}button,a{touch-act
 
 const $=s=>document.querySelector(s),args=new URLSearchParams(location.search);
 let en=args.get('lang')==='en',t=(a,b)=>en?b:a;
-const ids=['2026-17','2023-17','2024-40','2024-41','2025-41','2026-19'];
-let q=Math.max(0,ids.indexOf(args.get('q'))),step=0,v,mode='guide',moving=false,auto=0,raf,spin=0,anim=1,zoom=1,cam=[0,90],drag=null,answered;
-const bounds=[[30,85,65],[12,55,30],[20,65,30],[15,70,22],[3,8,6],[1,10,8]];
+const ids=['2026-17','2023-17','2024-40','2024-41','2025-41','2026-19','2024-18','2022-18','2020-38','2019-40','2022-41','2021-41','2020-40','2019-41'];
+let q=Math.max(0,ids.indexOf(args.get('q')||'2024-18')),step=0,v,mode='guide',moving=false,auto=0,raf,spin=0,anim=1,zoom=1,cam=[0,90],drag=null,answered;
+const bounds=[[30,85,65],[12,55,30],[20,65,30],[15,70,22],[3,8,6],[1,10,8],[20,180,80],[10,82,70],[8,13,10],[55,150,120],[4,21,15],[7,15,10],[11,61,51],[5,20,9]];
 const rad=Math.PI/180,sin=a=>Math.sin(a*rad),cos=a=>Math.cos(a*rad),tan=a=>Math.tan(a*rad),asin=a=>Math.asin(a)/rad,atan=a=>Math.atan(a)/rad,sq=Math.sqrt,fmt=(x,n=2)=>+x.toFixed(n);
 const AC=sq(14900-14000*cos(55)),acd=asin(70*sin(55)/AC),abc=asin(AC*sin(130-acd)/90),bad=175-abc,de=70*sin(bad),Wangle=asin(5*sin(70)/6),R=3/sin(70),pm=sq(R*R-6.25);
-const titles=()=>[t('斜線與地面的夾角','Line and ground'),t('兩個平面的夾角','Angle between planes'),t('找出斜面上的角','Angle on a sloping face'),t('鈍角三角形的四心','Four triangle centres'),t('內切圓與面積','Incircle and area'),t('內心與外心的距離','Distance between centres')];
-const ref=i=>ids[i].slice(0,4)+'  ·  '+t('卷'+([0,1,5].includes(i)?'一':'二'),'P'+([0,1,5].includes(i)?'1':'2'))+'  ·  Q'+ids[i].slice(5);
-const prompts=()=>[
+const titles=()=>[t('斜線與地面的夾角','Line and ground'),t('兩個平面的夾角','Angle between planes'),t('找出斜面上的角','Angle on a sloping face'),t('鈍角三角形的四心','Four triangle centres'),t('內切圓與面積','Incircle and area'),t('內心與外心的距離','Distance between centres'),t('摺金屬片與最短距離','Folding a sheet'),t('紙卡中線的仰角','Tilted card'),t('三角柱的截面面積','Prism section'),t('兩個仰角求頂角','Two elevations'),t('外心與坐標比','Centre and ratio'),t('從垂心找頂點','Locate a vertex'),t('內切圓的兩條切線','Two tangents'),t('直角三角形的中心','Right triangle centres')];
+const ref=i=>ids[i].slice(0,4)+'  ·  '+t('卷'+([0,1,5,6,7].includes(i)?'一':'二'),'P'+([0,1,5,6,7].includes(i)?'1':'2'))+'  ·  Q'+ids[i].slice(5);
+const prompts=()=>q>=6?morePrompts():[
 t('角錐 VABCD 的面 VAB 在水平地面上。AB = 90，AD = 70，CD = 100（cm），∠ADC = 55°，∠BCD = 130°。求 AC 及 ∠BAD。若 VD = 80 cm，平面 ABCD 與地面成 65°，VD 與地面的夾角是否小於 50°？','The pyramid rests on face VAB. In cm, AB = 90, AD = 70, CD = 100. ∠ADC = 55° and ∠BCD = 130°. Find AC and ∠BAD. Given VD = 80 cm and a 65° tilt of ABCD to the ground, is the angle of VD to the ground below 50°?'),
 t('角錐 WXYZ 的底面是 △WXY，WX = 6 cm，XY = 5 cm，∠WYX = 70°。求 ∠XWY。若 WZ = XZ = YZ，WZ 與底面成 30°，面 XYZ 與底面的夾角會否超過 45°？','The base WXY has WX = 6 cm, XY = 5 cm and ∠WYX = 70°. Find ∠XWY. If WZ = XZ = YZ and WZ rises 30° above the base, does plane XYZ make more than 45° with the base?'),
 t('四面體 PQRS 的底面 PQR 水平，S 在 Q 正上方。∠PQR = 90°，∠QPS = 30°，∠QRS = 45°。求 cos ∠PRS。','PQR is horizontal and S is directly above Q. Given ∠PQR = 90°, ∠QPS = 30° and ∠QRS = 45°, find cos ∠PRS.'),
@@ -40,6 +45,7 @@ t('k > 0，h(x) = −x² + (30k + 4)x − 225k² − 40k + 3。A、B 分別是 y
 ][q];
 function steps(){
 const a=(zh,eng)=>t(zh,eng),check=(z,e,options,correct,why,reason)=>[a(z,e),options,correct,a(why,reason)];
+if(q>=6)return moreSteps(a,check);
 return [
 [
 [a('哪一個角才是所求？','Which angle do we need?'),a('先拖動角錐。藍色的 ABCD 是斜面，VAB 在地面。金色的 VD 只是一條斜線。先找出 D 離地有多高。','Drag the pyramid. The blue base ABCD tilts above the ground VAB. The gold edge VD has its own angle. We need the height of D.'),'AB = 90 cm   ·   AD = 70 cm\nCD = 100 cm   ·   VD = 80 cm',a('65° 是兩面的夾角。V 的位置只是一個符合條件的例子。','65° is a plane angle. V is one possible position consistent with the givens.'),check('量度 VD 的仰角，要配哪一條線？','Which line pairs with VD?',a(['AB','VD 的地面投影'],['AB','Projection of VD']),1,'比較斜線和它在地面上的正射影。','Pair the line with its perpendicular projection on the ground.')],
@@ -83,10 +89,76 @@ return [
 [a('用向量驗證平行四邊形','Check a parallelogram with vectors'),a('BDIJ 的對邊 BD 和 JI 要同向等長。由 C 指向 M 的單位向量是 (−4/5, 3/5)。把 IJ 的長度乘以這個向量。','For BDIJ, the directed sides BD and JI must agree. Multiply the length IJ by the unit vector (−4/5, 3/5) from C towards M.'),'BD = (4 − 7k, 5k − 1)\nJI = (−13k / 2, 39k / 8)\nk = 8  ⇒  BD = JI = (−52, 39)',a('可以。k = 8 時兩對邊構成平行四邊形。改變 k 再看 BD 和 JI。','Yes, at k = 8. Change k and compare the directed sides BD and JI again.')]]
 ][q]}
 
+const groups=[[6,7,8,9,0,1,2],[10,11,12,13,3,4,5]],order=groups.flat();
+const solid=i=>groups[0].includes(i),degrees=i=>[0,1,2,3,6,7,9].includes(i);
+let offsetX=3;
+function morePrompts(){
+return [
+t('四邊形金屬片 PQRS 中，PQ = 12、PS = 10、QR = 13（cm），∠QPS = 82°、∠QRS = 65°。求 QS 及 ∠RQS。沿 QS 摺起至兩面夾角為 80°，求 R 至平面 PQS 的距離。若 X 是平面 QRS 上任意一點，PX 是否必定大於 8 cm？','A sheet PQRS has PQ = 12, PS = 10 and QR = 13 in cm. ∠QPS = 82° and ∠QRS = 65°. Find QS and ∠RQS. Fold along QS until the planes make 80°. Find the distance from R to plane PQS. Must PX exceed 8 cm for every X in plane QRS?'),
+t('三角形紙卡的 PQ 邊在水平面上。PQ = 30 cm，PR = 25 cm，∠QPR = 95°。求 QR 和 ∠PQR。若 M 是 QR 的中點，PR 與地面成 70°，PM 與地面的夾角會否超過 40°？','A triangular card rests on edge PQ. PQ = 30 cm, PR = 25 cm and ∠QPR = 95°. Find QR and ∠PQR. M bisects QR. If PR rises 70° above the horizontal, does PM rise more than 40°?'),
+t('直三角柱 ABCDEF 中，AE、BF、CD 是側棱。P 在 AE 上，AB = AC = 12 cm，AP = 9 cm，EP = 5 cm，BD = 2k cm。以 k 表示 △BDP 的面積。','In a right triangular prism ABCDEF the lateral edges are AE, BF and CD. P is on AE. AB = AC = 12 cm, AP = 9 cm, EP = 5 cm and BD = 2k cm. Express the area of BDP in terms of k.'),
+t('四面體 PQRS 的底面 QRS 水平，P 在 Q 正上方。∠PRQ = 47°、∠PSQ = 53°、∠RQS = 120°。求 ∠RPS，準確至最接近的度。','QRS is horizontal and P is vertically above Q. ∠PRQ = 47°, ∠PSQ = 53° and ∠RQS = 120°. Find ∠RPS to the nearest degree.'),
+t('O 是原點，A = (a, 0)，B = (0, b)，a、b 均為正數。若 △OAB 的外心在直線 4x + 16y = 17a 上，求 a : b。','O is the origin. A = (a, 0) and B = (0, b), with a and b positive. The circumcentre of OAB lies on 4x + 16y = 17a. Find a : b.'),
+t('O 是原點，P = (26, −18)，△OPQ 的垂心為 H(21, −3)。求 Q 的 y 坐標。','O is the origin, P = (26, −18) and H(21, −3) is the orthocentre of OPQ. Find the y-coordinate of Q.'),
+t('三角形的三邊位於 4x + 3y = 24、4x − 3y = 24 和 x = a 上。若內心的 x 坐標為 31，求 a。','The sides of a triangle lie on 4x + 3y = 24, 4x − 3y = 24 and x = a. The incentre has x-coordinate 31. Find a.'),
+t('在 △ABC 中，∠ABC = 90°。判斷下列敘述。Ⅰ 垂心在 AC 上。Ⅱ 形心在三角形內。Ⅲ 內心在三角形外。','Triangle ABC is right-angled at B. Test three claims. I. The orthocentre is on AC. II. The centroid is inside. III. The incentre is outside.')
+][q-6]}
+function moreSteps(a,check){
+return [
+[
+[a('沿哪一條線摺起？','Where is the hinge?'),a('拖動開合角，把金屬片攤平至 180°，再摺至 80°。兩塊三角形各自保持形狀，只有它們的相對位置改變。','Open the sheet to 180°, then fold it to 80°. Each triangle keeps its shape while their relative positions change.'),'PQ = 12   ·   PS = 10   ·   QR = 13 cm',a('滑桿顯示兩翼的開合角。攤平時是 180°，兩個平面則重合。','The slider shows the opening. At 180° the sheet is flat and both planes coincide.'),check('摺起時哪段長度會改變？','Which length changes during folding?',['QS','PR','QR'],1,'P、R 在不同的兩翼，QS 則是共用的摺痕。','P and R lie on different wings. Both wings share QS.')],
+[a('先量度摺痕 QS','Find the fold length QS'),a('抽出 △PQS。已知兩邊及夾角，餘弦公式直接給出對邊 QS。','Isolate PQS. The cosine rule gives QS from two sides and their included angle.'),'QS² = 12² + 10² − 2(12)(10) cos 82°\nQS ≈ 14.5120 cm ≈ 14.5 cm',a('摺起後，另一面的 QS 仍然一樣長。','The second face shares this exact length.')],
+[a('換到另一翼求角','Move to the other wing'),a('在 △QRS，QR 對着 ∠QSR，而 QS 對着 65°。再由 R 垂直落到摺痕上的 T。','In QRS, QR faces ∠QSR and QS faces 65°. Drop RT perpendicular to QS.'),'sin ∠QSR = 13 sin 65° / QS\n∠QSR ≈ 54.28°\n∠RQS = 180° − 65° − ∠QSR ≈ 60.72°\nRT = 13 sin ∠RQS ≈ 11.3391 cm',a('QR < QS，所以 ∠QSR < 65°，可排除鈍角解。','QR < QS implies ∠QSR < 65°. Discard the obtuse solution.')],
+[a('第一個距離，從 R 垂直落下','First distance · drop from R'),a('H 是 R 在平面 PQS 的正射影。RT 和 TH 同時垂直於 QS，故在截面 RTH 可用原題的 80°。','H is the projection of R onto PQS. RT and TH are both perpendicular to QS, so the slice RTH contains the 80° angle.'),'RH = RT sin 80°\n≈ 11.1669 cm ≈ 11.2 cm',a('RH 是由 R 量到另一面的高度。下一問的起點換成 P。','This is the height from R. The next part starts from P.')],
+[a('第二個距離，改由 P 出發','Second distance · start at P'),a('由 P 向 QS 作垂線 PU。用 △PQS 的兩個面積公式求 PU。F 是 P 在平面 QRS 的正射影。','Drop PU onto QS. Equate two expressions for the area of PQS to find PU. Let F be the projection of P onto plane QRS.'),'QS × PU = 12 × 10 sin 82°\nPU ≈ 8.18854 cm\nPF = PU sin 80° ≈ 8.06414 cm',a('抽出 △PUF。截面夾角相同，但這次的斜邊長度是 PU。','Isolate PUF. The angle is the same but the hypotenuse is now PU.')],
+[a('任意一點 X 都超過 8 cm 嗎？','Does every X give more than 8 cm?'),a('用第二條滑桿，讓 X 沿平行於 QS 的直線移動，觀察 PX。因為 PF 垂直於平面 QRS，任何平面內的 FX 都與 PF 垂直。','Slide X parallel to QS. PF is normal to the entire plane QRS, so it is perpendicular to every in-plane displacement FX.'),'PX² = PF² + FX² ≥ PF²\nPX ≥ PF ≈ 8.06414 cm > 8 cm',a('原題的宣稱正確。X 與 F 重合時距離最短。保留小數比較，避免把 8.064 過早捨入為 8。','True at the given angle. The minimum occurs at X = F. Keep enough digits to distinguish 8.064 from 8.')]
+],
+[
+[a('先看紙卡本身','Start with the card'),a('把 PQ 留在地面，抬高 R。滑桿控制 PR 的仰角。觀察紙卡的形狀和長度有甚麼變化。','Keep PQ on the ground and raise R. The slider sets the elevation of PR. Watch the side lengths as the card turns.'),'PQ = 30 cm   ·   PR = 25 cm\n∠QPR = 95°',a('抽出紙卡，正視三角形就能看清 95°。','Isolate the card to see its true 95° angle.'),check('若 R 的高度是 h，QR 的中點 M 有多高？','R has height h. How high is midpoint M?',['h','h / 2','2h'],1,'Q 的高度為 0，取兩端高度的平均。','Average the heights at Q and R.')],
+[a('先求 QR 及 ∠PQR','Find QR and ∠PQR'),a('由 95° 的對邊開始。先用餘弦公式求長度，再用正弦公式求 Q 處的角。','Start with the side opposite 95°. Apply the cosine rule, then the sine rule at Q.'),'QR² = 30² + 25² − 2(30)(25) cos 95°\nQR ≈ 40.6907 cm\nsin ∠PQR = 25 sin 95° / QR\n∠PQR ≈ 37.74°',a('已有一個鈍角，Q 處的角必為銳角。','The triangle already has an obtuse angle, so Q must be acute.')],
+[a('找中線 PM 的真長度','Find the true median length'),a('M 落在 QR 的中點，所以 QM 是 QR 的一半。在 △PQM，Q 處的夾角和原來相同。','M bisects QR, so QM is half of QR. In PQM the included angle at Q is unchanged.'),'QM = QR / 2\nPM² = 30² + QM² − 60 QM cos ∠PQR\nPM ≈ 18.6699 cm',a('中點把 QR 平分，PM 的長度要另行計算。','The midpoint halves QR. Compute PM separately.')],
+[a('把高度減半','Halve the height'),a('R、M 分別投影到地面 D、N。側視 △QRD，MN 平行於 RD，而且 M 是 QR 的中點。','Drop R and M to D and N. In triangle QRD, MN is parallel to RD and M bisects QR.'),'RD = 25 sin 70°\nMN = RD / 2 ≈ 11.7462 cm',a('按「抽出」觀察中點定理。','Isolate the vertical plane to see the midpoint theorem.')],
+[a('比較 PM 的仰角和 40°','Test the 40° claim'),a('PN 是 PM 在地面的投影。轉到直角三角形 PMN，讀取 P 處的角。','PN is the projection of PM. Turn to right triangle PMN and read the angle at P.'),'sin ∠MPN = MN / PM\n∠MPN ≈ 38.99° < 40°',a('原題的宣稱不正確。試把 PR 的仰角調至 75°，再比較。','The original claim is false. Try raising PR to 75° and compare again.')]
+],
+[
+[a('三角柱裏的斜截面','A section through a prism'),a('跟着金色邊找出 B、D、P。底面形狀可改變，兩條垂直側棱的高度仍是 14 cm。','Trace the gold section BDP. The base shape can change while each vertical edge stays 14 cm high.'),'AB = AC = 12 cm   ·   AP = 9 cm\nEP = 5 cm   ·   BD = 2k cm',a('原題的 k 是變數。模型用 k = 10 作示例。','The question leaves k variable. The model starts with k = 10.'),check('哪一段是 △BDP 的邊？','Which is an edge of BDP?',['AE','BC','BD'],2,'先讀三角形的三個字母。','Read the three vertex letters first.')],
+[a('在兩個側面找斜邊','Use two vertical faces'),a('AP 垂直於 AB，EP 垂直於 ED。兩個直角三角形都有一條 12 cm 的直角邊。','AP is perpendicular to AB and EP to ED. Both right triangles have a leg of 12 cm.'),'BP = √(12² + 9²) = 15 cm\nDP = √(12² + 5²) = 13 cm',a('ED 與 AC 是平行且相等的對應邊。','ED and AC are equal parallel edges.')],
+[a('抽出 △BDP','Isolate BDP'),a('現在三邊已知。把三邊長相加再除以二，得到海龍公式所需的半周界 s。','All three side lengths are known. Halve the perimeter to obtain s for Heron’s formula.'),'s = (15 + 13 + 2k) / 2 = 14 + k\ns − 15 = k − 1   ·   s − 13 = k + 1\ns − 2k = 14 − k',a('BD 是 2k，切勿少算了因數 2。','Use 2k for the entire edge BD.')],
+[a('把因式配成平方差','Pair the factors'),a('把海龍公式中的四個因式重新排列。每一對都可用平方差化簡。','Reorder the four factors in Heron’s formula. Both pairs simplify by a difference of squares.'),'A² = (14 + k)(14 − k)(k − 1)(k + 1)\nA = √[(196 − k²)(k² − 1)] cm²',a('答案 A。改變 k，BP 和 DP 不變，截面面積卻會改變。','Answer A. Vary k. BP and DP stay fixed while the section area changes.')]
+],
+[
+[a('用同一條高度連起兩個面','One height, two faces'),a('P 在 Q 正上方。只要求角度，可把 PQ 設為 1，分別觀察兩個直角三角形。','P is directly above Q. Only angles matter, so scale PQ to 1 and inspect the two right triangles.'),'∠PRQ = 47°   ·   ∠PSQ = 53°\n∠RQS = 120°',a('找出 R、S 在地面的位置，再連接 RS。','Locate R and S on the ground, then join RS.'),check('120° 是哪個三角形的內角？','Which triangle contains the 120° angle?',['PRS','QRS','PQS'],1,'角的中間字母 Q 是頂點。','The middle letter Q gives the vertex.')],
+[a('分別求水平距離與斜長','Find runs and sloping lengths'),a('水平距離是仰角的鄰邊。PQ 是兩個仰角共用的對邊。','The horizontal runs are adjacent to the elevations. PQ is the shared opposite side.'),'QR = 1 / tan 47° ≈ 0.9325\nQS = 1 / tan 53° ≈ 0.7536\nPR = 1 / sin 47° ≈ 1.3673\nPS = 1 / sin 53° ≈ 1.2521',a('三角函數計算要使用角度模式。','Use degree mode for the angles.')],
+[a('在底面求 RS','Find RS on the base'),a('正視 △QRS。夾角為 120°，用餘弦公式求對邊。','Look down on QRS. Use the cosine rule opposite the included angle of 120°.'),'RS² = QR² + QS² − 2 QR · QS cos 120°\nRS ≈ 1.4629',a('cos 120° = −½，所以最後一項令 RS² 增大。','cos 120° is −½, so the final term increases RS².')],
+[a('轉向斜面求 ∠RPS','Turn to the sloping face'),a('三角形 PRS 三邊已知。P 的對邊是 RS，再用一次餘弦公式。','In PRS the side opposite P is RS. Apply the cosine rule once more.'),'cos ∠RPS = (PR² + PS² − RS²) / (2 PR · PS)\n∠RPS ≈ 67.74° ≈ 68°',a('答案 C。最後一步才取最接近的度數。','Answer C. Round to the nearest degree at the end.')]]
+
+,
+[
+[a('外心為甚麼在斜邊上？','Why is the centre on AB?'),a('OA 和 OB 垂直，∠AOB = 90°。以 AB 為直徑作圓，圓周必經 O。','OA and OB are perpendicular. A circle with diameter AB therefore passes through O.'),'O(0, 0)   ·   A(a, 0)   ·   B(0, b)',a('圖中固定 a = 8 以比較不同比例。','The model fixes a = 8 to compare ratios.'),check('外心 J 在哪裏？','Where is circumcentre J?',a(['O','AB 中點','OA 中點'],['O','Midpoint of AB','Midpoint of OA']),1,'直角三角形的斜邊是外接圓的直徑。','The hypotenuse is the diameter.')],
+[a('分別平均兩個坐標','Average the coordinates'),a('取 AB 的中點 J，連接 JO、JA、JB。三條半徑等長。','Mark J halfway along AB. Join it to O, A and B. All three radii have equal length.'),'J = ((a + 0)/2, (0 + b)/2)\n= (a/2, b/2)\nJO = JA = JB',a('改變 b，外心的 y 坐標只改變一半。','Changing b moves the centre vertically by half as much.')],
+[a('讓外心落在指定直線','Put J on the given line'),a('金線代表 4x + 16y = 17a。把外心的坐標代入，將含 a 的項移到同一邊。','The gold line represents 4x + 16y = 17a. Substitute J and collect the terms in a.'),'4(a/2) + 16(b/2) = 17a\n2a + 8b = 17a\n8b = 15a',a('滑動 b，留意 J 何時剛好落在金線上。','Slide b until J lies on the gold line.')],
+[a('按題目次序寫比','Write the ratio in order'),a('由 8b = 15a，兩邊除以 15b，得 a/b。用圖中的數值驗算。','Divide 8b = 15a by 15b to obtain a/b. Check using the model.'),'a : b = 8 : 15\nJ = (4, 7.5)\n4(4) + 16(7.5) = 136 = 17(8)',a('答案 A。題目問 a 比 b。','Answer A. The requested order is a to b.')]],
+[
+[a('從垂心畫出兩條高','Trace two altitudes'),a('O、P 的坐標已知，垂心 H 也已知。延長 PH 和 OH，便能找出兩條對邊的方向。','O, P and orthocentre H are given. Extend PH and OH to determine the directions of their opposite sides.'),'O(0, 0)   ·   P(26, −18)   ·   H(21, −3)',a('圖中的 Q 是試點。拖動它，找出兩條高同時符合條件的位置。','Q is a trial point. Move it until both altitude conditions hold.'),check('PH 垂直於哪一條邊？','Which side is perpendicular to PH?',['OP','PQ','OQ'],2,'由 P 出發的高垂直於對邊 OQ。','The altitude from P is normal to OQ.')],
+[a('由 PH 找出 OQ','Use PH to find OQ'),a('PH 的斜率是 −3，因此 OQ 的斜率是 1/3。OQ 經原點。設 Q = (x, y)。','PH has gradient −3, giving OQ gradient 1/3. OQ passes through the origin. Write Q = (x, y).'),'m(PH) = (−3 + 18)/(21 − 26) = −3\ny = x / 3   ⇒   x = 3y',a('滑桿限制 Q 沿這條線移動，因此第一個垂直條件一直成立。','The slider keeps Q on this line, preserving the first condition.')],
+[a('由 OH 找出 PQ','Use OH to find PQ'),a('OH 的斜率是 −1/7，所以 PQ 斜率是 7。從 P 沿金色直線走，直到遇上 OQ。','OH has gradient −1/7, so PQ must have gradient 7. Follow the gold line from P until it meets OQ.'),'m(OH) = −3 / 21 = −1/7\ny + 18 = 7(x − 26)',a('H 固定不動。只有當 Q 落在金線上，OH 才垂直於 PQ。','H is fixed. OH is perpendicular to PQ only when Q lies on the gold line.')],
+[a('求兩線交點','Intersect the lines'),a('代入 x = 3y，解出 y。把滑桿調至該值，檢查兩個直角記號。','Substitute x = 3y and solve for y. Set the slider to your result and check both right angles.'),'y + 18 = 7(3y − 26)\n20y = 200   ⇒   y = 10\nQ = (30, 10)',a('答案 C。第三條高 QH 也垂直於 OP，可用來驗算。','Answer C. Check that QH is also perpendicular to OP.')]],
+[
+[a('兩條斜線有甚麼關係？','Spot the symmetry'),a('把 y 換成 −y，兩條斜線互相交換，垂直邊 x = a 不變。對稱軸是 x 軸，內心必在其上。','Reflect across the x-axis. The two sloping sides exchange places while x = a stays fixed. The incentre lies on the symmetry axis.'),'4x + 3y = 24   ·   4x − 3y = 24\nV = (6, 0)   ·   I = (31, 0)',a('圖中金色直線是待定的第三邊。','The gold line is the unknown third side.'),check('內心 I 的 y 坐標是多少？','What is the y-coordinate of I?',['0','6','31'],0,'對稱軸上的點都有 y = 0。','Every point on the symmetry axis has y = 0.')],
+[a('求內心到斜邊的距離','Measure a perpendicular radius'),a('從指定內心 I 向斜線作垂線。用點到直線的距離公式求半徑。','Drop a perpendicular from the given I to either sloping side. Use point-to-line distance to find the radius.'),'r = |4(31) + 3(0) − 24| / √(4² + 3²)\n= 100 / 5 = 20',a('沿 x 軸的 IV = 25，與斜邊的垂直距離是 20。','IV is 25 along the axis. The perpendicular distance to a side is 20.')],
+[a('找兩條候選切線','Find the two candidate tangents'),a('垂直切線與圓心的水平距離恰好為半徑。向左和向右各有一個候選值。','A vertical tangent is one radius horizontally from the centre. Check both possible sides.'),'|a − 31| = 20\na ∈ {11, 51}',a('把滑桿移至 11。即使直線與圓相切，I 會在三角形內嗎？','Set a to 11. The line touches the circle, but is I inside the triangle?')],
+[a('用內心的位置篩選','Use the inside condition'),a('頂點 V 在 x = 6，I 在 x = 31。若第三邊在 x = 11，整個三角形都在 I 左面。只有右邊的切線符合條件。','V is at x = 6 and I at x = 31. A side at x = 11 leaves the whole triangle to the left of I. Only the right-hand tangent works.'),'6 < 31 < a\na = 31 + 20 = 51',a('答案 D。x = 11 的圓與兩邊的延長線相切。','Answer D. At x = 11 the circle touches extensions of the sloping sides.')]],
+[
+[a('先找兩條現成的高','Find two existing altitudes'),a('直角在 B，AB 垂直於 BC。把兩條直角邊視為由 A 和 C 出發的高。','The right angle is at B. AB and CB already serve as the altitudes from A and C.'),'AB ⟂ BC   ·   ∠ABC = 90°',a('任意改變 AB，B 處的直角都會保留。','Change AB. The right angle at B remains fixed.'),check('兩條高交在哪裏？','Where do these altitudes meet?',['A','B','C'],1,'從 A 和 C 出發的高都經過 B。','Both altitudes pass through B.')],
+[a('垂心和外心有何不同？','Two centres, two locations'),a('兩條高在 B 相交，所以垂心 H 就是 B。斜邊 AC 的中點 J 才是外心。','The altitudes meet at B, so H coincides with B. The midpoint J of hypotenuse AC is the circumcentre.'),'H = B   ·   JA = JB = JC',a('Ⅰ 錯。垂心沒有位於 AC 上。','I is false. H is off the hypotenuse.')],
+[a('找出形心 G','Locate the centroid G'),a('連接頂點與對邊中點。三條中線交於三角形內部的 G。形心亦稱重心。','Join each vertex to the midpoint of its opposite side. The three medians meet at the interior point G.'),'BG : GJ = 2 : 1',a('Ⅱ 正確。BJ 是直角頂點連到斜邊中點的中線。','II is true. BJ is the median from the right angle.')],
+[a('內心在三角形內還是外？','Where is the incentre?'),a('作角平分線，標出交點 I，再以到每邊的垂直距離為半徑畫圓。三個切點都在邊上。','Bisect the angles to locate I. Draw a circle using the common perpendicular distance to each side. It touches all three segments.'),a('Ⅰ ✗　Ⅱ ✓　Ⅲ ✗\n答案 B　只有 Ⅱ','I ✗　II ✓　III ✗\nAnswer B · II only'),a('內心一定在三角形內。可與 2024 卷二第 41 題的鈍角三角形比較。','The incentre always lies inside. Compare the obtuse case in 2024 Paper 2 Q41.')]]
+][q-6]}
+
 const add=(a,b)=>a.map((x,i)=>x+b[i]),minus=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,s)=>a.map(x=>x*s),len=a=>Math.hypot(...a),unit=a=>mul(a,1/(len(a)||1)),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),mid=(a,b)=>mul(add(a,b),.5),foot=(a,b,c)=>add(b,mul(unit(minus(c,b)),dot(minus(a,b),unit(minus(c,b))))),cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
 const gold='#ffce55',mint='#54f1d0',ice='#a9e0ff',white='#f3fbff',pink='#ff96bb',sky='#58acff';
 function model(){
-const s=step,P={},faces=[],lines=[],notes=[],labels={},squares=[],angles=[],rings=[],dots=[],flat=q>2;
+const s=step,P={},faces=[],lines=[],notes=[],labels={},squares=[],angles=[],rings=[],dots=[],flat=!solid(q);
 let front=[0,90],view=flat?front:[-19,23],info='',slider='',focus='',skip='',floor=null;
 const p=(k,x,y,z=0)=>P[k]=Array.isArray(x)?x:[x,y,z],at=k=>typeof k==='string'?P[k]:k;
 const face=(keys,c=sky,alpha=.24)=>faces.push([keys,c,alpha]),line=(keys,c=ice,w=2,d=false)=>lines.push([keys,c,w,d]),edges=(keys,c=ice,w=2,d=false)=>keys.split(' ').forEach(k=>line(k,c,w,d)),hot=(keys,c=gold)=>edges(keys,c,3.8),guide=(keys,c=mint)=>edges(keys,c,2.35,true);
@@ -160,7 +232,7 @@ if(q===0){
  if(s===2){hot('UV OV');note('UV',String(fmt(h+20-2*v)),gold)}
  if(s===3){p('T',20,h);face('UTV',gold,.23);guide('UTV',gold)}
  slider=t('半徑 r','Radius r');info='OV = '+fmt(h)+'　·　'+t('面積','Area')+' = '+fmt(10*h);
-}else{
+}else if(q===5){
  const k=v;p('M',2,7);p('A',2+15*k,7+20*k);p('B',2-15*k,7-20*k);p('C',2+48*k,7-36*k);
  const axis=u=>add(P.M,mul([.8,-.6,0],u*k));
  face('ABC',sky,.23);edges('ABCA',ice,2.6);hot('AB');guide('MC');right('CMA');labels.M=gold;
@@ -173,7 +245,83 @@ if(q===0){
  if(s===5){p('D',6-22*k,6-15*k);face('BDIJ',gold,.28);hot('BDIJ');hot('JB',mint);hot('DI',mint);view=front}
  slider='k';info='MI = '+fmt(50*k/3)+'　·　IJ = '+fmt(65*k/8)+(s===5?'　·　'+(v===8?'BD = JI':'BD ≠ JI'):'');
 }
-if(!over()&&s===0)info=[t('找出 VD 的地面投影','Find the ground projection of VD'),t('WZ、XZ、YZ 等長','WZ = XZ = YZ'),t('找出 ∠PRS 所在的平面','Locate the face containing ∠PRS'),'∠Q = ∠R = 22°','OU = 20  ·  OV = ?', 'M (2, 7)'][q];
+else if(q===6){
+ const l=sq(244-240*cos(82)),u=(l*l+44)/(2*l),b=120*sin(82)/l,theta=115-asin(13*sin(65)/l),r=13*sin(theta),a=13*cos(theta);
+ const f=v,w=cos(f),z=sin(f),dx=offsetX;
+ p('Q',0,0);p('S',l,0);p('P',u,b);p('R',a,r*w,r*z);
+ face('PQS',mint,.24);face('QRS',sky,.38);edges('PQSP QRS');hot('QS');view=[-156,29];focus=['PQRS','PQS','QRS','RTH','PUF','PFX'][s];
+ if(s===0){guide('PR',pink);note('PR','PR = '+fmt(len(minus(P.P,P.R)),1),pink);note('QR','13');note('PS','10');note('PQ','12');if(mode==='isolate')view=[-140,38]}
+ if(s===1){view=[0,90];tri('PQS');angle('QPS','82°');note('PQ','12');note('PS','10');note('QS','?',gold)}
+ if(s===2){view=[0,90-v];p('T',a,0);tri('QRS');angle('QRS','65°');angle('RQS','60.72°',mint);note('QR','13');guide('RT');right('RTS');focus='QRST'}
+ if(s===3){p('T',a,0);p('H',a,r*w);labels.H=mint;hot('RT');guide('TH');hot('RH',mint);right('RHT');right('RTS');face('RTH',gold,.19);view=[-61,30];if(mode==='isolate')view=[-90,0];if(Math.abs(w)>.01)angle('RTH',fmt(Math.min(v,180-v))+'°');note('RH',fmt(r*z,3),mint)}
+ if(s>=4){
+  p('U',u,0);p('F',u,b*w*w,b*w*z);labels.F=mint;guide('PU UF');right('PUS');hot('PF',mint);note('PF',fmt(b*z,3),mint);view=[-57,25];
+  if(s===4){face('PUF',gold,.2);right('PFU');if(mode==='isolate')view=[-90,0];if(Math.abs(w)>.01)angle('PUF',fmt(Math.min(v,180-v))+'°')}
+  if(s===5){
+    p('X',add(P.F,[dx,0,0]));labels.X=gold;hot('PX');guide('FX');right('PFX');face('PFX',gold,.22);view=[-151,31];
+    if(mode==='isolate')view=[0,-v];
+    if(dx!==0)note('PX',fmt(Math.hypot(b*z,dx),3),gold)
+  }
+ }
+ slider=t('開合角','Opening');info=s<3?t('摺痕 QS 保持不變','QS stays fixed'):s===3?'RH = '+fmt(r*z,4)+' cm':'PF = '+fmt(b*z,4)+' cm'+(s===5?'　·　PX = '+fmt(Math.hypot(b*z,dx),4)+' cm':'');
+}else if(q===7){
+ const x=25*cos(95),h=25*sin(v),y=sq(625-x*x-h*h),l=sq(1525-1500*cos(95)),pm=len([(30+x)/2,y/2,h/2]),a=asin(h/(2*pm));
+ p('P',0,0);p('Q',30,0);p('R',x,y,h);floor=[-13,42,-9,32,5];
+ face('PQR',sky,.36);edges('PQRP',ice,2.6);focus=['PQR','PQR','PMQ','QRDMN','PMN'][s];view=[-43,28];
+ if(s<2){hot('PR');note('PQ','30');note('PR','25');angle('QPR','95°');if(s===1){note('QR',fmt(l));angle('PQR','37.74°',mint);view=plane('PQR')}}
+ if(s>=2){p('M',mid(P.Q,P.R));labels.M=gold;hot('PM');if(s===2){note('QM',fmt(l/2));note('PM',fmt(pm),gold);angle('PQM','37.74°');face('PMQ',gold,.19)}}
+ if(s>=3){
+ p('D',x,y);p('N',mid(P.Q,P.D));labels.N=mint;guide('RD QD');hot('MN',mint);right('MNQ');right('RDQ');
+ if(s===3){view=[-46,33];face('QRD',mint,.14);guide('PD');angle('RPD',v+'°');note('RD',fmt(h));note('MN',fmt(h/2),mint);if(mode==='isolate')view=elev(minus(P.Q,P.D))}
+ if(s===4){view=[18,20];guide('NP');right('MNP');face('PMN',gold,.2);angle('MPN',fmt(a,2)+'°');note('MN',fmt(h/2),mint);note('PM',fmt(pm));if(mode==='isolate')view=elev(P.N)}
+ }
+ if(mode==='isolate'&&s<=2)view=plane('PQR');
+ slider=t('PR 仰角','PR elevation');info=s<3?t('PQ 在地面上','PQ stays on the ground'):'MN = '+fmt(h/2,3)+' cm　·　∠MPN = '+fmt(a,2)+'°';
+}else if(q===8){
+ const b=sq(v*v-49),y=sq(144-b*b);
+ p('A',0,y);p('B',-b,0);p('C',b,0);p('D',b,0,14);p('E',0,y,14);p('F',-b,0,14);p('P',0,y,9);
+ face('ABC',sky,.18);face('EFD',sky,.12);face('ABFE',mint,.15);face('ACDE',sky,.16);edges('BCDFB DEF');edges('BA CA AE',ice,2,true);
+ focus=s===1?'ABPED':'BDP';view=[37,19];
+ if(s===1){tri('ABP');tri('EDP',mint);right('PAB');right('PED');note('AP','9');note('EP','5');note('AB','12');note('DE','12');view=[179,19];if(mode==='isolate'){focus='ABP';view=plane('ABP');notes.splice(1,1);notes.pop()}}
+ else{tri('BDP');note('BD','2k = '+2*v,gold);if(s>0){note('BP','15');note('DP','13')}if(s===3||mode==='isolate')view=plane('BDP')}
+ slider='k';info='BD = '+2*v+' cm　·　'+(s>=2?t('面積','Area')+' ≈ '+fmt(sq((196-v*v)*(v*v-1)))+' cm²':'AE = 14 cm');
+}else if(q===9){
+ const b=1/tan(47),c=1/tan(53),l=sq(b*b+c*c-2*b*c*cos(v)),u=1/sin(47),w=1/sin(53),a=Math.acos((u*u+w*w-l*l)/(2*u*w))/rad;
+ p('Q',0,0);p('P',0,0,1);p('R',-b*sin(v/2),-b*cos(v/2));p('S',c*sin(v/2),-c*cos(v/2));
+ floor=[-1.1,1.1,-1.1,.5,.25];view=[7,29];face('QRS',mint,.28);face('PQR',sky,.3);face('PQS',sky,.29);edges('PRSP');guide('PQ QR QS');focus=['QRS','PQR','QRS','PRS'][s];
+ if(s===0||s===2){angle('RQS',v+'°');hot('RS');if(s===2){note('QR',fmt(b,3));note('QS',fmt(c,3));note('RS',fmt(l,3),gold);view=front;skip='P'}if(mode==='isolate')view=front}
+ if(s===1){view=[-8,22];angle('PRQ','47°');angle('PSQ','53°',mint);hot('PR PS');note('PQ','1');right('PQR');right('PQS');if(mode==='isolate')view=plane('PQR')}
+ if(s===3){tri('PRS');angle('RPS',fmt(a,2)+'°');note('PR',fmt(u,3));note('PS',fmt(w,3));note('RS',fmt(l,3));view=plane('PRS')}
+ slider='∠RQS';info=s<2?'PQ = 1　·　∠PRQ = 47°　·　∠PSQ = 53°':'RS = '+fmt(l,3)+'　·　∠RPS = '+fmt(a,2)+'°';
+}else if(q===10){
+ p('O',0,0);p('A',8,0);p('B',0,v);p('J',4,v/2);let r=len(P.J);floor=[-8,16,-5,24,2];face('OAB',sky,.23);edges('OABO',ice,2.6);right('AOB');hot('AB',mint);labels.J=pink;note('OA','8');note('OB',String(v));
+ ring('J',r,mint);if(s>=1)guide('OJ JA JB',pink);
+ if(s>=2){line([[-5,9.75,0],[13,5.25,0]],gold,3);spot([4,7.5,0],gold)}
+ slider='b';info='J = (4, '+v/2+')'+(s>=2?'　·　4x + 16y = '+(16+8*v)+(v===15?' = 136':' ≠ 136'):'');
+}else if(q===11){
+ p('O',0,0);p('P',26,-18);p('H',21,-3);p('Q',3*v,v);
+ floor=[-6,49,-22,21,5];face('OPQ',sky,.22);edges('OPQO',ice,2.4);labels.H=pink;guide('PH OH',pink);
+ if(s>=1){p('A',foot(P.P,P.O,P.Q));guide('HA',pink);right('HAQ');hot('OQ',mint)}
+ if(s>=2){p('B',foot(P.O,P.P,[30,10,0]));line([P.P,[31,17,0]],gold,2.7);guide('HB',pink);right('HBP')}
+ if(s===3&&v===10)guide('QH',mint);
+ slider=t('Q 的 y','y of Q');info='Q = ('+3*v+', '+v+')　·　'+(v===10?'OH ⟂ PQ':t('OH 與 PQ 不垂直','OH and PQ are not perpendicular'));
+}else if(q===12){
+ const h=4*(v-6)/3;
+ p('V',6,0);p('A',v,h);p('B',v,-h);p('I',31,0);labels.I=mint;
+ floor=[0,70,-76,76,8];face('VAB',sky,.18);edges('VABV');hot('AB');guide('VI',ice);
+ if(v<22){for(let k of [1,-1])line([[v,k*h,0],[25,k*76/3,0]],ice,2,true)}
+ if(s>=1){ring('I',20);for(let k of 'AB'){let f=foot(P.I,P.V,P[k]);line([P.I,f],mint,2.8);spot(f)}}
+ if(s>=2){for(let x of [11,51]){line([[x,-26,0],[x,26,0]],pink,1.8,true);note([x,0,0],String(x),pink)}line([P.I,[v,0,0]],gold,2.7)}
+ slider='a';info='x = '+v+'　·　'+(v===51?t('內切圓成立','Incircle fits'):v<=31?t('I 不在內部','I is not inside'):t('到直邊距離 ','Distance to side ')+(v-31));
+}else if(q===13){
+ p('A',0,v);p('B',0,0);p('C',12,0);face('ABC',sky,.24);edges('ABCA',ice,2.7);right('ABC');note('AB',String(v));note('BC','12');
+ if(s<2){hot('AB BC');if(s===1){p('H',0,0);p('J',mid(P.A,P.C));labels.J=mint;labels.B=pink;ring('J',len(P.J));guide('BJ');line([P.B,foot(P.B,P.A,P.C)],pink,2.5)}}
+ if(s===2){p('J',mid(P.A,P.C));p('G',4,v/3);labels.G=gold;hot('BJ');for(let [a,b,c] of ['ABC','CBA']){let m=mid(P[b],P[c]);line([P[a],m],mint,2.2);spot(m)}}
+ if(s===3){let r=(v+12-Math.hypot(v,12))/2;p('I',r,r);labels.I=mint;circleIn('ABC','I');guide('AI BI CI',gold)}
+ slider='AB';info=['∠ABC = 90°','H = B　·　JA = JB = JC','BG : GJ = 2 : 1','r ≈ '+fmt((v+12-Math.hypot(v,12))/2)][s];
+}
+
+if(q<6&&!over()&&s===0)info=[t('找出 VD 的地面投影','Find the ground projection of VD'),t('WZ、XZ、YZ 等長','WZ = XZ = YZ'),t('找出 ∠PRS 所在的平面','Locate the face containing ∠PRS'),'∠Q = ∠R = 22°','OU = 20  ·  OV = ?', 'M (2, 7)'][q];
 if(q===5&&s===0)info='A ('+(2+15*v)+', '+(7+20*v)+')　·　B ('+(2-15*v)+', '+(7-20*v)+')';
 return {P,faces,lines,notes,labels,squares,angles,rings,dots,flat,view,info,slider,focus,skip,floor}}
 
@@ -186,7 +334,12 @@ const get=k=>typeof k==='string'?P[k]:k,incl=k=>!iso||typeof k!=='string'||focus
 const proj=k=>{let [x,y,z]=get(k),r=x*sin(az)+y*cos(az);return [x*cos(az)-y*sin(az),-r*sin(el)-z*cos(el),z*sin(el)-r*cos(el)]};
 const visible=Object.keys(P).filter(k=>!skip.includes(k)&&incl(k));
 const circle=(c,r,n=96)=>Array.from({length:n+1},(_,i)=>add(P[c],[r*cos(i*360/n),r*sin(i*360/n),0]));
-let extent=visible.map(proj);if(q===5&&step===0)extent.push(...[[-148,-193,0],[152,207,0],[482,-353,0]].map(proj));
+let extent=visible.map(proj);
+if(q===6&&iso&&(step===3||step===5))extent.push(...[[0,0,0],[0,12,0],[0,0,12]].map((p,i)=>step===5?proj(add(P.F,[[0,0,0],[8,0,0],[-7,0,0]][i])):proj([P[step===3?'T':'U'][0],p[1],p[2]])));
+if(q===6&&iso&&step===5)extent.push(proj(add(P.F,[0,8*sin(v),-8*cos(v)])));
+if(q===12)extent.push(...[[6,0,0],[54,60,0],[54,-60,0]].map(proj));
+if(q===10)extent.push(...[[-4,-1,0],[14,18,0]].map(proj));
+if(q===11)extent.push(...[[0,-18,0],[39,17,0]].map(proj));if(q===5&&step===0)extent.push(...[[-148,-193,0],[152,207,0],[482,-353,0]].map(proj));
 for(let [c,r] of rings)if(incl(c))extent.push(...circle(c,r,36).map(proj));
 let [xs,ys]=[0,1].map(i=>extent.map(p=>p[i])),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
 const scale=zoom*Math.min((W-(compact?86:150))/Math.max(.01,Math.max(...xs)-Math.min(...xs)),(H-(compact?72:95))/Math.max(.01,Math.max(...ys)-Math.min(...ys)));
@@ -203,7 +356,7 @@ if(floor&&!iso){
  const [a,b,c,d,l]=floor;poly([[a,c,0],[a,d,0],[b,d,0],[b,c,0]],mint,.07);
  for(let x=a;x<=b;x+=l)stroke([[x,c,0],[x,d,0]],ice,1,false,.17);
  for(let y=c;y<=d;y+=l)stroke([[a,y,0],[b,y,0]],ice,1,false,.17);
- if(q===5){stroke([[a,0,0],[b,0,0]],ice,1.5,false,.6);stroke([[0,c,0],[0,d,0]],ice,1.5,false,.6)}
+ if([5,10,11,12].includes(q)){stroke([[a,0,0],[b,0,0]],ice,1.5,false,.6);stroke([[0,c,0],[0,d,0]],ice,1.5,false,.6)}
  stroke([[a,c,0],[a,d,0],[b,d,0],[b,c,0],[a,c,0]],ice,1,true,.45);
 }
 const depth=k=>[...k].reduce((a,b)=>a+proj(b)[2],0)/k.length;
@@ -272,6 +425,7 @@ const glyphs={
  box:'M12 2 2 8v9l10 5 10-5V8L12 2ZM2 8l10 5 10-5M12 13v9M7 5l10 5.5',tri:'M2 20 12 3 22 20H2ZM12 3v17M7 11.5 22 20M17 11.5 2 20',reset:'M3 10a9 9 0 1 1 2 8M3 3v7h7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',max:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',play:'M6 4v16l13-8Z',stop:'M8 5v14M16 5v14',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',light:'M9 21h6M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Z',orbit:'M12 4a8 8 0 1 0 .001 0M4 10c-10 7 15 8 18 3 1-1 0-2-2-3M12 2v4M12 18v4',hand:'M7 14V5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v4-2a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2c-4 0-6-6-9-9q1-4 5 1Z',globe:'M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-8 10 0 20 8-10 0-20Z',slice:'M3 19 12 4l9 15ZM6 13h12M12 4v15'};
 function ico(k,w=18){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'}
 function mini(i){
+ if(i>=6)i=[0,1,2,1,5,3,4,3][i-6];
  let d=['M4 41 32 53 64 38 54 17 22 6ZM4 41 64 38M22 6 32 53M54 17 32 53','M4 41 36 53 65 35 31 6ZM31 6 36 53M4 41 65 35','M5 46 63 46 35 5ZM5 46 35 31 63 46M35 5V31','M4 39 34 15 64 39ZM34 3V55M4 39 50 26M64 39 18 26','M12 52V6L59 52ZM12 37H27V52','M7 49 34 5 61 49ZM34 5V49'][i];
  return '<svg viewBox="0 0 68 60" aria-hidden="true"><g fill="#d6ebff" stroke="#2357bb" stroke-width="1.9" stroke-linejoin="round"><path d="'+d+'"/>'+(i===5?'<circle cx="34" cy="35" r="29" fill="none"/>':'')+(i===5||i===4?'<circle cx="'+(i===5?34:26)+'" cy="'+(i===5?34:38)+'" r="14" fill="#68e5ce88" stroke="#008e88"/>':'')+'</g><path d="'+['M4 41 22 6','M31 6 34 38 20 47Z','M5 46 63 46 35 5Z','M34 10V45','M12 38H26V52','M34 5V49'][i]+'" stroke="#ed9a12" fill="#ffd96747" stroke-width="2.8"/><circle cx="'+[22,31,35,34,26,34][i]+'" cy="'+[6,6,5,30,38,34][i]+'" r="3.6" fill="#ffcc54" stroke="#ad6400"/></svg>'
 }
@@ -279,20 +433,23 @@ const button=(act,text,icon,cls='',hint='')=>'<button data-act="'+act+'" class="
 const over=()=>v!==bounds[q][2];
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#brand').textContent=t('立體幾何研習室','Geometry Lab');
- $('nav').innerHTML=button('q0',t('立體三角應用','3D trigonometry'),'box',q<3?'on':'')+button('q3',t('三角形的心','Triangle centres'),'tri',q>=3?'on':'');
+ $('nav').innerHTML=button('q6',t('立體三角應用','3D trigonometry'),'box',solid(q)?'on':'')+button('q10',t('三角形的心','Triangle centres'),'tri',!solid(q)?'on':'');
  const bank=$('#bank');bank.textContent=t('返回題庫','Question bank');bank.href='https://davidkamfu-star.github.io/ch6/math-bank/?lang='+t('zh','en');
  $('#lang').innerHTML=ico('globe',16)+t('English','繁中');
- $('#cases').innerHTML=titles().map((title,i)=>Math.floor(i/3)===Math.floor(q/3)?button('q'+i,mini(i)+'<span><small>'+ref(i)+'</small>'+title+'</span>',null,i===q?'topic on':'topic'):'').join('');
- $('#choose').innerHTML=titles().map((title,i)=>'<option value="'+i+'" '+(i===q?'selected':'')+'>'+ref(i)+'　'+title+'</option>').join('');$('#choose').setAttribute('aria-label',t('選題','Select question'));
+ const group=groups[solid(q)?0:1],pick=q>=6?group.slice(0,4):group.slice(4),names=titles();
+ $('#sets').innerHTML='<b>'+t('本課題共 7 題','7 problems')+'</b>'+button('q'+group[0],t('第二組 · 4 題','Set 2 · 4'),null,q>=6?'on':'')+button('q'+group[4],t('第一組 · 3 題','Set 1 · 3'),null,q<6?'on':'');
+ $('#cases').classList.toggle('four',pick.length===4);
+ $('#cases').innerHTML=pick.map(i=>button('q'+i,mini(i)+'<span><small>'+ref(i)+'</small>'+names[i]+'</span>',null,i===q?'topic on':'topic')).join('');
+ $('#choose').innerHTML=order.map(i=>'<option value="'+i+'" '+(i===q?'selected':'')+'>'+ref(i)+'　'+names[i]+'</option>').join('');$('#choose').setAttribute('aria-label',t('選題','Select question'));
  $('#prompt summary').textContent=t('題目重點','Question')+'　'+ref(q);$('#prompt p').textContent=prompts();
  $('.source').textContent=t('依題庫資料繪製 · 拖動旋轉，方向鍵微調，按 ← 或 → 切換步驟。','Modelled from the question bank. Drag to rotate or focus the diagram and use arrow keys. Outside the diagram, ← and → change steps.');
  $('.tools').innerHTML='<div class="tag">'+ref(q)+'</div>'+button('minus','','minus','end',t('縮小','Zoom out'))+button('plus','','plus','',t('放大','Zoom in'))+button('reset','','reset','',t('重設視角','Reset view'))+(document.fullscreenEnabled?button('max','','max','',t('全螢幕','Full screen')):'');
  let m=model(),[min,max]=bounds[q];
- $('.play').innerHTML='<label for="param">'+m.slider+'</label><output for="param"></output><input id="param" type="range" min="'+min+'" max="'+max+'" value="'+v+'">'+'<button id="sweep" data-act="sweep" aria-label="'+t('播放參數變化','Animate slider')+'" title="'+t('播放參數變化','Animate slider')+'">'+ico('play')+'</button>'+button('orig',q===5?'k = 8':t('回到原題','Original'),'reset')+'<div class="readout" aria-live="polite"></div>';
+ $('.play').innerHTML='<label for="param">'+m.slider+'</label><output for="param"></output><input id="param" type="range" min="'+min+'" max="'+max+'" value="'+v+'">'+'<button id="sweep" data-act="sweep" aria-label="'+t('播放參數變化','Animate slider')+'" title="'+t('播放參數變化','Animate slider')+'">'+ico('play')+'</button>'+button('orig',q===5?'k = 8':q===8?'k = 10':q===13?'AB = 9':t('回到原題','Original'),'reset')+'<div id="moveX" hidden><label for="xpos">'+t('移動 X','Move X')+'</label><input id="xpos" type="range" min="-6" max="6" step=".25" value="'+offsetX+'"><b></b>'+button('foot','X = F')+'</div><div class="readout" aria-live="polite"></div>';
  controls();lesson();update();scene.setAttribute('aria-label',titles()[q]+'. '+steps()[step][0]+' · '+t('拖動或使用方向鍵旋轉','Drag or rotate with arrow keys'));
 }
 function controls(){
- $('.controls').innerHTML='<span>'+ico('hand',16)+t('拖動旋轉','Drag to rotate')+'</span>'+button('guide',t('解題視角','Guided'),null,'end '+(mode==='guide'?'on':''))+button(q<3?'isolate':'tilt',q<3?t('抽出','Isolate'):t('斜視','Tilt'),q<3?'slice':'box',mode==='isolate'||mode==='tilt'?'on':'')+button('spin',spin?t('暫停','Pause'):t('旋轉','Orbit'),spin?'stop':'orbit',spin?'on':'');
+ $('.controls').innerHTML='<span>'+ico('hand',16)+t('拖動旋轉','Drag to rotate')+'</span>'+button('guide',t('解題視角','Guided'),null,'end '+(mode==='guide'?'on':''))+(q===6&&step===0?button('fold',v===180?t('摺起','Fold'):t('攤平','Unfold'),'slice'):button(solid(q)?'isolate':'tilt',solid(q)?t('抽出','Isolate'):t('斜視','Tilt'),solid(q)?'slice':'box',mode==='isolate'||mode==='tilt'?'on':''))+button('spin',spin?t('暫停','Pause'):t('旋轉','Orbit'),spin?'stop':'orbit',spin?'on':'');
 }
 function lesson(){
  const all=steps(),[title,body,math,tip,quiz]=all[step],last=step===all.length-1;
@@ -305,22 +462,25 @@ function answer(i){
  $('#feedback').textContent=(ok?t('答對了！','Correct! '):t('再試一次。','Try again. '))+quiz[3];
 }
 function update(){
- const m=model();$('output').textContent=v+(q<4?'°':'');$('#param').value=v;
- $('.readout').innerHTML='<b>'+(q===5?t('示例','Example'):over()?t('探索','Explore'):t('原題','Original'))+'</b>　'+m.info;
- $('#warning').textContent=over()&&q!==5?t('以下按原題數值計算 ↓\n','Original values below ↓\n'):'';
+ const fold=$('[data-act=fold]');if(fold)fold.innerHTML=ico('slice')+(v===180?t('摺起','Fold'):t('攤平','Unfold'));
+ $('#moveX').hidden=q!==6||step!==5;
+ $('#xpos').value=offsetX;$('#moveX b').textContent='FX = '+Math.abs(offsetX);
+ const m=model();$('output').textContent=v+(degrees(q)?'°':'');$('#param').value=v;
+ $('.readout').innerHTML='<b>'+([5,8,13].includes(q)?t('示例','Example'):over()?t('探索','Explore'):t('原題','Original'))+'</b>　'+m.info;
+ $('#warning').textContent=over()&&![5,8,13].includes(q)?t('以下按原題數值計算 ↓\n','Original values below ↓\n'):'';
  draw()
 }
 function stopSweep(){
  cancelAnimationFrame(sweep);sweep=0;
  if($('#sweep')){$('#sweep').innerHTML=ico('play');$('#sweep').setAttribute('aria-pressed','false')}
 }
-function sweepModel(){
+function sweepModel(target){
  stopMotion();
- const start=performance.now(),initial=v,[lo,hi]=bounds[q],points=[initial,hi,lo,initial];
+ const start=performance.now(),initial=v,[lo,hi]=bounds[q],points=target?[initial,target]:[initial,hi,lo,initial];
  $('#sweep').innerHTML=ico('stop');$('#sweep').setAttribute('aria-pressed','true');
  function tick(now){
-  let f=(now-start)/4100;
-  if(f>=3){v=initial;stopSweep()}
+  let f=(now-start)/(target?1500:4100);
+  if(f>=points.length-1){v=points.at(-1);stopSweep()}
   else{let i=Math.floor(f);v=Math.round(points[i]+(points[i+1]-points[i])*(1-Math.cos(Math.PI*(f-i)))/2);sweep=requestAnimationFrame(tick)}
   if(mode==='guide'||mode==='isolate')cam=model().view;
   update()
@@ -352,7 +512,7 @@ function url(){
  try{const u=new URL(location.href);u.searchParams.set('q',ids[q]);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}catch{}
 }
 function openQ(i,now=false){
- pause();stopMotion();q=i;step=0;v=bounds[i][2];answered=null;mode='guide';$('#prompt').open=false;render();url();toView('guide',now)
+ pause();stopMotion();q=i;step=0;offsetX=3;v=bounds[i][2];answered=null;mode='guide';$('#prompt').open=false;render();url();toView('guide',now)
 }
 function cycle(){
  auto=setTimeout(()=>{if(step<steps().length-1){jump(step+1,true);if(auto)cycle()}else pause()},10500);
@@ -362,17 +522,24 @@ $('#lang').onclick=()=>{pause();renderLanguage()};
 function renderLanguage(){stopSweep();en=!en;render();url()}
 document.onclick=e=>{
  const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
+ if(a==='fold'){
+  if(auto){pause();lesson()}
+  const target=v===180?80:180;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){stopMotion();v=target;controls();update()}else sweepModel(target);
+  return
+ }
  if(a==='sweep'){if(auto){pause();lesson()}if(sweep)stopSweep();else sweepModel();return}
  if(a==='auto'){stopSweep();if(auto)pause();else{if(step===steps().length-1)jump(0);cycle()}lesson();update();return}
  if(auto){pause();lesson();update()}
- if(/^q\d$/.test(a)){openQ(+a[1]);return}
+ if(/^q\d+$/.test(a)){openQ(+a.slice(1));return}
  if(/^s\d$/.test(a)){jump(+a[1]);return}
  if(/^a\d$/.test(a)){answer(+a[1]);return}
  if(a==='prev')jump(step-1);
- if(a==='next'){if(step===steps().length-1)openQ((q+1)%6);else jump(step+1)}
+ if(a==='next'){if(step===steps().length-1){openQ(order[(order.indexOf(q)+1)%order.length]);window.scrollTo(0,0)}else jump(step+1)}
  if(['guide','isolate','tilt','reset'].includes(a))toView(a==='reset'?'guide':a);
  if(a==='max'){if(document.fullscreenElement)document.exitFullscreen();else $('.stage').requestFullscreen().catch(()=>{})}
- if(a==='orig'){stopSweep();v=bounds[q][2];update();toView()}
+ if(a==='foot'){stopSweep();offsetX=0;update();return}
+ if(a==='orig'){stopSweep();offsetX=3;v=bounds[q][2];update();toView()}
  if(a==='minus'||a==='plus'){zoom=Math.min(2.8,Math.max(.6,zoom*(a==='plus'?1.2:1/1.2)));draw()}
  if(a==='spin'){
   if(spin){stopMotion();controls();draw();return}
@@ -383,7 +550,7 @@ document.onclick=e=>{
 };
 $('.play').oninput=e=>{
  if(auto){pause();lesson()}
- stopSweep();v=+e.target.value;
+ stopSweep();if(e.target.id==='xpos')offsetX=+e.target.value;else v=+e.target.value;
  if(!spin&&(mode==='guide'||mode==='isolate')){stopMotion();cam=model().view}
  update()
 };
