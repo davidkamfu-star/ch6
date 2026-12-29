@@ -7,6 +7,15 @@ const key='wongsir.math.p2.v1'+(sample?'.demo':'');
 let db={},volatile=false;
 try{db=JSON.parse(localStorage.getItem(key))||{}}catch{volatile=true}
 db.log=db.log||{}; db.sessions=db.sessions||{};
+// Keep the active timed session intact when another tab records a retry.
+function syncMarks(){
+ try{
+  const latest=JSON.parse(localStorage.getItem(key));
+  if(latest?.log){db.log=latest.log;db.past=latest.past||[]}
+ }catch{volatile=true}
+}
+window.addEventListener('storage',e=>{if(e.key===key)syncMarks()});
+window.addEventListener('pageshow',e=>{if(e.persisted)syncMarks()});
 let en=(new URLSearchParams(location.search).get('lang')||db.lang)==='en';
 let mode='year',year=2026,level=0,topic=0,skill='',mock='mix',page='home',s=db.sessions[db.last],grid=false;
 const t=(a,b)=>en?b:a,lang=()=>t('ZH','EN'),name=i=>topics[i][+en],pad=n=>String(n).padStart(2,'0');
@@ -40,7 +49,7 @@ const art=`<svg viewBox="0 0 420 200" aria-hidden="true" class="art">
 function head(){
  document.documentElement.lang=t('zh-Hant','en');
  document.title=t('卷二互動練習','Paper 2 practice')+' · HKDSE Maths';
- $('header').innerHTML='<div class="wrap row">'+btn('hub','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../bank.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+btn('lang',t('English','繁中'),'soft')+'</div></div>';
+ $('header').innerHTML='<div class="wrap row">'+btn('hub','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../bank.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+(page==='home'?'<a href="../practice.html?paper=2&amp;lang='+t('zh','en')+'">'+t('逐題練習','Practice')+'</a>':'')+btn('lang',t('English','繁中'),'soft')+'</div></div>';
 }
 const log=q=>db.log[q.id],wrong=()=>Q.filter(q=>log(q)?.wrong);
 const count=arr=>arr.filter(log).length,marks=arr=>arr.filter(q=>log(q)&&!log(q).wrong).length;
@@ -153,10 +162,11 @@ function resume(k){
  s=db.sessions[k];db.last=k;mode=s.mode;year=s.year;level=s.level;topic=s.topic;skill=s.skill;mock=s.mock;
  grid=false;page=s.done?'result':'quiz';if(!s.done)s.time=Date.now();save();render(true);
 }
-const mark=(id,a)=>{db.log[id]={wrong:a!==byId[id].answer,answer:a||'',time:Date.now()}};
+const mark=(id,a)=>MathRecords.mark(db,id,a,byId[id].answer);
 function finish(x,expired=false){
  if(x.done)return;
  x.done=true;x.expired=expired;x.time=Date.now();
+ if(!sample&&x.mode==='mock')for(const id of x.ids)if(x.flag[id])try{MathRecords.bookmark({id,p:2},true)}catch{volatile=true}
  x.ids.forEach(id=>{if(x.mode==='mock'||!x.a[id])mark(id,x.a[id])});
  save();
  if(x===s&&page==='quiz'){pop.close();page='result';render(true)}
@@ -275,7 +285,10 @@ document.addEventListener('click',e=>{
   return blank();
  }
  if(a==='grid'){grid=!grid;quiz();tick();return}
- if(a==='flag')s.flag[id]=!s.flag[id];
+ if(a==='flag'){
+  s.flag[id]=!s.flag[id];
+  if(!sample&&s.mode!=='mock'&&s.flag[id])try{MathRecords.bookmark({id,p:2},true)}catch{volatile=true}
+ }
  if(a==='pick'&&!s.done){
   if(s.until)s.a[id]=v;else if(!s.a[id])s.pick=v;
  }

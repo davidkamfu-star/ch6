@@ -81,7 +81,7 @@ function draw(){
  const [formula,rule,example,caution,quiz,solution]=data[id][+en].map(mathText)
  const [first,second,test]=lessons[id][+en]
  const rows=banks[+en].questions.filter(q=>q.topic===id).sort((a,b)=>a.year-b.year||a.number-b.number)
- const practice='../bank.html?lang='+lang+'&practice='+id
+ const practice='../practice.html?paper=1&lang='+lang+'&topic='+id
  const key=[]
  const task=(number,kind,q,a)=>{
   key.push([number,kind,a])
