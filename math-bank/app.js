@@ -146,7 +146,7 @@ function filters(){
 }
 function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</span> <b>'+q.year+' · Q'+q.number+'</b>'}
 function geometryLink(q){
- if(!['B-2026-17','B-2023-17','B-2026-19','B-2024-18','B-2022-18'].includes(q.id))return ''
+ if(!["B-2012-18","B-2013-18","B-2014-17","B-2015-18","B-2015-19","B-2016-19","B-2016-20","B-2017-19","B-2018-17","B-2018-18","B-2018-19","B-2019-17","B-2019-18","B-2019-19","B-2020-17","B-2020-19","B-2021-18","B-2021-19","B-2022-18","B-2022-19","B-2023-17","B-2023-19","B-2024-17","B-2024-18","B-2025-18","B-2025-19","B-2026-16","B-2026-17","B-2026-19"].includes(q.id))return ''
  return '<a class="revisionLink compact" style="margin:0 0 10px" target="_blank" rel="noopener" href="geometry/?lang='+T('zh','en')+'&amp;q='+q.year+'-'+q.number+'">'+T('3D 互動解題','3D walkthrough')+icon('ChevronRight',16)+'</a>'
 }
 function card(q){

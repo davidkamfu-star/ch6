@@ -16,25 +16,47 @@ button,select,input{font:inherit;cursor:pointer;color:inherit}button,a{touch-act
 @media(max-width:1150px){.four .topic{font-size:14px}.four .topic svg{width:38px}}
 @media(min-width:781px) and (max-width:985px){.four .topic svg{display:none}}
 @media(max-width:780px){#sets{display:none}}
+#picker{display:flex;align-items:center;gap:10px;margin:16px 0}#picker button,#choose{display:block;background:white;border:1px solid #ccd9ed;border-radius:12px;font-size:16px;font-weight:650;height:47px;margin:0;color:#1645a8}#choose{flex:1;width:0;padding:0 12px}#num{color:#516786;font-size:14px}
+#paper{border:1px solid #d2e0f6;background:white;border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 4px 16px #15245109}
+#paper summary{display:flex;align-items:center;cursor:pointer;font-weight:700;color:#143b87;background:#e6f0ff;padding:10px 19px;gap:10px}
+#paper summary::-webkit-details-marker{display:none}
+#paper summary:before{content:'›';font-size:22px;line-height:1;transition:.18s}
+#paper[open] summary:before{transform:rotate(90deg)}
+#questionHeading{margin-left:auto;font-size:14px}
+#questionPic{overflow:auto;padding:10px;overscroll-behavior-x:contain;max-height:65vh}
+#questionPic>*{display:block;width:min(100%,var(--size));height:auto;margin:auto}
+#questionPic.bigger>*{width:max(125%,min(950px,var(--size)))}
+#paperBtns{border-top:1px solid #e1ebfc;padding:10px 16px;display:flex;justify-content:center;gap:14px}
+#start,#start:hover{background:#164fd1;color:white}#magnify,#backRead{color:#1845a5;background:#ebf2ff}#backRead{margin-top:10px}
+#status:not(:empty),#errata:not(:empty){padding:10px 20px;font-weight:600;color:#674508;background:#fff4d9}
+#lesson,.stage,.workspace{scroll-margin-top:10px}.math{word-break:normal}
+@media(max-width:780px){#picker{gap:5px;margin:9px 0}#num{display:none}#choose{font-size:14px;padding:0 5px}#picker button{padding:6px 8px}#paper summary{font-size:14px;padding:10px}#questionHeading{font-size:12px}#paperBtns{padding:7px;gap:6px}#paperBtns button{padding:9px;font-size:14px}#questionPic{padding:4px;max-height:60vh}#paper{margin-bottom:10px}.play label{overflow-wrap:anywhere;font-size:13px}}
+
 </style></head>
 <body><header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true"><rect width="44" height="44" fill="#1655d9" rx="13"/><path d="M7 29 19 7 37 28 22 36Z" fill="#92dcff" stroke="#fff" stroke-width="1.6"/><path d="M7 29 19 7 22 36Z" fill="#418aff" stroke="white" stroke-width="1.4"/><path d="M19 7 37 28 22 36Z" fill="#ffd66c" stroke="white" stroke-width="1.4"/></svg><div><small>HKDSE MATHS</small><div id="brand"></div></div></div><nav></nav><a id="bank"></a><button id="lang"></button></div></header>
-<main class="wrap"><div id="sets"></div><div id="cases"></div><select id="choose"></select>
+<main class="wrap"><div id="picker"><div id="before"></div><select id="choose"></select><b id="num"></b><div id="after"></div></div>
+<details id="paper" open><summary><span id="readTitle"></span><span id="questionHeading"></span></summary>
+<div id="errata"></div><div id="status" aria-live="polite"></div><div id="questionPic" tabindex="0"></div>
+<div id="paperBtns"><button id="magnify"></button><button id="start"></button></div></details>
 <div class="workspace"><div><section class="stage">
 <div class="tools"></div><svg id="scene" role="img" tabindex="0"></svg><div class="controls"></div><div class="play"></div></section>
-<details id="prompt"><summary></summary><p></p></details></div>
+<button id="backRead"></button><details id="prompt"><summary></summary><p></p></details></div>
 <section id="lesson"></section></div><div class="source"></div></main>
+<script src="lessons.js?v=51a"></script>
 <script>
 'use strict';
 
 const $=s=>document.querySelector(s),args=new URLSearchParams(location.search);
 let en=args.get('lang')==='en',t=(a,b)=>en?b:a;
-const ids=['2026-17','2023-17','2024-40','2024-41','2025-41','2026-19','2024-18','2022-18','2020-38','2019-40','2022-41','2021-41','2020-40','2019-41'];
+const ids=["2026-17","2023-17","2024-40","2024-41","2025-41","2026-19","2024-18","2022-18","2020-38","2019-40","2022-41","2021-41","2020-40","2019-41","2012-18","2013-18","2014-17","2015-19","2016-19","2017-19","2018-17","2019-18","2020-19","2021-18","2012-40","2013-40","2014-40","2016-39","2017-39","2018-41","2022-40","2023-40","2025-40","2026-40","2013-43","2015-42","2017-41","2015-18","2016-20","2018-18","2018-19","2019-17","2019-19","2020-17","2021-19","2022-19","2023-19","2024-17","2025-18","2025-19","2026-16"];
 let q=Math.max(0,ids.indexOf(args.get('q')||'2024-18')),step=0,v,mode='guide',moving=false,auto=0,raf,spin=0,anim=1,zoom=1,cam=[0,90],drag=null,answered;
 const bounds=[[30,85,65],[12,55,30],[20,65,30],[15,70,22],[3,8,6],[1,10,8],[20,180,80],[10,82,70],[8,13,10],[55,150,120],[4,21,15],[7,15,10],[11,61,51],[5,20,9]];
+bounds.push(...Object.values(extra).map(e=>e.b));
+const paper1=i=>+ids[i].slice(5)<30;
 const rad=Math.PI/180,sin=a=>Math.sin(a*rad),cos=a=>Math.cos(a*rad),tan=a=>Math.tan(a*rad),asin=a=>Math.asin(a)/rad,atan=a=>Math.atan(a)/rad,sq=Math.sqrt,fmt=(x,n=2)=>+x.toFixed(n);
 const AC=sq(14900-14000*cos(55)),acd=asin(70*sin(55)/AC),abc=asin(AC*sin(130-acd)/90),bad=175-abc,de=70*sin(bad),Wangle=asin(5*sin(70)/6),R=3/sin(70),pm=sq(R*R-6.25);
-const titles=()=>[t('斜線與地面的夾角','Line and ground'),t('兩個平面的夾角','Angle between planes'),t('找出斜面上的角','Angle on a sloping face'),t('鈍角三角形的四心','Four triangle centres'),t('內切圓與面積','Incircle and area'),t('內心與外心的距離','Distance between centres'),t('摺金屬片與最短距離','Folding a sheet'),t('紙卡中線的仰角','Tilted card'),t('三角柱的截面面積','Prism section'),t('兩個仰角求頂角','Two elevations'),t('外心與坐標比','Centre and ratio'),t('從垂心找頂點','Locate a vertex'),t('內切圓的兩條切線','Two tangents'),t('直角三角形的中心','Right triangle centres')];
-const ref=i=>ids[i].slice(0,4)+'  ·  '+t('卷'+([0,1,5,6,7].includes(i)?'一':'二'),'P'+([0,1,5,6,7].includes(i)?'1':'2'))+'  ·  Q'+ids[i].slice(5);
+const titles=()=>[t('斜線與地面的夾角','Line and ground'),t('兩個平面的夾角','Angle between planes'),t('找出斜面上的角','Angle on a sloping face'),t('鈍角三角形的四心','Four triangle centres'),t('內切圓與面積','Incircle and area'),t('內心與外心的距離','Distance between centres'),t('摺金屬片與最短距離','Folding a sheet'),t('紙卡中線的仰角','Tilted card'),t('三角柱的截面面積','Prism section'),t('兩個仰角求頂角','Two elevations'),t('外心與坐標比','Centre and ratio'),t('從垂心找頂點','Locate a vertex'),t('內切圓的兩條切線','Two tangents'),t('直角三角形的中心','Right triangle centres')].concat(Object.values(extra).map(e=>loc(e.title)));
+const ref=i=>ids[i].slice(0,4)+'  ·  '+t('卷'+(paper1(i)?'一':'二'),'P'+(paper1(i)?'1':'2'))+'  ·  Q'+ids[i].slice(5);
 const prompts=()=>q>=6?morePrompts():[
 t('角錐 VABCD 的面 VAB 在水平地面上。AB = 90，AD = 70，CD = 100（cm），∠ADC = 55°，∠BCD = 130°。求 AC 及 ∠BAD。若 VD = 80 cm，平面 ABCD 與地面成 65°，VD 與地面的夾角是否小於 50°？','The pyramid rests on face VAB. In cm, AB = 90, AD = 70, CD = 100. ∠ADC = 55° and ∠BCD = 130°. Find AC and ∠BAD. Given VD = 80 cm and a 65° tilt of ABCD to the ground, is the angle of VD to the ground below 50°?'),
 t('角錐 WXYZ 的底面是 △WXY，WX = 6 cm，XY = 5 cm，∠WYX = 70°。求 ∠XWY。若 WZ = XZ = YZ，WZ 與底面成 30°，面 XYZ 與底面的夾角會否超過 45°？','The base WXY has WX = 6 cm, XY = 5 cm and ∠WYX = 70°. Find ∠XWY. If WZ = XZ = YZ and WZ rises 30° above the base, does plane XYZ make more than 45° with the base?'),
@@ -45,6 +67,7 @@ t('k > 0，h(x) = −x² + (30k + 4)x − 225k² − 40k + 3。A、B 分別是 y
 ][q];
 function steps(){
 const a=(zh,eng)=>t(zh,eng),check=(z,e,options,correct,why,reason)=>[a(z,e),options,correct,a(why,reason)];
+if(q>=14)return moreCases();
 if(q>=6)return moreSteps(a,check);
 return [
 [
@@ -89,7 +112,7 @@ return [
 [a('用向量驗證平行四邊形','Check a parallelogram with vectors'),a('BDIJ 的對邊 BD 和 JI 要同向等長。由 C 指向 M 的單位向量是 (−4/5, 3/5)。把 IJ 的長度乘以這個向量。','For BDIJ, the directed sides BD and JI must agree. Multiply the length IJ by the unit vector (−4/5, 3/5) from C towards M.'),'BD = (4 − 7k, 5k − 1)\nJI = (−13k / 2, 39k / 8)\nk = 8  ⇒  BD = JI = (−52, 39)',a('可以。k = 8 時兩對邊構成平行四邊形。改變 k 再看 BD 和 JI。','Yes, at k = 8. Change k and compare the directed sides BD and JI again.')]]
 ][q]}
 
-const groups=[[6,7,8,9,0,1,2],[10,11,12,13,3,4,5]],order=groups.flat();
+const groups=[[0,6,1,7,23,22,21,20,19,18,17,16,15,14,33,32,2,31,30,8,9,29,28,27,26,25,24],[50,5,48,49,47,46,45,44,43,41,42,39,40,38,37,4,3,10,11,12,13,36,35,34]],order=groups.flat();
 const solid=i=>groups[0].includes(i),degrees=i=>[0,1,2,3,6,7,9].includes(i);
 let offsetX=3;
 function morePrompts(){
@@ -174,7 +197,169 @@ function circleIn(k,i,c=mint){
  let [a,b,d]=[...k].map(at),r=len(minus(at(i),foot(at(i),a,b)));ring(i,r,c);
  for(let [u,w] of [[a,b],[b,d],[a,d]]){let f=foot(at(i),u,w);line([at(i),f],c,2,true);spot(f,c)}
 }
-if(q===0){
+if(q>=14){
+ const id=ids[q],entry=extra[id],sqrt=Math.sqrt,dist=(a,b)=>len(minus(at(a),at(b))),deg=x=>Math.acos(Math.max(-1,Math.min(1,x)))/rad,
+ ang=([a,b,c])=>deg(dot(unit(minus(P[a],P[b])),unit(minus(P[c],P[b])))),drop=(k,a,b,c)=>p(k,foot(P[a],P[b],P[c])),
+ base=(k,c=sky)=>{face(k,c);line(k+k[0],ice,2.6)},sel=(k,r,a)=>{focus=k;tri(k);if(r)right(r);if(a)angle(a,fmt(ang(a),1)+'°')},
+ tetra=(a,b,c,d)=>{base(b+c+d);face(a+b+c);face(a+c+d);edges(a+b+' '+a+c+' '+a+d)},
+ block=(x,y,h)=>{for(let [i,k]of [...'ABCDFGHE'].entries())p(k,[0,x,x,0][i%4],[0,0,y,y][i%4],i<4?0:h);base('ABCD');base('FGHE');edges('AF BG CH DE');view=[-30,21]},
+ read=(k,n)=>k+' = '+fmt(n),midp=(k,a,b)=>p(k,mid(P[a],P[b])),fixed=!over();
+ slider=loc(entry.slider);
+ switch(id){
+ case '2012-18':{
+ const d=fixed?20*sin(60)/sin(48):v,x=d*cos(72),h=sq(d*d-2*x*x);
+ p('A',0,0);p('B',20,0);p('C',20,20);p('D',0,20);p('V',10,10,10*h/x);p('P',x,x,h);p('Q',x,20-x,h);
+ base('ABCD');edges('AVB CVD');base('PBCQ');view=[-33,23];
+ if(!s){sel('ABP',null,'PBA');info=read('AP',d)}
+ else{p('X',x,x);p('T',20,x);guide('AC PX XT');sel('PTX','PXT','PTX');right('PTC');info='α = '+fmt(ang('PTX'),1)+'°';if(s===2){hot('PB BX',pink);angle('PBX','β',pink);info+='　β = '+fmt(ang('PBX'),1)+'°';focus+='B'}}
+ break}
+ case '2013-18':{
+ let cm=21*sin(105-atan(4/3))/sin(75),am=35-cm,d=sq(am*am+cm*cm-2*am*cm*cos(180-73*v/100)),x=(1225-d*d)/42,y=sq(784-x*x),n=21-.6*cm,m=(28*.8*cm-n*x)/y,h=sq(Math.max(0,(.8*cm)**2-m*m));
+ p('B',0,0);p('C',21,0);p('A',x,y);p('M',n,m,h);base('BMC');base('ABM');view=[-27,35];
+ if(s===0)sel('BMC',null,'BMC');if(s===1)sel('AMC',null,'AMC');
+ if(s>=2){p('N',n,0);p('X',x,0);p('Y',n,m);guide('AX AN MN MY YN');right('AXC');if(s===2){hot('AX MN');focus='BCAXNM'}else{sel('MNY','MYN');right('YNC');hot('AN',pink)}}
+ info=s<2?read('AC',d):read('CN',21-n)+'　'+read('CX',21-x);break}
+ case '2014-17':{
+ let a=70-asin(18*sin(110)/v),h=sq((v*sin(a))**2-25);
+ p('B',0,0);p('A',18,0);p('D',18,10);p('C',0,10);p('V',v*cos(a),5,h);
+ midp('P','A','B');midp('Q','C','D');midp('M','V','B');midp('N','V','C');base('ABCD');edges('AVB CVD');view=[-24,29];
+ if(!s)sel('VBA',null,'VBA');else{base('PQNM',gold);focus='PQNM';hot('PQ MN MP');if(s===2){drop('T','M','P','Q');hot('MT',mint);right('MTQ');focus+='T'}}
+ info=s===0?read('VB',v):read('PM',dist('P','M'))+'　'+read('S',7.5*sq(dist('P','M')**2-6.25))+' cm²';break}
+ case '2015-19':{
+ let ac=sq(2176-1920*cos(80)),c=asin(40*sin(80)/ac),a=(s<2?v:132)-c,x=ac*cos(a),y=ac*sin(a);
+ p('C',-x,0);p('D',x,0);p('A',0,y);base('ACD');p('M',0,0);
+ if(s<2){p('B',-x+24*cos(v),24*sin(v));p('U',x-24*cos(v),24*sin(v));base('ABC');base('ADU');view=front;sel(s?'ACD':'ABC',null,s?'CAD':'ABC');info=read('S',960*sin(80)+x*y)+' cm²　·　U = B′'}
+ else{
+ let yb=(y*y+576-x*x-1600)/(2*y),h=sq(576-x*x-yb*yb),start=[-x+24*cos(132),24*sin(132),0],end=[0,yb,h],pivot=foot(start,P.C,P.A),arm=minus(start,pivot),arc=deg(dot(unit(arm),unit(minus(end,pivot))))*v/100;
+ p('B',add(add(pivot,mul(arm,cos(arc))),[0,0,len(arm)*sin(arc)]));slider=t('摺起 %','Fold %');view=[-38,31];
+ if(v<100){p('U',-P.B[0],P.B[1],P.B[2]);base('ABC');base('ADU');hot('AC AD');focus='ABC';info='U = B′　'+read('BU',dist('B','U'))+' cm'}
+ else{tetra('B','C','D','A');p('H',0,yb);guide('AM BM BH');sel('AMB',null,'AMB');focus+='H';right('BHA');info=read('V',x*y*h/3)+' cm³'}
+ }break}
+ case '2016-19':{
+ let a=94-asin(10*sin(86)/15),y=(10*cos(a)-8*cos(v))/sin(v),h=sq(Math.max(0,36-y*y));
+ p('B',0,0);p('C',8,0);p('D',15*cos(v),15*sin(v));p('A',8,y,h);tetra('A','B','C','D');view=[-39,20];
+ if(s===0){sel('ABD',null,'ABD');hot('CD',mint)}else if(s===1){sel('ACD',null,'ACD');right('ACB')}else{p('H',8,y);sel('ABH','AHB');guide('HC');hot('AC',pink);focus+='C'}
+ info=read('CD',dist('C','D'))+'　'+read('CH',Math.abs(y));break}
+ case '2017-19':{
+ let ac=48*sin(108),af=5*ac/4,df=sq(af*af-v*v),cf=af/5,bf=sq(576+cf*cf-48*cf*cos(138)),x=bf*af*cos(asin(24*sin(138)/bf))/df,y=sq(bf*bf-x*x);
+ p('F',0,0);p('A',df,0,v);p('C',df/5,0,v/5);p('B',x,y);p('D',df,0);p('E',df/5,0);drop('P','A','F','B');base('ABC');base('BDF',mint);edges('FC BF');guide('AD CE AP PD');view=[23,40];
+ if(!s){sel('ADF','ADF');focus+='CE'}if(s===1)sel('ABF');if(s===2)sel('APD','ADP','APD');if(s===3)sel('BDF');
+ info=read('AD',v)+'　'+read('[BDF]',df*y/2)+' cm²';break}
+ case '2018-17':{
+ let h=60*sin(20),b=60*cos(20),d=60*sin(120)/sin(40),a=fixed?deg(1-(1600-(2*b-d)**2)/(2*h*h)):v;
+ p('B',0,0);p('D',d,0);p('A',b,h);p('C',d-b,h*cos(a),h*sin(a));base('ABD');base('BCD');view=[-20,33];
+ if(!s)sel('ABD',null,'ABD');else if(s===1)sel('ABC',null,'ABC');else{p('P',b,0);p('Q',d-b,0);p('X',b,h*cos(a),h*sin(a));guide('AP PQ QC CX');right('APQ');right('CQP');sel('APX',null,'APX');if(s===2)focus+='QC'}
+ info=read('AC',dist('A','C'))+' cm　'+read('θ',a)+'°';break}
+ case '2019-18':{
+ let b=108-asin(12*sin(72)/13),x=13-12*cos(b),h=12*sin(b),d=13*sin(60),a=fixed?deg(((x-6.5)**2+h*h+d*d-64)/(2*h*d)):v;
+ p('A',0,0);p('D',13,0);p('C',6.5,d);p('B',x,h*cos(a),h*sin(a));p('P',x,0);tetra('B','A','D','C');guide('BP PC');right('BPD');view=[-34,27];
+ if(!s)sel('BAD',null,'BAD');if(s===1)sel('APC');if(s===2){p('M',6.5,0);p('X',x,d);guide('CM CX');right('CMD');sel('BPX',null,'BPX');hot('PC',pink)}
+ info=read('AP',x)+'　'+read('BC',dist('B','C'));break}
+ case '2020-19':{
+ let r=60*sin(95)/sin(55),x=60*cos(30);p('Q',0,0);p('R',r,0);p('P',x,30*cos(v),30*sin(v));p('S',x+40*cos(30),10*cos(v),10*sin(v));base('PQRS');edges('PR');view=[24,40];
+ if(s<2){sel('PRS',null,'RPS');if(s===1){face('PQR',mint);focus+='Q'}}
+ else{p('H',x,0);p('G',x,P.P[1]);p('K',P.S[0],P.S[1]);guide('PG SK QR');sel(s===2?'PHG':'SRK',s===2?'PGH':'SKR',s===2?'PHG':'SRK')}
+ info=read('h(P)',P.P[2])+'　'+read('h(S)',P.S[2]);break}
+ case '2021-18':{
+ let a=45*cos(50),b=45*sin(50),d=40+b/tan(70);
+ p('E',0,0);p('B',0,b);p('C',40,b);p('D',d,0);p('A',-a*cos(v),0,a*sin(v));base('BCDE');base('ABE');edges('AD AC');drop('Q','A','C','D');view=[-24,29];
+ if(!s){hot('BE CD');focus='BECD';right('BED')}if(s===1){sel('AED');if(v===90)right('AED')}if(s===2)sel('CAD',null,'CAD');if(s===3){let k='E';if(v!==90){k='X';p(k,P.A[0],0)}sel('AQ'+k,'A'+k+'Q','AQ'+k);guide('CQ');right('AQC')}
+ info=read('CD',dist('C','D'))+'　'+read('∠CAD',ang('CAD'))+'°';break}
+ case '2012-40':case '2013-40':case '2025-40':{
+ const pq=id==='2025-40',vol=id==='2013-40',a=vol?v*sq(1.5):v,h=a*sq(2/3),[A,B,C,D]=pq?'PRSQ':'ABCD';
+ p(B,-a/2,0);p(C,a/2,0);p(D,0,a*sin(60));p('M',0,0);p('O',0,a*sin(60)/3);p(A,0,P.O[1],h);tetra(A,B,C,D);view=[-32,23];
+ if(!vol&&!pq){skip='O';guide('AM DM');hot('BC');sel('AMD',null,s?'AMD':null);right('AMB');right('DMC')}
+ else{guide(A+'O '+D+'M O'+B+' O'+C);sel(A+D+'O',A+'O'+D,pq&&s===2?'PQO':null);if(s<2)focus+='M';if(vol&&s===2){face('BCD',gold);focus+='BC'}}
+ info=vol?read('V',a*a*sq(3)*h/12)+' cm³':read(B+C,a)+'　'+read(A+'O',h);break}
+ case '2014-40':{
+ p('B',0,0);p('C',8,0);p('D',0,15);p('A',0,0,v);tetra('A','B','C','D');drop('H','B','C','D');guide('AH BH');right('BHC');sel(s===2?'ABH':'BCD',s===2?'ABH':'CBD',s===2?'AHB':null);if(s<2)focus+='H';info=read('tan θ',v*17/120);view=[-28,23];break}
+ case '2016-39':{
+ block(16,12,24);p('P',8,6);p('Q',16,12,v);guide('AC BD');if(!s){sel('ABC','ABC');focus+='P'}else sel('PFQ',null,s===2?'PFQ':null);info=read('PQ',dist('P','Q'))+'　'+read('sin ∠PFQ',sin(ang('PFQ')));break}
+ case '2017-39':{
+ p('A',0,0,v);p('D',0,0);p('B',20,0);p('C',0,21);tetra('A','B','C','D');sel(s===1?'BDC':'BAD',s===1?'BDC':'BDA',s===2?'BAD':null);face('ACD',mint);view=[-33,26];info=read('AB',dist('A','B'));break}
+ case '2018-41':{
+ block(12,8,13);p('X',0,8,v);p('Y',0,0,v);guide('XY BY');hot('BX');sel(s===1?'BAY':'BXY',s===1?'BAY':'XYB',s===2?'XBY':null);info=read('BY',dist('B','Y'))+'　'+read('BX',dist('B','X'));break}
+ case '2022-40':{
+ for(let [i,k] of [...'HCBGEDAF'].entries())p(k,[0,v,v,0][i%4],[0,0,v,v][i%4],i<4?0:v);
+ edges('HCBGH EDAFE EH CD BA FG');base('AFH');base(s===2?'FGH':'AFG',mint);hot('AF');view=[-37,24];if(s<2){sel('GFH',null,s?'GFH':null);right('AFG')}else{sel('AFG','AFG');focus+='H';right('AFH')}
+ info=read('AF',v)+'　'+read('FH',dist('F','H'));break}
+ case '2023-40':{
+ let a=v/10;p('A',0,0);p('B',5,0);p('C',5,5);p('D',0,5);p('V',2.5,2.5,sq(a*a-12.5));base('ABCD');edges('AVB CVD');face('ABV');face('BCV',mint);drop('M','A','B','V');hot('BV',mint);right('AMB');right('CMB');sel('AMC',null,s===2?'AMC':null);view=[-30,30];info=read('AV',a)+'　'+read('cos θ',cos(ang('AMC')));break}
+ case '2026-40':{
+ p('A',0,0,v);p('B',1,0,v);p('C',0,1,v);p('E',0,0);p('F',1,0);p('D',0,1);midp('M','B','C');base('ABC');base('EFD');edges('AE BF CD');face('BCE',mint);edges('BE CE');guide('AM EM');view=[19,29];if(!s){sel('ABC','BAC');focus+='M'}else sel('AME','MAE','AME');info=read('EM',dist('E','M'))+'　'+read('sin θ',v/dist('E','M'));break}
+ default: centres();
+ }
+ if(!flat&&mode==='isolate')view=plane(focus.slice(0,3));
+ function centres(){
+ const circ=(o,a,b,c,col=mint)=>{
+ let [x,y]=minus(P[b],P[a]),[u,w]=minus(P[c],P[a]),r=(x*x+y*y)/2,z=(u*u+w*w)/2,d=x*w-y*u;
+ p(o,add(P[a],[(r*w-y*z)/d,(x*z-r*u)/d,0]));labels[o]=col;ring(o,dist(o,a),col);guide(o+a+' '+o+b+' '+o+c,col)
+ },inc=(o,a,b,c)=>{
+ let x=dist(b,c),y=dist(a,c),z=dist(a,b);p(o,mul(add(add(mul(P[a],x),mul(P[b],y)),mul(P[c],z)),1/(x+y+z)));labels[o]=mint;circleIn(a+b+c,o)
+ },coord=k=>k+' ('+fmt(P[k][0])+', '+fmt(P[k][1])+')',
+ refl=(a,o,b)=>minus(mul(foot(P[b],P[a],P[o]),2),P[b]),
+ meet=(a,b,c,d)=>{let h=minus(b,a),k=minus(d,c);return add(a,mul(h,cross(minus(c,a),k)[2]/cross(h,k)[2]))},
+ ray=(a,b)=>{let end=add(P[a],mul(minus(P[b],P[a]),v/100));line([P[a],end],gold,3.6);spot(end,gold)},
+ axis=(x,y,z,w)=>{line([[x,0,0],[y,0,0]],ice,1.2,true);line([[0,z,0],[0,w,0]],ice,1.2,true)};
+ switch(id){
+ case '2013-43':
+ p('O',0,0);p('A',0,v);p('B',30,v);base('OAB');right('OAB');hot('OB');if(s)circ('M','O','A','B');info=read('y(M)',v/2);break;
+ case '2015-42':{
+ p('O',0,0);p('P',0,60);p('Q',96,v);base('OPQ');p('M',0,v);hot('QM');right('QMO');
+ if(s){p('H',(60-v)*v/96,v);drop('N','P','O','Q');hot('PN',mint);right('PNQ');labels.H=pink}
+ info=s?coord('H'):read('y',v);break}
+ case '2017-41':
+ p('O',0,0);p('P',7,0);p('Q',0,v);base('OPQ');inc('I','O','P','Q');p('Y',0,21/4);hot('PY');guide('OI PI QI');info=coord('I')+'　'+read('3x + 4y',3*P.I[0]+4*P.I[1]);break;
+ case '2015-18':{
+ let y=v*v+5;p('O',0,0);p('S',v,y);p('T',v,2-y);p('M',v,1);base('OST');axis(-1,v+3,2-y,y);hot('ST');
+ if(s<2)for(let j of [-1,1])line(Array.from({length:41},(_,i)=>[v+(i-20)/10,1+j*(y-1+2*((i-20)/10)**2),0]),mint,2);
+ if(s===2){p('J',(v*v-1+(y-1)**2)/(2*v),1);hot('JM',pink);guide('JS JT JO');right('JMS');labels.J=pink}
+ info=coord('M')+'　'+read('ST',dist('S','T'));break}
+ case '2016-20':{
+ p('O',0,0);p('Q',40,30);p('M',20,15);p('P',20-.6*v,15+.8*v);let d=(625-v*v)/(2*v),r=d+v;
+ p('J',20+.6*d,15-.8*d);base('OPQ');guide('PJ JO JQ');labels.J=mint;if(!s)inc('I','O','P','Q');right('PMQ');
+ if(s)ring('J',r,pink);
+ if(s>=2){let c=P.J[1]-.75*P.J[0],u=c+1.25*r,w=c-1.25*r;p('S',-4*u/3,0);p('T',0,u);p('U',-4*w/3,0);p('V',0,w);axis(P.S[0],P.U[0],w,u);base('STUV',gold);hot('ST UV');if(s===2)for(let [a,b]of ['ST','UV'])line([P.J,foot(P.J,P[a],P[b])],mint,2,true)}
+ info=coord('J')+'　'+read('R',r);break}
+ case '2018-18':{
+ p('S',v,0);p('Q',-4,-48);p('R',-4,75);base('QRS');hot('QS SR');axis(-8,v,-48,75);if(v===56)right('QSR');
+ if(s===2)circ('P','Q','R','S');info=read('∠QSR',ang('QSR'))+'°';break}
+ case '2018-19':{
+ p('G',8,2);p('D',18,39);p('E',0,-4.2);p('F',meet(P.D,refl('D','G','E'),P.E,refl('E','G','D')));base('DEF');circleIn('DEF','G');drop('T','G','D','E');right('GTE');ray('G','T');if(s){ray('E','G');ray('D','G')}if(s===2)angle('DFE','θ');info=s===2?read('∠DFE',ang('DFE'))+'°':'GT = 5';break}
+ case '2019-17':{
+ let [a,b,c]=s?'OHK':'CDE';p(a,0,0);p(b,9,12);p(c,14,0);base(a+b+c);inc('I',a,b,c);guide(a+'I '+b+'I '+c+'I');p('P',7.5+v/8,v);hot(b+'P');for(let k of [a,c])line([P.P,foot(P.P,P[b],P[k])],pink,3);
+ if(s===3)line([[-1,106/8,0],[16,89/8,0]],gold,2.6);info=coord('P')+'　'+read('d',dist('P',foot(P.P,P[a],P[b])));break}
+ case '2019-19':{
+ p('O',0,0);p('F',4,33);p(s===2&&fixed?'V':'U',3*v-1,28-9*v);let a=P.V?'V':'U';base('OF'+a);hot('OF');if(s)circ('J','O','F',a);if(s===2){p('G',-4,37);guide('FG GO',pink)}if(fixed)right('O'+a+'F');info=coord(a)+'　'+read('∠F'+a+'O',ang('F'+a+'O'))+'°';break}
+ case '2020-17':
+ p('J',0,3);p('D',v-2,v*v+4);p('E',v+2,-v*v-4);axis(-6,6,P.E[1],P.D[1]);hot('JD');hot('JE',mint);if(s){ring('J',dist('J','D'),gold);ring('J',dist('J','E'))}info=read('JD',dist('J','D'))+'　'+read('JE',dist('J','E'));break;
+ case '2021-19':
+ p('Q',7+6*v,4+5*v);p('R',7-6*v,4+5*v);p('S',7,4-3*v);base('QRS');midp('M','Q','R');guide('MS');if(s){inc('U','Q','R','S');drop('T','U','Q','S');right('UTS');if(s>=2){p('V',-29,-14);hot('STUVS');if(fixed)right('TSV')}}info=s?coord('U')+'　'+read('r',3*v):coord('Q');break;
+ case '2022-19':{
+ p('G',83,112);p('A',158,12);let d=125-v*v/125,h=v*sq(1-v*v/15625);p('M',158-.6*d,12+.8*d);p('P',add(P.M,[.8*h,.6*h,0]));p('Q',minus(P.M,[.8*h,.6*h,0]));base('APQ');if(s<2)ring('G',v);guide('AG GP GQ');right('GPA');right('GQA');hot('PQ');if(s>=2)inc('I','A','P','Q');if(s===3){midp('J','A','G');ring('J',62.5,pink)}
+ info=s<2?coord('M'):coord('I')+'　'+read('r',dist('I','M'));break}
+ case '2023-19':{
+ p('O',0,0);p('P',50,0);p('R',14,2*v);p('Q',32,v);p('G',25,v-126/v);base('OPR');labels.G=mint;hot('OQ');guide('GQ GO GP');if(!s){ring('G',dist('G','O'));midp('M','O','P');guide('GM')}
+ if(s){p('H',14,252/v);labels.H=pink;drop('D','R','O','P');guide('RD OH',pink);right('RDP')}
+ if(s===2){p('S',32,0);guide('QS');angle('PQS','α');angle('POQ','β',mint)}
+ if(s>=3){inc('I','O','P','R');if(s===4){tri('GHR',pink);tri('IPQ')}}
+ info=coord('G')+(s?'　'+coord('H'):'');break}
+ case '2024-17':{
+ p('Q',10,-1);p('R',-4,-9);p('S',4,3);p('G',3,-5);base('QRS');hot('QR');line([[-1,2,0],[7,-12,0]],mint,2.8);if(s){ring('G',sq(65));drop('N','G','R','S');guide('GN GS');right('GNS')}
+ if(s===2){p('U',v,4);let [x,y]=minus(P.U,P.G),d=x*x+y*y,z=sq(65*(d-65));for(let [k,f]of [['V',1],['W',-1]])p(k,3+(65*x-f*y*z)/d,-5+(65*y+f*x*z)/d);base('UVW',gold);guide('UG GV GW');right('UVG');right('UWG');midp('J','U','G');ring('J',sq(d)/2,pink);info=read('S',Math.PI*d/4)}
+ else info=coord('G');break}
+ case '2025-18':{
+ let w=(v*v-2*v-29)/(5*v+1);p('O',0,0);p('R',v-4,7);p('S',v+2,-3);p('T',5*w,3*w);base('RST');hot('RS');
+ if(s){drop('V','T','R','S');guide('TV VO OS RO');right('TVS');labels.O=mint}
+ if(s===2){p('U',-5,5);midp('J','S','T');ring('J',dist('S','J'));hot('SUT',pink);if(fixed)right('SUT')}
+ info=coord('T');break}
+ case '2025-19':{
+ p('P',-20,1);p('I',-10,1);p('Q',-20+.6*v,1-.8*v);p('R',meet(P.P,[-17,5,0],P.Q,refl('Q','I','P')));base('PQR');circleIn('PQR','I');guide('PI QI RI');hot('PQ');if(s===1)angle('IPQ','α');if(s===2)angle('IQP','β');if(s===3){circ('G','P','Q','R',pink);angle('PRQ','θ')}info=s===3?read('r',dist('G','P')):read('IQ',dist('I','Q'));break}
+ case '2026-16':
+ p('P',7,8);p('Q',-13,20);p('R',1,-2);p('G',-6,9);midp('M','P','Q');midp('N','P','R');base('PQR');ring('G',sq(170));ray('M','G');ray('N','G');right('GMQ');right('GNR');if(s)right('QPR');if(s===2){p('H',6.5,1.5);hot('PHR');guide('GP GR');right('GPH');right('GRH');angle('PHR','θ')}info=s===2?read('θ',ang('PHR'))+'°':coord('G');break;
+ }
+ }
+}else if(q===0){
  const x=70*cos(bad),h=de*sin(v),y=de*cos(v),cx=AC*cos(bad-(125-acd)),cy=AC*sin(bad-(125-acd));
  p('A',0,0);p('B',90,0);p('D',x,y,h);p('C',cx,cy*cos(v),cy*sin(v));p('V',x-44,y+sq(6400-1936-h*h));
  p('E',x,0);p('H',x,y);floor=[-82,112,-25,133,15];
@@ -424,24 +609,83 @@ let sweep=0;
 const glyphs={
  box:'M12 2 2 8v9l10 5 10-5V8L12 2ZM2 8l10 5 10-5M12 13v9M7 5l10 5.5',tri:'M2 20 12 3 22 20H2ZM12 3v17M7 11.5 22 20M17 11.5 2 20',reset:'M3 10a9 9 0 1 1 2 8M3 3v7h7',minus:'M5 12h14',plus:'M5 12h14M12 5v14',max:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',play:'M6 4v16l13-8Z',stop:'M8 5v14M16 5v14',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',light:'M9 21h6M9 17h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9Z',orbit:'M12 4a8 8 0 1 0 .001 0M4 10c-10 7 15 8 18 3 1-1 0-2-2-3M12 2v4M12 18v4',hand:'M7 14V5a2 2 0 0 1 4 0v6-3a2 2 0 0 1 4 0v4-2a2 2 0 0 1 4 0v6a6 6 0 0 1-6 6h-2c-4 0-6-6-9-9q1-4 5 1Z',globe:'M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-8 10 0 20 8-10 0-20Z',slice:'M3 19 12 4l9 15ZM6 13h12M12 4v15'};
 function ico(k,w=18){return '<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+glyphs[k]+'"/></svg>'}
-function mini(i){
- if(i>=6)i=[0,1,2,1,5,3,4,3][i-6];
- let d=['M4 41 32 53 64 38 54 17 22 6ZM4 41 64 38M22 6 32 53M54 17 32 53','M4 41 36 53 65 35 31 6ZM31 6 36 53M4 41 65 35','M5 46 63 46 35 5ZM5 46 35 31 63 46M35 5V31','M4 39 34 15 64 39ZM34 3V55M4 39 50 26M64 39 18 26','M12 52V6L59 52ZM12 37H27V52','M7 49 34 5 61 49ZM34 5V49'][i];
- return '<svg viewBox="0 0 68 60" aria-hidden="true"><g fill="#d6ebff" stroke="#2357bb" stroke-width="1.9" stroke-linejoin="round"><path d="'+d+'"/>'+(i===5?'<circle cx="34" cy="35" r="29" fill="none"/>':'')+(i===5||i===4?'<circle cx="'+(i===5?34:26)+'" cy="'+(i===5?34:38)+'" r="14" fill="#68e5ce88" stroke="#008e88"/>':'')+'</g><path d="'+['M4 41 22 6','M31 6 34 38 20 47Z','M5 46 63 46 35 5Z','M34 10V45','M12 38H26V52','M34 5V49'][i]+'" stroke="#ed9a12" fill="#ffd96747" stroke-width="2.8"/><circle cx="'+[22,31,35,34,26,34][i]+'" cy="'+[6,6,5,30,38,34][i]+'" r="3.6" fill="#ffcc54" stroke="#ad6400"/></svg>'
-}
 const button=(act,text,icon,cls='',hint='')=>'<button data-act="'+act+'" class="'+cls+'" '+(hint?'aria-label="'+hint+'" title="'+hint+'"':'')+'>'+(icon?ico(icon):'')+text+'</button>';
 const over=()=>v!==bounds[q][2];
+const meta={"2012-18zh": ["assets/B-student-2.pdf", 12, [35, 137, 560, 594]], "2012-18en": ["en/assets/B-student-5.pdf", 6, [35, 137, 560, 580]], "2013-18zh": ["assets/B-student-2.pdf", 13, [35, 137, 560, 522]], "2013-18en": ["en/assets/B-student-5.pdf", 8, [35, 137, 560, 465]], "2014-17zh": ["assets/B-student-2.pdf", 14, [35, 137, 560, 562]], "2014-17en": ["en/assets/B-student-5.pdf", 10, [35, 137, 560, 503]], "2015-18zh": ["assets/B-student-0.pdf", 7, [35, 137, 560, 326]], "2015-18en": ["en/assets/B-student-0.pdf", 7, [35, 137, 560, 255]], "2015-19zh": ["assets/B-student-3.pdf", 0, [35, 137, 560, 576]], "2015-19en": ["en/assets/B-student-5.pdf", 12, [35, 137, 560, 524]], "2016-19zh": ["assets/B-student-3.pdf", 1, [35, 137, 560, 533]], "2016-19en": ["en/assets/B-student-5.pdf", 14, [35, 137, 560, 533]], "2016-20zh": ["assets/B-student-2.pdf", 7, [35, 137, 560, 342]], "2016-20en": ["en/assets/B-student-4.pdf", 11, [35, 137, 560, 299]], "2017-19zh": ["assets/B-student-3.pdf", 2, [35, 137, 560, 570]], "2017-19en": ["en/assets/B-student-6.pdf", 1, [35, 137, 560, 503]], "2018-17zh": ["assets/B-student-3.pdf", 3, [35, 137, 560, 461]], "2018-17en": ["en/assets/B-student-6.pdf", 3, [35, 137, 560, 427]], "2018-18zh": ["assets/B-student-0.pdf", 10, [35, 137, 560, 336]], "2018-18en": ["en/assets/B-student-0.pdf", 11, [35, 137, 560, 265]], "2018-19zh": ["assets/B-student-2.pdf", 8, [35, 137, 560, 328]], "2018-19en": ["en/assets/B-student-4.pdf", 13, [35, 137, 560, 259]], "2019-17zh": ["assets/B-student-3.pdf", 13, [35, 137, 560, 290]], "2019-17en": ["en/assets/B-student-7.pdf", 2, [35, 137, 560, 257]], "2019-18zh": ["assets/B-student-3.pdf", 4, [35, 137, 560, 579]], "2019-18en": ["en/assets/B-student-6.pdf", 5, [35, 137, 560, 564]], "2019-19zh": ["assets/B-student-0.pdf", 11, [35, 137, 560, 412]], "2019-19en": ["en/assets/B-student-0.pdf", 13, [35, 137, 560, 307]], "2020-17zh": ["assets/B-student-0.pdf", 12, [35, 137, 560, 282]], "2020-17en": ["en/assets/B-student-1.pdf", 12, [35, 137, 560, 237]], "2020-19zh": ["assets/B-student-3.pdf", 5, [35, 137, 560, 638]], "2020-19en": ["en/assets/B-student-6.pdf", 7, [35, 137, 560, 597]], "2021-18zh": ["assets/B-student-3.pdf", 7, [35, 137, 560, 586]], "2021-18en": ["en/assets/B-student-6.pdf", 9, [35, 137, 560, 567]], "2021-19zh": ["assets/B-student-0.pdf", 13, [35, 137, 560, 395]], "2021-19en": ["en/assets/B-student-1.pdf", 0, [35, 137, 560, 310]], "2022-18zh": ["assets/B-student-3.pdf", 8, [35, 137, 560, 594]], "2022-18en": ["en/assets/B-student-6.pdf", 11, [35, 137, 560, 570]], "2022-19zh": ["assets/B-student-4.pdf", 0, [35, 137, 560, 371]], "2022-19en": ["en/assets/B-student-7.pdf", 6, [35, 137, 560, 259]], "2023-17zh": ["assets/B-student-3.pdf", 9, [35, 137, 560, 525]], "2023-17en": ["en/assets/B-student-6.pdf", 13, [35, 137, 560, 508]], "2023-19zh": ["assets/B-student-4.pdf", 1, [35, 137, 560, 336]], "2023-19en": ["en/assets/B-student-7.pdf", 8, [35, 137, 560, 276]], "2024-17zh": ["assets/B-student-2.pdf", 10, [35, 137, 560, 358]], "2024-17en": ["en/assets/B-student-5.pdf", 2, [35, 137, 560, 293]], "2024-18zh": ["assets/B-student-3.pdf", 10, [35, 137, 560, 632]], "2024-18en": ["en/assets/B-student-7.pdf", 0, [35, 137, 560, 600]], "2025-18zh": ["assets/B-student-1.pdf", 1, [35, 137, 560, 342]], "2025-18en": ["en/assets/B-student-1.pdf", 4, [35, 137, 560, 288]], "2025-19zh": ["assets/B-student-4.pdf", 2, [35, 137, 560, 366]], "2025-19en": ["en/assets/B-student-7.pdf", 10, [35, 137, 560, 302]], "2026-16zh": ["assets/B-student-2.pdf", 11, [35, 137, 560, 282]], "2026-16en": ["en/assets/B-student-4.pdf", 7, [35, 137, 560, 264]], "2026-17zh": ["assets/B-student-3.pdf", 12, [35, 137, 560, 514]], "2026-17en": ["en/assets/B-student-5.pdf", 4, [35, 137, 560, 508]], "2026-19zh": ["assets/B-student-1.pdf", 2, [35, 137, 560, 395]], "2026-19en": ["en/assets/B-student-1.pdf", 6, [35, 137, 560, 432]], "2012-40zh": ["paper2/media/2012-40ZH.webp", -1, [159, 204, 1074, 786]], "2012-40en": ["paper2/media/2012-40EN.webp", -1, [87, 175, 1114, 793]], "2013-40zh": ["paper2/media/2013-40ZH.webp", -1, [159, 213, 670, 450]], "2013-40en": ["paper2/media/2013-40EN.webp", -1, [88, 197, 819, 574]], "2013-43zh": ["paper2/media/2013-43ZH.webp", -1, [159, 214, 1103, 449]], "2013-43en": ["paper2/media/2013-43EN.webp", -1, [88, 212, 818, 544]], "2014-40zh": ["paper2/media/2014-40ZH.webp", -1, [159, 191, 1117, 858]], "2014-40en": ["paper2/media/2014-40EN.webp", -1, [86, 169, 593, 858]], "2015-42zh": ["paper2/media/2015-42ZH.webp", -1, [159, 214, 1053, 449]], "2015-42en": ["paper2/media/2015-42EN.webp", -1, [87, 212, 1114, 453]], "2016-39zh": ["paper2/media/2016-39ZH.webp", -1, [159, 183, 1117, 862]], "2016-39en": ["paper2/media/2016-39EN.webp", -1, [86, 169, 565, 841]], "2017-39zh": ["paper2/media/2017-39ZH.webp", -1, [159, 204, 1117, 805]], "2017-39en": ["paper2/media/2017-39EN.webp", -1, [86, 173, 673, 898]], "2017-41zh": ["paper2/media/2017-41ZH.webp", -1, [159, 214, 1116, 484]], "2017-41en": ["paper2/media/2017-41EN.webp", -1, [88, 213, 819, 578]], "2018-41zh": ["paper2/media/2018-41ZH.webp", -1, [159, 197, 1117, 865]], "2018-41en": ["paper2/media/2018-41EN.webp", -1, [87, 169, 1038, 887]], "2019-40zh": ["paper2/media/2019-40ZH.webp", -1, [159, 192, 1116, 795]], "2019-40en": ["paper2/media/2019-40EN.webp", -1, [87, 171, 665, 837]], "2019-41zh": ["paper2/media/2019-41ZH.webp", -1, [159, 215, 813, 584]], "2019-41en": ["paper2/media/2019-41EN.webp", -1, [88, 208, 1098, 670]], "2020-38zh": ["paper2/media/2020-38ZH.webp", -1, [159, 190, 1116, 814]], "2020-38en": ["paper2/media/2020-38EN.webp", -1, [87, 175, 1112, 850]], "2020-40zh": ["paper2/media/2020-40ZH.webp", -1, [159, 213, 1115, 484]], "2020-40en": ["paper2/media/2020-40EN.webp", -1, [88, 212, 819, 578]], "2021-41zh": ["paper2/media/2021-41ZH.webp", -1, [159, 214, 1117, 484]], "2021-41en": ["paper2/media/2021-41EN.webp", -1, [90, 214, 801, 542]], "2022-40zh": ["paper2/media/2022-40ZH.webp", -1, [159, 200, 1117, 822]], "2022-40en": ["paper2/media/2022-40EN.webp", -1, [86, 168, 625, 859]], "2022-41zh": ["paper2/media/2022-41ZH.webp", -1, [159, 213, 1116, 484]], "2022-41en": ["paper2/media/2022-41EN.webp", -1, [88, 213, 819, 578]], "2023-40zh": ["paper2/media/2023-40ZH.webp", -1, [159, 214, 1116, 507]], "2023-40en": ["paper2/media/2023-40EN.webp", -1, [87, 212, 1115, 506]], "2024-40zh": ["paper2/media/2024-40ZH.webp", -1, [159, 193, 1118, 874]], "2024-40en": ["paper2/media/2024-40EN.webp", -1, [87, 171, 1055, 857]], "2024-41zh": ["paper2/media/2024-41ZH.webp", -1, [159, 214, 1116, 619]], "2024-41en": ["paper2/media/2024-41EN.webp", -1, [87, 203, 1114, 611]], "2025-40zh": ["paper2/media/2025-40ZH.webp", -1, [159, 214, 883, 449]], "2025-40en": ["paper2/media/2025-40EN.webp", -1, [87, 212, 1113, 452]], "2025-41zh": ["paper2/media/2025-41ZH.webp", -1, [159, 214, 1117, 484]], "2025-41en": ["paper2/media/2025-41EN.webp", -1, [87, 212, 1114, 482]], "2026-40zh": ["paper2/media/2026-40ZH.webp", -1, [159, 185, 1117, 863]], "2026-40en": ["paper2/media/2026-40EN.webp", -1, [86, 169, 992, 872]]},embedded=null;
+let docRef,docAsset,rev=0;
+async function readQuestion(){
+ const ticket=++rev,key=ids[q]+t('zh','en'),[asset,idx,[x,y,w,h]]=meta[key],wrap=$('#paper'),pane=$('#questionPic');
+ const title=ref(q),txt=t('完整題目','Full question');
+ $('#questionHeading').textContent=title;
+ $('#readTitle').textContent=txt;
+ $('#magnify').textContent=t('放大題目','Enlarge');
+ $('#start').innerHTML=t('看解題動畫','Explore model')+ico('right');
+ $('#backRead').textContent=t('↑ 重看題目','↑ Read question');
+ $('#errata').textContent=ids[q]==='2025-19'?t('勘誤　依評卷參考，圓方程的一次項應為 ax，題庫的 4ax 已在此更正。','Correction • The marking scheme uses ax in the circle equation. This view corrects the bank’s 4ax.'):'';
+ $('#status').textContent=t('載入題目中…','Loading question…');
+ pane.replaceChildren();pane.classList.remove('bigger');pane.scrollLeft=0;
+ let url='../'+asset;
+ try{
+  let el;
+  if(embedded){
+   el=new Image();el.src=embedded[key];await el.decode();
+  }else{
+   el=document.createElement('canvas');let ctx=el.getContext('2d');
+   if(idx<0){
+    let pic=new Image();pic.src=url;await pic.decode();if(ticket!==rev)return;
+    el.width=w-x;el.height=h-y;ctx.drawImage(pic,x,y,w-x,h-y,0,0,w-x,h-y)
+   }else{
+    const pdf=await import('../vendor/pdf.min.mjs');if(ticket!==rev)return;
+    pdf.GlobalWorkerOptions.workerSrc=new URL('../vendor/pdf.worker.min.mjs',location.href).href;
+    if(docAsset!==asset){const old=docRef;docAsset=asset;docRef=pdf.getDocument(url);if(old)old.destroy().catch(()=>{})}
+    const doc=await docRef.promise;if(ticket!==rev)return;
+    const page=await doc.getPage(idx+1);if(ticket!==rev)return;
+    const scale=2.6;el.width=Math.ceil((w-x)*scale);el.height=Math.ceil((h-y)*scale);
+    await page.render({canvasContext:ctx,viewport:page.getViewport({scale}),transform:[1,0,0,1,-x*scale,-y*scale]}).promise;
+    if(ids[q]==='2025-19'){const [a,b,c,d]=en?[462.5,148,467.95,163]:[389.02,139,395.82,158];ctx.fillStyle='#fff';ctx.fillRect((a-x)*scale,(b-y)*scale,(c-a)*scale,(d-b)*scale)}
+   }
+  }
+  if(ticket!==rev)return;
+  el.setAttribute('role','img');el.setAttribute('aria-label',title+' · '+titles()[q]+' · '+txt);
+  pane.style.setProperty('--size',(idx<0?Math.min(930,Math.max(350,(w-x)*.94)):930)+'px');
+  pane.append(el);$('#status').textContent='';
+ }catch(err){
+  if(ticket!==rev)return;
+  if(!embedded){const a=document.createElement('a');a.href=url+(idx<0?'':'#page='+(idx+1));a.target='_blank';a.rel='noopener';a.textContent=t('開啟題庫原頁','Open bank page');$('#status').replaceChildren(a)}
+  else $('#status').textContent=t('未能解碼題圖','Could not decode question')
+ }
+}
+$('#magnify').onclick=()=>{let on=$('#questionPic').classList.toggle('bigger');$('#magnify').textContent=on?t('還原大小','Fit width'):t('放大題目','Enlarge');$('#paper').open=true};
+$('#start').onclick=()=>$('.workspace').scrollIntoView({block:'start'});
+$('#backRead').onclick=()=>{$('#paper').open=true;$('#paper').scrollIntoView()};
+const loc=s=>s.split('|')[en?1:0]||s.split('|')[0];
+function moreCases(){
+ const e=extra[ids[q]];
+ return e.rows.map(([title,body,math],i)=>{
+ const next=e.rows[i+1],hint=next?t('下一步　','Next · ')+loc(next[0]):(solid(q)?t('按「抽出」檢查截面，再回到題圖指出對應的邊。','Isolate the section, then locate its edges in the question.'):t('改動滑桿，再試說明哪些幾何關係保持不變。','Move the slider. Which geometric relationships stay the same?'));
+ const quiz=!i&&e.answer?[t('先選原題答案','Try the original question'),['A','B','C','D'],'ABCD'.indexOf(e.answer),t('按下一步核對推理。','Step forward to check the reasoning.')]:null;
+ return [loc(title),loc(body),math,hint,quiz]
+ })
+}
+function finder(){
+ const names=titles(),labs=[t('立體三角應用','3D trigonometry'),t('三角形的心','Triangle centres')];
+ $('nav').innerHTML=groups.map((g,j)=>button('q'+g[0],labs[j]+' · '+g.length,j?'tri':'box',g.includes(q)?'on':'')).join('');
+ $('#choose').innerHTML=groups.map((g,j)=>[true,false].map(p=>'<optgroup label="'+labs[j]+' · '+(p?t('卷一','Paper 1'):t('卷二','Paper 2'))+'">'+g.filter(i=>paper1(i)===p).map(i=>'<option value="'+i+'" '+(i===q?'selected':'')+'>'+ref(i)+'　'+names[i]+'</option>').join('')+'</optgroup>').join('')).join('');
+ $('#choose').setAttribute('aria-label',t('選題','Select question'));
+ const n=order.indexOf(q);
+ $('#before').innerHTML=button('q'+order[(n+order.length-1)%order.length],'','left','',t('上一題','Previous question'));
+ $('#after').innerHTML=button('q'+order[(n+1)%order.length],'','right','',t('下一題','Next question'));
+ $('#num').textContent=(n+1)+' / '+order.length;
+ $('#paper').open=true;readQuestion()
+}
+
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#brand').textContent=t('立體幾何研習室','Geometry Lab');
- $('nav').innerHTML=button('q6',t('立體三角應用','3D trigonometry'),'box',solid(q)?'on':'')+button('q10',t('三角形的心','Triangle centres'),'tri',!solid(q)?'on':'');
  const bank=$('#bank');bank.textContent=t('返回題庫','Question bank');bank.href='https://davidkamfu-star.github.io/ch6/math-bank/?lang='+t('zh','en');
  $('#lang').innerHTML=ico('globe',16)+t('English','繁中');
- const group=groups[solid(q)?0:1],pick=q>=6?group.slice(0,4):group.slice(4),names=titles();
- $('#sets').innerHTML='<b>'+t('本課題共 7 題','7 problems')+'</b>'+button('q'+group[0],t('第二組 · 4 題','Set 2 · 4'),null,q>=6?'on':'')+button('q'+group[4],t('第一組 · 3 題','Set 1 · 3'),null,q<6?'on':'');
- $('#cases').classList.toggle('four',pick.length===4);
- $('#cases').innerHTML=pick.map(i=>button('q'+i,mini(i)+'<span><small>'+ref(i)+'</small>'+names[i]+'</span>',null,i===q?'topic on':'topic')).join('');
- $('#choose').innerHTML=order.map(i=>'<option value="'+i+'" '+(i===q?'selected':'')+'>'+ref(i)+'　'+names[i]+'</option>').join('');$('#choose').setAttribute('aria-label',t('選題','Select question'));
- $('#prompt summary').textContent=t('題目重點','Question')+'　'+ref(q);$('#prompt p').textContent=prompts();
+ finder();
+ $('#prompt').hidden=q>=14;
+ if(q<14){$('#prompt summary').textContent=t('題目重點','Question summary')+'　'+ref(q);$('#prompt p').textContent=prompts()}
  $('.source').textContent=t('依題庫資料繪製 · 拖動旋轉，方向鍵微調，按 ← 或 → 切換步驟。','Modelled from the question bank. Drag to rotate or focus the diagram and use arrow keys. Outside the diagram, ← and → change steps.');
  $('.tools').innerHTML='<div class="tag">'+ref(q)+'</div>'+button('minus','','minus','end',t('縮小','Zoom out'))+button('plus','','plus','',t('放大','Zoom in'))+button('reset','','reset','',t('重設視角','Reset view'))+(document.fullscreenEnabled?button('max','','max','',t('全螢幕','Full screen')):'');
  let m=model(),[min,max]=bounds[q];
@@ -465,7 +709,7 @@ function update(){
  const fold=$('[data-act=fold]');if(fold)fold.innerHTML=ico('slice')+(v===180?t('摺起','Fold'):t('攤平','Unfold'));
  $('#moveX').hidden=q!==6||step!==5;
  $('#xpos').value=offsetX;$('#moveX b').textContent='FX = '+Math.abs(offsetX);
- const m=model();$('output').textContent=v+(degrees(q)?'°':'');$('#param').value=v;
+ const m=model();$('output').textContent=(q>=14&&!over()&&ids[q]==='2012-18'?23.3:q>=14&&!over()&&ids[q]==='2018-17'?71.9:q>=14&&!over()&&ids[q]==='2019-18'?43.75:v)+(degrees(q)?'°':'');$('#param').value=v;
  $('.readout').innerHTML='<b>'+([5,8,13].includes(q)?t('示例','Example'):over()?t('探索','Explore'):t('原題','Original'))+'</b>　'+m.info;
  $('#warning').textContent=over()&&![5,8,13].includes(q)?t('以下按原題數值計算 ↓\n','Original values below ↓\n'):'';
  draw()
@@ -479,7 +723,7 @@ function sweepModel(target){
  const start=performance.now(),initial=v,[lo,hi]=bounds[q],points=target?[initial,target]:[initial,hi,lo,initial];
  $('#sweep').innerHTML=ico('stop');$('#sweep').setAttribute('aria-pressed','true');
  function tick(now){
-  let f=(now-start)/(target?1500:4100);
+  let f=Math.max(0,now-start)/(target?1500:4100);
   if(f>=points.length-1){v=points.at(-1);stopSweep()}
   else{let i=Math.floor(f);v=Math.round(points[i]+(points[i+1]-points[i])*(1-Math.cos(Math.PI*(f-i)))/2);sweep=requestAnimationFrame(tick)}
   if(mode==='guide'||mode==='isolate')cam=model().view;
@@ -504,7 +748,13 @@ function toView(name='guide',now=false){
 function jump(n,fromAuto=false){
  if(n<0||n>=steps().length)return;
  if(!fromAuto||n===steps().length-1)pause();
+ const foldChange=ids[q]==='2015-19'&&((step<2)!==(n<2));
+ if(foldChange){
+  const r=bounds[q]=n<2?extra[ids[q]].b:[0,100,100];
+  v=r[2];$('#param').min=r[0];$('#param').max=r[1];
+ }
  step=n;answered=null;lesson();toView();update();
+ if(foldChange){$('.play label').textContent=model().slider;if(n===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v=0;sweepModel(100)}}
  scene.setAttribute('aria-label',titles()[q]+' · '+steps()[step][0]);
  if(matchMedia('(max-width:780px)').matches&&$('.stage').getBoundingClientRect().top<0)$('.stage').scrollIntoView({block:'start'});
 }
@@ -512,7 +762,7 @@ function url(){
  try{const u=new URL(location.href);u.searchParams.set('q',ids[q]);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}catch{}
 }
 function openQ(i,now=false){
- pause();stopMotion();q=i;step=0;offsetX=3;v=bounds[i][2];answered=null;mode='guide';$('#prompt').open=false;render();url();toView('guide',now)
+ pause();stopMotion();q=i;step=0;if(q>=14)bounds[q]=extra[ids[q]].b;offsetX=3;v=bounds[i][2];answered=null;mode='guide';$('#prompt').open=false;render();url();toView('guide',now)
 }
 function cycle(){
  auto=setTimeout(()=>{if(step<steps().length-1){jump(step+1,true);if(auto)cycle()}else pause()},10500);
@@ -531,7 +781,7 @@ document.onclick=e=>{
  if(a==='sweep'){if(auto){pause();lesson()}if(sweep)stopSweep();else sweepModel();return}
  if(a==='auto'){stopSweep();if(auto)pause();else{if(step===steps().length-1)jump(0);cycle()}lesson();update();return}
  if(auto){pause();lesson();update()}
- if(/^q\d+$/.test(a)){openQ(+a.slice(1));return}
+ if(/^q\d+$/.test(a)){openQ(+a.slice(1));window.scrollTo(0,0);return}
  if(/^s\d$/.test(a)){jump(+a[1]);return}
  if(/^a\d$/.test(a)){answer(+a[1]);return}
  if(a==='prev')jump(step-1);

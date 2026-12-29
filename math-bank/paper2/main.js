@@ -52,7 +52,7 @@ const group=()=>Q.filter(q=>q.y===year&&(!level||(level===1?q.n<=10:level===2?q.
 const topicQs=()=>Q.filter(q=>q.t===topic&&(!skill||q.ZH.label===skill)).sort((a,b)=>a.n-b.n||b.y-a.y);
 const nQs=n=>t(n+' 題',n+(n===1?' question':' questions'));
 function geometry(q){
- if(sample||location.protocol==='file:'||(q&&!['2024-40','2024-41','2025-41','2020-38','2019-40','2022-41','2021-41','2020-40','2019-41'].includes(q.id)))return '';
+ if(sample||location.protocol==='file:'||(q&&!["2012-40","2013-40","2013-43","2014-40","2015-42","2016-39","2017-39","2017-41","2018-41","2019-40","2019-41","2020-38","2020-40","2021-41","2022-40","2022-41","2023-40","2024-40","2024-41","2025-40","2025-41","2026-40"].includes(q.id)))return '';
  return '<a style="color:#1245ab;margin-top:12px" href="../geometry/?lang='+t('zh','en')+'&amp;q='+(q?q.id:'2022-41')+'" target="_blank" rel="noopener">'+t('3D 幾何研習室','3D Geometry Lab')+icon('arrow',17)+'</a>';
 }
 function home(){
