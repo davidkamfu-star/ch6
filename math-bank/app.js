@@ -106,7 +106,7 @@ function bankPage(){
    <h1>${heading}</h1>
    <div class="heroMeta"><span>${icon('Layers',17)}${bank.topics.length} ${T('個課題','topics')}</span>
      <span>${icon('Files',17)}${count(bank.questions.length)}</span>${revisionLink()}</div>
-   <a class="revisionLink" style="margin:12px 6px 0 0" href="geometry/?lang=${T('zh','en')}">${T('3D 幾何研習室','3D Geometry Lab')} ${icon('ChevronRight',16)}</a>
+   <a class="revisionLink" style="margin:12px 6px 0 0" href="geometry/?lang=${T('zh','en')}&amp;q=2024-18">${T('3D 幾何研習室','3D Geometry Lab')} ${icon('ChevronRight',16)}</a>
    <a class="revisionLink" style="margin-top:12px" href="paper2/index.html?lang=${T('zh','en')}">${T('卷二互動練習','Paper 2 practice')} ${icon('ChevronRight',16)}</a>
  </section>
  <div id="workspace" class="workspace${fold?' fold':''}${collapsed?' collapsed':''}">
@@ -146,7 +146,7 @@ function filters(){
 }
 function qref(q){return '<span class="section s'+q.section+'">'+q.section+'</span> <b>'+q.year+' · Q'+q.number+'</b>'}
 function geometryLink(q){
- if(!['B-2026-17','B-2023-17','B-2026-19'].includes(q.id))return ''
+ if(!['B-2026-17','B-2023-17','B-2026-19','B-2024-18','B-2022-18'].includes(q.id))return ''
  return '<a class="revisionLink compact" style="margin:0 0 10px" target="_blank" rel="noopener" href="geometry/?lang='+T('zh','en')+'&amp;q='+q.year+'-'+q.number+'">'+T('3D 互動解題','3D walkthrough')+icon('ChevronRight',16)+'</a>'
 }
 function card(q){
