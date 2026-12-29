@@ -177,3 +177,18 @@ h2{font-size:21px}.cards,.quick{margin-top:11px;gap:10px}.cards{grid-template-co
  #controls button{margin-left:6px}
 }
 #copy p,.mini{text-wrap:balance}
+
+#controls button:before{inset:0}
+@media(max-width:900px){
+ #controls button{width:44px;height:44px;display:grid;place-items:center}
+ .resume{display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:6px;row-gap:5px;margin:12px 0;font-size:14px}
+ .resume a{grid-column:3;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 9px}
+ #controls .drag{padding-left:6px;margin:0}
+ .bar .actions>*{min-height:44px}
+}
+@media(max-width:374px){
+ .bar .actions{margin-right:-5px}
+ .bar .actions>*{width:40px;min-width:40px}
+ #controls{gap:5px}
+ #controls button{margin:0}
+}

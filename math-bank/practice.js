@@ -123,7 +123,28 @@ const waiting=()=>`<div class="wait"><i></i>${t('載入中…','Loading…')}</d
 function failure(el,fn,src){
  if(!el.isConnected)return;el.innerHTML=`<div class="fail">${t('暫時未能載入，請檢查網絡。','Could not load the page. Check your connection.')}<button class="soft retry">${t('再試','Retry')}</button>${src?`<a href="${esc(src)}" target="_blank" rel="noopener">PDF</a>`:''}</div>`;el.querySelector('.retry').onclick=fn
 }
+// Use the same high-resolution bilingual strips as the worksheet viewer.
+let stripIndex;
 async function sheets(el,pages){
+ const item=q,language=L().toUpperCase(),key=item.id+language,marking=el.id==='scheme';
+ el.innerHTML=waiting();
+ const current=()=>el.isConnected&&item===q&&language===L().toUpperCase();
+ try{
+  stripIndex??=fetch('sheets.json').then(r=>r.json()).catch(e=>{stripIndex=null;throw e});
+  const parts=(await stripIndex)[key][+marking];
+  if(!parts?.length)throw Error('No local sheet');
+  if(!current())return;
+  const imgs=parts.map(([id,h],i)=>{
+   const img=new Image();
+   img.className='sheetImage';img.width=1365;img.height=h;
+   img.alt=where(item)+' · '+(marking?t('評卷參考','Marking scheme'):t('題目','Question'))+' '+(i+1);
+   img.src='sheets/'+id+'.webp';return img
+  });
+  await Promise.all(imgs.map(img=>img.decode()));
+  if(current())el.replaceChildren(...imgs)
+ }catch{if(current())originalPages(el,pages)}
+}
+async function originalPages(el,pages){
  el.innerHTML=waiting();
  try{
   const frag=document.createDocumentFragment();
@@ -262,7 +283,7 @@ function center(){
 }
 function responses(){
  const w=settings(),fixed=w.submitted,opts=mc&&hasLab(q)?wording[slug(q)+L()][1]:[],chosen=w.pick,done=mc?fixed:w.graded;
- $('answer').innerHTML=mc?`<div class="choices ${opts.some(x=>x.length>10)?'long':''}">${['A','B','C','D'].map((c,i)=>btn('pick:'+c,`<b>${c}</b>${opts.length?`<span>${esc(opts[i])}</span>`:''}`,'',fixed?(q.answer===c?'yes':chosen===c?'no':''):chosen===c?'picked':'',`aria-pressed="${chosen===c}" ${fixed?'disabled':''}`)).join('')}</div>`:
+ $('answer').innerHTML=mc?`<div class="choices ${!opts.length?'letters':''} ${opts.some(x=>x.length>10)?'long':''}">${['A','B','C','D'].map((c,i)=>btn('pick:'+c,`<b>${c}</b>${opts.length?`<span>${esc(opts[i])}</span>`:''}`,'',fixed?(q.answer===c?'yes':chosen===c?'no':''):chosen===c?'picked':'',`aria-pressed="${chosen===c}" ${fixed?'disabled':''}`)).join('')}</div>`:
  `<label class="writing">${icon('PenLine',17)}${t('我的答案','My answer')}<small>${t('亦可在紙上作答','You can also use paper')}</small></label><textarea aria-label="${t('答案及步驟','Answer and working')}" id="work" rows="3" maxlength="4000" ${fixed?'readonly':''} placeholder="${t('寫下算式、答案或解題思路…','Enter your working or final answer…')}">${esc(w.text)}</textarea>`;
  $('actions').innerHTML=`${btn('pad',t('草稿','Scratchpad'),'NotebookPen','soft')}${btn('hint',t('提示','Hint'),'Light','tip')}
  ${fixed?done?btn('retry',t('再試一次','Retry'),'RotateCcw','primary push'):btn('grade',t('對照評分','Self-mark'),'ClipboardList','primary push'):btn('send',mc?t('提交答案','Submit'):t('核對答案','Check work'),'Check','primary push',mc&&!chosen?'disabled':'')}`;
@@ -377,10 +398,18 @@ function scratch(){
 function drawer(id){
  if(innerWidth>1040){$('desk').classList.toggle(id==='left'?'hideLeft':'hideRight');renderBar();showTile();return}
  closeDrawer();activeDrawer=id;renderBar();$(id).classList.add('drawer');$('shade').hidden=false;document.body.classList.add('locked');
+ $(id).setAttribute('role','dialog');$(id).setAttribute('aria-modal','true');
+ $(id).setAttribute('aria-label',id==='left'?t('選題','Questions'):t('解題助手','Study help'));
+ for(const e of document.querySelectorAll('header,#strip,#dock,#desk> :not(.drawer)'))e.inert=true;
  document.querySelector('#'+id+' .x')?.focus({preventScroll:true});showTile()
 }
 function showTile(){const tile=$('grid')?.querySelector('.here');if(tile)$('grid').scrollTop=tile.offsetTop-$('grid').clientHeight/2}
-function closeDrawer(){for(let id of ['left','right'])$(id).classList.remove('drawer');if(activeDrawer){activeDrawer='';renderBar()}$('shade').hidden=true;document.body.classList.remove('locked')}
+function closeDrawer(){for(let id of ['left','right'])$(id).classList.remove('drawer');if(activeDrawer){
+ const id=activeDrawer;activeDrawer='';renderBar();
+ for(const e of document.querySelectorAll('header,#strip,#dock,#desk>*'))e.inert=false;
+ for(const attr of ['role','aria-modal','aria-label'])$(id).removeAttribute(attr);
+ $('strip').querySelector('[data-do='+id+']')?.focus({preventScroll:true})
+}$('shade').hidden=true;document.body.classList.remove('locked')}
 function showAt(el,minimal=false){
  if(!el)return;const box=el.getBoundingClientRect();
  if(minimal&&box.top>=0&&box.top<innerHeight-166)return;
@@ -418,7 +447,14 @@ function run(a,v){
   enlarge(src);if(a==='zoom'&&special())$('magnified').insertAdjacentHTML('beforeend','<p>'+wording[slug(q)+L()][1].map((s,i)=>'ABCD'[i]+'　'+esc(s)).join('<br>')+'</p>');
   break}
  case 'plus':case 'minus':resizeZoom(a==='plus'?.25:-.25);break;
- case 'pick':if(!w.submitted){patch({pick:v});responses()}break;
+ case 'pick':if(!w.submitted){
+   patch({pick:v});
+   for(const option of $('answer').querySelectorAll('[data-do]')){
+    const selected=option.dataset.do==='pick:'+v;
+    option.setAttribute('aria-pressed',String(selected));option.classList.toggle('picked',selected)
+   }
+   $('actions').querySelector('[data-do=send]').disabled=false
+  }break;
  case 'pad':scratch();break;
  case 'info':toggleHelp(v);break;
  case 'hint':toggleHelp('hint',true);break;
@@ -443,7 +479,7 @@ function run(a,v){
  case 'more':modal(t('更多工具','Tools'),`<div class="menuList">${link(catalogue(),t('題庫及匯出 PDF','Bank and PDF export'),'Files') }${link(mc?catalogue()+'&mode=mock':catalogue()+'&study=train',t('計時練習','Timed practice'),'Timer')}${btn('pad',t('草稿','Scratchpad'),'NotebookPen') }${btn('record',t('學習紀錄','Progress'),'ChartNoAxesColumn')}${link(home(),t('返回首頁','Home'),'Home')}</div>`);break;
  case 'lang':{
   const id=q.id,where=window.scrollY;en=!en;dataSet();rows=rows.map(r=>all.find(x=>x.id===r.id));q=all.find(x=>x.id===id);
-  try{localStorage.setItem('hub.lang',L())}catch{}draw();scrollTo(0,where);break}
+  try{localStorage.setItem('hub.lang',L())}catch{}history.replaceState(null,'',symbol()+(learn?'&mode=learn':''));draw();scrollTo(0,where);break}
  }
 }
 

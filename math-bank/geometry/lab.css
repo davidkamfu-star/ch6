@@ -249,3 +249,80 @@ summary::-webkit-details-marker{display:none}
  .stage:has(#experiment[open]) #scene{max-height:270px}
  #experiment .play{padding-bottom:10px}
 }
+
+/* Larger tap areas with independent transport and model controls. */
+#experiment .play [data-act=orig]{min-width:max-content;width:auto;white-space:nowrap}
+#experiment .play #sweep{width:44px;min-width:44px;min-height:44px}
+#timeline button{min-height:32px;padding-block:6px}
+#timeline .current:before{height:7px}
+#speechRow .pick{position:relative}
+@media(max-width:840px){
+ #labHome{min-height:44px}
+ #lang{margin-left:auto}
+ #coach{margin:0}
+ #picker #choose{font-size:16px}
+ #experiment .play{grid-template-columns:minmax(0,1fr) auto auto auto}
+ #experiment .play [data-act=orig]{min-height:44px}
+ #experiment .play [data-act=orig] svg{display:none}
+ .controls button,#paperBtns button,.quiz button,#lesson .progress button{min-height:44px}
+ #lesson .progress{flex-wrap:wrap}
+ #lesson .progress button:not([data-act=auto]){min-width:34px}
+ #lesson .progress button[data-act=auto]{flex-shrink:0}
+ #timeline button{min-height:34px}
+ #speechInfo{flex-wrap:wrap;gap:3px 10px}
+ #device{font-size:12px}
+ #speechRow .pick{min-width:0}
+ #subtitle{overflow-wrap:anywhere}
+ #toggleInk,#pins .cueChip{min-height:40px}
+ #pins .cueChip{min-width:40px}
+ .stage:is(:fullscreen,.wideStage) #scene{height:auto;min-height:220px;flex:1 0 220px}
+ .stage:is(:fullscreen,.wideStage) #coach{padding-inline:10px}
+ #paperBtns{gap:6px;padding:8px;flex-wrap:wrap}
+ #paperBtns button{padding-inline:9px}
+ #quickSteps{isolation:isolate}
+}
+@media(max-width:440px) and (orientation:portrait){
+ #speechRow{grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:6px}
+ #speechRow #repeat{display:flex;min-width:44px}
+ #speechRow button{font-size:15px}
+ #speechRow #listen svg{display:block}
+ #speechRow .pick{grid-column:span 2;min-height:44px;font-size:14px}
+ #speechRow .pick:after{display:block}
+ #speechRow .pick:last-child:before{content:'語速';color:#c8dfff;font-weight:500}
+ :lang(en) #speechRow .pick:last-child:before{content:'Speed'}
+ #coach .pick:first-of-type:before{content:'語音';color:#c8dfff;font-weight:500}
+ :lang(en) #coach .pick:first-of-type:before{content:'Voice'}
+ #device{display:none}
+ #speechInfo{font-size:14px}
+ #phrase{display:block;color:#ffda68}
+ #speechRow .pick{gap:8px;justify-content:center}
+ #coach{padding:8px 10px 10px}
+ #scene{height:clamp(210px,min(73vw,calc(100svh - 614px)),355px)}
+}
+@media(max-width:369px) and (orientation:portrait){
+ #speechRow{grid-template-columns:44px minmax(0,1fr) 44px 44px;gap:5px}
+ #speechRow .pick{font-size:13px;gap:5px}
+ #coach{padding-inline:7px}
+ #scene{height:clamp(200px,calc(100svh - 610px),242px)}
+ #speechRow #listen svg{display:none}
+ #quickSteps button{min-height:44px}
+ #quickSteps [data-act=next] svg{display:none}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .stage:is(:fullscreen,.wideStage) #scene{height:100%;min-height:150px}
+ .stage:is(:fullscreen,.wideStage) #speechRow{grid-template-columns:44px minmax(0,1fr) 44px}
+ .stage:is(:fullscreen,.wideStage) #coach{overflow:auto;min-width:0;padding:10px}
+ .stage:is(:fullscreen,.wideStage) #speechRow .pick{min-width:0}
+ .stage:is(:fullscreen,.wideStage) #speechRow .pick:last-child{min-width:56px;justify-self:end}
+}
+
+
+@media(max-width:440px) and (orientation:portrait){
+ #coach #speechRow{grid-template-columns:44px minmax(0,1fr) 44px 44px}
+ #coach #speechRow label.pick{grid-column:auto;width:100%}
+ #coach #speechRow{grid-template-areas:"prev play next repeat" "settings settings settings settings"}
+ #coach #speechRow label.pick{grid-area:settings;justify-self:start;width:calc(50% - 3px)}
+ #coach #speechRow label.pick:last-child{justify-self:end}
+ #cuePrev{grid-area:prev}#listen{grid-area:play}#cueNext{grid-area:next}#repeat{grid-area:repeat}
+ #speechRow .pick:has(select:focus-visible){outline:2px solid #ffda68}
+}

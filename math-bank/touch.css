@@ -1,0 +1,18 @@
+
+/* Shared mobile defaults for the bilingual Maths Hub */
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block-end:calc(90px + env(safe-area-inset-bottom))}
+:where(button,a,summary,select,label){touch-action:manipulation}
+:where(button,a,summary,input,textarea,select):focus-visible{outline:3px solid #1368ff;outline-offset:2px;box-shadow:0 0 0 3px white}
+dialog{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1040px){
+ :is(input:not([type=range],[type=checkbox],[type=radio]),textarea,select){font-size:16px}
+ :where(input,textarea,select){min-width:0}
+ :where(a,button,select,summary){min-height:44px}
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #dock,#mobile{padding-left:max(1%,env(safe-area-inset-left));padding-right:max(1%,env(safe-area-inset-right))}
+ :is(#dock,#mobile) :is(a,button){min-height:50px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

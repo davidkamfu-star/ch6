@@ -208,3 +208,24 @@ dialog::backdrop{background:#0b1f49a1;backdrop-filter:blur(3px)}
  .verdict button{float:none;margin:5px 0 0}
 }
 
+
+@media(max-width:590px){
+ #heading button{min-height:44px;top:0}
+ #heading h1{min-height:44px;display:flex;align-items:center}
+ #heading p{padding-top:3px}
+ #tabs{position:sticky;top:0;z-index:3;background:#f4f8ff;gap:0 4px;padding-top:6px}
+ #tabs a{min-height:46px}
+ #tabs b{flex-shrink:0}
+ #page{scroll-margin-top:60px}
+ .focus .row,.itemActions{flex-wrap:wrap}
+ .itemActions>a,.itemActions>button{min-height:44px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .filters label{min-width:0}
+ .filters select,.filters input{font-size:16px}
+}
+@media(max-width:379px){
+ #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #tabs a{min-width:0;flex-direction:column;justify-content:center;gap:2px;min-height:54px;padding:1px 0 6px}
+ #heading h1{padding-right:130px}
+}
+
