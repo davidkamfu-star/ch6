@@ -42,10 +42,14 @@ function filterList(){
 function skill(x){return mc?x.ZH.label:banks[0].questions.find(z=>z.id===x.id).subtopic}
 function settings(){return prefs.work?.[q.id]||{}}
 function patch(changes){prefs.work??={};prefs.work[q.id]={...settings(),...changes};save()}
-function gotoItem(x,reset=true){
+function gotoItem(x,reset=true,keepList=false){
+ // Preserve the reading position for MCs. If the old solution was scrolled
+ // past the question, expose the new question header instead of the site header.
+ const top=mc?Math.min(scrollY,Math.max(0,scrollY+$('middle').getBoundingClientRect().top-8)):0;
  closeDrawer();if($('modal').open)$('modal').close();q=x;stage=0;zoom=1;detail=0;openInfo='';answerReady=false;
  if(reset){began=Date.now();paused=settings().submitted?settings().seconds||0:0;running=!settings().submitted}if(learn)openInfo='hint'
- save();draw();window.scrollTo(0,0)
+ save();draw(mc&&keepList);
+ if(Math.abs(scrollY-top)>1)window.scrollTo({top,behavior:'instant'})
 }
 function renderBar(){
  document.title=where(q)+' · '+pName()+' · DSE Maths Hub';document.documentElement.lang=t('zh-Hant','en');
@@ -59,7 +63,9 @@ function renderBar(){
  ${btn('right',`<span>${t('解題助手','Study help')}</span>`,'Light','toggle','aria-label="'+t('解題助手','Study help')+'" aria-expanded="'+(innerWidth<=1040?activeDrawer==='right':!$('desk').classList.contains('hideRight'))+'"')}`;
  $('dock').innerHTML=link(home(),t('首頁','Home'),'Home')+btn('left',t('練習','Practice'),'PenLine','now')+btn('lab',t('3D 幾何','3D Lab'),'Cube','bright')+btn('wrong',t('錯題簿','Mistakes'),'BookMarked')+btn('record',t('紀錄','Progress'),'ChartNoAxesColumn');
 }
-function left(){
+function left(keepList=false){
+ const oldTop=keepList?$('grid')?.scrollTop:null;
+ const oldPanel=$('left').scrollTop;
  const n=rows.filter(x=>marks[x.id]).length,ys=Array.from({length:15},(_,i)=>[2026-i,2026-i]),f=filters,topics=mc?DATA.topics.map((s,i)=>[i,s[+en]]):banks[+en].topics.filter(x=>!f.section||x.section===f.section).map(x=>[x.id,x.section+' · '+x.name]);
  const group=all.filter(x=>(!f.section||x.section===f.section)&&(f.topic===''||x.t==f.topic)),skills=[...new Map(group.map(x=>[skill(x),sub(x)])).entries()];
  const state=[['new',t('未作答','Unanswered')],['done',t('已完成','Completed')],['wrong',t('答錯或失分','Incorrect')],['stars',t('已收藏','Bookmarked')]];
@@ -86,7 +92,10 @@ function left(){
  <div id="grid">${numbers}</div></div>
  <div class="legend"><span class="correct">${t('已完成','Done')}</span><span class="incorrect">${t('失分','Missed')}</span><span class="saved">${t('收藏','Saved')}</span></div>
  ${link(mc?catalogue()+'&mode=mock':'bank.html?lang='+L()+'&study=train',mc?t('75 分鐘模擬試','75 min mock exam'):t('卷一計時練習','Timed practice'),'Timer','mock')}`;
- const tile=$('grid').querySelector('.here');if(tile)$('grid').scrollTop=tile.offsetTop-$('grid').clientHeight/2;
+ if(oldTop!=null){
+  $('grid').scrollTop=oldTop;$('left').scrollTop=oldPanel;
+  showTile(true)
+ }else showTile()
 }
 function applyFilters(key,value){
  const before=filters;
@@ -190,11 +199,13 @@ function crop(el,what){
  if(what==='solution'){y=k+1;h=v.end-y}
  const width=100*1199/w;
  const img=new Image();img.alt=where(item)+' · '+(what==='ask'?t('題目及選項','Question and options'):what==='solution'?t('詳解','Worked solution'):t('圖解','Diagram'));
- el.innerHTML=waiting();
- img.onload=()=>{if(!el.isConnected)return;
-  const holder=document.createElement('div');holder.className='clip';holder.style.cssText=`max-width:${w*.96}px;aspect-ratio:${w}/${h}`;
-  img.style.cssText=`width:${width}%;left:${-100*x/w}%;top:${-100*y/h}%`;holder.append(img);el.replaceChildren(holder)
- };
+ // Reserve the exact crop height before the image arrives. Otherwise the
+ // document briefly shrinks and the browser clamps the current scroll offset.
+ const holder=document.createElement('div');holder.className='clip';
+ holder.style.cssText=`max-width:${w*.96}px;aspect-ratio:${w}/${h}`;
+ holder.innerHTML=waiting();el.replaceChildren(holder);
+ img.style.cssText=`width:${width}%;left:${-100*x/w}%;top:${-100*y/h}%`;
+ img.onload=()=>{if(holder.isConnected)holder.replaceChildren(img)};
  img.onerror=()=>failure(el,()=>crop(el,what));img.src=src
 }
 function figure(el,rect){
@@ -274,7 +285,7 @@ function center(){
  <div id="source"></div>
  <div id="answer"></div>
  <div id="actions"></div>
- <div id="feedback"></div>
+ <div id="feedback" ${mc?'role="status"':''}></div>
  <div id="walk"></div>
  </article><div class="pager">${btn('prev',t('上一題','Previous'),'','soft',rows.indexOf(q)<=0?'disabled':'')}
  <span>${rows.indexOf(q)+1} / ${rows.length}</span>
@@ -343,7 +354,8 @@ function commit(){
   const db=get(logs);const recorded=MathRecords.mark(db,q.id,a,q.answer);put(logs,db);patch({gradedAt:recorded.time});
   marks[q.id]={ok:a===q.answer,answer:a}
  }
- if(running)paused+=Math.floor((Date.now()-began)/1000);running=false;patch({submitted:true,seconds:paused});responses();feedback();left();right();showAt($('feedback'),true);
+ if(running)paused+=Math.floor((Date.now()-began)/1000);running=false;patch({submitted:true,seconds:paused});responses();feedback();left(mc);right();
+ if(!mc)showAt($('feedback'),true);
 }
 function grade(){
  if(settings().graded)return;
@@ -403,7 +415,14 @@ function drawer(id){
  for(const e of document.querySelectorAll('header,#strip,#dock,#desk> :not(.drawer)'))e.inert=true;
  document.querySelector('#'+id+' .x')?.focus({preventScroll:true});showTile()
 }
-function showTile(){const tile=$('grid')?.querySelector('.here');if(tile)$('grid').scrollTop=tile.offsetTop-$('grid').clientHeight/2}
+function showTile(nearest=false){
+ const grid=$('grid'),tile=grid?.querySelector('.here');
+ if(!tile||!grid.clientHeight)return;
+ if(!nearest){grid.scrollTop=tile.offsetTop-grid.clientHeight/2;return}
+ const top=tile.offsetTop,bottom=top+tile.offsetHeight;
+ if(top<grid.scrollTop)grid.scrollTop=top;
+ else if(bottom>grid.scrollTop+grid.clientHeight)grid.scrollTop=bottom-grid.clientHeight
+}
 function closeDrawer(){for(let id of ['left','right'])$(id).classList.remove('drawer');if(activeDrawer){
  const id=activeDrawer;activeDrawer='';renderBar();
  for(const e of document.querySelectorAll('header,#strip,#dock,#desk>*'))e.inert=false;
@@ -422,9 +441,9 @@ function toggleHelp(k,fromCenter=false){
   if(innerWidth<=1040)drawer('right');else{$('desk').classList.remove('hideRight');renderBar();showAt($('right'),true)}
  }
 }
-function draw(){
+function draw(keepList=false){
  history.replaceState(null,'',symbol()+(learn?'&mode=learn':''));
- renderBar();left();center();right()
+ renderBar();left(keepList);center();right()
 }
 function mode(flag){learn=flag;stage=0;detail=0;openInfo=learn?'hint':'';history.replaceState(null,'',symbol()+(learn?'&mode=learn':''));renderBar();feedback();right();$('prism')?.refresh()}
 function run(a,v){
@@ -434,13 +453,21 @@ function run(a,v){
  case 'left':case 'right':drawer(a);break;
  case 'reset':applyFilters('reset');break;
  case 'apply':applyFilters('search',$('query').value);closeDrawer();break;
- case 'jump':gotoItem(rows.find(x=>x.id===v));break;
- case 'prev':case 'next':{const x=rows[index+(a==='next'?1:-1)];if(x)gotoItem(x)}break;
+ case 'jump':{
+  const target=rows.find(x=>x.id===v);
+  if(!target)break;
+  if(mc&&target===q){closeDrawer();break}
+  const focusTile=mc&&!activeDrawer&&$('grid').contains(document.activeElement);
+  gotoItem(target,true,true);
+  if(focusTile)$('grid').querySelector('.here')?.focus({preventScroll:true});
+  break
+ }
+ case 'prev':case 'next':{const x=rows[index+(a==='next'?1:-1)];if(x)gotoItem(x,true,true)}break;
  case 'star':{
   if(mc)prefs.stars=get(K).stars||[];else prefs.stars=get(book).favs||[];
   const on=!starred(q);prefs.stars=on?[...(prefs.stars||[]),q.id]:prefs.stars.filter(x=>x!==q.id);
   if(!mc){let b=get(book);b.favs=prefs.stars;put(book,b)}
-  save();left();document.querySelector('[data-do=star]').classList.toggle('marked',on);notice(on?t('已收藏','Saved'):t('已取消收藏','Removed'));break}
+  save();left(mc);document.querySelector('[data-do=star]').classList.toggle('marked',on);notice(on?t('已收藏','Saved'):t('已取消收藏','Removed'));break}
  case 'zoom':case 'bigSteps':case 'bigDiagram':{
   const src=$(a==='zoom'?'source':a==='bigSteps'?'scheme':'exDiagram');
   if(src.querySelector('.wait,.fail')){notice(t('請先載入完整頁面。','Wait for the page to load.'));break}

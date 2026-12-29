@@ -16,3 +16,9 @@ dialog{border:0;border-radius:16px;padding:22px;color:var(--ink);max-width:94vw}
 .pdfTools button{padding-inline:6px}
 .confirm progress{display:block;width:100%;margin:0 0 18px;accent-color:var(--blue)}
 .confirm p{overflow-wrap:anywhere}
+html{scrollbar-gutter:stable}
+.questionPicker{width:min(610px,94vw);max-height:88dvh;overscroll-behavior:contain;padding:16px}
+.questionPicker .grid{grid-template-columns:repeat(auto-fit,minmax(44px,1fr))}
+.questionPicker .grid button{min-height:44px}
+.questionPicker h2{margin:0}
+.questionPicker p{margin:8px 0}
