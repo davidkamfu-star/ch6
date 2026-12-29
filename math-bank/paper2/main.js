@@ -51,11 +51,15 @@ const paths=()=>[t('逐題批改，可隨時跳題。','Instant feedback. Jump t
 const group=()=>Q.filter(q=>q.y===year&&(!level||(level===1?q.n<=10:level===2?q.n>10&&q.n<=30:q.n>30)));
 const topicQs=()=>Q.filter(q=>q.t===topic&&(!skill||q.ZH.label===skill)).sort((a,b)=>a.n-b.n||b.y-a.y);
 const nQs=n=>t(n+' 題',n+(n===1?' question':' questions'));
+function geometry(q){
+ if(sample||location.protocol==='file:'||(q&&!['2024-40','2024-41','2025-41'].includes(q.id)))return '';
+ return '<a style="color:#1245ab;margin-top:12px" href="../geometry/?lang='+t('zh','en')+'&amp;q='+(q?q.id:'2024-40')+'" target="_blank" rel="noopener">'+t('3D 幾何研習室','3D Geometry Lab')+icon('arrow',17)+'</a>';
+}
 function home(){
  const pending=Object.values(db.sessions).filter(x=>!x.done).sort((a,b)=>b.time-a.time);
  const tried=count(Q),w=wrong().length;
  app.innerHTML=`<section class="banner"><div class="eyebrow">HKDSE MATHEMATICS　/　PAPER 2</div><h1>${t('卷二互動練習','Paper 2 practice')}</h1>
- <p>${sample?t('2026 試用版','2026 trial'):'2012 – 2026'}　·　${nQs(Q.length)}　·　${t('19 個課題','19 topics')}</p>${art}</section>
+ <p>${sample?t('2026 試用版','2026 trial'):'2012 – 2026'}　·　${nQs(Q.length)}　·　${t('19 個課題','19 topics')}</p>${geometry()}${art}</section>
  ${pending.length?'<div class="resume row">'+icon('book')+'<div><b>'+t('繼續上次練習','Resume')+' · '+title(pending[0])+'</b><small>'+answered(pending[0])+' / '+pending[0].ids.length+t(' 已作答',' answered')+(pending[0].mode==='mock'?t(' · 計時中',' · Timer running'):'')+'</small></div>'+btn('resume:'+pending[0].key,t('繼續','Resume')+icon('arrow',17),'right primary')+'</div>':''}
  <nav>${Object.entries(modes()).map(([k,v])=>btn('mode:'+k,icon(k)+v+(k==='wrong'&&w?' ('+w+')':''),mode===k?'active':'','aria-pressed="'+(mode===k)+'"')).join('')}</nav>
  <div class="columns"><section class="card" id="picker"></section><aside class="card">
@@ -179,7 +183,7 @@ function frame(q,what){
 function explain(q){
  const tip=tips[q.tip],v=q[lang()],ok=s.a[q.id]===q.answer;
  return `<div id="feedback" tabindex="-1"><div class="verdict ${ok?'good':'bad'}">${icon(ok?'check':'x')}${ok?t('答對了','Correct'):s.a[q.id]?t('你選了 ','You chose ')+s.a[q.id]:t('未作答','Unanswered')}<b class="right">${t('答案','Answer')}　${q.answer}</b></div>
- <small>${t('考核概念','Concept')}　·　${name(q.t)}</small><h2>${v.label}</h2>
+ <small>${t('考核概念','Concept')}　·　${name(q.t)}</small><h2>${v.label}</h2>${geometry(q)}
  <div class="tip"><b>${t('快捷方法','Shortcut')}</b><p>${tip[en?2:0]}</p></div>
  <h3>${t('圖解與步驟','Diagram and steps')}</h3><small>${t('按圖放大，可左右滑動閱讀。','Tap to enlarge, then swipe to read.')}</small>
  ${frame(q,'diagram')}${frame(q,'steps')}
