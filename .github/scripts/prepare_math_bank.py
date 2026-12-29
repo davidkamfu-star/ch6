@@ -124,6 +124,54 @@ def restore_paper2(root):
     print('Verified 675 bilingual Paper 2 questions and 420 scan pages', flush=True)
 
 
+
+def restore_teacher(root):
+    """Restore the worksheet images and diagrams from checked-in data only."""
+    import re
+    source = root.parent / '.github' / 'math-teacher'
+    index = json.loads((source / 'index.json').read_text())
+    meta = json.loads((root / 'sheets.json').read_text())
+    ids = {q['id'] + lang for q in json.loads((root / 'bank.json').read_text())['questions']
+           for lang in ('ZH', 'EN')}
+    if set(meta) != ids or len(ids) != 572:
+        raise ValueError('Worksheet languages or question IDs do not match')
+    expected = set()
+    for key, groups in meta.items():
+        if len(groups) != 2 or not all(groups):
+            raise ValueError('Question or solution missing: ' + key)
+        for kind, parts in zip('qm', groups):
+            for i, (stem, height) in enumerate(parts):
+                if stem != key + kind + str(i) or not 0 < height <= 2200:
+                    raise ValueError('Unexpected worksheet page: ' + stem)
+                expected.add('sheets/' + stem + '.webp')
+    restored = set()
+    for part, record in index.items():
+        if not re.fullmatch(r'worksheets-[0-9]{3}\.part', part):
+            raise ValueError('Invalid worksheet bundle name')
+        data = (source / part).read_bytes()
+        if hashlib.sha256(data).hexdigest() != record['sha256']:
+            raise ValueError('Worksheet bundle mismatch: ' + part)
+        offset = 0
+        for name, length in record['files']:
+            if not re.fullmatch(r'(?:sheets/(?:A[12]|B)-20[0-9]{2}-[0-9]{1,2}(?:ZH|EN)[qm][0-9]+|figures/20[0-9]{2}-[0-9]{2}(?:zh|en))\.webp', name):
+                raise ValueError('Invalid worksheet asset name: ' + name)
+            image = data[offset:offset + length]
+            if (name in restored or length < 12 or len(image) != length
+                    or image[:4] != b'RIFF' or image[8:12] != b'WEBP'):
+                raise ValueError('Invalid worksheet asset: ' + name)
+            dest = root / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(image)
+            restored.add(name)
+            offset += length
+        if offset != len(data):
+            raise ValueError('Unused worksheet bundle bytes: ' + part)
+    if ({x for x in restored if x.startswith('sheets/')} != expected
+            or len(restored - expected) != 48):
+        raise ValueError('Incomplete worksheet assets')
+    print('Verified 286 bilingual question and marking pairs plus practice figures', flush=True)
+
+
 if __name__ == '__main__':
     root = pathlib.Path('math-bank')
     entries = json.loads(pathlib.Path('.github/dse-bank-manifest.json').read_text())
@@ -131,5 +179,6 @@ if __name__ == '__main__':
     restore_assets(root, entries)
     validate_banks(root, entries)
     restore_paper2(root)
+    restore_teacher(root)
     (root / '.nojekyll').touch()
     print(f'Verified all {len(entries)} files and both 286-question banks', flush=True)

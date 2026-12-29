@@ -17,9 +17,10 @@ $('copy').innerHTML=`<div class="eyebrow">${icon('Headphones',18)} ${t('廣東�
 <p>${t('轉動正四面體，找出斜線 PQ 與底面 QRS 的夾角。','Rotate the tetrahedron to find the angle between edge PQ and the base QRS.')}</p>
 <div class="mini">${t('PQ 與底面 QRS 的夾角在哪裏？','Find the angle of PQ to plane QRS.')}</div><div class="ctas"><a class="gold" href="${lab}2025-40">${icon('Play',17)}${t('開始解題','Start lesson')}</a><button data-open="lab">${icon('Grid',18)}${t('全部 51 題','All 51 lessons')}</button></div>`;
 $('controls').innerHTML=`<span><b>${two} · </b>2025 Q40</span><span class="drag">${icon('Hand',16)}${t('拖動旋轉','Drag to rotate')}</span><button id="motion"></button><button id="reset" aria-label="${t('重設視角','Reset view')}">${icon('RotateCcw',17)}</button>`;
+const room=i=>'practice.html?paper='+i+'&lang='+lang;
 const papers=[
-[p1,t('卷一長題目','Long questions'),t('286 題 · 逐步評分','286 questions · Mark schemes'),'PAPER 1','sheet'],
-[p2,t('卷二選擇題','Multiple choice'),t('675 題 · 即時批改','675 MCQs · Instant feedback'),'PAPER 2','mc'],
+[room(1),t('卷一長題目','Long questions'),t('286 題 · 逐步評分','286 questions · Mark schemes'),'PAPER 1','sheet'],
+[room(2),t('卷二選擇題','Multiple choice'),t('675 題 · 即時批改','675 MCQs · Instant feedback'),'PAPER 2','mc'],
 [notes,t('分課題筆記','Topic notes'),t('38 個課題 · 重點例題','38 topics · Worked examples'),'REVISION','book']];
 const options={
 practice:[...papers.map(([l,n,d],i)=>[l,n,d,['PenLine','SquareCheckBig','BookOpen'][i]]),[p1+'&study=train',t('卷一計時練習','Timed Paper 1 practice'),t('選擇課題、題數及時限','Choose topics, length and time limit'),'Clock3'],[p2+'&mode=mock',t('卷二模擬試','Paper 2 mock'),t('45 題 · 75 分鐘','45 questions · 75 minutes'),'ClipboardList']],
@@ -30,6 +31,7 @@ const tools=[['mock','Clock3',t('限時模擬試','Timed mock'),t('卷二 · 75 
 $('tools').innerHTML=`<h2>${t('常用工具','Quick tools')}</h2><div class="quick">${tools.map(([key,i,n,d])=>`<button data-open="${key}"><b>${icon(i,24)}</b><span>${n}<small>${d}</small></span></button>`).join('')}</div>`;
 const readHistory=()=>{
  const a=data('dse-math-study-v1'),b=data('wongsir.math.p2.v1'),g=read('hub.geometry.last'),r=b.sessions?.[b.last],links=[];
+ for(const p of [1,2]){const id=data('math.practice.v2.'+p).last;if(catalog.some(x=>x[0]===p&&x[1]===id))links.push([room(p)+'&item='+id,(p===1?one:two)+' · '+id.split('-').slice(-2).join(' Q')])}
  if(catalog.some(q=>q[0]===3&&q[1]===g))links.push([lab+g,geo+' · '+g.replace('-',' Q')]);
  if(a.run?.ids?.length&&!a.run.finished)links.push([p1+'&study=train',one]);
  if(r?.ids?.length&&!r.done)links.push([p2+'&resume=1',two]);
@@ -39,6 +41,8 @@ const readHistory=()=>{
 readHistory();window.addEventListener('pageshow',readHistory);
 const panel=$('panel'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 function show(key){
+ if(key==='teacher'){location.href='teacher.html?lang='+lang;return}
+ if(key==='stats'||key==='wrong'){location.href='progress.html?lang='+lang+(key==='wrong'?'#mistakes':'');return}
  if(key==='mock'){location.href=p2+'&mode=mock';return}
  const title={practice,teacher,lab:labTitle,wrong:errors,stats,search}[key],isLab=key==='lab';
  $('inside').innerHTML=`<div class="panelhead"><h2 id="panelTitle">${title}</h2><button id="close" aria-label="${t('關閉','Close')}">${icon('X')}</button></div>`;
@@ -61,7 +65,7 @@ function show(key){
  });
  $('found').textContent=matches.length+t(' 個結果',' results');
  $('results').innerHTML=matches.map(([p,id,zh,eng,k,z,e])=>{
- const [yr,num]=id.split('-').slice(-2),url=p===3?lab+id:p===1?p1+'&practice='+k+'&item='+id:p2+'&item='+id;
+ const [yr,num]=id.split('-').slice(-2),url=p===3?lab+id:room(p)+'&item='+id;
  return `<a href="${url}"><span class="tag t${p}">${[null,one,two,'3D'][p]}</span><span><b>${esc(t(zh,eng)||t(z,e))}</b><small>${yr} Q${+num} · ${esc(p===3?topics[k]:p===1?t(z,e):two)}</small></span></a>`;
  }).join('')||`<p>${t('找不到試題。請試試其他年份或課題。','Try a different year or topic.')}</p>`;
  $('results').scrollTop=0;
@@ -73,3 +77,5 @@ function show(key){
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-open]');if(b)show(b.dataset.open);if(ev.target===panel)panel.close()});
 document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!panel.open&&!ev.ctrlKey&&!ev.metaKey){ev.preventDefault();show('search')}});
 
+
+if(['stats','lab','wrong','practice','teacher'].includes(incoming.get('panel'))){show(incoming.get('panel'));history.replaceState(null,'','?lang='+lang)}
