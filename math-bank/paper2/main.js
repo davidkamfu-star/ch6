@@ -40,7 +40,7 @@ const art=`<svg viewBox="0 0 420 200" aria-hidden="true" class="art">
 function head(){
  document.documentElement.lang=t('zh-Hant','en');
  document.title=t('卷二互動練習','Paper 2 practice')+' · HKDSE Maths';
- $('header').innerHTML='<div class="wrap row">'+btn('home','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../index.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+btn('lang',t('English','繁中'),'soft')+'</div></div>';
+ $('header').innerHTML='<div class="wrap row">'+btn('hub','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../bank.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+btn('lang',t('English','繁中'),'soft')+'</div></div>';
 }
 const log=q=>db.log[q.id],wrong=()=>Q.filter(q=>log(q)?.wrong);
 const count=arr=>arr.filter(log).length,marks=arr=>arr.filter(q=>log(q)&&!log(q).wrong).length;
@@ -132,6 +132,7 @@ async function exportPaper(teacher){
 }
 function sessionKey(){return mode==='year'?'y'+year+'-'+level:mode==='topic'?'t'+topic+'-'+(skill||'all'):mode}
 function title(x){
+ if(x.ids?.length===1&&x.mode==='year'){const q=byId[x.ids[0]];return q.y+' Q'+q.n}
  return x.mode==='year'?x.year+' · '+levelText()[x.level]:x.mode==='topic'?(x.skill?Q.find(q=>q.ZH.label===x.skill)[lang()].label:name(x.topic)):x.mode==='mock'?(x.mock==='mix'?t('混合','Mixed'):x.mock)+' · '+modes().mock:modes().wrong;
 }
 const answered=x=>Object.keys(x.a).length;
@@ -246,6 +247,7 @@ document.addEventListener('click',e=>{
  const [a,v]=button.dataset.do.split(':');
  if(page==='quiz'&&!s.done&&s.until&&Date.now()>=s.until){tick();return}
  if(a==='lang'){en=!en;save();render();tick();return}
+ if(a==='hub'){location.href='../?lang='+t('zh','en');return}
  if(a==='home'){page='home';render(true);return}
  if(a==='mode'){mode=v;home();if(button.closest('aside'))$('nav').scrollIntoView();return}
  if(a==='year'||a==='level'){if(a==='year')year=+v;else level=+v;picker();return}
@@ -297,6 +299,11 @@ document.addEventListener('visibilitychange',tick);
 window.addEventListener('pageshow',tick);
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG')$('#alert').textContent=t('圖檔未能載入，請確認已完整解壓。','Image missing. Extract the entire ZIP first.')},true);
 if(sample)mock='2026';
+const incoming=new URLSearchParams(location.search);
+if(['year','topic','mock','wrong'].includes(incoming.get('mode')))mode=incoming.get('mode');
+const item=incoming.get('item');
+if(Object.hasOwn(byId,item)){mode='year';year=byId[item].y;start(item);history.replaceState(null,'','?lang='+t('zh','en')+'&resume=1')}
+else if(incoming.has('resume')&&s&&!s.done)resume(db.last);
 render();tick();setInterval(tick,500);
 if(volatile)save();
 })();
