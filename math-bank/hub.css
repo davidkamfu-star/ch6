@@ -192,3 +192,24 @@ h2{font-size:21px}.cards,.quick{margin-top:11px;gap:10px}.cards{grid-template-co
  #controls{gap:5px}
  #controls button{margin:0}
 }
+
+/* Reading and downloading the guide are separate actions. */
+.guide-links{display:flex;align-items:center;gap:6px;margin-top:16px;padding:6px 10px 6px 16px;background:#fff;border:1px solid var(--border);border-radius:16px;color:#123eaf}
+.guide-links a{min-height:44px;border-radius:11px}
+.guide-read{flex:1;justify-content:flex-start;gap:10px;font-size:17px}
+.guide-read small{font-size:13px;color:var(--muted)}
+.guide-more{font-size:15px;color:var(--muted);font-weight:500}
+.guide-pdf{background:var(--soft);padding:0 16px;font-size:15px}
+.guide-pdf:hover{background:#dceaff}
+.guide-read:hover{text-decoration:underline}
+html:lang(en) .guide-zh,html:not(:lang(en)) .guide-en{display:none}
+@media(max-width:740px){
+ .guide-links{margin-top:12px;padding:5px 6px 5px 12px}
+ .guide-more{display:none}
+ .guide-links a{gap:6px}
+ .guide-read{font-size:16px}
+ .guide-pdf{font-size:14px;padding:0 10px}
+}
+@media(max-width:360px){
+ .guide-read svg:last-child{display:none}
+}
