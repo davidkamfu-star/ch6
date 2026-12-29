@@ -81,7 +81,7 @@ function draw(){
  const [formula,rule,example,caution,quiz,solution]=data[id][+en].map(mathText)
  const [first,second,test]=lessons[id][+en]
  const rows=banks[+en].questions.filter(q=>q.topic===id).sort((a,b)=>a.year-b.year||a.number-b.number)
- const practice='../?lang='+lang+'&practice='+id
+ const practice='../bank.html?lang='+lang+'&practice='+id
  const key=[]
  const task=(number,kind,q,a)=>{
   key.push([number,kind,a])
@@ -140,7 +140,7 @@ function render(){
  el('heading').textContent=T('分課題溫習筆記','Topic revision notes')
  el('counter').textContent=topics.length+T(' 個課題',' topics')
  el('brand').innerHTML=`<b>${svg('Sigma',23)}</b>${T('DSE 數學題庫','DSE Maths')}`
- el('brand').href=el('bank').href='../?lang='+lang
+ el('brand').href='../?lang='+lang;el('bank').href='../bank.html?lang='+lang
  el('bank').innerHTML=svg('ChevronLeft',16)+T('返回題庫','Question bank')
  el('lang').innerHTML=svg('Globe')+T('English','繁中')
  el('browse').innerHTML=svg('List')+T('選擇課題','Choose topic')+svg('ChevronDown')

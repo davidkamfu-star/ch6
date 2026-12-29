@@ -66,6 +66,8 @@ async function init(){
   url.searchParams.delete('item')
   history.replaceState(history.state,'',url)
  }
+ const page=url.searchParams.get('view')
+ if(['smart','saved','builder'].includes(page)){nav(page);return}
  const section=url.searchParams.get('study')
  if(['train','plan','stats','mistakes'].includes(section)){Study.action('studyPage',section);return}
  render()
@@ -82,7 +84,7 @@ function renderHeader(){
   view==='builder'&&stepIndex===2?btn('step',T('預覽 PDF','Preview PDF'),'Eye','primary build',3):
   btn('format',T('匯出 PDF','Export PDF')+' <strong>'+selected.length+'</strong>','Download','primary build')
  const links=[['bank',T('課題題庫','Question bank'),'LibraryBig'],['smart',T('智能出卷','Generator'),'WandSparkles'],['saved',T('我的試卷','My papers'),'FolderOpen'],['study',T('學習中心','Study'),'GraduationCap']]
- $('top').innerHTML='<div class="bar"><button class="brand" data-a="bank"><b>'+icon('Sigma',26)+'</b>'+T('DSE 數學題庫','DSE Maths')+'</button><nav>'+links.map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')+'</nav><div class="end">'+btn('lang',T('English','繁中'),'Globe','lang')+action+'</div></div>'
+ $('top').innerHTML='<div class="bar"><button class="brand" data-a="hub"><b>'+icon('Sigma',26)+'</b>'+T('DSE 數學題庫','DSE Maths')+'</button><nav>'+links.map(([a,t,i])=>btn(a,t,i,view===a?'active':'')).join('')+'</nav><div class="end">'+btn('lang',T('English','繁中'),'Globe','lang')+action+'</div></div>'
  $('mobile').innerHTML=[...links.slice(0,2),['basket',T('已選','List')+' ('+selected.length+')','ClipboardList'],links[2],links[3]].map(([a,t,i])=>btn(a,({bank:T('題庫','Bank'),smart:T('出卷','Create'),saved:T('試卷','Papers'),study:T('學習','Study')})[a]||t,i,view===a||a==='basket'&&view==='builder'?'active':'')).join('')
 }
 function render(){
@@ -435,6 +437,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b||busy)return
  const a=b.dataset.a,v=b.dataset.v,r=reader
  switch(a){
+ case 'hub':location.href='./?lang='+T('zh','en');break
  case 'lang':{
  setLang(T('en','zh-Hant'));const url=new URL(location.href);url.searchParams.set('lang',T('zh','en'));history.replaceState({},'',url);draft=draft.map(q=>map.get(q.id));render();break}
  case 'bank':case 'smart':case 'saved':nav(a);break
