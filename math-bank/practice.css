@@ -286,3 +286,33 @@ article{padding:16px 13px}
 .coachReason a{font-size:14px;min-height:43px}
 @media(min-width:1041px) and (max-width:1180px){.topTools .lib svg{display:none}.topTools{gap:12px}.topTools .lib{font-size:14px}}
 @media(max-width:1040px){.topTools .lib:has(+.lib){display:none}}
+
+.sheetImage{display:block;width:100%;height:auto;margin-inline:auto}
+.sheetImage+.sheetImage{margin-top:12px}
+@media(max-width:1040px){
+ #answer .letters{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ #answer .letters button{min-height:52px;padding:4px}
+ .tools button,.toggle,.more,.studybar .thin{min-height:44px}
+ .tools button{width:44px}
+ .meta{padding-right:88px}
+ #actions button{min-height:46px}
+ #actions .primary{flex:1}
+ #work{font-size:16px}
+ #middle article{scroll-margin-top:8px}
+ .zoomrow{position:sticky;top:0;background:white;z-index:2}
+ #left.drawer,#right.drawer{overscroll-behavior:contain;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+@media(max-width:405px){
+ #actions button{padding-inline:8px;line-height:1.25}
+ #actions .tip svg{display:none}
+ #actions{gap:5px}
+ .writing small{font-size:12px}
+}
+@media(max-width:360px){
+ #actions button{padding-inline:5px;font-size:14px}
+ #actions .soft svg{display:none}
+}
+@media(max-height:490px) and (orientation:landscape){
+ #dock{position:static;margin-top:15px}
+ body{padding-bottom:0}
+}

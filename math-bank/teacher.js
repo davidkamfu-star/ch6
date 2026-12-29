@@ -27,6 +27,32 @@ function modal(title,body,wide=false){
  if(!$('dialog').open)$('dialog').showModal();
  $('dialog').scrollTop=0
 }
+let editing=false,bankY=0,filtersOpen=false;
+function switcher(){
+ const count=draft.ids.length;
+ const nav=$('switcher');
+ nav.setAttribute('aria-label',t('組卷步驟','Paper builder'));
+ nav.innerHTML=btn('bank',t('選題','Questions'),'LibraryBig','sectionTab',`aria-pressed="${!editing}" aria-controls="bank"`)+
+  btn('paper',t('組卷','Paper')+' ('+count+')','FilePenLine','sectionTab',`aria-pressed="${editing}" aria-controls="paper"`);
+ $('desk').classList.toggle('editing',editing)
+}
+function goPanel(next){
+ if(innerWidth>960)return;
+ const top=Math.max(0,$('switcher').getBoundingClientRect().top+scrollY);
+ if(next&&!editing)bankY=scrollY;
+ const restore=editing&&!next;
+ editing=next;paper();
+ const target=restore?bankY:top;
+ window.scrollTo({top:target,behavior:'instant'});
+ $(next?'paper':'bank').querySelector('h2')?.setAttribute('tabindex','-1');
+ $(next?'paper':'bank').querySelector('h2')?.focus({preventScroll:true})
+}
+function filterLabel(){
+ const n=['scope','year','topic','pool'].filter(k=>filter[k]).length;
+ $('fold').textContent=t('篩選','Filters')+(n?' ('+n+')':'')+(filtersOpen?'  −':'  +');
+ $('fold').setAttribute('aria-expanded',String(filtersOpen));
+ $('facets').classList.toggle('expanded',filtersOpen)
+}
 function main(){
  document.documentElement.lang=t('zh-Hant','en');document.title=t('教師工作區','Teacher workspace')+' · DSE Maths Hub';
  const home='./?lang='+L;
@@ -40,11 +66,12 @@ function controls(){
  for(const q of all)if(!filter.scope||scope(q))options.set(q.tk,(q.p===1?t('卷一','P1'):t('卷二','P2'))+' · '+q.subject[+en]);
  const years=[...new Set(all.map(q=>q.year))].sort((a,b)=>b-a);
  $('controls').innerHTML=`<div class="between"><h2>${ico('LibraryBig',23)}${t('選擇題目','Question bank')}</h2>${btn('reset',t('重設篩選','Reset filters'),'RotateCcw','text')}</div>
- <div class="search">${ico('Search')}<input type="search" id="term" aria-label="${t('搜尋題目','Search questions')}" placeholder="${t('課題或題號，如 2025 Q40','Topic or 2025 Q40')}" value="${esc(filter.term)}"></div>
- <div class="filters5">${select('scope',t('試卷','Paper'),[['',t('兩卷','Both')],['1',t('卷一','Paper 1')],...['A1','A2','B'].map(v=>[v,'P1 · '+v]),['2',t('卷二','Paper 2')]],filter.scope)}
+ <div class="findRow"><div class="search">${ico('Search')}<input type="search" id="term" aria-label="${t('搜尋題目','Search questions')}" placeholder="${t('課題或題號，如 2025 Q40','Topic or 2025 Q40')}" value="${esc(filter.term)}"></div><button id="fold" class="soft" data-act="filters" aria-controls="facets"></button></div>
+ <div class="filters5" id="facets">${select('scope',t('試卷','Paper'),[['',t('兩卷','Both')],['1',t('卷一','Paper 1')],...['A1','A2','B'].map(v=>[v,'P1 · '+v]),['2',t('卷二','Paper 2')]],filter.scope)}
  ${select('year',t('年份','Year'),[['',t('全部年份','All years')],...years.map(y=>[y,y])],filter.year)}
  ${select('topic',t('課題','Topic'),[['',t('全部課題','All topics')],...options],filter.topic)}
- ${select('pool',t('來源','Source'),[['',t('所有試題','All questions')],['err',t('待改正','Mistakes')],['due',t('到期重測','Retests due')],['fav',t('已收藏','Saved')],['lab',t('3D 研習室','3D Lab')]],filter.pool)}</div>`
+ ${select('pool',t('來源','Source'),[['',t('所有試題','All questions')],['err',t('待改正','Mistakes')],['due',t('到期重測','Retests due')],['fav',t('已收藏','Saved')],['lab',t('3D 研習室','3D Lab')]],filter.pool)}</div>`;
+ filterLabel()
 }
 const scope=q=>q.p==filter.scope||q.section===filter.scope;
 function matches(q){
@@ -54,8 +81,8 @@ function matches(q){
  return f.term.trim().toLowerCase().split(/\s+/).every(w=>/^q\d+$/.test(w)?q.n===+w.slice(1):q.search.includes(w))
 }
 function results(){
- matched=all.filter(matches);const visible=matched.slice(0,limit),addable=visible.filter(q=>!draft.ids.includes(q.id));
- $('results').innerHTML=`<div class="between strip"><b>${count(matched.length)}</b>${btn('visible',t('加入已顯示題目','Add visible')+' ('+addable.length+')','Plus','text',addable.length?'':'disabled')}</div>`+
+ filterLabel();matched=all.filter(matches);const visible=matched.slice(0,limit),addable=visible.filter(q=>!draft.ids.includes(q.id));
+ $('results').innerHTML=`<div class="between strip"><b role="status">${count(matched.length)}</b>${btn('visible',t('加入已顯示題目','Add visible')+' ('+addable.length+')','Plus','text',addable.length?'':'disabled')}</div>`+
  visible.map(q=>{
   const on=draft.ids.includes(q.id);
   return `<div class="question ${on?'on':''}"><button class="cardLink" data-act="peek:${q.id}"><span class="qmeta">${tag(q)}<b>${q.year} Q${q.n}</b><small>${pts(q.max)}</small></span><span class="qinfo"><strong>${esc(name(q))}</strong><small>${esc(q.subject[+en])}${q.lab?' · 3D':''}</small></span></button>
@@ -76,7 +103,8 @@ function paper(){
  ${btn('preview',t('預覽及匯出 PDF','Preview & export PDF'),'Eye','primary',disable)}
  </div>`;
  if($('lineup'))$('lineup').scrollTop=scroll;
- $('bar').innerHTML=btn('jump',count(qs.length)+' · '+pts(sum),'ClipboardList','text')+btn(qs.length?'preview':'sample',qs.length?t('預覽 PDF','Preview PDF'):t('試用混合練習','Try mixed set'),qs.length?'Eye':'FileStack','primary');
+ switcher();
+ $('bar').innerHTML=btn(editing?'bank':'paper',editing?t('返回選題','Questions'):t('組卷','Paper')+' · '+qs.length+' / '+pts(sum),editing?'LibraryBig':'ClipboardList','text')+btn(qs.length?'preview':'sample',qs.length?t('預覽 PDF','Preview PDF'):t('試用混合練習','Try mixed set'),qs.length?'Eye':'FileStack','primary');
 }
 function update(ids){
  draft.ids=[...new Set(ids)];store(storeKey,draft);refresh()
@@ -120,7 +148,7 @@ function make(){
   for(let x=dp[n].get(best);x;x=x.prev)found.add(x.q);
   add=one.filter(q=>found.has(q)!==invert)
  }
- const more=add.concat(two);update(draft.ids.concat(more.map(q=>q.id)));close();
+ const more=add.concat(two);update(draft.ids.concat(more.map(q=>q.id)));close();goPanel(true);
  toast(t('已加入 ','Added ')+count(more.length)+' · '+pts(total(more))+(target&&target!==total(more)?t('（最接近目標）',' (closest match)'):''))
 }
 function library(){
@@ -184,16 +212,21 @@ function act(k,id){
  case 'more':limit+=12;results();break;
  case 'visible':update([...draft.ids,...matched.slice(0,limit).map(q=>q.id)]);break;
  case 'peek':viewer(id);break;
- case 'pick':toggle(id);break;
- case 'sample':update(['A1-2026-1','2025-40','B-2026-17','2026-36']);if(innerWidth<900)$('paper').scrollIntoView({block:'start'});break;
- case 'jump':(window.scrollY+innerHeight>=$('paper').getBoundingClientRect().top+window.scrollY+70?$('bank'):$('paper')).scrollIntoView({block:'start'});break;
+ case 'pick':{
+  const inBank=$('bank').contains(document.activeElement);toggle(id);
+  if(inBank)$('bank').querySelector(`[data-act="pick:${id}"]`)?.focus({preventScroll:true});
+  break
+ }
+ case 'sample':update(['A1-2026-1','2025-40','B-2026-17','2026-36']);goPanel(true);break;
+ case 'paper':case 'bank':goPanel(k==='paper');break;
+ case 'filters':filtersOpen=!filtersOpen;filterLabel();break;
  case 'up':case 'down':move(id,draft.ids.indexOf(id)+(k==='up'?-1:1));break;
  case 'clear':modal(t('清空目前試卷？','Clear current paper?'),`<p>${t('已儲存的副本不受影響。','Your saved copies will be kept.')}</p>`+btn('empty',t('確定清空','Clear paper'),'Trash2','primary'));break;
  case 'empty':update([]);close();break;
  case 'library':library();break;
  case 'save':save();break;
  case 'load':if(draft.ids.length){modal(t('取代目前草稿？','Replace current draft?'),`<p>${t('需要保留草稿的話，請先將它另存。','Save a copy first if you want to keep your draft.')}</p>`+btn('replace:'+id,t('載入試卷','Load paper'),'FolderOpen','primary'));break}
- case 'replace':draft=safe(saved[id]);store(storeKey,draft);close();refresh();break;
+ case 'replace':draft=safe(saved[id]);store(storeKey,draft);close();refresh();goPanel(true);break;
  case 'delete':modal(t('刪除此副本？','Delete saved copy?'),btn('remove:'+id,t('確定刪除','Delete copy'),'Trash2','primary'));break;
  case 'remove':{const next=saved.filter((_,i)=>i!==+id);if(store(shelfKey,next))saved=next;library();break}
  case 'settings':settings();break;
