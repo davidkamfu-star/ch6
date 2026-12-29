@@ -33,17 +33,178 @@ button,select,input{font:inherit;cursor:pointer;color:inherit}button,a{touch-act
 @media(max-width:780px){#picker{gap:5px;margin:9px 0}#num{display:none}#choose{font-size:14px;padding:0 5px}#picker button{padding:6px 8px}#paper summary{font-size:14px;padding:10px}#questionHeading{font-size:12px}#paperBtns{padding:7px;gap:6px}#paperBtns button{padding:9px;font-size:14px}#questionPic{padding:4px;max-height:60vh}#paper{margin-bottom:10px}.play label{overflow-wrap:anywhere;font-size:13px}}
 
 #choose{font-family:Arial,sans-serif;text-overflow:ellipsis}#questionPic:not(.bigger){max-height:none}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#picker{max-width:100%;margin:14px 0}
+#choose{min-width:0;font-weight:650}
+#paper{border-radius:19px;overflow:clip}
+#paper summary{padding:13px 20px;line-height:1.3;border-left:5px solid #ffbf38}
+#paper summary:before{display:inline-block;transform-origin:center;font-family:Arial,sans-serif}
+#readable{display:grid;gap:18px;align-items:center;padding:22px 28px 24px;font:17px/1.7 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;color:#0d2347}
+#readable.withFigure{grid-template-columns:minmax(0,1.34fr) minmax(0,1fr)}
+#readable:not(.withFigure){max-width:940px;margin:auto}
+#readable.large{font-size:21px}
+.copy{min-width:0}
+.part{margin:0;font-size:inherit;line-height:inherit;color:inherit;display:flex;align-items:baseline;gap:.5em}
+.part+.part{margin-top:.7em}
+.part+.subpart{margin-top:.42em}
+.partKey{min-width:1.7em;color:#1449b6;font-size:.96em;white-space:nowrap}
+.subpart{padding-left:1.9em}
+.subpart .partKey{color:#197367}
+.words{min-width:0;overflow-wrap:anywhere;line-break:strict}
+.mark{font-size:.85em;white-space:nowrap;font-weight:600;color:#446085}
+.figure{margin:0;min-width:0;border-radius:14px;background:white;align-self:center;border:1px solid #dce6f7;text-align:center;overflow:hidden}
+.figure figcaption{font-size:14px;padding:8px 0 0;color:#3c567c}
+.figureZoom,.figureZoom:hover:not(:disabled){display:block;width:100%;padding:10px 10px 0;cursor:zoom-in;background:white}
+.figureZoom:disabled{min-height:150px}
+.exhibit{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;margin:auto}
+.zoomHint{display:block;padding:9px;color:#1746ab;font-size:14px}
+.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.choice{display:flex;align-items:center;gap:12px;padding:11px 14px;background:#f5f8fe;border:1px solid #dde6f6;border-radius:12px;font-variant-numeric:tabular-nums;line-height:1.45}
+.choice b{color:#2051b1;font-weight:750;font-size:.92em}
+.choice span{min-width:0;overflow-wrap:anywhere}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;line-height:1.25}
+.frac span:first-child{border-bottom:1.4px solid currentColor;padding:0 .22em .05em}
+.radical{font-family:Georgia,serif;white-space:nowrap}
+.radical span{border-top:1.3px solid currentColor}
+.choices.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+#paperBtns{background:#fafcff;gap:9px;padding:10px 14px}
+#paperBtns button{min-height:44px}
+#viewMode{color:#1148b5;border:1px solid #c6d7f8;background:white}
+#viewMode[aria-pressed=true]{color:#134195;background:#e5efff}
+#bigDiagram{padding:0;width:min(96vw,950px);max-width:98vw;max-height:95dvh;border:none;border-radius:16px;color:#142f6b}
+#bigDiagram::backdrop{background:#031638bb}
+#bigDiagram .row{padding:8px 12px;font-size:14px;gap:6px;background:#ecf3ff}
+#bigDiagram button{background:white;min-height:42px}
+#zoomScroll{max-height:calc(92dvh - 70px);overflow:auto;overscroll-behavior:contain;padding:12px}
+#zoomScroll .exhibit{max-height:calc(92dvh - 99px)}
+#zoomScroll.wide .exhibit{width:max(175%,720px);max-height:none}
+#scene{overflow:hidden;display:block}
+.stage{min-width:0}
+#status:not(:empty){background:#f3f8ff;color:#395686;font-size:14px}
+#lesson{min-width:0;overflow-wrap:anywhere}
+#lesson .math{line-height:1.62}
+#backRead{min-height:42px}
+nav button{white-space:nowrap}
+@media(max-width:950px){
+ #readable.withFigure{grid-template-columns:minmax(0,1fr);gap:14px}
+ .figure{width:100%;max-width:600px;justify-self:center}
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ body{padding-bottom:env(safe-area-inset-bottom)}
+ .wrap{padding:0 12px}
+ .bar{padding-top:8px;gap:7px}
+ .brand{font-size:17px}
+ #lang{min-height:41px;padding:6px 10px}
+ nav{padding:3px}
+ nav button{min-height:40px;font-size:14px;padding:5px}
+ #picker{margin:10px 0;gap:6px}
+ #picker button{height:45px;width:42px}
+ #choose{height:45px;font-size:15px;padding:0 5px}
+ #paper{border-radius:15px}
+ #paper summary{font-size:15px;padding:12px;gap:8px}
+ #paperBtns{padding:8px;gap:7px}
+ #paperBtns button{font-size:14px;padding:6px 10px;gap:4px;white-space:nowrap}
+ #questionHeading{font-size:13px}
+ #readable{padding:15px;font-size:16.5px;line-height:1.62;gap:14px}
+ #readable.large{font-size:20px}
+ .subpart{padding-left:1.1em}
+ .part{gap:.33em}
+ .choices{gap:7px}
+ .choice{gap:9px;padding:9px}
+ .choices.wide,.large .choices{grid-template-columns:1fr}
+ .exhibit{max-height:285px}
+ .figureZoom{padding:7px 6px 0}
+ .figure{order:0}
+ #questionPic.bigger{max-height:68svh}
+ #questionPic.bigger>*{min-width:680px}
+ .tools{padding:8px 10px 0;gap:5px}
+ .tools button{height:38px;min-width:38px;padding:6px}
+ .tools .tag{font-size:12px;white-space:nowrap;gap:4px}
+ #scene{height:clamp(280px,min(80vw,41svh),430px)}
+ .controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 10px 10px}
+ .controls button{font-size:14px;padding:6px 3px;min-height:41px;line-height:1.25;gap:4px}
+ .controls .end{margin:0}
+ .play{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:5px 8px;padding:8px 12px 11px}
+ .play label{font-size:14px;font-weight:600;grid-row:1;grid-column:1/3}
+ .play output{justify-self:end;grid-row:1;grid-column:3/5;font-size:16px}
+ #param{grid-column:1/3;width:100%;height:39px}
+ .play button,.play #sweep{min-width:42px;min-height:41px;font-size:13px;padding:5px 8px}
+ #moveX,.readout{grid-column:1/-1}
+ .play .readout{font-size:14px;line-height:1.45;margin:0;overflow-wrap:anywhere}
+ #backRead{display:block;width:100%;margin:7px 0 0;font-size:14px}
+ #prompt{margin:8px 0}
+ #lesson{border-radius:16px;margin-top:9px;padding:14px}
+ .qhead button,.quiz button{min-height:42px}
+ .quiz button{min-width:44px}
+ .progress button{padding:14px 0}
+ .progress{margin:0}
+ .bottom.row{position:sticky;bottom:0;z-index:3;background:white;border-top:1px solid #dee8f9;padding:8px 0 max(6px,env(safe-area-inset-bottom));margin:12px 0 0}
+ .bottom button{min-height:45px}
+ #lesson h2{font-size:21px;margin:3px 0 8px}
+ .workspace{scroll-margin-top:3px}
+ #bigDiagram .row{font-size:13px;padding:6px}
+ #bigDiagram button{padding:6px 9px}
+}
+@media(max-width:480px){
+ #bank{display:none}#lang{margin-left:auto}
+}
+@media(max-width:374px){
+ .wrap{padding:0 8px}
+ nav button{font-size:12.5px;padding:4px 1px}
+ #choose{font-size:14px}#picker button{width:38px}
+ #readable{padding:12px}
+ #paperBtns{gap:5px;padding:7px 4px}
+ #paperBtns button{padding:5px 7px;font-size:13px}
+ .tools .tag{font-size:11px}.tools{gap:4px;padding:6px 7px 0}.tools button{min-width:35px}
+ .controls button{font-size:13px}
+ .controls svg{width:16px}
+ .play button{padding:5px 6px}
+ #moveX{gap:5px}
+ #moveX input{min-width:45px}
+ .choice{font-size:15px;padding:8px;gap:6px}
+ .brand{font-size:16px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #scene{height:260px}
+ .stage:fullscreen{overflow:auto}
+ .stage:fullscreen #scene{min-height:210px}
+}
+.bottom.row{position:static}
+#quickSteps{display:none}
+@media(max-width:780px){
+ #quickSteps{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:8px}
+ #quickSteps button{min-height:44px;background:#e4ecfc;border-radius:10px;color:#1149aa;min-width:44px}
+ #quickSteps [data-act=next]{background:#174fd0;color:white;flex:1;font-size:14px;padding:8px 6px}
+ #quickSteps [data-act=prev]{padding:7px}
+ #quickSteps b{padding:4px;color:#204078;font-size:13px}
+ #quickSteps #backRead{width:auto;min-height:44px;font-size:14px;margin:0;padding:6px 10px}
+ #prompt{display:none}
+ #lesson{margin-top:9px}
+ #picker button{min-width:39px}
+ #choose{font-size:14px}
+ #paper summary{flex-wrap:wrap}
+ #currentTitle{font-size:16px;font-weight:730;color:#163d8d;width:100%;line-height:1.35;padding-left:17px}
+ #readTitle{font-size:13px;font-weight:600}
+}
+@media(min-width:781px){#currentTitle{display:none}}
+@media(max-width:365px){#quickSteps [data-act=next]{font-size:13px;gap:2px}#quickSteps #backRead{font-size:13px;padding:5px 6px}}
+
+@media(max-width:780px){#backRead{display:none}#quickSteps [data-act=read]{font-size:14px;padding:6px 8px}}
 </style></head>
 <body><header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true"><rect width="44" height="44" fill="#1655d9" rx="13"/><path d="M7 29 19 7 37 28 22 36Z" fill="#92dcff" stroke="#fff" stroke-width="1.6"/><path d="M7 29 19 7 22 36Z" fill="#418aff" stroke="white" stroke-width="1.4"/><path d="M19 7 37 28 22 36Z" fill="#ffd66c" stroke="white" stroke-width="1.4"/></svg><div><small>HKDSE MATHS</small><div id="brand"></div></div></div><nav></nav><a id="bank"></a><button id="lang"></button></div></header>
 <main class="wrap"><div id="picker"><div id="before"></div><select id="choose"></select><b id="num"></b><div id="after"></div></div>
-<details id="paper" open><summary><span id="readTitle"></span><span id="questionHeading"></span></summary>
-<div id="errata"></div><div id="status" aria-live="polite"></div><div id="questionPic" tabindex="0"></div>
-<div id="paperBtns"><button id="magnify"></button><button id="start"></button></div></details>
+<details id="paper" open><summary><span id="readTitle"></span><span id="questionHeading"></span><span id="currentTitle"></span></summary>
+<div id="errata"></div><div id="status" aria-live="polite"></div><div id="readable"></div><div id="questionPic" hidden tabindex="0"></div>
+<div id="paperBtns"><button id="viewMode"></button><button id="magnify"></button><button id="start"></button></div></details>
 <div class="workspace"><div><section class="stage">
 <div class="tools"></div><svg id="scene" role="img" tabindex="0"></svg><div class="controls"></div><div class="play"></div></section>
-<button id="backRead"></button><details id="prompt"><summary></summary><p></p></details></div>
+<div id="quickSteps"></div><button id="backRead"></button><details id="prompt"><summary></summary><p></p></details></div>
 <section id="lesson"></section></div><div class="source"></div></main>
+<dialog id="bigDiagram" aria-labelledby="diagramTitle"><div class="row"><strong id="diagramTitle"></strong><button class="end" id="scaleDiagram"></button><button id="closeDiagram"></button></div><div id="zoomScroll"></div></dialog>
 <script src="lessons.js?v=51a"></script>
+<script src="wording.js?v=51b"></script>
 <script>
 'use strict';
 
@@ -187,7 +348,7 @@ let front=[0,90],view=flat?front:[-19,23],info='',slider='',focus='',skip='',flo
 const p=(k,x,y,z=0)=>P[k]=Array.isArray(x)?x:[x,y,z],at=k=>typeof k==='string'?P[k]:k;
 const face=(keys,c=sky,alpha=.24)=>faces.push([keys,c,alpha]),line=(keys,c=ice,w=2,d=false)=>lines.push([keys,c,w,d]),edges=(keys,c=ice,w=2,d=false)=>keys.split(' ').forEach(k=>line(k,c,w,d)),hot=(keys,c=gold)=>edges(keys,c,3.8),guide=(keys,c=mint)=>edges(keys,c,2.35,true);
 const tri=(keys,c=gold)=>{face(keys,c,.18);line(keys+keys[0],c,3.2)};
-const note=(pair,text,c=white)=>notes.push([typeof pair==='string'?mid(P[pair[0]],P[pair[1]]):pair,text,c]),right=k=>squares.push(k),angle=(k,text,c=gold)=>angles.push([k,text,c]),ring=(k,r,c=mint)=>rings.push([k,r,c]),spot=(x,c=mint)=>dots.push([x,c]);
+const note=(pair,text,c=white)=>notes.push([typeof pair==='string'?mid(P[pair[0]],P[pair[1]]):pair,text,c,typeof pair==='string'?pair:null]),right=k=>squares.push(k),angle=(k,text,c=gold)=>angles.push([k,text,c]),ring=(k,r,c=mint)=>rings.push([k,r,c]),spot=(x,c=mint)=>dots.push([x,c]);
 function plane(k){
  const [a,b,c]=[...k].map(at);let n=unit(cross(minus(b,a),minus(c,a)));
  if(n[2]<-1e-7||(Math.abs(n[2])<1e-7&&n[1]>0))n=mul(n,-1);
@@ -511,6 +672,7 @@ if(q<6&&!over()&&s===0)info=[t('找出 VD 的地面投影','Find the ground proj
 if(q===5&&s===0)info='A ('+(2+15*v)+', '+(7+20*v)+')　·　B ('+(2-15*v)+', '+(7-20*v)+')';
 return {P,faces,lines,notes,labels,squares,angles,rings,dots,flat,view,info,slider,focus,skip,floor}}
 
+const ruler=document.createElement('canvas').getContext('2d'),widths=new Map();
 const scene=$('#scene');
 function draw(){
 const m=model(),{P,faces,lines,labels,squares,angles,rings,dots,notes,flat,focus,skip,floor}=m;
@@ -572,38 +734,93 @@ for(let k of visible){
  let group=groups.find(a=>len(minus(P[k],P[a[0]]))<.000001);
  if(group)group.push(k);else groups.push([k])
 }
-let blocks=groups.map(a=>[...xy(a[0]),12,12]),strokes=lines.flatMap(([k])=>[...k].slice(1).map((b,i)=>[k[i],b]).filter(p=>p.every(incl)).map(a=>a.map(xy)));
+// Reserve each measured text box before drawing any connectors or text.
+const vertices=groups.map(a=>[...xy(a[0]),14,14]);
+const obstacles=[...vertices,...dots.map(([pt])=>[...xy(pt),10,10])];
+const segments=lines.flatMap(([k])=>[...k].slice(1).map((b,i)=>[k[i],b]).filter(p=>p.every(incl)).map(a=>a.map(xy)));
+const boxes=[],plan=[];
+const fonts=['Georgia, "Times New Roman", serif','system-ui, sans-serif'];
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function hit(X,Y,w,h,rect,pad=3){
+ return Math.abs(X-rect[0])<(w+rect[2])/2+pad&&Math.abs(Y-rect[1])<(h+rect[3])/2+pad
+}
+function across(x,y,w,h,[a,b]){
+ let left=0,right=1;
+ for(let j=0;j<2;j++){
+  let u=(j?y:x)-a[j],d=b[j]-a[j],r=(j?h:w)/2;
+  if(Math.abs(d)<1e-5){if(Math.abs(u)>r)return false;continue}
+  let t=u/d,g=r/Math.abs(d);left=Math.max(left,t-g);right=Math.min(right,t+g);
+  if(left>right)return false
+ }
+ return true
+}
 function label(k,text,c,tag=false){
  text=String(text);
- const [x,y]=xy(k),f=tag?fs-2:fs,width=f*text.length*.58+(tag?14:6),height=f+6;
- const base=Math.atan2(y-H/2,x-W/2);
- let best,score=1e10;
- for(let r of (tag?[17,26,40,52,68]:[19,28,39,52,68])){
-  for(let i=0;i<16;i++){
-   let th=base+i*Math.PI/8, X=x+(r+width*.26)*Math.cos(th),Y=y+r*Math.sin(th);
-   X=Math.max(width/2+3,Math.min(W-width/2-3,X));Y=Math.max(height/2+2,Math.min(H-height/2-2,Y));
-   let cost=Math.hypot(X-x,Y-y)+9*(1-Math.cos(th-base));
-   for(let [bx,by,bw,bh] of blocks){
-    let ox=(bw+width)/2+2-Math.abs(bx-X),oy=(bh+height)/2+2-Math.abs(by-Y);
-    if(ox>0&&oy>0)cost+=900+ox*oy;
-   }
-   if(cost>=score)continue;
-   for(let [a,b] of strokes){
-     let near=foot([X,Y],a,b);
-     if(dot(minus(a,near),minus(b,near))<=0&&Math.abs(X-near[0])<width*.48&&Math.abs(Y-near[1])<height*.46)cost+=22;
-   }
-   if(cost<score){best=[X,Y];score=cost}
-  }
-  if(score<40)break;
+ const [x,y]=xy(k),family=fonts[+tag],f=tag?fs-1:fs+1;
+ const style=(tag?'':'italic ')+'700 '+f+'px '+family;
+ const cacheKey=style+'|'+text;
+ let width=widths.get(cacheKey);
+ if(!width){
+  ruler.font=style;
+  const m=ruler.measureText(text);
+  width=Math.ceil(Math.max(m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight))+(tag?16:9);
+  if(widths.size>900)widths.clear();
+  widths.set(cacheKey,width)
  }
- const [X,Y]=best;blocks.push([X,Y,width,height]);
- if(Math.hypot(X-x,Y-y)>32||(!tag&&groups.some(a=>a[0]!==k&&len(minus(xy(a[0]),[x,y]))<14)))g+='<path d="M'+x+' '+y+' L'+X+' '+Y+'" stroke="'+c+'" opacity=".8" stroke-width="1.15"/>';
- if(tag)g+='<rect x="'+(X-width/2)+'" y="'+(Y-height/2)+'" width="'+width+'" height="'+height+'" rx="6" fill="#0a2458" stroke="'+c+'" stroke-opacity=".5"/>';
- g+='<text x="'+X+'" y="'+(Y+f*.34)+'" text-anchor="middle" fill="'+c+'" font-size="'+f+'" font-weight="700" font-family="'+(tag?'system-ui':'Georgia,serif')+'" font-style="'+(tag?'normal':'italic')+'" stroke="#102b63" stroke-width="3" paint-order="stroke">'+text+'</text>'
+ const height=f+10,p=width/2+4,r=height/2+4,base=Math.atan2(y-H/2,x-W/2);
+ let best,score=Infinity;
+ const anchorX=clamp(x,p,W-p),anchorY=clamp(y,r,H-r);
+ function consider(tx,ty){
+  const X=clamp(tx,p,W-p),Y=clamp(ty,r,H-r);
+  let distance=Math.hypot(X-x,Y-y);
+  if(distance>=score)return;
+  for(let rect of boxes)if(hit(X,Y,width,height,rect))return;
+  for(let pt of obstacles)if(hit(X,Y,width,height,pt,1))return;
+  let cost=distance+(tag?3:8)*(1-Math.cos(Math.atan2(Y-y,X-x)-base));
+  if(cost>=score)return;
+  for(let seg of segments)if(across(X,Y,width-4,height-3,seg))cost+=tag?19:26;
+  if(cost>=score)return;
+  if(distance>29)for(let box of boxes)if(across(...box,[[x,y],[X,Y]]))cost+=26;
+  if(cost<score){score=cost;best=[X,Y]}
+ }
+ for(let d of [0,10,22,36,56,84]){
+  for(let i=0;i<16;i++){
+   let th=base+i*Math.PI/8;
+   consider(x+(p+5+d)*Math.cos(th),y+(r+5+d)*Math.sin(th))
+  }
+  if(score<Math.hypot(anchorX-x,anchorY-y)+35+d)break
+ }
+ // If a cluster projects onto one pixel, search all available rows and columns.
+ if(!best){
+  let xs=[p,W-p,anchorX],ys=[r,H-r,anchorY];
+  for(let [a,b,u,z] of boxes.concat(obstacles)){
+   xs.push(a-(width+u)/2-4,a+(width+u)/2+4);ys.push(b-(height+z)/2-4,b+(height+z)/2+4)
+  }
+  for(let X of xs)for(let Y of ys)consider(X,Y)
+ }
+ if(!best)return false;
+ boxes.push([...best,width,height]);
+ plan.push({k,x,y,X:best[0],Y:best[1],width,height,c,text,tag,f,family});
+ return true
 }
-for(let a of groups){const col=labels[a[0]]||white;dotAt(a[0],col,labels[a[0]]?5.6:4.4);label(a[0],a.join('='),col)}
-for(let [k,text,c] of notes)label(k,text,c,true);
+for(let a of groups)label(a[0],a.join('='),labels[a[0]]||white);
+for(let [k,text,c,pair] of notes)if(!iso||!pair||[...pair].every(incl))label(k,text,c,true);
+for(let {x,y,X,Y,width,height,c,tag,k} of plan){
+ const dx=x-X,dy=y-Y,d=Math.hypot(dx,dy);
+ const crowded=!tag&&groups.some(a=>a[0]!==k&&len(minus(xy(a[0]),[x,y]))<17);
+ if(d>(tag?31:27)||crowded){
+  let ratio=Math.min((width/2)/Math.max(.01,Math.abs(dx)),(height/2)/Math.max(.01,Math.abs(dy)),1);
+  g+='<path d="M'+x+' '+y+' L'+(X+dx*ratio)+' '+(Y+dy*ratio)+'" stroke="'+c+'" opacity=".85" stroke-width="1.3"/>'
+ }
+}
+for(let a of groups)dotAt(a[0],labels[a[0]]||white,labels[a[0]]?5.6:4.4);
+for(let {X,Y,width,height,c,tag,text,f,family} of plan){
+ if(tag)g+='<rect x="'+(X-width/2)+'" y="'+(Y-height/2)+'" width="'+width+'" height="'+height+'" rx="6" fill="#081f49" stroke="'+c+'" stroke-opacity=".68"/>';
+ g+='<text x="'+X+'" y="'+(Y+f*.34)+'" text-anchor="middle" fill="'+c+'" font-size="'+f+'" font-weight="700" font-family=\''+family+'\' font-style="'+(tag?'normal':'italic')+'" stroke="'+(tag?'#081f49':'#102b63')+'" stroke-width="3" paint-order="stroke">'+text+'</text>'
+}
+
 scene.innerHTML=g;
+scene.dataset.expected=groups.length+notes.filter(([, , ,pair])=>!iso||!pair||[...pair].every(incl)).length;
 }
 
 let sweep=0;
@@ -617,7 +834,7 @@ let docRef,docAsset,rev=0;
 async function readQuestion(){
  const ticket=++rev,key=ids[q]+t('zh','en'),[asset,idx,[x,y,w,h]]=meta[key],wrap=$('#paper'),pane=$('#questionPic');
  const title=ref(q),txt=t('完整題目','Full question');
- $('#questionHeading').textContent=title;
+ $('#questionHeading').textContent=title;$('#currentTitle').textContent=titles()[q];
  $('#readTitle').textContent=txt;
  $('#magnify').textContent=t('放大題目','Enlarge');
  $('#start').innerHTML=t('看解題動畫','Explore model')+ico('right');
@@ -625,6 +842,8 @@ async function readQuestion(){
  $('#errata').textContent=ids[q]==='2025-19'?t('勘誤　依評卷參考，圓方程的一次項應為 ax，題庫的 4ax 已在此更正。','Correction • The marking scheme uses ax in the circle equation. This view corrects the bank’s 4ax.'):'';
  $('#status').textContent=t('載入題目中…','Loading question…');
  pane.replaceChildren();pane.classList.remove('bigger');pane.scrollLeft=0;
+ if(ids[q]==='2014-17'&&en)$('#errata').textContent='Correction • Part (a) carries 2 marks, giving 7 in total. The bank image shows 3 marks for (a).';
+ typeset(key);
  let url='../'+asset;
  try{
   let el;
@@ -649,16 +868,98 @@ async function readQuestion(){
   if(ticket!==rev)return;
   el.setAttribute('role','img');el.setAttribute('aria-label',title+' · '+titles()[q]+' · '+txt);
   pane.style.setProperty('--size',(idx<0?Math.min(930,Math.max(350,(w-x)*.94)):930)+'px');
-  pane.append(el);$('#status').textContent='';
+  pane.append(el);attachFigure(key,el);$('#status').textContent='';
  }catch(err){
   if(ticket!==rev)return;
   if(!embedded){const a=document.createElement('a');a.href=url+(idx<0?'':'#page='+(idx+1));a.target='_blank';a.rel='noopener';a.textContent=t('開啟題庫原頁','Open bank page');$('#status').replaceChildren(a)}
   else $('#status').textContent=t('未能解碼題圖','Could not decode question')
  }
 }
-$('#magnify').onclick=()=>{let on=$('#questionPic').classList.toggle('bigger');$('#magnify').textContent=on?t('還原大小','Fit width'):t('放大題目','Enlarge');$('#paper').open=true};
+function node(tag,cls,text){
+ const el=document.createElement(tag);el.className=cls;if(text!=null)el.textContent=text;return el
+}
+function optionLine(value,i){
+ const div=node('div','choice');div.append(node('b','',String.fromCharCode(65+i)));
+ if(value.includes('/')){
+  let [a,b]=value.split('/'),fraction=node('span','frac');
+  fraction.setAttribute('aria-label',a+t(' 除以 ',' divided by ')+b);
+  fraction.append(node('span','',a),node('span','',b));div.append(fraction)
+ }else if(value.startsWith('√(')){
+  const radical=node('span','radical');radical.append('√',node('span','',value.slice(1,-4)),' cm²');div.append(radical)
+ }else div.append(node('span','',value));
+ return div
+}
+let originalPage=false;
+function showView(isScan){
+ originalPage=isScan;
+ $('#readable').hidden=isScan;$('#questionPic').hidden=!isScan;
+ $('#viewMode').textContent=isScan?t('文字版','Reading view'):t('題庫原頁','Bank image');
+ $('#viewMode').setAttribute('aria-pressed',String(isScan));
+ $('#magnify').textContent=isScan?($('#questionPic').classList.contains('bigger')?t('還原','Fit'):t('放大','Zoom')):($('#readable').classList.contains('large')?t('標準字','A−'):t('大字','A+'));
+}
+function typeset(key){
+ const panel=$('#readable');
+ panel.replaceChildren();
+ if(typeof wording==='undefined'||!wording[key]){showView(true);return}
+ let [lines,opts,fig]=wording[key];
+ const col=node('div','copy');
+ for(let text of lines){
+  const p=node('p','part');
+  const tag=text.match(/^(\([a-d]\)|\(i{1,3}\)|\(iv\)|I{1,3}\.) /);
+  if(tag){p.append(node('b','partKey',tag[1]));text=text.slice(tag[0].length);if(/i|I/.test(tag[1]))p.classList.add('subpart')}
+  const marks=text.match(/ *(\(\d+ marks?\)|（\d+ 分）)$/);
+  if(marks)text=text.slice(0,marks.index);
+  const words=node('span','words',text.replace(/(\d) (cm²?|m)\b/g,'$1\u00a0$2').replace(/(\d) 000/g,'$1\u00a0000'));
+  if(marks)words.append(' ',node('small','mark',marks[1]));
+  p.append(words);col.append(p)
+ }
+ panel.classList.toggle('withFigure',!!fig);
+ panel.append(col);
+ if(fig){
+  const figBox=node('figure','figure');figBox.id='diagram';
+  const ar=(fig[2]-fig[0])/(fig[3]-fig[1]),[x,y,w,h]=meta[key][2];
+  figBox.style.setProperty('--diagram-ratio',ar*(w-x)/(h-y));
+  const two=/^(2012-18|2013-18|2014-17|2015-19|2018-17)/.test(key);
+  if(two)figBox.append(node('figcaption','',t('左圖 (a)　·　右圖 (b)','(a) Left　·　(b) Right')));
+  const zoom=node('button','figureZoom');zoom.type='button';zoom.disabled=true;
+  zoom.setAttribute('aria-label',t('放大附圖','Enlarge diagram'));
+  zoom.append(node('span','zoomHint',t('放大附圖','Enlarge diagram')+' ＋'));
+  figBox.append(zoom);panel.append(figBox)
+ }
+ if(opts.length){
+  const choices=node('div',key.startsWith('2020-38')?'choices wide':'choices');opts.forEach((v,i)=>choices.append(optionLine(v,i)));panel.append(choices)
+ }
+ showView(false)
+}
+function attachFigure(key,el){
+ const zoom=$('.figureZoom');if(!zoom||typeof wording==='undefined')return;
+ const [a,b,c,d]=wording[key][2],w=el.naturalWidth||el.width,h=el.naturalHeight||el.height;
+ const canvas=node('canvas','exhibit'),x=Math.floor(a*w),y=Math.floor(b*h);
+ canvas.width=Math.ceil(c*w)-x;canvas.height=Math.ceil(d*h)-y;
+ const ctx=canvas.getContext('2d');ctx.drawImage(el,x,y,canvas.width,canvas.height,0,0,canvas.width,canvas.height);
+ canvas.setAttribute('role','img');canvas.setAttribute('aria-label',ref(q)+' · '+titles()[q]);
+ if(/^(2026-17|2024-18|2020-19)zh/.test(key))canvas.style.filter='contrast(1.1) brightness(.96)';
+ zoom.prepend(canvas);zoom.disabled=false;
+ zoom.onclick=()=>{
+  const dialog=$('#bigDiagram'),scroll=$('#zoomScroll');
+  const clone=canvas.cloneNode(false);clone.getContext('2d').drawImage(canvas,0,0);
+  scroll.replaceChildren(clone);scroll.classList.remove('wide');
+  $('#diagramTitle').textContent=ref(q);$('#closeDiagram').textContent=t('關閉','Close');
+  $('#scaleDiagram').textContent=t('放大','Zoom');
+  dialog.showModal();scroll.scrollLeft=scroll.scrollTop=0
+ }
+}
+$('#closeDiagram').onclick=()=>$('#bigDiagram').close();
+$('#scaleDiagram').onclick=()=>{const on=$('#zoomScroll').classList.toggle('wide');$('#scaleDiagram').textContent=on?t('還原','Fit'):t('放大','Zoom')};
+$('#viewMode').onclick=()=>{showView(!originalPage);$('#paper').scrollIntoView({block:'start'})};
+$('#magnify').onclick=()=>{
+ if(originalPage)$('#questionPic').classList.toggle('bigger');
+ else $('#readable').classList.toggle('large');
+ showView(originalPage);$('#paper').scrollIntoView({block:'start'})
+};
+
 $('#start').onclick=()=>$('.workspace').scrollIntoView({block:'start'});
-$('#backRead').onclick=()=>{$('#paper').open=true;$('#paper').scrollIntoView()};
+$('#backRead').onclick=()=>{pause();lesson();update();$('#paper').open=true;$('#paper').scrollIntoView()};
 const loc=s=>s.split('|')[en?1:0]||s.split('|')[0];
 function moreCases(){
  const e=extra[ids[q]];
@@ -698,6 +999,8 @@ function controls(){
 }
 function lesson(){
  const all=steps(),[title,body,math,tip,quiz]=all[step],last=step===all.length-1;
+ $('#quickSteps').innerHTML=button('read',t('↑ 重看題目','↑ Question'))+button('prev','','left','',t('上一步','Previous step'))+'<b>'+(step+1)+' / '+all.length+'</b>'+button('next',(last?t('下一題','Next Q'):t('下一步','Next'))+ico('right',16));
+ $('#quickSteps [data-act=prev]').disabled=step===0;
  $('#lesson').innerHTML='<div class="qhead">'+t('解題步驟','STEP')+'　'+(step+1)+' / '+all.length+button('auto',auto?t('暫停','Pause'):t('播放步驟','Play steps'),auto?'stop':'play','end')+'</div><div class="progress">'+all.map((a,i)=>button('s'+i,'',null,i===step?'on':i<step?'past':'',(i+1)+' · '+a[0])).join('')+'</div><div aria-live="polite"><h2>'+title+'</h2><p>'+body+'</p></div><div class="math"><small id="warning"></small>'+math+'</div><div class="tip">'+ico('light',20)+'<div>'+tip+'</div></div>'+(quiz?'<div class="quiz"><b>'+quiz[0]+'</b><div class="row">'+quiz[1].map((str,i)=>button('a'+i,str)).join('')+'</div><div id="feedback" role="status"></div></div>':'')+'<div class="bottom row"><button data-act="prev" '+(!step?'disabled':'')+'>'+ico('left',16)+t('上一步','Back')+'</button><button id="next" data-act="next">'+(last?t('下一題','Next question'):t('下一步','Next step'))+ico('right',17)+'</button></div>';
  if(quiz&&answered!=null)answer(answered);
 }
@@ -785,7 +1088,7 @@ document.onclick=e=>{
  if(/^q\d+$/.test(a)){openQ(+a.slice(1));window.scrollTo(0,0);return}
  if(/^s\d$/.test(a)){jump(+a[1]);return}
  if(/^a\d$/.test(a)){answer(+a[1]);return}
- if(a==='prev')jump(step-1);
+ if(a==='read')$('#backRead').click();if(a==='prev')jump(step-1);
  if(a==='next'){if(step===steps().length-1){openQ(order[(order.indexOf(q)+1)%order.length]);window.scrollTo(0,0)}else jump(step+1)}
  if(['guide','isolate','tilt','reset'].includes(a))toView(a==='reset'?'guide':a);
  if(a==='max'){if(document.fullscreenElement)document.exitFullscreen();else $('.stage').requestFullscreen().catch(()=>{})}
@@ -812,7 +1115,7 @@ scene.onpointerdown=e=>{if(drag)return;manual();drag=[e.clientX,e.clientY,cam.sl
 scene.onpointermove=e=>{if(!drag||e.pointerId!==drag[3])return;cam=[drag[2][0]-(e.clientX-drag[0])*.46,Math.max(-80,Math.min(90,drag[2][1]+(e.clientY-drag[1])*.42))];draw()};
 scene.onlostpointercapture=()=>drag=null;
 document.onkeydown=e=>{
- if(e.target.matches('input,select')||e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return;
+ if($('#bigDiagram').open||e.target.matches('input,select')||e.altKey||e.ctrlKey||e.metaKey||!e.key.startsWith('Arrow'))return;
  if(e.target===scene){e.preventDefault();manual();cam[0]+=e.key==='ArrowLeft'?8:e.key==='ArrowRight'?-8:0;cam[1]=Math.max(-80,Math.min(90,cam[1]+(e.key==='ArrowUp'?6:e.key==='ArrowDown'?-6:0)));draw()}
  else if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();jump(step+(e.key==='ArrowLeft'?-1:1))}
 };
