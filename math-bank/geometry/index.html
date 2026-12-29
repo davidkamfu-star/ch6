@@ -991,7 +991,14 @@ async function readQuestion(){
    }else{
     const pdf=await import('../vendor/pdf.min.mjs');if(ticket!==rev)return;
     pdf.GlobalWorkerOptions.workerSrc=new URL('../vendor/pdf.worker.min.mjs',location.href).href;
-    if(docAsset!==asset){const old=docRef;docAsset=asset;docRef=pdf.getDocument(url);if(old)old.destroy().catch(()=>{})}
+    if(docAsset!==asset){
+     const old=docRef;
+     const task=pdf.getDocument(url);
+     docRef=task;docAsset=asset;
+     task.promise.catch(()=>{if(docRef===task){docRef=null;docAsset=null;task.destroy().catch(()=>{})}});
+     // Switching questions mid-load must not interrupt PDF worker initialization.
+     if(old)old.promise.catch(()=>{}).then(()=>old.destroy()).catch(()=>{});
+    }
     const doc=await docRef.promise;if(ticket!==rev)return;
     const page=await doc.getPage(idx+1);if(ticket!==rev)return;
     const scale=2.6;el.width=Math.ceil((w-x)*scale);el.height=Math.ceil((h-y)*scale);
