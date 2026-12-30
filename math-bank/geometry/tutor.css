@@ -1,0 +1,159 @@
+/* Narration is attached to the drawing, independent of the scrolling notes. */
+.remote[hidden]{display:none!important}
+.remote{display:grid;grid-template-columns:1fr auto;grid-template-areas:"title settings" "text text" "bar bar" "buttons buttons";align-items:center;gap:9px 12px;background:#092567;color:#fff;padding:12px 18px 15px;border-top:1px solid #ffffff30;min-width:0;font-size:15px;line-height:1.38}
+.remote>*{min-width:0}
+.cueTop,.cuePrefs,.cueButtons,.cueText,.cueTop b,.extra,.lessonAccess,.misHead,.misHead b{display:flex;align-items:center;gap:8px}
+.cueTop{grid-area:title}
+.cueTop b{font-size:15px;white-space:nowrap}
+.cueTop [data-remote=state]{color:#a9dfff;font-size:13px}
+.cueTop [data-remote=count]{margin-left:auto;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cueText{grid-area:text;justify-content:space-between;font-size:17px;gap:11px;min-height:52px}
+.cueText strong{color:#ffe27f;font-family:Cambria,Georgia,serif;line-height:1.32;font-weight:600;font-size:18px;text-align:right;flex-shrink:0;max-width:43%}
+.cueMeter{grid-area:bar;background:#ffffff33;border-radius:4px;height:4px;margin:1px 0}
+.cueMeter i{display:block;height:100%;background:#ffdb66;border-radius:4px}
+.cueButtons{grid-area:buttons;justify-content:center}
+.remote button,.remote select,.cuePrefs summary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:41px;height:auto;color:#fff;font-size:14px;background:#214489;cursor:pointer;padding:0 11px;border-radius:11px;border:1px solid #9fbaf644;gap:6px;font-weight:650}
+.remote button{min-width:44px}
+.remote select{appearance:auto;padding:0 6px;min-height:35px}
+.remote button:hover,#board .remote button:hover,.cuePrefs summary:hover{background:#375b9f}
+.remote button:disabled{opacity:.55;cursor:default}
+.remote button[data-remote=play],#board .remote button[data-remote=play]{background:#ffda68;color:#0b2863;font-size:16px;min-width:120px}
+.remote button[data-remote=auto][aria-pressed=true]{color:#93ffe5;background:#0e4b72}
+.remote button[data-remote=close]{min-height:34px;min-width:32px;padding:0 6px}
+.cuePrefs{grid-area:settings;gap:6px}
+.cuePrefs summary{list-style:none;color:#dceaff;min-height:35px;padding-inline:9px}
+.cuePrefs summary::-webkit-details-marker{display:none}
+.cuePrefs details{position:relative}
+.cuePrefs details>div{position:absolute;bottom:calc(100% + 7px);right:0;z-index:9;background:white;padding:12px 13px;border-radius:12px;color:#28456e;font-size:14px;width:min(270px,82vw);box-shadow:0 6px 30px #0d215755}
+.cuePrefs details select{background:#f2f6ff;border:1px solid #b7cbed;color:#193c7d;width:100%;margin-bottom:7px}
+.cuePrefs details[open] summary{color:#0e2861;background:white}
+.cuePrefs details p{margin:0;font-size:14px}
+#stage:has(.remote:not([hidden])) #screen{min-height:338px}
+#stage:has(.remote:not([hidden])) #modelbar{padding:5px 13px;min-height:48px}
+#stage:has(.remote:not([hidden])) #modelbar button{min-height:38px}
+#panel:has(.phrases) #lesson{padding:16px 20px 19px;gap:11px}
+.phrases{display:grid;gap:3px}
+button.lineBtn{display:flex;align-items:center;text-align:left;white-space:normal;gap:10px;color:#455e82;line-height:1.37;font-size:15px;font-weight:500;min-height:44px;justify-content:start;padding:6px 11px}
+.lineBtn i{width:25px;height:25px;background:#edf3ff;display:grid;place-items:center;border-radius:50%;flex-shrink:0;color:#134bc3}
+.lineBtn .ic{width:14px;height:14px}
+.lineBtn[aria-current=true]{background:#fff5d0;color:#11356f;font-weight:650}
+.lineBtn[aria-current=true] i{background:#ffda65;color:#132f6d}
+.extra{margin-top:auto}
+.extra button,.lessonAccess button{flex:1;min-height:44px;padding-inline:9px;font-size:15px}
+button.wrongBtn,.wrongBtn:hover{color:#9c2c3c;background:#fff0f0;border:1px solid #f5d3d6}
+button.calcBtn,button.listenStart{color:#1245be;background:#eaf2ff;border:1px solid #d2e3ff}
+.numeric{line-height:1.5;margin-top:16px}
+.numeric label{font-weight:650;display:block;margin-bottom:10px}
+.numeric output{color:#0c47bb}
+#nums{border-radius:13px;overflow:hidden;margin-block:12px}
+#nums>div{display:grid;grid-template-columns:26% 1fr;padding:10px 15px;background:#eff5ff;color:#16428b;font:19px/1.45 Cambria,Georgia,serif}
+#nums>div:nth-child(even){background:#e5edff}
+#nums>div:last-child{background:#fff3c6;color:#603e10}
+#actions{flex-wrap:wrap}
+#actions .lessonAccess{width:100%}
+#actions>button{flex:1}
+button.listenTop,#board button.listenTop:hover{margin:0 auto 0 4px;background:#ffdc69;color:#0c2a65;min-height:40px;font-size:15px}
+#board:has(.remote:not([hidden])) #drawing{min-height:280px}
+#board:has(.remote:not([hidden])) #boardbar{min-height:52px;padding-block:4px}
+#board:has(.remote:not([hidden])) #boardbar .gold{display:none}
+#board:has(.remote:not([hidden])) #boardbar{justify-content:start}
+.misDialog{max-width:94vw;width:min(625px,94vw);padding:20px 22px;color:#132d54;background:white;max-height:94dvh;border:none;border-radius:21px;box-shadow:0 30px 120px #071d4f44;overscroll-behavior:contain}
+.misHead{justify-content:space-between;font-size:17px;color:#144fc7}
+.misHead button{background:#ebf2ff;min-width:42px;padding:0}
+.misDialog nav,.misDialog section>div{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap;margin-block:11px}
+.misDialog nav button,.misDialog section button{flex:1;background:#f0f5ff;color:#284478;min-height:40px;font-size:15px;line-height:1.2;font-weight:600;padding:7px 9px;white-space:normal}
+.misDialog nav button[aria-pressed=true]{background:#134ccb;color:#fff}
+.misDialog h2{font-size:22px;margin:6px 0 10px;line-height:1.3}
+.misDialog .pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pairs figure{margin:0;min-width:0;padding:8px 8px 10px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;text-align:center}
+.pairs figure svg{background:white;border-radius:9px;width:100%;height:clamp(120px,20svh,196px)}
+.pairs figure b{font-size:15px}
+.pairs figcaption{font:600 17px/1.35 Cambria,Georgia,serif}
+.misDialog .yes{background:#def8ec;color:#00674e}
+.misDialog .no{background:#ffeaed;color:#a32639}
+.misDialog p{font-size:16px;line-height:1.5;margin:13px 0;color:#354e76}
+.misDialog section{border-top:1px solid #dce5f5;padding-top:10px}
+.misDialog section b{font-size:14px;color:#124acc}
+.misDialog section h3{font-weight:650;font-size:17px;line-height:1.4;margin:3px 0}
+.misDialog output{display:block;font-size:15px;color:#204991;min-height:23px}
+body:has(.misDialog[open]){overflow:hidden}
+@media(max-width:1160px){
+ .remote{padding:10px 12px;gap:7px 8px}
+ .cueButtons{gap:5px}
+ .cueTop b svg{display:none}
+ .cueText{font-size:16px}
+ .cueText strong{font-size:17px}
+ #panel:has(.phrases) #lesson{padding:12px 14px;gap:9px}
+}
+@media(max-width:1040px){
+ .remote{grid-template-columns:100%;grid-template-areas:"title" "text" "bar" "buttons" "settings"}
+ .cuePrefs{justify-content:center}
+ .cueTop [data-remote=count]{margin-left:auto}
+ .cueText{min-height:0;display:block}
+ .cueText strong{max-width:none;text-align:left;display:block;margin-top:4px}
+ .remote button{padding-inline:6px;min-width:40px}
+ .remote button[data-remote=play],#board .remote button[data-remote=play]{min-width:76px;font-size:15px}
+ .remote button[data-remote=auto]{font-size:14px}
+ .remote select,.cuePrefs summary{min-height:36px}
+ .remote .cueTop [data-remote=state]{font-size:14px}
+ button.listenTop{margin:0;min-height:40px;font-size:14px;padding:0 9px}
+ #board:has(.remote:not([hidden])) #boardbar{min-height:46px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:670px){
+ .remote{padding:9px 11px 10px;gap:7px}
+ .cueTop{min-height:22px}
+ .cueTop b,.cueTop [data-remote=count],.remote .cueTop [data-remote=state]{font-size:14px}
+ .cueTop b svg{display:block;width:16px}
+ .cueText{line-height:1.4}
+ .cueText strong{font-size:16px}
+ .cuePrefs{gap:8px}
+ .cuePrefs select,.cuePrefs details,.cuePrefs summary{min-width:0;flex:1;width:100%}
+ .cuePrefs select,.cuePrefs summary{font-size:14px}
+ #stage:has(.remote:not([hidden])) #screen{height:clamp(235px,33svh,330px);min-height:0}
+ #stage:has(.remote:not([hidden])) #modelbar{min-height:40px;padding:2px 8px}
+ #stage:has(.remote:not([hidden])) #modelbar button{min-height:36px;font-size:14px}
+ .extra button{font-size:14px;padding:0 5px}
+ #board:has(.remote:not([hidden])) #drawing{height:clamp(206px,27svh,295px);min-height:0}
+ #board:has(.remote:not([hidden])) #boardbar{min-height:42px;padding:3px 7px}
+ #board:has(.remote:not([hidden])) #boardbar button{min-height:35px}
+ .misDialog{padding:12px 14px;border-radius:16px}
+ .misDialog nav{gap:4px}
+ .misDialog nav button{font-size:13px;padding:5px}
+ .misDialog h2{font-size:20px}
+ .pairs figure{padding:6px}
+ .misDialog .pairs{gap:6px}
+ .pairs figure b,.pairs figcaption{font-size:14px}
+ .pairs figure svg{height:clamp(109px,17svh,155px)}
+ .numeric #nums>div{padding:9px;font-size:17px}
+ .cueButtons{justify-content:space-between}
+ .cueButtons [data-remote=play]{flex:1}
+ #board:has(.remote:not([hidden])) .remote button[data-remote=close]{min-height:30px}
+}
+@media(max-width:374px){
+ .remote{padding:8px;gap:6px}
+ .cueButtons,.cueTop,.cuePrefs{gap:4px}
+ .remote button{min-width:35px;padding:0 4px;gap:3px}
+ .remote button[data-remote=play],#board .remote button[data-remote=play]{min-width:60px;font-size:14px}
+ .remote button[data-remote=auto]{font-size:13px}
+ .remote button svg{width:16px}
+ .cueTop b svg{display:none}
+ .cuePrefs select,.cuePrefs summary{font-size:13px;padding:0 4px}
+ .remote .cueTop [data-remote=state]{font-size:12px}
+ button.listenTop .ic{display:none}
+ .pairs figure b,.pairs figcaption{font-size:13px}
+ .misDialog nav button{font-size:12px;min-width:25%}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:661px){
+ #stage:has(.remote:not([hidden])),#board:has(.remote:not([hidden])){height:auto;min-height:0;position:relative;top:0}
+ #stage:has(.remote:not([hidden])) #screen{min-height:260px}
+ #board:has(.remote:not([hidden])) #drawing{min-height:220px}
+ #panel:has(.phrases){max-height:none}
+}
+.expanded #stage:has(.remote:not([hidden])) #screen,#board.full:has(.remote:not([hidden])) #drawing{min-height:0;flex:1}
+@media(orientation:landscape) and (max-height:600px){
+ .expanded #stage:has(.remote:not([hidden])),#board.full:has(.remote:not([hidden])){position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(295px,1fr);grid-template-rows:auto 1fr auto auto;gap:0}
+ .expanded #stage #remote,#board.full #remote{grid-column:2;grid-row:1/5;align-content:center}
+ .expanded #stage #screen{grid-column:1;grid-row:1/4;height:auto}
+ .expanded #modelbar{grid-column:1;grid-row:4}
+}
+@media(prefers-reduced-motion:reduce){.cueMeter i{transition:none}}

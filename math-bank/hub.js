@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.getElementById(s), read=k=>{try{return localStorage.getItem(k)}catch{}}, data=k=>{try{return JSON.parse(read(k))||{}}catch{return {}}};
-const en=(incoming.get('lang')||read('hub.lang'))==='en', t=(a,b)=>en?b:a, lang=t('zh','en'), p1='bank.html?lang='+lang,p2='paper2/index.html?lang='+lang,lab='geometry/index.html?lang='+lang+'&q=',notes='revision/index.html?lang='+lang;
+const en=(incoming.get('lang')||read('hub.lang'))==='en', t=(a,b)=>en?b:a, lang=t('zh','en'), p1='bank.html?lang='+lang,p2='paper2/index.html?lang='+lang,lab='geometry/classroom.html?lang='+lang+'&q=',notes='revision/index.html?lang='+lang;
 document.documentElement.lang=t('zh-Hant','en');
 try{localStorage.setItem('hub.lang',lang)}catch{}
 const paths={Home:'<path d="m3 10 9-8 9 8v10q0 2-2 2h-5v-8h-4v8H5q-2 0-2-2z"/>',Cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',Play:'<path fill="currentColor" d="m6 3 14 9-14 9z"/>',Pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',Headphones:'<path d="M3 14v-2a9 9 0 1 1 18 0v2"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/>',Grid:'<rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/>',X:'<path d="m5 5 14 14M5 19 19 5"/>',Hand:'<path d="M7 12V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v7c0 10-11 9-14 4L2 13c-1-2 1-3 2-2l3 3z"/>'};
@@ -15,7 +15,7 @@ $('dock').innerHTML=`<a href="?lang=${lang}" aria-current="page">${icon('Home')}
 $('copy').innerHTML=`<div class="eyebrow">${icon('Headphones',18)} ${t('廣東話及英語講解','Cantonese & English')}<i></i>${t('同步圖解','Live diagrams')}</div>
 <h1><strong>3D</strong> ${t('幾何研習室','Geometry Lab')}</h1>
 <p>${t('轉動正四面體，找出斜線 PQ 與底面 QRS 的夾角。','Rotate the tetrahedron to find the angle between edge PQ and the base QRS.')}</p>
-<div class="mini">${t('PQ 與底面 QRS 的夾角在哪裏？','Find the angle of PQ to plane QRS.')}</div><div class="ctas"><a class="gold" href="${lab}2025-40">${icon('Play',17)}${t('開始解題','Start lesson')}</a><button data-open="lab">${icon('Grid',18)}${t('全部 51 題','All 51 lessons')}</button></div>`;
+<div class="mini">${t('PQ 與底面 QRS 的夾角在哪裏？','Find the angle of PQ to plane QRS.')}</div><div class="ctas"><a class="gold" href="${lab}2025-40">${icon('Play',17)}${t('開始解題','Start lesson')}</a><a href="geometry/index.html?lang=${lang}">${icon('Grid',18)}${t('全部 51 題','All 51 lessons')}</a></div>`;
 $('controls').innerHTML=`<span><b>${two} · </b>2025 Q40</span><span class="drag">${icon('Hand',16)}${t('拖動旋轉','Drag to rotate')}</span><button id="motion"></button><button id="reset" aria-label="${t('重設視角','Reset view')}">${icon('RotateCcw',17)}</button>`;
 const room=i=>'practice.html?paper='+i+'&lang='+lang;
 const papers=[

@@ -1,0 +1,48 @@
+.bar{height:62px;gap:12px}.bar nav{margin-left:auto;display:flex;background:transparent;gap:20px}.bar nav a,#bank{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;text-decoration:none;color:#1747b6}.bar nav a:first-child{color:#445f86}#saveQ{width:42px;height:42px;background:#edf3ff;color:#1647ae;padding:0;display:grid;place-items:center}#saveQ[aria-pressed=true]{background:#ffdc68}#saveQ[aria-pressed=true] svg{fill:#173872}#picker{margin:12px 0 10px}#picker #tryIt{background:#fff;border:1px solid #d6e1fb;color:#1747ba;text-decoration:none}#modes{display:flex;gap:4px;background:#e3ebfb;border-radius:15px;padding:4px;margin:0 0 14px}#modes button{flex:1;justify-content:center;color:#425d89;background:transparent;min-height:43px;gap:9px;font-size:16px}#modes button[aria-pressed=true],.buttons5 .prime{background:#174dd7;color:white;box-shadow:0 2px 6px #0a399b26}
+#listenTop,#mission:empty,#pointRow:empty,#trial:empty,#testBox:empty,body:not(.exam) #testBox,.practice :is(#inkBar,#lesson,#coach,#experiment,.controls),.exam :is(.stage,#quickSteps,#stepsPanel,#start,.source),.explore #coach{display:none!important}
+button[data-do],.assist a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#edf3ff;border-radius:11px;padding:9px 13px;color:#1642ad;min-height:44px;border:0;font-weight:700;font-size:15px;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:3px solid #db9700;outline-offset:2px}
+#mission,#pointRow{position:relative;color:#fff;padding:10px 18px 0}
+#mission b{display:block;font-size:19px;color:#ffdf7b}#mission span{display:block;font-size:15px;color:#dce8ff;margin-top:3px}#pointRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 18px 17px}
+#pointRow button{background:#183d84;border:1px solid #87aaf0;color:white;font:700 18px Georgia;min-width:43px;padding:5px 10px}#pointRow [aria-pressed=true]{background:#ffdc65;color:#0d2c69}#pointRow button.see{margin-left:auto;font-family:inherit;font-size:15px}#scene [data-v]{cursor:pointer}
+#voicePlus{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}#voicePlus button{font-size:14px;background:transparent;color:#e0ecff;min-height:36px;padding:4px 9px}#voicePlus button[aria-pressed=true]{background:#224b99;color:#ffe586}#voicePlus svg{width:16px}
+.assist,.finish,.buttons5{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.assist button,.assist a{flex:auto;padding-inline:8px}
+.assist button:nth-child(2){color:#963442;background:#fff1f0}.finish button{flex:1;background:#1249c4;color:white}
+#lesson .math,#mathParts,.cal5{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;font:600 17px/1.55 Cambria,Georgia,"Times New Roman",serif}
+#mathParts span{display:block;padding:2px 5px;border-radius:5px}#mathParts .reading{background:#ffe88d;color:#112b63}
+#lesson .progress{flex-wrap:wrap}#lesson .progress button{min-width:31px}.stage{background:radial-gradient(ellipse at 28% 15%,#2257be,#102f7b 55%,#0b2558)}#scene{height:clamp(262px,calc(100svh - 580px),515px)}.practice #scene,.explore #scene{height:clamp(320px,48vh,550px)}.stage:is(:fullscreen,.wideStage) #scene{height:clamp(230px,55svh,800px)}
+#testBox{grid-column:2;grid-row:1/4;background:white;border-radius:18px;box-shadow:0 3px 12px #194a9311;border:1px solid #d6e2f8;overflow:hidden}
+.exam #paper[open]{max-height:none}.exam .workspace{grid-template-columns:1.2fr 1fr}
+.testTop,.popTitle{font-size:17px;background:#f1f6ff;display:flex;align-items:center;gap:12px;font-weight:800;color:#143e9b;padding:15px}
+.testContent,.trialCard,.popInner{padding:18px 20px;color:#1b3464;line-height:1.6;font-size:16px}
+.testContent textarea{border-radius:12px;border:1px solid #a4bcdf;padding:10px;display:block;margin:10px 0;width:100%;font:inherit;background:repeating-linear-gradient(#fff,#fff 30px,#dae5fa 31px);line-height:31px}
+#mc5{display:flex;gap:8px}#mc5 button{flex:1}#mc5 button[aria-pressed=true]{color:#fff;background:#1643b6;opacity:1}#review5 details{padding:12px 0;border-top:1px solid #dae4f6}#review5 summary{cursor:pointer;font-weight:700}
+#pop{width:min(870px,96vw);padding:0;border:none;max-height:92svh;border-radius:20px;overflow:auto;box-shadow:0 25px 80px #04194752}#pop::backdrop{background:#051d52a6;backdrop-filter:blur(4px)}
+.popTitle{justify-content:space-between;position:sticky;top:0;background:#143fad;color:white;padding:10px 20px;z-index:3}.popTitle button{background:#ffffff20;font-size:27px;color:white;min-width:44px}.popInner h2{margin:0 0 14px;font-size:21px}.pair5{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mini5{border-radius:14px;overflow:hidden;background:#e8efff;color:#133c96}.mini5 b{display:block;padding:8px 12px}.plane5{display:block;width:100%;background-color:#102d65;background-image:linear-gradient(#b0caff0a 1px,transparent 1px),linear-gradient(90deg,#b0caff0a 1px,transparent 1px);background-size:22px 22px}
+.result,.cal5,.caption5{border-radius:12px;padding:12px;background:#eef4ff;color:#153d94}.caption5{margin-top:14px}.caption5 div{font-weight:700}.result{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}.yes{background:#d9faed;color:#006349}.no{background:#ffe8e9;color:#a22632}.trialCard .buttons5 button{flex:auto}.hints{margin-bottom:0;padding-left:25px}.hints li+li{margin-top:5px}
+@media(max-width:1120px){.bar nav a:first-child{display:none}#bank{display:flex}.bar nav{margin:0 0 0 auto}.bar{gap:8px}}
+@media(max-width:840px){
+ .bar{height:auto;min-height:53px;padding:7px 0;gap:6px;flex-wrap:nowrap}.bar #lang{margin:0}.bar nav{display:none}#bank{margin-left:auto;font-size:14px}.brand{font-size:16px;gap:7px}#saveQ,#lang{height:40px;min-height:40px;min-width:37px}
+ #picker{margin:8px 0}#picker #tryIt{padding:0 8px;font-size:14px}
+ #modes{margin:0 0 8px;gap:2px;padding:3px}#modes button{font-size:15px;padding:6px 0;gap:5px;min-height:42px}
+ #mission{padding:8px 12px 0}#mission b{font-size:17px}#pointRow{padding:8px 12px 12px;gap:5px}#pointRow button{min-width:39px;min-height:42px}
+ #voicePlus{gap:3px;justify-content:space-between}#voicePlus button{padding:4px;font-size:14px}#scene,.practice #scene,.explore #scene{height:clamp(222px,min(71vw,34svh),390px)}
+ .trialCard{padding:11px}.trialCard .buttons5{margin-bottom:0}#quickSteps{min-width:0}.practice #quickSteps{justify-content:space-between}
+ .practice #quickSteps button{flex:1;min-width:0}#testBox{width:100%}
+ #pop{border-radius:15px}.popInner{padding:13px}.popTitle{font-size:16px;padding:7px 13px}.popInner h2{font-size:18px}
+}
+@media(max-width:610px){#modes svg{display:none}#modes button{font-size:14px}.pair5{grid-template-columns:1fr;gap:8px}.mini5 b{padding-block:5px}.plane5{height:clamp(144px,22svh,225px)}#bank{display:none}#saveQ{margin-left:auto}#lang{font-size:14px}#modes button:nth-child(3){flex:1.16}.buttons5 button{padding-inline:9px}.trialCard .buttons5{gap:5px}}
+@media(max-width:400px){#tryIt,#voicePlus svg,#lang svg,.practice #quickSteps svg{display:none!important}.wrap{padding-inline:8px}.bar .brand{font-size:15px}#modes button{font-size:13px}#pointRow button{min-width:38px}.trialCard .buttons5 button{font-size:14px;padding-inline:7px}}
+@media(max-width:355px){#quickSteps svg,#picker #num,.assist .i5{display:none}#lesson .progress button{min-width:27px}#lang{padding:4px 6px}#pointRow button{padding:4px 7px}}
+@media(max-width:840px){
+#quickSteps{margin:5px 0 0;padding-inline:4px;border-radius:13px}
+.bar #lang{margin-left:0}.bar #saveQ{margin-left:auto}
+#scene{height:clamp(196px,min(66vw,calc(100svh - 650px)),360px)}.practice #scene{height:clamp(204px,min(65vw,calc(100svh - 600px)),380px)}
+.trialCard .buttons5 .see{display:none}.practice #mission{padding-top:2px}#pointRow{padding-block:4px 10px}
+#voicePlus button{font-size:14px;min-height:36px}#coach{padding:7px 9px}
+#speechInfo{display:flex}#quickSteps button{white-space:nowrap}
+}
+@media(max-width:355px){#quickSteps button{font-size:13px;padding:5px 4px}#quickSteps button[data-act=read]{padding:5px 3px}#quickSteps b{font-size:12px}}
+
+@media(max-width:840px){#quickSteps{margin-top:0}#trial .buttons5{margin-top:6px}.practice .result{padding:8px 12px}.practice .trialCard{padding:9px}.practice #scene{height:clamp(194px,min(63vw,calc(100svh - 624px)),385px)}}
+@media(min-width:841px){.stage:not(:fullscreen):not(.wideStage){position:relative;top:auto}#lesson .math{font-size:18px}.stage:not(:fullscreen) #scene{height:clamp(265px,calc(100svh - 640px),535px)}.practice .stage:not(:fullscreen) #scene,.explore .stage:not(:fullscreen) #scene{height:clamp(320px,48vh,600px)}}
