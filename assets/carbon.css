@@ -1,0 +1,67 @@
+body{background:linear-gradient(167deg,#fff9e8,#a8e7ff 55%,#c1ffe6) fixed}
+main,nav{max-width:1200px}
+.heading{margin:18px 0}h1{font-size:clamp(34px,4vw,54px)}
+.layout{grid-template-columns:minmax(0,1.32fr) minmax(400px,1fr)}
+#scene{background:#7ecdff url(glasshouse.webp) center/cover;aspect-ratio:2.2}
+#keeper{position:absolute;width:39%;right:3%;bottom:6%;filter:drop-shadow(0 8px 3px #300a3155);animation:hover 3s infinite ease-in-out}
+#enemy{padding:4px 12px;right:36%;top:3%;min-width:0;font-size:15px}
+#hp i{height:7px;background:#5fffd4}
+#caption{font-size:14px;padding:5px 10px}
+#beam{position:absolute;top:39%;left:36%;width:40%;height:3%;background:white;border-radius:90%;transform-origin:left;transform:rotate(7deg);box-shadow:0 0 14px 7px #2bffff;opacity:0}
+.shot #beam{animation:beam .65s}
+@keyframes beam{0%{transform:rotate(7deg) scaleX(0);opacity:1}55%{transform:rotate(7deg) scaleX(1);opacity:1}100%{opacity:0}}
+#impact{position:absolute;top:43%;right:20%;width:8%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 22px 14px cyan;background:white;opacity:0}
+.shot #impact{animation:flash .48s .36s}
+.shot:not(.won) #keeper{animation:hit .5s .36s,hover 3s 1s infinite}
+@keyframes hit{40%{translate:10% -5%;rotate:12deg;filter:brightness(2)}}
+.won #keeper,.won #enemy{opacity:0;transition:opacity .5s .55s}
+#instrument{background:white;border-radius:22px;padding:12px 18px;margin-top:14px;box-shadow:0 5px #2162ab33;text-align:center}
+
+.options,#steps,.panelhead{display:flex;gap:8px;align-items:center}
+.options button,#steps button{flex:1}
+#work{gap:13px}.setup,.reference{background:#e8f5ff;padding:11px 13px;border-radius:15px}
+#work p.reference{background:#fff3d1;font-size:15px}
+.options button{padding:8px 5px;border-color:#dbe7fa;background:#f5faff}
+.options button:hover{background:#d9eaff}
+.options button[aria-pressed=true]{color:white;background:#1952db;border-color:#1340ac;box-shadow:0 3px #0d3490}
+.control[aria-label="Acid-side product"] .options{flex-wrap:wrap}
+.control[aria-label="Acid-side product"] button{flex:1 0 auto;white-space:nowrap}
+.control b{display:block;margin-bottom:5px}.miss{display:grid;gap:6px}
+
+
+#scene{aspect-ratio:2.45}
+.panelhead{justify-content:space-between;font-size:18px}
+#viewer{display:flex;align-items:center;justify-content:space-between}
+#model{flex:1;min-width:0;height:clamp(130px,17vw,174px);touch-action:none;cursor:grab}
+#model:active{cursor:grabbing}
+#viewer button{font-size:23px;padding:4px;min-width:44px;border-radius:50%}
+#viewer.flat button{visibility:hidden}
+#viewer.flat svg{touch-action:auto;cursor:auto}
+#formula{font-size:20px;font-weight:1000;color:#13418e}
+#status{color:#086653;font-size:15px}
+#steps[hidden],#status:empty{display:none}
+#steps{margin:8px auto 0;max-width:355px}
+#steps [aria-pressed=true]{background:#2055cc;color:white}
+.note{font-size:13px;color:#465f84;margin-top:4px}
+#mode{font-size:15px;padding:5px 12px;min-height:44px}
+#work,.control,.options button{min-width:0;overflow-wrap:anywhere}
+.options button{flex:auto}
+.options button[data-row="0"]{flex:1 1 auto}
+@media(max-width:960px){
+ .layout{grid-template-columns:minmax(0,1fr) 370px}
+ #enemy,#caption{font-size:12px;padding:3px 7px}#hp i{height:4px}
+ #instrument{padding:11px 12px}
+ #scene{aspect-ratio:2.15}
+}
+@media(max-width:780px){
+ .heading{margin:10px 0}h1{font-size:clamp(22px,6.4vw,36px)}#counter{white-space:nowrap;font-size:13px}
+ #work{gap:10px}#instrument{margin-top:9px;padding:7px 12px;border-radius:18px}
+ #scene{aspect-ratio:2.55}
+ .options button{font-size:15px;padding:6px 3px}.panelhead{font-size:16px}
+ .note{font-size:12px}#model{height:116px}
+ #enemy{right:auto;left:31%}#caption{left:32%}
+}
+@media(max-width:374px){
+ #counter{font-size:12px;padding:5px}.options button{font-size:13px}
+ #enemy{font-size:11px}.note{font-size:11px}
+}

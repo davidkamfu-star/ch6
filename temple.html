@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equilibrium Temple · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/temple.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=10">Notes</a><a href="chemical-equilibrium.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC X &nbsp; / &nbsp; CHEMICAL EQUILIBRIUM</small><h1>Equilibrium Temple</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Restore equilibrium">
+<div id="scene">
+<img id="keeper" src="assets/keeper.webp" alt="Balance Guardian">
+<div id="enemy">Balance Guardian<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div class="formula" id="formula"></div>
+<div id="flow"></div>
+<div class="panelhead"><b id="phase"></b><span id="vol"></span></div>
+<div id="gases"></div>
+<div class="readout" id="reading" role="status"></div>
+<div id="steps" hidden><button data-index="0">Before</button><button data-index="1">Now</button><button data-index="2">Settled</button><button id="play">Replay</button></div>
+<p class="note">Illustrative model · stages, not measured times</p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/temple-core.js"></script><script src="assets/temple.js"></script>
+</body></html>

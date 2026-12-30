@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metal Fortress · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=3">Notes</a><a href="metals.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC III &nbsp; / &nbsp; METALS</small><h1>Metal Fortress</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Defend the iron gate">
+<div id="scene">
+<div id="enemy"><b>Corrosion Dragon</b><div id="hp"></div></div>
+<img id="dragon" src="assets/dragon.webp" alt="The Corrosion Dragon">
+<div id="towers" aria-hidden="true"></div>
+<div id="shield" hidden></div><div id="bolt"></div><div id="burst"></div>
+<div id="caption"></div>
+</div>
+<div class="rack" id="rack" aria-label="Recovered metals"></div>
+<div class="brief"><img src="hunter-pip.svg" alt="Pip"><p id="mission"></p></div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/fortress-core.js"></script><script src="assets/fortress.js"></script>
+</body></html>

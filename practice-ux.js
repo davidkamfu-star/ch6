@@ -105,94 +105,299 @@
     function refresh(){feedback();sync()}
     window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);refresh();
   }
-  function questionPage(pair,number){var arcade=document.createElement("a");arcade.textContent="◆ Play this topic";arcade.href="topic-vault.html?topic="+number;document.querySelector(".hub-section-links")?.append(arcade);var hunt=arcade.cloneNode(false);hunt.href="hunter.html?topic="+number;hunt.textContent="◎ Hunt this topic";arcade.after(hunt);
-    var map=document.getElementById('questionNav'),header=document.querySelector('.topbar,header');
-    if(!map||!header)return;
-    // Keep the action row stationary when diagrams and explanations change height.
-    var pager=document.getElementById('nextButton'), card=pager?.closest('article');
-    var readerLabel;
-    if(card){
-      card.classList.add('study-question');
-      card.style.scrollMarginTop=(header.offsetHeight+12)+'px';
-      var actions=pager;
-      while(actions.parentElement!==card)actions=actions.parentElement;
-      var reader=make('div','topic-question-reader');
-      reader.tabIndex=0;reader.setAttribute('role','region');
-      reader.setAttribute('aria-label','Question and answer choices');
-      card.insertBefore(reader,card.firstChild);
-      while(reader.nextElementSibling && reader.nextElementSibling!==actions)reader.append(reader.nextElementSibling);
-      var rail=make('div','study-reader-rail');
-      readerLabel=make('strong','');var hub=make('a','','Study hub ↗');hub.href='index.html';
-      rail.append(readerLabel,hub);reader.before(rail);
-      function newQuestion(){reader.scrollTop=0}
-      map.addEventListener('click',newQuestion);
-      pager.addEventListener('click',newQuestion);
-      document.getElementById('previousButton')?.addEventListener('click',newQuestion);
+  function questionPage(pair,number){
+    const $=id=>document.getElementById(id), tools=window.ChemistryTools;
+    const map=$('questionNav'), choices=$('options'), panel=$('markingPanel');
+    const topic=document.querySelector('h1').textContent, path=pair[0];
+    const style=document.createElement('link');
+    style.rel='stylesheet';style.href='assets/study.css';document.head.append(style);
+    const ic=name=>'<svg class="cf-icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
+    const notes='revision-notes.html?topic='+number;
+    const root=make('div','cf-desk');
+    root.innerHTML=`
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute"><symbol id="i-book-open" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24">
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" />
+</symbol><symbol id="i-flask-conical" viewBox="0 0 24 24">
+  <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+  <path d="M6.453 15h11.094" />
+  <path d="M8.5 2h7" />
+</symbol><symbol id="i-chart-no-axes-column" viewBox="0 0 24 24">
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-chevron-right" viewBox="0 0 24 24">
+  <path d="m9 18 6-6-6-6" />
+</symbol><symbol id="i-target" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" />
+  <circle cx="12" cy="12" r="6" />
+  <circle cx="12" cy="12" r="2" />
+</symbol><symbol id="i-notebook-pen" viewBox="0 0 24 24">
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24">
+  <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
+  <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
+  <path d="M21.798 11A10 5 0 1 0 19 15.57" />
+</symbol><symbol id="i-layers" viewBox="0 0 24 24">
+  <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
+  <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
+  <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
+</symbol><symbol id="i-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol id="i-flag" viewBox="0 0 24 24">
+  <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+</symbol></svg>
+    <div class="cf-bar"><div class="cf-row study-reader-rail">
+      <a class="logo" href="index.html" aria-label="ChemFighter home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6H31M19 6V19L7 37Q5 42 12 42H36Q43 42 41 37L29 19V6" fill="#fff" stroke="#184bcb" stroke-width="4" stroke-linecap="round"/><path d="M16 28Q24 22 32 28L39 39H9Z" fill="#2359ef"/><g fill="#ffc12e"><circle cx="23" cy="23" r="3"/><circle cx="27" cy="32" r="3"/><path d="M39 1L41.6 8L48 10L41 12L39 19L36.5 12L30 10L36 8Z"/></g></svg>Chem<span>Fighter</span></a>
+      <nav aria-label="Study shortcuts">
+        <a href="index.html#topics">All topics</a>
+        <a class="cf-notes" href="${notes}">${ic('book-open')}Notes</a>
+        <a href="mistakes.html#revisionCoach">${ic('chart-no-axes-column')}<span>Mistake </span>Coach</a>
+        <a class="cf-play" href="${number===4?'jungle.html':'hunter.html?topic='+number}">${ic('gamepad-2')}${number===4?'Acid Jungle':'Topic Hunt'}</a>
+      </nav>
+    </div></div>
+    <div class="cf-title cf-row"><div><small>HKDSE CHEMISTRY &nbsp; / &nbsp; TOPIC ${String(number).padStart(2,'0')}</small>
+      <h1>${topic}</h1></div>
+      <button id="cfMapOpen" aria-haspopup="dialog">${ic('layers')}<span>Questions</span><strong id="cfPosition"></strong></button>
+    </div>
+    <div class="cf-track cf-row"><i id="cfDone"></i></div>
+    <div class="cf-row cf-work">
+      <article class="cf-paper" aria-label="Exam question">
+        <div class="cf-head"><b id="cfNumber"></b><span id="cfSource"></span><div id="cfSaved"></div></div>
+        <div class="cf-scroll topic-question-reader" id="cfQuestion" tabindex="0" role="region" aria-label="Question and answer choices">
+          <div id="cfBody"></div><div id="cfTags"></div>
+        </div>
+      </article>
+      <section id="cfReview" class="cf-review" tabindex="0" aria-label="Marking and revision">
+        <div id="cfFeedback"></div>
+        <div id="cfWelcome">
+          <div class="cf-art"><i></i><div><small>PAPER 1A</small><h2>Topic practice</h2><p id="cfCount"></p></div></div>
+          <div class="cf-tallies"><div><strong id="cfCorrect"></strong>Correct</div><div><strong id="cfMissed"></strong>To revisit</div><div><strong id="cfLeft"></strong>Unanswered</div></div>
+          <button class="cf-secondary" id="cfJump">Next unanswered ${ic('chevron-right')}</button>
+          <div class="cf-guide"><h3>Study tools</h3>
+          <a class="cf-notes" href="${notes}"><i></i>Quick revision notes ${ic('chevron-right')}</a>
+          <a href="topic-vault.html?topic=${number}"><i></i>Play this topic ${ic('chevron-right')}</a>
+          <a href="mistakes.html#revisionCoach"><i></i>Mistake Coach ${ic('chevron-right')}</a></div>
+        </div>
+        <div id="cfMarked"><div id="cfMark"></div>
+          <div class="cf-follow"><a class="cf-notes" href="${notes}">Topic notes</a><a href="mistakes.html#revisionCoach">Mistake Coach</a></div>
+        </div>
+      </section>
+    </div>
+    <div class="cf-foot"><div class="cf-row"><div id="cfPrev"></div><div id="cfCenter">
+      <button id="cfBack" hidden>Question</button><button id="cfSee" hidden>Solution</button>
+      <button id="cfRetry" hidden>Retry</button><button id="cfSubmit" hidden>Check retry</button>
+    </div><div id="cfNext"></div></div></div>
+    <dialog id="cfMap" aria-label="Choose a question">
+      <div class="cf-h"><h2>Question map</h2><button id="cfClose" aria-label="Close question map">${ic('x')}</button></div>
+      <p id="cfStats"></p>
+      <div id="cfFilter"><button data-mode="all" aria-pressed="true">All</button><button data-mode="blank">Unanswered</button><button data-mode="wrong">Revisit</button><button data-mode="saved">Saved</button></div>
+      <p id="cfEmpty" hidden></p>
+      <div id="cfGrid"></div>
+      <div class="cf-maplinks"><a href="index.html#topics">All topics</a><a href="topic-vault.html?topic=${number}">Topic game</a><a href="hunter.html?topic=${number}">Hunt</a></div>
+      <details><summary>Progress settings</summary><div id="cfReset"></div></details>
+    </dialog>
+    <dialog id="cfZoom" aria-label="Enlarged figure"><button id="cfExit" aria-label="Close figure">${ic('x')}</button><img alt=""></dialog>
+    <span role="status" id="cfSpeech"></span>`;
+    document.body.append(root);
+    const move=(id,...nodes)=>nodes.forEach(n=>{if($(n))$(id).append($(n))});
+    move('cfSource','sourceTag');move('cfTags','strandTag','difficultyTag');
+    move('cfBody','questionTitle','questionExtra','questionContent','stem','diagramStack','afterDiagram','options');
+    move('cfGrid','questionNav');move('cfMark','markingPanel');move('cfReset','resetButton');
+    move('cfSaved','saveRevisionButton');move('cfCenter','clearButton','checkButton');
+    move('cfPrev','previousButton');move('cfNext','nextButton');
+    document.body.className='cf-practice';
+    document.querySelectorAll('body > main, body > nav,body > header,body > section,body > footer').forEach(n=>n.hidden=true);
+    document.querySelectorAll('link[href*="student-fun.css"],link[href*="practice-ux.css"],link[href*="student-tools.css"],link[href*="mastery-theme.css"],link[href*="hub-interior.css"]').forEach(n=>n.disabled=true);
+    $('previousButton').innerHTML=ic('chevron-right')+'<span>Previous</span>';
+    $('previousButton').setAttribute('aria-label','Previous question');
+    $('nextButton').innerHTML='<span>Next</span>'+ic('chevron-right');
+    $('nextButton').setAttribute('aria-label','Next question');
+    $('clearButton').textContent='Clear';
+    const buttons=()=>Array.from(map.querySelectorAll('button[data-i]'));
+    const idFor=i=>location.pathname+'#'+(i+1);
+    const media=matchMedia('(max-width: 850px)');
+    const recordKey='cf-retest:'+path;
+    const retries=data(recordKey);
+    let index=-1, mode='all', retry=null, checked=false, answer=-1;
+    const letter=i=>'ABCD'[i], show=(id,yes)=>$(id).hidden=!yes;
+    const announce=text=>{$('cfSpeech').textContent=text};
+    function view(solution){
+      root.classList.toggle('solution',solution);
+      show('cfSee',checked&&!solution&&retry===null&&media.matches);
+      show('cfBack',checked&&solution&&retry===null&&media.matches);
+      show('cfRetry',checked&&retry===null);
+      show('cfSubmit',retry!==null);show('checkButton',!checked);show('clearButton',!checked);
     }
-    var strip=make('nav','practice-guide');strip.setAttribute('aria-label','Question practice shortcuts');
-    var status=make('span','guide-status');status.innerHTML='<small>TOPIC MASTERY</small>Choose a question to begin';
-    var links=make('div','guide-links');
-    var notes=make('a','','Topic notes');notes.href='revision-notes.html?topic='+number;
-    var next=make('button','','Next unanswered →');next.type='button';
-    links.appendChild(notes);links.appendChild(next);
-    strip.appendChild(status);strip.appendChild(links);header.insertAdjacentElement('afterend',strip);
-    function buttons(){return Array.from(map.querySelectorAll('button[data-i]'))}
-    function currentIndex(){
-      var active=map.querySelector('button.active[data-i]');
-      return active?Number(active.dataset.i):0;
+    function filter(){
+      const saved=new Set(tools.mistakes().map(r=>r.id));let visible=0;
+      for(const b of buttons()){
+        const n=+b.dataset.i, blank=!b.matches('.correct,.wrong');
+        b.hidden=!(mode==='all'||(mode==='blank'&&blank)||(mode==='wrong'&&b.matches('.wrong')&&!retries[n]?.passed)||(mode==='saved'&&saved.has(idFor(n))));
+        if(!b.hidden)visible++;
+        b.classList.toggle('recovered',!!retries[n]?.passed);
+        b.setAttribute('aria-current',String(n===index));
+        b.setAttribute('aria-label','Question '+(n+1)+', '+(blank?'unanswered':b.matches('.correct')?'correct':retries[n]?.passed?'corrected on retry':'incorrect')+(saved.has(idFor(n))?', saved':''));
+      }
+      show('cfEmpty',!visible);
+      $('cfEmpty').textContent=mode==='saved'?'Save a question to find it here.':mode==='wrong'?'No missed questions left to retry.':'You’ve checked every question.';
     }
-    function update(){
-      var list=buttons();if(!list.length)return;
-      var index=currentIndex(),done=list.filter(function(button){return button.classList.contains('correct')||button.classList.contains('wrong')}).length;
-      if(readerLabel)readerLabel.textContent='TOPIC PRACTICE  /  Q'+(index+1)+' OF '+list.length;
-      status.innerHTML='<small>TOPIC MASTERY</small>Q'+(index+1)+' of '+list.length+' · '+done+' checked · '+(list.length-done)+' remaining';
-      next.disabled=done>=list.length;
-      try{
-        if(!document.hidden)localStorage.setItem('cf-last-study',JSON.stringify({bank:'dse',topic:number,id:index}));
-        localStorage.setItem('chemistry-last-question-'+number,String(index));
-        var url=new URL(location.href);url.searchParams.set('q',String(index+1));
-        if(url.href!==location.href)history.replaceState(null,'',url);
-      }catch(e){}
-    }
-    next.addEventListener('click',function(){
-      var list=buttons(),index=currentIndex();
-      var unanswered=list.filter(function(button){return !button.classList.contains('correct')&&!button.classList.contains('wrong')});
-      var target=unanswered.find(function(button){return Number(button.dataset.i)>index})||unanswered[0];
-      if(target)target.click();
-    });
-    // Answer updates replace the option buttons. Restore focus without moving
-    // the viewport, including when the browser adjusts scroll after the redraw.
-    var options=document.getElementById('options');
-    document.addEventListener('click',function(event){
-      var button=event.target.closest('button');
-      if(!button||(!options?.contains(button)&&button.id!=='checkButton'&&button.id!=='clearButton'))return;
-      var optionIndex=Array.from(options?.querySelectorAll('button')||[]).indexOf(button);
-      var question=options?.closest('article');
-      var top=question?.getBoundingClientRect().top;
-      var focused=document.activeElement===button;
-      requestAnimationFrame(function(){
-        if(focused){
-          var replacement=optionIndex<0?button:options.querySelectorAll('button')[optionIndex];
-          if(replacement&&!replacement.disabled)replacement.focus({preventScroll:true});
-          else if(question){question.tabIndex=-1;question.focus({preventScroll:true})}
-        }
-        if(top===undefined)return;
-        var shift=question.getBoundingClientRect().top-top;
-        if(Math.abs(shift)>1)window.scrollBy({top:shift,behavior:'instant'});
+    function refresh(){
+      const list=buttons(), i=list.findIndex(b=>b.matches('.active'));
+      if(i<0)return;
+      const changed=index!==i;
+      if(changed){$('cfQuestion').scrollTop=0;$('cfReview').scrollTop=0}
+      index=i;retry=null;
+      const opts=[...choices.querySelectorAll('button')];
+      answer=opts.findIndex(b=>b.matches('.correct'));
+      checked=answer!==-1;announce('');
+      const count=list.length,right=list.filter(b=>b.matches('.correct')).length,
+        wrong=list.filter(b=>b.matches('.wrong')),done=right+wrong.length,
+        recovered=wrong.filter(b=>retries[b.dataset.i]?.passed).length;
+      $('cfNumber').textContent='Question '+(i+1);
+      $('cfPosition').textContent=(i+1)+' / '+count;
+      $('cfDone').style.width=100*done/count+'%';
+      $('cfCount').textContent=done+' of '+count+' checked';
+      $('cfCorrect').textContent=right;$('cfMissed').textContent=wrong.length-recovered;$('cfLeft').textContent=count-done;
+      $('cfStats').textContent=right+' correct · '+wrong.length+' missed · '+recovered+' corrected on retry';
+      $('cfJump').disabled=done===count;
+      $('cfJump').innerHTML=done===count?'Topic complete':'Next unanswered '+ic('chevron-right');
+      root.querySelectorAll('.cf-notes').forEach(a=>a.href=notes+'&fromQ='+(i+1));
+      const saved=tools.mistakes().some(r=>r.id===idFor(i));
+      const save=$('saveRevisionButton');
+      if(save){save.setAttribute('aria-pressed',String(saved));save.setAttribute('aria-label',saved?'Remove saved question':'Save for revision');save.innerHTML=ic('flag')+'<span>'+(saved?'Saved':'Save')+'</span>'}
+      opts.forEach(b=>{
+        b.setAttribute('aria-pressed',String(b.matches('.chosen,.wrong')||(b.matches('.correct')&&!choices.querySelector('.wrong'))));
+        b.setAttribute('aria-disabled',String(checked));
       });
-    },true);
-    var requested=Number(new URLSearchParams(location.search).get('q'));
-    var target=buttons().find(function(button){return Number(button.dataset.i)===requested-1});
-    if(target){
-      target.click();
-      requestAnimationFrame(()=>card?.scrollIntoView({block:'start',behavior:'instant'}));
+      show('cfWelcome',!checked);show('cfSaved',true);show('cfMarked',checked);
+      $('cfFeedback').replaceChildren();
+      if(checked){
+        const picked=opts.findIndex(b=>b.classList.contains('wrong'));
+        const feed=$('cfFeedback'),rec=retries[i];
+        feed.className=picked>=0?'miss':'hit';
+        feed.append(make('strong','',picked>=0?'Original choice: '+letter(picked)+' · Correct: '+letter(answer):'Correct · '+letter(answer)));
+        const detail=[...panel.querySelectorAll('li')].find(li=>new RegExp('^'+letter(picked)+'[.:)\\s–-]','i').test(li.textContent.trim()));
+        if(picked>=0&&detail)feed.append(make('p','',detail.textContent));
+        if(rec)feed.prepend(make('p','retry-line','Retry '+rec.count+' · '+letter(rec.last)+(rec.last===answer?' correct':' incorrect')));
+        announce([...feed.children].map(n=>n.textContent).join('. '));
+      }
+      filter();view(checked&&media.matches);
+      try{
+        localStorage.setItem('cf-last-study',JSON.stringify({bank:'dse',topic:number,id:i}));
+        localStorage.setItem('chemistry-last-question-'+number,String(i));
+        const url=new URL(location.href);
+        url.searchParams.delete('question');url.searchParams.set('q',i+1);
+        if(url.href!==location.href)history.replaceState(null,'',url)
+      }catch{}
     }
-    var queued=false;
-    var observer=new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;update()})});
-    observer.observe(map,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-    update();
+    $('cfMapOpen').onclick=()=>{filter();$('cfMap').showModal()};
+    $('cfClose').onclick=()=>$('cfMap').close();
+    $('cfFilter').onclick=e=>{
+      if(!e.target.dataset.mode)return;mode=e.target.dataset.mode;
+      for(const b of $('cfFilter').children)b.setAttribute('aria-pressed',String(b===e.target));filter()
+    };
+    map.addEventListener('click',e=>{if(e.target.closest('button'))$('cfMap').close()});
+    $('cfJump').onclick=()=>{
+      const blanks=buttons().filter(b=>!b.matches('.wrong,.correct'));
+      (blanks.find(b=>+b.dataset.i>index)||blanks[0])?.click()
+    };
+    $('cfSee').onclick=()=>view(true);$('cfBack').onclick=()=>view(false);
+    media.addEventListener('change',()=>view(checked&&retry===null&&media.matches));
+    $('cfRetry').onclick=()=>{
+      retry=-1;view(false);show('cfSaved',false);announce('Retry. Choose your answer.');
+      $('cfQuestion').scrollTop=0;$('cfReview').scrollTop=0;
+      $('cfNumber').textContent='Retry · Q'+(index+1);
+      $('cfFeedback').className='retrying';
+      $('cfFeedback').replaceChildren(make('strong','','Try again from memory'),make('p','','Your first mark stays on record. This check counts as a retry.'));
+      show('cfMarked',false);$('cfSubmit').disabled=true;
+      for(const b of choices.querySelectorAll('button')){
+        b.className='option';b.setAttribute('aria-pressed','false');b.setAttribute('aria-disabled','false')
+      }
+      $('cfQuestion').focus({preventScroll:true})
+    };
+    choices.addEventListener('click',e=>{
+      const b=e.target.closest('button.option');if(!b)return;
+      const opts=[...choices.querySelectorAll('button.option')],n=opts.indexOf(b);
+      if(checked){
+        e.stopImmediatePropagation();
+        if(retry===null)return;
+        retry=n;$('cfSubmit').disabled=false;
+        opts.forEach((option,j)=>{option.classList.toggle('chosen',n===j);option.setAttribute('aria-pressed',String(n===j))});
+      }else{
+        const top=$('cfQuestion').scrollTop;
+        queueMicrotask(()=>{
+          $('cfQuestion').scrollTop=top;
+          choices.querySelectorAll('button')[n]?.focus({preventScroll:true})
+        })
+      }
+    },true);
+    $('cfSubmit').onclick=()=>{
+      if(retry===null||retry<0)return;
+      const ok=retry===answer,previous=retries[index],id=idFor(index),now=new Date().toISOString();
+      retries[index]={last:retry,count:(previous?.count||0)+1,passed:ok};
+      try{
+        localStorage.setItem(recordKey,JSON.stringify(retries));
+        const records=tools.mistakes(),record=records.find(r=>r.id===id);
+        if(record){
+          record.attempts=(record.attempts||1)+1;record.lastTried=now;
+          record.lastRetry=letter(retry);record.mastered=ok;if(ok)record.lastCorrect=now;
+          tools.writeMistakes(records)
+        }
+        tools.logSession({type:'retest',topic,label:'Q'+(index+1)+' retry · '+letter(retry),score:ok?1:0,total:1,relatedId:id})
+      }catch{announce('Progress could not be saved on this device.')}
+      retry=null;buttons()[index].click();$('cfReview').scrollTop=0
+    };
+    $('cfReset').addEventListener('click',()=>{
+      if(!localStorage.getItem(pair[1])){
+        localStorage.removeItem(recordKey);Object.keys(retries).forEach(k=>delete retries[k]);
+        $('cfMap').close()
+      }
+    });
+    $('cfSaved').addEventListener('click',()=>{
+      const b=$('saveRevisionButton'),saved=b.getAttribute('aria-pressed')==='true';
+      b.innerHTML=ic('flag')+'<span>'+(saved?'Saved':'Save')+'</span>';
+      b.setAttribute('aria-label',saved?'Remove saved question':'Save for revision')
+    });
+    $('cfQuestion').addEventListener('click',e=>{
+      if(!e.target.matches('img')||e.target.closest('button')||e.target.onclick)return;
+      const big=$('cfZoom').querySelector('img');big.src=e.target.src;big.alt=e.target.alt;
+      $('cfZoom').showModal()
+    });
+    $('cfExit').onclick=()=>$('cfZoom').close();
+    const params=new URLSearchParams(location.search);
+    const requested=+(params.get('q')||params.get('question')||1)-1;
+    buttons()[requested]?.click();
+    refresh();
+    if(params.get('retry')==='1'&&checked){
+      const clean=new URL(location.href);clean.searchParams.delete('retry');history.replaceState(null,'',clean);
+      $('cfRetry').click()
+    }
+    new MutationObserver(refresh).observe(map,{childList:true});
+    $('checkButton').addEventListener('click',()=>{$('cfReview').scrollTop=0});
+    window.addEventListener('pageshow',e=>{if(e.persisted&&JSON.stringify(data(pair[1]))!==JSON.stringify(snapshot))location.reload()});
+    let snapshot=data(pair[1]);
+    window.addEventListener('pagehide',()=>{snapshot=data(pair[1])});
   }
   var path=location.pathname.split('/').pop()||'index.html';
   if(path==='index.html')home();
-  else topics.forEach(function(pair,i){if(pair[0]===path)questionPage(pair,i+1)});
+  else topics.forEach(function(pair,i){if(pair[0]===path)document.addEventListener("DOMContentLoaded",()=>questionPage(pair,i+1),{once:true})});
 })();

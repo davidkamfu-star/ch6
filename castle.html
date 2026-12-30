@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elemental Castle · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/castle.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=12">Notes</a><a href="patterns-in-the-chemical-world.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC XII &nbsp; / &nbsp; PERIODICITY</small><h1>Elemental Castle</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Castle defence">
+<div id="scene">
+<img id="keeper" src="assets/emperor.webp" alt="Halogen Emperor">
+<div id="enemy">Halogen Emperor<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div id="display" aria-live="polite"></div>
+<div id="steps" hidden><button id="before">Before</button><button id="after">After</button><button id="repeat">Replay test</button></div>
+<p class="note">Simplified models · illustrative stages, not measured times</p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/castle-core.js"></script><script src="assets/castle.js"></script>
+</body></html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reaction Raceway · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/raceway.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=9">Notes</a><a href="rate-of-reaction.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC IX &nbsp; / &nbsp; RATE OF REACTION</small><h1>Reaction Raceway</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Gas-powered race">
+<div id="scene">
+<div class="rival">Catalyst Cheetah</div>
+<div id="finish"></div>
+<div class="lane"><span>A</span><div><svg id="a" viewBox="0 0 130 68" aria-label="Your blue rocket kart" role="img">
+<defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#bcffff"/><stop offset=".4" stop-color="#18acff"/><stop offset="1" stop-color="#173cbb"/></linearGradient></defs>
+<g stroke="#102c62" stroke-width="3" stroke-linejoin="round"><path fill="#f90" d="M3 39L26 26V50L0 49L11 43Z"/>
+<path fill="url(#body)" d="M18 53L14 15L36 19L42 31L82 34L111 39L126 52L92 58L25 56Z"/>
+<path fill="#feb811" d="M10 10L38 12L40 20L8 18Z"/>
+<path fill="#fbe054" d="M42 32Q29 4 61 3Q84 3 85 30L75 36Z"/>
+<path fill="#164e98" d="M54 15L85 13L85 26Q58 35 54 15Z"/>
+<path fill="none" stroke="white" d="M64 19L74 18"/>
+<path fill="#ffef63" stroke-width="1" d="M59 37H80L70 43L77 44L55 55L62 47H53Z"/>
+<circle cx="35" cy="51" r="15"/><circle cx="97" cy="52" r="14"/>
+<g fill="#fff" stroke="#30aeff"><circle cx="35" cy="51" r="8"/><circle cx="97" cy="52" r="7"/></g></g></svg></div></div>
+<div class="lane"><span>B</span><div><img id="b" src="assets/cheetah.webp" alt="The Cheetah’s red kart"></div></div>
+</div>
+<div id="telemetry">
+<div class="legend"><b id="va"></b><b id="vb"></b></div>
+<svg id="graph" viewBox="0 0 370 158" role="img" aria-label="Gas volume against simulated time. A solid, B dashed."></svg>
+<div class="player"><button id="play">Play</button><input type="range" aria-label="Simulated time in seconds" id="time" min="0" max="60" step="1" value="0"><output id="clock" for="time">0 s</output></div>
+<div id="note"></div></div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/raceway-core.js"></script><script src="assets/raceway.js"></script>
+</body></html>

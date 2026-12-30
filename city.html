@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Molecular City · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/city.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a id="notes" href="revision-notes.html?topic=6">Notes</a><a id="practice" href="microscopic-world-ii.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC VI &nbsp; / &nbsp; MICROSCOPIC WORLD II</small><h1>Molecular City</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="City laboratory">
+<div id="scene">
+<img id="keeper" src="assets/breaker.webp" alt="Bond Breaker">
+<div id="enemy">Bond Breaker<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div id="display" class="dialTitle" aria-live="polite"></div>
+<svg id="model" viewBox="0 0 360 192" role="img" tabindex="0" aria-label="Model"></svg>
+<div class="reading" id="observation" aria-live="polite"></div>
+<div id="tools"><button id="mode">2D view</button><button id="homeView">Reset view</button></div>
+<p class="note" id="note">Drag or use arrow keys to rotate · simplified model</p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/city-core.js"></script><script src="assets/city-models.js"></script><script src="assets/city.js"></script>
+</body></html>

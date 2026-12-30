@@ -1,0 +1,95 @@
+body{background:linear-gradient(167deg,#fff9e8,#a8e7ff 55%,#c1ffe6) fixed}
+main,nav{max-width:1200px}
+.heading{margin:18px 0}h1{font-size:clamp(34px,4vw,54px)}
+.layout{grid-template-columns:minmax(0,1.32fr) minmax(400px,1fr)}
+#scene{background:#7ecdff url(citadel.webp) center/cover;aspect-ratio:2.2}
+#keeper{position:absolute;width:36%;right:4%;bottom:7%;filter:drop-shadow(0 8px 3px #300a3155);animation:hover 3s infinite ease-in-out}
+#enemy{padding:4px 12px;right:36%;top:3%;min-width:0;font-size:15px}
+#hp i{height:7px;background:#5fffd4}
+#caption{font-size:14px;padding:5px 10px}
+#beam{position:absolute;top:39%;left:21%;width:55%;height:3%;background:white;border-radius:90%;transform-origin:left;transform:rotate(4deg);box-shadow:0 0 14px 7px #2bffff;opacity:0}
+.shot #beam{animation:beam .65s}
+@keyframes beam{0%{transform:rotate(4deg) scaleX(0);opacity:1}55%{transform:rotate(4deg) scaleX(1);opacity:1}100%{opacity:0}}
+#impact{position:absolute;top:43%;right:20%;width:8%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 22px 14px cyan;background:white;opacity:0}
+.shot #impact{animation:flash .48s .36s}
+.shot:not(.won) #keeper{animation:hit .5s .36s,hover 3s 1s infinite}
+@keyframes hit{40%{translate:10% -5%;rotate:12deg;filter:brightness(2)}}
+.won #keeper,.won #enemy{opacity:0;transition:opacity .5s .55s}
+#instrument{background:white;border-radius:22px;padding:12px 18px;margin-top:14px;box-shadow:0 5px #2162ab33;text-align:center}
+
+.options,#steps,.panelhead{display:flex;gap:8px;align-items:center}
+.options button,#steps button{flex:1}
+#work{gap:13px}.setup,.reference{background:#e8f5ff;padding:11px 13px;border-radius:15px}
+#work p.reference{background:#fff3d1;font-size:15px}
+.options button{padding:8px 5px;border-color:#dbe7fa;background:#f5faff}
+.options button:hover{background:#d9eaff}
+.options button[aria-pressed=true]{color:white;background:#1952db;border-color:#1340ac;box-shadow:0 3px #0d3490}
+
+#scene{aspect-ratio:2.45}
+.control b{display:block;margin-bottom:5px}.miss{display:grid;gap:6px}
+.dialTitle,.reading{border-radius:12px;padding:6px;font-weight:1000}
+.dialTitle{background:#edf5ff;color:#204594}
+.reading{background:#def9ef;color:#07614b}
+.rack11,.bridge{display:flex;gap:6px;justify-content:space-evenly;align-items:center;margin:9px auto;font-weight:900}
+.gate{height:92px;display:grid;place-items:center}
+.gate span{display:grid;place-items:center;width:var(--d);height:var(--d);background:radial-gradient(circle at 36% 25%,#fff,#89efff 35%,#47aaee 64%,#1055b4);border:2px solid #2682ca;box-shadow:0 3px 0 #1449ae,0 4px 12px #4fbcff7d,inset 0 0 0 6px #fff5;border-radius:50%;font-size:21px}
+.rack11>div{min-width:0;flex:1}
+.pairs,.pairs .rack11{align-items:flex-start}
+.pairs .rack11{margin:3px 0}
+.tube span{display:block;min-height:1.4em}
+.pairs .tube span{min-height:2.4em}
+@media(prefers-reduced-motion:no-preference){
+ .tested .layer{animation:separate .62s ease-out}
+ @keyframes separate{from{filter:saturate(.25);transform:translateY(4px)}to{filter:saturate(1);transform:none}}
+}
+.pairs>div+div{border-left:2px dashed #bad4ec}
+.pairs .tube{font-size:14px;line-height:1.2}
+.glass{position:relative;margin:8px auto 4px;width:46px;height:88px;border:3px solid #4a789c;border-top:0;border-radius:0 0 21px 21px;background:linear-gradient(#fff,#e7faff)}
+.glass:before{position:absolute;content:"";top:-4px;left:-7px;right:-7px;height:6px;border:2px solid #4a789c;border-radius:9px;background:#eafaff}
+.glass:after{content:"";position:absolute;top:8px;left:4px;bottom:9px;background:#fffa;width:5px;border-radius:5px}
+.glass i{position:absolute;inset:22% 1px 1px;border-radius:45% 45% 20px 20px/5% 5% 20px 20px;background:linear-gradient(90deg,#134ba622,transparent,#134ba622),var(--tint)}
+.glass i.layer{background:linear-gradient(90deg,#0001,transparent,#0002),linear-gradient(var(--tint) 48%,#397599 49%,#bce8ff 51%,#e2ffff)}
+.glass em{position:absolute;bottom:4px;left:3px;right:3px;border:1px solid #839bb2;background:radial-gradient(#8baacb 14%,white 19%) 0 0/5px 6px;height:20px;border-radius:50% 44% 14px 14px}
+.probes button{background:#204fbd;color:white;border-color:#204fbd}
+.probes button:hover{background:#123e96}
+.probes button:disabled{opacity:1;background:#dcfaee;color:#046152;border-color:#6bcdaa}
+.bridge{padding:32px 0;gap:0;font-size:clamp(14px,1.3vw,19px)}
+.bridge>div:not(.wire){border:2px solid #95c6ee;padding:12px 5px;background:#e7f6ff;border-radius:15px;flex:1}
+.bridge>div:last-child{background:#f2eaff;border-color:#b595e7}
+.wire{position:relative;flex:.85;height:6px;background:#1084cd}
+.wire b{position:absolute;top:-32px;left:0;right:0}
+.wire:after{content:"";position:absolute;right:0;top:-6px;border:9px solid transparent;border-left-color:#1084cd;border-right:none}
+.wire i{position:absolute;left:20%;top:-5px;width:16px;height:16px;border:2px solid #a46200;border-radius:50%;background:#ffdf38;animation:travel 1.6s ease-in-out 2}
+.wire i+i{left:60%;animation-delay:.34s}
+@keyframes travel{0%{left:0;opacity:0}20%,80%{opacity:1}100%{left:87%;opacity:0}}
+#steps[hidden]{display:none}
+#steps button{font-size:15px;padding:6px 3px;min-height:44px}
+#steps #repeat{flex:1.4}
+#steps{margin:8px auto 0;max-width:355px}
+#steps [aria-pressed=true]{background:#2055cc;color:white}
+.note{font-size:13px;color:#465f84;margin-top:4px}
+
+#work,.control,.options button{min-width:0;overflow-wrap:anywhere}
+.options button{flex:auto}
+.options button[data-row="0"]{flex:1 1 auto}
+@media(max-width:960px){
+ .layout{grid-template-columns:minmax(0,1fr) 370px}
+ #enemy,#caption{font-size:12px;padding:3px 7px}#hp i{height:4px}
+ #instrument{padding:11px 12px}
+ #scene{aspect-ratio:2.15}
+}
+@media(max-width:780px){
+ .heading{margin:10px 0}h1{font-size:clamp(22px,6.4vw,36px)}#counter{white-space:nowrap;font-size:13px}
+ #work{gap:10px}#instrument{margin-top:9px;padding:7px 12px;border-radius:18px}
+ #scene{aspect-ratio:2.55}
+ .options button{font-size:15px;padding:6px 3px}.pairs .tube{font-size:13px}
+ .note{font-size:12px}
+ #enemy{right:auto;left:31%}#caption{left:32%}
+}
+@media(max-width:374px){
+ #counter{font-size:12px;padding:5px}.options button{font-size:13px}
+ #enemy{font-size:11px}.note{font-size:11px}
+}
+
+@media(max-width:374px){.pairs .tube{font-size:12px}.glass{width:36px;height:75px}.gate span{max-width:73px;max-height:73px}.rack11{font-size:14px}.rack11 .rack11{align-items:flex-start}#steps button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.wire i,#keeper,.shot #beam,.shot #impact{animation:none!important}}

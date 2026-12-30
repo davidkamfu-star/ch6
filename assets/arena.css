@@ -1,0 +1,60 @@
+body{background:radial-gradient(ellipse at 100% 0,#fff4cf,transparent 43%),linear-gradient(165deg,#e6f7ff,#bbd7ff 45%,#dcd9ff) fixed}
+.heading a{background:#194cc4;color:white}.layout{margin:0;align-items:stretch}
+#arena{display:flex;flex-direction:column;justify-content:space-between}
+.stage{position:relative;isolation:isolate;background:center 60%/cover;min-height:308px;flex:1;overflow:hidden;border-radius:20px}
+.stage:before{position:absolute;content:'';inset:0;background:linear-gradient(150deg,#0d206995,transparent 54%),linear-gradient(transparent 64%,#140d4e8a)}
+.label{position:absolute;top:6%;left:4%;background:#132c67ee;border-radius:18px;padding:10px 17px;color:white;max-width:64%;z-index:2}
+.label small{letter-spacing:.11em;color:#a0edff;font-size:13px}
+.label strong{font-weight:1000;display:block;font-size:clamp(18px,2vw,25px);line-height:1.19}
+.meter{display:flex;gap:4px;margin:7px 0 2px}
+.meter i{flex:1;height:9px;border-radius:9px;background:#ffffff44}.meter .shield{background:linear-gradient(#fff8b0,#ffb637)}
+.foe,.party,.party div{position:absolute;filter:drop-shadow(0 6px 4px #17134148)}
+.foe{width:51%;height:76%;right:1%;top:11%;object-fit:contain;animation:hovering 4s ease-in-out infinite}
+.party{width:53%;height:57%;bottom:1%;left:0}
+.party div{width:43%;height:72%;bottom:3%;z-index:2}
+.party img{height:100%;width:100%;object-fit:contain;object-position:bottom}
+.party div:first-child{left:5%}.party div:nth-child(2){left:23%;bottom:32%;z-index:1}.party div:nth-child(3){right:5%}
+.party .lead{filter:drop-shadow(0 0 5px gold) drop-shadow(0 0 2px white)}
+.finish .party{width:85%;left:7%;height:67%}
+.ray{position:absolute;top:55%;left:28%;height:9%;width:44%;border-radius:80%;opacity:0;transform:rotate(-20deg);background:white;box-shadow:0 0 14px 10px #34d8ff}
+.hit .ray,.combo .ray{animation:blast .65s ease-out}.combo .ray{box-shadow:0 0 35px 24px gold}.combo .foe,.hit .foe{animation:shake .5s .23s}
+@keyframes hovering{50%{transform:translateY(-3%)}}
+@keyframes blast{0%{opacity:1;scale:0 1}50%{opacity:1;scale:1.2 1}100%{opacity:0;scale:1.1 .2}}
+@keyframes shake{25%,75%{translate:5% 0;filter:brightness(2)}50%{translate:-4% 0}}
+.bosses,.forms,.badges,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bosses{list-style:none;padding:0;margin:6px 0 0}
+.bosses li,.forms div,.badges div{display:grid;place-items:center;text-align:center;padding:8px;background:#eff6ff;border-radius:15px;font-size:15px;font-weight:950}
+.bosses img{width:64px;height:58px;object-fit:contain}
+.bosses .now{background:#214ccc;color:white}
+.bosses .won,.earned,.badges .earned{background:#dcf9ed;color:#065640}
+.status{padding:10px 9px 6px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:16px}
+.training .bar b{white-space:nowrap}.training .clue{width:auto;font-size:15px;min-height:42px}
+.brief{padding:14px;border-radius:16px;background:var(--soft)}.brief p{margin-top:3px;font-size:16px}
+.panel{background:white;border-radius:22px;margin-top:20px;padding:21px;box-shadow:0 4px 0 #1258ba24;scroll-margin:12px}
+.panel>p,article p{margin:7px 0 12px}
+.forms div{background:linear-gradient(#e4edff,#f1f9ff);padding:8px}
+.forms img{width:100%;height:135px;object-fit:contain}.forms b{font-size:20px}
+.forms span{font-size:14px}
+.badges div{padding:12px}.badges small{font-size:14px;font-weight:750;color:inherit}
+h3{margin:17px 0 8px}.steps{padding:8px 0}.steps a{font-size:15px;justify-content:start}
+progress{width:100%;accent-color:#1265d1}
+.footer{text-align:center;margin:22px 0 32px}
+article{padding:14px 0;border-bottom:1px solid var(--edge)}
+#warning:not([hidden]){margin:0 0 10px}
+@media(max-width:970px){.bosses li{font-size:13px;padding:5px 1px}.party{height:50%}.stage{min-height:248px}.status{font-size:14px}.label{padding:8px 12px}.foe{top:14%}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){
+ .layout{gap:10px}.heading a,.panel a{font-size:14px;padding:7px 10px}
+ .stage{min-height:0;flex:none;aspect-ratio:2.16;border-radius:14px}
+ .label{top:5%;left:3%;padding:6px 10px;border-radius:11px}.label small{font-size:10px}.label strong{font-size:16px}
+ .foe{height:90%;top:4%;width:46%}.party{height:61%;width:55%}
+ .bosses{gap:4px;margin-top:4px}.bosses li{font-size:12px;border-radius:11px}.bosses img{height:35px;width:43px}
+ #arena:has(.status) .bosses{display:none}.status{padding:6px 6px 2px}
+ .meter{margin:4px 0 0}.meter i{height:6px}
+ .panel{padding:15px;margin-top:14px;border-radius:18px}.panel h2{font-size:21px}.forms,.badges{gap:5px}
+ .forms div{padding:5px 2px}.forms b{font-size:16px}.forms small,.forms span{font-size:12px}.forms img{height:82px}
+ .badges,.steps{grid-template-columns:1fr}.badges div{place-items:start;text-align:left;padding:9px 12px}.brief{padding:10px}
+ .training h2{font-size:23px}.hint{font-size:14px}
+}
+@media(max-width:380px){.heading h1{font-size:21px}.heading a{font-size:13px;padding:6px}.status{font-size:13px}.bosses li{font-size:11px}.forms img{height:70px}.label strong{font-size:14px}.panel{padding:12px}}
+.weak{font-size:15px;letter-spacing:0;display:block;font-weight:800;color:#486084;margin-bottom:3px}
+#collection details{margin-top:8px}.steps .earned{color:#065640}

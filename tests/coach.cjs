@@ -1,0 +1,32 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const path=fs.existsSync('dist/assets/coach.js')?'dist/':'';
+const read=p=>fs.readFileSync(path+p,'utf8');
+const saved={},notebook=[],history=[];
+const scenario={localStorage:{getItem:k=>JSON.stringify(saved[k]??null)},window:{},document:{querySelector:()=>null,addEventListener:()=>{}},console};
+scenario.window.addEventListener=()=>{};
+const ctx=vm.createContext(scenario);
+vm.runInContext(read('assets/coach-index.js'),ctx);
+const T=scenario.window.ChemistryTools={progress:()=>({history}),mistakes:()=>notebook,progressReport:()=>({days:[],streak:0})};
+const src=read('assets/coach.js');
+const app=vm.runInContext(src.slice(0,src.indexOf('function mission()'))+'return {model,follow}})()',ctx);
+const rows=app.model().rows,topic=rows[0].b;
+assert.equal(rows.length,528);
+for(const r of rows){assert.ok(r.q.skill&&r.q.ref);assert.notEqual(app.follow(r).id,r.id)}
+assert.equal(app.model().checked.length,0);
+notebook.push({id:'/ch6/planet-earth.html#1',reason:'Saved for revision'});
+saved[topic.key]={0:{selected:2,checked:false}};
+assert.equal(app.model().wrong.length,0);
+assert.equal(app.model().wins.size,0);
+saved[topic.key][0]={checked:true,selected:3};
+assert.equal(app.model().pending.length,1);
+assert.equal(app.model().valid.length,0);
+const ev={relatedId:'/ch6/planet-earth.html#1',type:'question',at:new Date().toISOString(),score:0,total:1};
+history.push(ev,...Array.from({length:5},()=>({...ev,score:1,type:'retest'})));
+saved['cf-retest:planet-earth.html']={0:{count:5,last:2,passed:true}};
+assert.equal(app.model().wins.size,1);
+assert.equal(app.model().first.length,0);
+assert.equal(app.model().fixed.length,1);
+assert.equal(app.model().pending.length,0);
+for(const r of rows){saved[r.b.key]??={};saved[r.b.key][r.n-1]={checked:true,selected:r.q.a}}
+assert.equal(app.model().first.length,528);assert.equal(app.model().fixed.length,0);
+console.log("PASS: 528 answers, 12 topics, first use, bookmarks, undated results, repeat retry credit and next practice routes");
