@@ -1,1 +1,97 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChemMaster World · Investigation map</title><link rel="stylesheet" href="field.css"><body class="atlas"><main><a href="index.html">← ChemFighter</a><p class="ey">FIELD ATLAS / HKDSE CHEMISTRY</p><h1>Elemental Adventure</h1><p><a style="display:inline-block;padding:14px;background:#ffe069;color:#163765;border-radius:16px" href="regions.html">Explore all 12 islands →</a></p><p><a href="jungle.html">Acid Jungle · Defend the lab →</a></p><p>Three districts. Three mysteries. Choose an investigation and use the evidence to solve it.</p><p><a href="topic-vault.html">◆ Enter Crystal Vault · Play any of the 12 topics</a></p><p><a href="hunter.html">◎ Chem Hunter · Track a mystery specimen</a></p><p><a href="cloud-case.html">🔍 Play the 4D mission: The Cloud Thief →</a></p><p><a href="odyssey.html">Elemental Odyssey · Explore Blue Lagoon →</a></p><p><a href="crystal.html">Crystal Mountain · Rescue the salt →</a></p><div id="districts"></div><a href="index.html#topics">Revise by Topic →</a></main><script src="field.js"></script></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Elemental Adventure · ChemFighter</title>
+<link rel="preload" href="assets/archipelago.webp" as="image">
+<link rel="stylesheet" href="assets/world.css?v=20"></head>
+<body><svg style="display:none" aria-hidden="true"><symbol id="i-trophy" viewBox="0 0 24 24">
+  <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+</symbol><symbol id="i-map" viewBox="0 0 24 24">
+  <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" />
+</symbol><symbol id="i-atom" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="1" />
+  <path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5" />
+  <path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5" />
+</symbol><symbol id="i-book-open" viewBox="0 0 24 24">
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</symbol><symbol id="i-swords" viewBox="0 0 24 24">
+  <path d="m13 19 6-6" />
+  <path d="M14.5 17.5 3.586 6.586A2 2 0 0 1 3 5.172V3h2.172a2 2 0 0 1 1.414.586L17.5 14.5" />
+  <path d="m14.828 6.172 2.586-2.586A2 2 0 0 1 18.828 3H21v2.172a2 2 0 0 1-.586 1.414l-2.586 2.586" />
+  <path d="m16 16 4 4" />
+  <path d="m19 21 2-2" />
+  <path d="m5 14 4 4" />
+  <path d="m5 21-2-2" />
+  <path d="M7.5 16.5 4 20" />
+</symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24">
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" />
+</symbol><symbol id="i-x" viewBox="0 0 24 24">
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</symbol><symbol id="i-clipboard-check" viewBox="0 0 24 24">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="m9 14 2 2 4-4" />
+</symbol><symbol id="i-rotate-3d" viewBox="0 0 24 24">
+  <path d="m15.194 13.707 3.814 1.86-1.86 3.814" />
+  <path d="M16.472 7.528A5 10 0 1 0 13 21.798" />
+  <path d="M21.798 11A10 5 0 1 0 19 15.57" />
+</symbol><symbol id="i-flag" viewBox="0 0 24 24">
+  <path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528" />
+</symbol><symbol id="i-check" viewBox="0 0 24 24">
+  <path d="M20 6 9 17l-5-5" />
+</symbol><symbol id="i-sparkles" viewBox="0 0 24 24">
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</symbol><symbol id="i-chart-no-axes-column" viewBox="0 0 24 24">
+  <path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />
+</symbol><symbol id="i-orbit" viewBox="0 0 24 24">
+  <path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+  <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+  <circle cx="12" cy="12" r="3" />
+  <circle cx="19" cy="5" r="2" />
+  <circle cx="5" cy="19" r="2" />
+</symbol></svg>
+<header><nav>
+<a class="logo" href="index.html" aria-label="ChemFighter home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6H31M19 6V19L7 37Q5 42 12 42H36Q43 42 41 37L29 19V6" fill="#fff" stroke="#184bcb" stroke-width="4" stroke-linecap="round"/><path d="M16 28Q24 22 32 28L39 39H9Z" fill="#2359ef"/><g fill="#ffc12e"><circle cx="23" cy="23" r="3"/><circle cx="27" cy="32" r="3"/><path d="M39 1L41.6 8L48 10L41 12L39 19L36.5 12L30 10L36 8Z"/></g></svg>Chem<span>Fighter</span></a>
+<button id="journal"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><span>Collection</span><b id="count"></b></button>
+<button id="more"><svg class="icon" aria-hidden="true"><use href="#i-gamepad-2"/></svg>More games</button>
+<a class="exam" href="index.html#topics"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Exam mode</a>
+</nav></header>
+<main>
+<section class="atlas" aria-label="Choose an island">
+<div class="heading"><h1>Elemental Adventure</h1><div class="mapTools"><a class="petLink" href="pets.html">Pets</a><a href="workshop.html" class="shopLink">Workshop</a><a href="regions.html"><svg class="icon" aria-hidden="true"><use href="#i-rotate-3d"/></svg>3D map</a></div></div>
+<div class="banners"><a class="cupBanner daily" href="raid.html"><img src="assets/cheetah.webp" alt=""><span>Daily Raid<small>3 islands · 60 XP</small></span><b id="raidLink">Start raid →</b></a><a class="cupBanner" href="championship.html"><img src="assets/prism.webp" alt=""><span>Grand Championship<small>Final boss · 12 topics</small></span><b id="cupAction">Enter →</b></a></div><a class="arenaGate" href="arena.html"><img src="assets/astral-3.webp" alt="">Companion Arena <span>Team up →</span></a><div id="ocean"><svg id="route" aria-hidden="true"></svg><div id="isles"></div></div>
+</section>
+<aside aria-labelledby="name" id="brief">
+<div id="landscape"><div class="art"></div><b id="type"></b></div>
+<div class="body">
+<div aria-live="polite" aria-atomic="true"><small id="topic"></small><h2 id="name"></h2><p id="story"></p><div id="track"></div></div>
+<a class="start" id="play"></a>
+<a id="quick" href="regions.html#4">Quick puzzle</a>
+<div class="study"><a id="notes"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Topic notes</a><a id="quiz"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>Practice</a></div>
+</div></aside>
+</main>
+<dialog id="collection"><form method="dialog"><h2>My collection</h2><button aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+<div id="medals"></div>
+<a class="exam" href="mistakes.html#progressMonitor"><svg class="icon" aria-hidden="true"><use href="#i-chart-no-axes-column"/></svg>My Progress</a></dialog>
+<dialog id="arcade"><form method="dialog"><h2>More games</h2><button aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+<div class="links"><a href="odyssey.html">Blue Lagoon</a><a href="cloud-case.html">The Cloud Thief</a><a href="hunter.html">Chem Hunter</a><a href="topic-vault.html">Crystal Vault</a></div><h3>Field investigations</h3><div id="districts"></div></dialog>
+<script src="guardian-report.js"></script><script src="assets/fortress-core.js"></script><script src="assets/valley-core.js"></script><script src="assets/raceway-core.js"></script><script src="assets/volcano-core.js"></script><script src="assets/temple-core.js"></script><script src="assets/carbon-core.js"></script><script src="assets/castle-core.js"></script><script src="assets/mine-core.js"></script><script src="assets/atom-core.js"></script><script src="assets/refinery-core.js"></script><script src="assets/city-core.js"></script><script src="assets/championship-core.js"></script><script src="assets/raid-core.js"></script><script src="assets/world.js?v=16"></script><script src="regions.js?v=16"></script><script src="field.js"></script>
+</body></html>

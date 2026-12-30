@@ -1,0 +1,115 @@
+body{background:linear-gradient(167deg,#f3faff,#a4e3ff 52%,#aaf5e5) fixed}
+main,nav{max-width:1200px}
+.heading{margin:18px 0}h1{font-size:clamp(34px,4vw,54px)}
+.layout{grid-template-columns:minmax(0,1.32fr) minmax(400px,1fr)}
+#scene{background:#7ecdff url(harbour.webp) center/cover;aspect-ratio:2.2}
+#keeper{position:absolute;width:34%;right:5%;bottom:6%;filter:drop-shadow(0 8px 3px #300a3155);animation:hover 3s infinite ease-in-out}
+#enemy{padding:4px 12px;right:36%;top:3%;min-width:0;font-size:15px}
+#hp i{height:7px;background:#5fffd4}
+#caption{font-size:14px;padding:5px 10px}
+#beam{position:absolute;top:45%;left:25%;width:54%;height:3%;background:white;border-radius:90%;transform-origin:left;transform:rotate(0deg);box-shadow:0 0 14px 7px #2bffff;opacity:0}
+.shot #beam{animation:beam .65s}
+@keyframes beam{0%{transform:rotate(0deg) scaleX(0);opacity:1}55%{transform:rotate(0deg) scaleX(1);opacity:1}100%{opacity:0}}
+#impact{position:absolute;top:43%;right:20%;width:8%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 22px 14px cyan;background:white;opacity:0}
+.shot #impact{animation:flash .48s .36s}
+.shot:not(.won) #keeper{animation:hit .5s .36s,hover 3s 1s infinite}
+@keyframes hit{40%{translate:10% -5%;rotate:12deg;filter:brightness(2)}}
+.won #keeper,.won #enemy{opacity:0;transition:opacity .5s .55s}
+#instrument{background:white;border-radius:22px;padding:12px 18px;margin-top:14px;box-shadow:0 5px #2162ab33;text-align:center}
+
+.options,#steps,.panelhead{display:flex;gap:8px;align-items:center}
+.options button,#steps button{flex:1}
+#work{gap:13px}.setup,.reference{background:#e8f5ff;padding:11px 13px;border-radius:15px}
+#work p.reference{background:#fff3d1;font-size:15px}
+.options button{padding:8px 5px;border-color:#dbe7fa;background:#f5faff}
+.options button:hover{background:#d9eaff}
+.options button[aria-pressed=true]{color:white;background:#1952db;border-color:#1340ac;box-shadow:0 3px #0d3490}
+
+#scene{aspect-ratio:2.45}
+.control b{display:block;margin-bottom:5px}.miss{display:grid;gap:6px}
+.dialTitle,.reading{border-radius:12px;padding:6px;font-weight:1000}
+.dialTitle{background:#edf5ff;color:#204594}
+.reading{background:#def9ef;color:#07614b}
+
+#timeline:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:6px;font-weight:900;font-size:14px}
+#timeline input{min-width:0;flex:1;accent-color:#1357ca;height:36px}
+#steps[hidden]{display:none}
+#steps button{padding:7px 3px;min-height:44px}
+#steps #repeat{background:#5a3cb3;color:white}
+#instrument{scroll-margin-top:8px}
+
+#keeper{bottom:1%;width:36%}
+#enemy{right:39%}
+#display{position:relative}
+
+#keeper{width:35%;bottom:4%}
+.column{width:100%;max-width:380px;display:block;margin:4px auto;font-size:17px;font-weight:950;text-anchor:middle;fill:#103564}
+.pipe{stroke:#789abb;stroke-width:7;fill:none}
+.pipe.open{stroke:#008e81}
+.vapour{stroke:white;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 17;animation:stream .9s infinite linear}
+@keyframes stream{to{stroke-dashoffset:-38}}
+.split,.burner,.routes,.tubes{display:grid;align-content:center;min-height:177px;gap:12px;font-weight:950;margin:6px auto}
+.split{width:min(100%,430px);container-type:inline-size}
+.molecule{display:flex;align-items:center;justify-content:center}
+.molecule b{width:6.2%;aspect-ratio:1;display:grid;place-items:center;background:#184495;color:white;border-radius:50%;font-size:4cqw;box-shadow:inset 0 2px 4px #70caff}
+.molecule i{width:4%;font:900 5cqw/1 system-ui;color:#173b8b}
+.cut{height:7px;background:linear-gradient(to right,#1752ce calc(10% * var(--cut)),#ffae21 0);position:relative;border-radius:6px}
+.cut:before{content:"";position:absolute;left:calc(10% * var(--cut));bottom:-6px;width:3px;height:15cqw;background:#ba2052;border-radius:5px}
+.tubes{grid-template-columns:1fr 1fr;max-width:330px;color:#174181}
+.tube{margin:6px auto;height:108px;width:54px;border:3px solid #35659b;border-top:0;border-radius:0 0 32px 32px;background:#e8f6ff;position:relative}
+.tube:before{content:"";position:absolute;inset:0 -9px auto;height:5px;border-radius:10px;background:#22559e}
+.tube span{position:absolute;inset:37% 2px 2px;background:linear-gradient(90deg,#df5504,#ffb538,#e5600b);border-radius:14% 14% 26px 26px}
+.tube span.clear{background:#d4e6ee;animation:fadeout .9s both}
+@keyframes fadeout{from{background:#f67b09}to{background:#d4e6ee}}
+.bubbled:after{content:"";position:absolute;bottom:9%;left:41%;width:7px;height:7px;border:2px solid white;border-radius:50%;box-shadow:11px -10px 0 -1px white,-10px -18px white;animation:bubble .7s 2 forwards}
+@keyframes bubble{to{transform:translateY(-32px);opacity:0}}
+.probes button{color:white;background:#164bc7}
+.probes button:disabled{opacity:1;background:#def9ef;color:#07614b}
+.burner{background:radial-gradient(ellipse,#d8edff,white 68%)}
+.flame{width:110px;height:27px;margin:83px auto 0;background:linear-gradient(90deg,#163c6a,#728ebd,#143366);border-radius:8px 8px 18px 18px;border-top:7px solid #0f2452;position:relative}
+.lit .flame:after{content:"";position:absolute;width:58px;height:58px;left:26px;bottom:22px;border-radius:7px 80% 48% 80%;background:radial-gradient(circle at 70% 70%,white 6%,#29eeff 29%,#2662ee 70%);transform:rotate(45deg);animation:pulse .6s alternate infinite}
+@keyframes pulse{to{transform:scale(.93,1.1) rotate(45deg)}}
+.routes{max-width:475px}
+.routes div{display:grid;grid-template-columns:1fr auto 2fr auto 1.45fr;align-items:center;gap:5px;font-size:clamp(13px,3.4vw,16px)}
+.routes span,.routes b{border-radius:12px;background:#edf6ff;padding:9px 2px}
+.routes span{color:white;background:#1849b0}
+.routes .leak{background:#ffeadb;color:#9f3000}
+.routes .clean{background:#d8f9ef;color:#006149}
+#work .control[aria-label="Alkene formula"] .options{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.stepper{display:grid;grid-template-columns:1fr 46px 46px 46px;align-items:center;background:#f0f6ff;padding:2px 2px 2px 12px;border-radius:16px}
+.stepper output{text-align:center;font-weight:1000;font-size:20px}
+.stepper button{background:#2056d7;color:white;font-size:22px;padding:0}
+.stepper button:disabled{background:#d3e5fe;color:#314c83}
+#dial{width:100%;accent-color:#7324a2;min-height:38px}
+#steps{margin:8px auto 0;max-width:355px}
+#steps [aria-pressed=true]{background:#2055cc;color:white}
+.note{font-size:13px;color:#465f84;margin-top:4px}
+
+#work,.control,.options button{min-width:0;overflow-wrap:anywhere}
+.options button{flex:auto}
+.options button[data-row="0"]{flex:1 1 auto}
+@media(max-width:960px){
+ .layout{grid-template-columns:minmax(0,1fr) 370px}
+ #enemy,#caption{font-size:12px;padding:3px 7px}#hp i{height:4px}
+ #instrument{padding:11px 12px}
+ #scene{aspect-ratio:2.15}
+}
+#compact{display:none}
+@media(max-width:780px){
+ #compact{display:block;font-size:14px}
+ .heading{margin:10px 0}h1{font-size:clamp(22px,5.9vw,36px)}#counter{white-space:nowrap;font-size:13px}
+ #work{gap:10px}#instrument{margin-top:9px;padding:7px 12px;border-radius:18px}
+ #scene{aspect-ratio:2.55}
+ .options button{font-size:15px;padding:6px 3px}.reading,.dialTitle{font-size:14px}
+ .note{font-size:12px}
+ .column{max-height:157px}#enemy{right:auto;left:5%}#caption{left:32%}
+}
+@media(max-width:374px){
+ h1{font-size:20px}.routes div{gap:2px;font-size:12px}#work .control[aria-label="Alkene formula"] .options{grid-template-columns:repeat(3,1fr)}
+ #counter{font-size:12px;padding:5px}.options button{font-size:13px}
+ #enemy{font-size:11px}.note{font-size:11px}
+}
+
+
+@media(max-width:374px){.options{gap:4px}#instrument{padding:8px}.reading,.dialTitle{font-size:13px}#steps button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

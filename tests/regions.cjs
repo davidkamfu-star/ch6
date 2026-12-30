@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict');
  const mobile=width===390,p=await b.newPage({viewport:{width,height:840},isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
  const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(9000);
  if(mobile)await p.route('**/three.module.js',r=>r.abort());
- await p.goto('http://127.0.0.1:8768/index.html');
+ await p.goto('http://127.0.0.1:8768/index.html');await p.click('#island');
  const f=p.frameLocator('iframe[title="Play Elemental Adventure"]');
  await f.locator('#atlas').click();await f.locator('a[href="regions.html"]').click();
  await p.waitForURL('**/regions.html');

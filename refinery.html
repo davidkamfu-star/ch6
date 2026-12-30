@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hydrocarbon Island · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/refinery.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=5">Notes</a><a href="fossil-fuels-carbon.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC V &nbsp; / &nbsp; FOSSIL FUELS</small><h1>Hydrocarbon Island</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Refinery laboratory">
+<div id="scene">
+<img id="keeper" src="assets/serpent.webp" alt="Smog Serpent">
+<div id="enemy">Smog Serpent<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div id="display" aria-live="polite"></div>
+<div id="timeline" hidden><label for="stage">Replay stage</label><input type="range" min="0" max="2" step="1" id="stage" value="0"></div>
+<div id="steps" hidden><button id="before">Before</button><button id="after">After</button><button id="repeat">Replay test</button></div>
+<p class="note">Simplified models · stages, not measured times</p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/refinery-core.js"></script><script src="assets/refinery.js"></script>
+</body></html>

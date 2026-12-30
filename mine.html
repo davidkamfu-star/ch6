@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crystal Mountain · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/mine.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=1">Notes</a><a href="planet-earth.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC I &nbsp; / &nbsp; PLANET EARTH</small><h1>Crystal Mountain</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Mountain laboratory">
+<div id="scene">
+<img id="keeper" src="assets/golem.webp" alt="Crystal Golem">
+<div id="enemy">Crystal Golem<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div id="display" aria-live="polite"></div>
+<div id="timeline" hidden><label for="stage">Distillation stage</label><input type="range" min="0" max="3" step="1" id="stage" value="0"></div>
+<div id="steps" hidden><button id="before">Before</button><button id="after">After</button><button id="repeat">Replay test</button></div>
+<p class="note">Simplified models · liquid tinted for visibility · stages, not measured times</p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/mine-core.js"></script><script src="assets/mine.js"></script>
+</body></html>

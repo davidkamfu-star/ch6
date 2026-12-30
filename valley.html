@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Electric Valley · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/valley.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=7">Notes</a><a href="redox-reactions-cells-electrolysis.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC VII &nbsp; / &nbsp; CHEMICAL CELLS</small><h1>Electric Valley</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Power the lightning towers">
+<div id="scene">
+<div id="enemy"><b>Electron Beast</b><div id="hp"></div></div>
+<img id="beast" src="assets/beast.webp" alt="The Electron Beast">
+<svg class="strike" viewBox="0 0 1000 500" aria-hidden="true"><path id="arc" d=""/></svg>
+<div id="sparks" aria-hidden="true"><i></i><i></i><i></i></div><div id="caption"></div>
+</div>
+<div id="route" aria-label="Mission stages"></div>
+<div class="brief"><img src="hunter-pip.svg" alt="Pip"><p id="mission"></p></div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/valley-core.js"></script><script src="assets/valley.js"></script>
+</body></html>

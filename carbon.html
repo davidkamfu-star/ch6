@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organic Laboratory · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/carbon.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=11">Notes</a><a href="chemistry-of-carbon-compounds.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC XI &nbsp; / &nbsp; CARBON COMPOUNDS</small><h1>Organic Laboratory</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Synthesis lab">
+<div id="scene">
+<img id="keeper" src="assets/phantom.webp" alt="Carbon Phantom">
+<div id="enemy">Carbon Phantom<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument">
+<div class="panelhead"><b id="name"></b><button id="mode">Show 2D</button></div>
+<div id="viewer">
+<button id="left" aria-label="Rotate left">↶</button>
+<svg id="model" viewBox="0 0 320 154" role="img" aria-label="Molecular model"></svg>
+<button id="right" aria-label="Rotate right">↷</button>
+</div>
+<div id="formula" role="status"></div>
+<div id="status"></div>
+<div id="steps" hidden><button id="before">Reactant</button><button id="after">Product</button></div>
+<p class="note" id="note"></p>
+</div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/carbon-core.js"></script><script src="assets/carbon-model.js"></script><script src="assets/carbon.js"></script>
+</body></html>

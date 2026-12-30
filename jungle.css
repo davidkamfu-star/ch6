@@ -12,3 +12,29 @@ dialog{width:min(94vw,590px);max-height:92dvh;border:3px solid #194b63;border-ra
 @media(max-width:1060px){.fighting #guide{display:none}}
 @media(min-width:761px) and (pointer:fine){#guard:after{content:" F"}#pulse:after{content:" Q"}}
 @media(max-width:380px){h1{font-size:18px}#health{padding:4px}#powers button{font-size:12px;padding:6px}}
+
+@font-face{font-family:Nunito;src:url(assets/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+body{font:800 16px/1.4 Nunito,system-ui,sans-serif}h1,h2,button{font-weight:1000}
+#assist{position:absolute;top:100px;right:3%;z-index:2;font-size:14px;min-height:44px;padding:9px 12px}
+#assist[aria-pressed=true]{background:#dcfff0;color:#005341}
+#panel{background:white}#panel small{color:#2154cf}
+#panel .gold,.gold{color:#113264}#panel .demo{background:#edfbff}#panel #response.success{background:#d9fff0}
+.seals{display:flex;gap:5px}.seals i{flex:1;height:8px;border-radius:5px;background:#d6e7f8}.seals .got{background:#00ac85}.seals .here{background:#ffbb25}
+.equiv{text-align:left;font-size:14px}.equiv .bar{height:12px;background:#cce0f7;margin-bottom:5px}#baseLine{background:#5c59df}.equiv strong{display:block;text-align:center;padding:6px;background:#ffedba;border-radius:10px}.equiv .balanced{background:#b3f5dc;color:#015442}
+.badge{display:grid;place-items:center;border-radius:20px;background:radial-gradient(#fffb9a,#7eeaff)}
+.king{width:148px;aspect-ratio:1.125;background:url(assets/archipelago.webp) 100% 0/400% 300%;animation:claim .6s ease-out}
+@keyframes claim{from{transform:scale(.5) rotate(-25deg)}70%{transform:scale(1.1) rotate(10deg)}}
+@media(max-width:900px){#assist{top:146px;font-size:14px}#toast{top:29%}}
+@media(max-width:760px){#guide{bottom:178px}#act{bottom:104px}#panel .demo{padding:9px}#panel label button,#panel select{font-size:14px;padding:8px 6px}}
+@media(max-height:710px) and (max-width:760px){#guide{display:none}}
+@media(max-height:570px){#assist{top:72px;right:6px;font-size:13px;padding:5px}#act{bottom:8px}#toast{top:22%}}
+@media(prefers-reduced-motion:reduce){.king{animation:none}}
+
+#petHome,#petCast{position:absolute;top:100px;left:3%;z-index:2;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 10px;color:#123769;background:#fff;font-size:14px;font-weight:950}
+#petHome img{height:30px;width:32px;object-fit:contain}
+#petCast{background:#ffdf61}
+#petCast:disabled{opacity:1;background:#d7e4fa;color:#42516f}
+#game.petGlow #petCast{background:#a6f6ff;color:#074c6d;box-shadow:0 0 18px 5px #59edff}
+@media(min-width:761px) and (pointer:fine){#petCast:not(:disabled):after{content:' R'}}
+@media(max-width:900px){#petHome,#petCast{top:146px;font-size:13px}}
+@media(max-height:570px){#petHome,#petCast{top:72px;left:6px;font-size:13px;padding:5px}}

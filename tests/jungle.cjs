@@ -9,7 +9,7 @@ const assert=require('node:assert/strict');
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);
   const base='http://127.0.0.1:8768/';
   await p.route('**/three.module.js',r=>mobile?r.abort():r.continue());
-  await p.goto(base+'index.html');
+  await p.goto(base+'index.html');await p.click('#island');
   const f=p.frameLocator('iframe[title="Play Elemental Adventure"]');
   await f.locator('#atlas').click();await f.locator('a[href="jungle.html"]').click();
   await p.waitForURL('**/jungle.html');
@@ -52,6 +52,7 @@ const assert=require('node:assert/strict');
    await click('#check');await click('#leave');
    if(i===5)break;
    if(i===2)await p.reload();
+   if(!i)await click('#assist'); // manual defence for the failure and retry scenario
    await click('#act');await advance(2);
    if(!i){
     await click('#pause');await advance(220);assert.equal(await p.innerText('#hp'),'100%');await click('#resume');

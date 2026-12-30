@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop · ChemFighter</title>
+<link rel="stylesheet" href="assets/workshop.css?v=19">
+<link rel="preload" href="assets/workshop.webp" as="image">
+</head><body>
+<header><nav><a class="logo" href="index.html">Chem<span>Fighter</span></a><a href="world-map.html">World map</a><a href="raid.html">Daily Raid</a></nav></header>
+<main>
+<div class="heading"><h1>Workshop</h1><button id="wallet" aria-label="View coin balance and rewards"></button></div>
+<p id="warning" role="alert" hidden>Equipment storage is unavailable. Purchases are paused to protect your saved items.</p>
+<div class="layout">
+<div class="profile">
+<div id="scene"><div id="model"></div><span id="label"></span></div>
+<div class="kit"><div class="bar"><h2>Equipped</h2><a class="gold" href="jungle.html">Play Acid Jungle →</a></div><div id="equipment"></div><a class="pet-link" href="pets.html"><img alt="" width="40" height="38" src="assets/companion-0-0.webp">Train a companion →</a></div>
+</div>
+<section class="shop" aria-label="Reward shop">
+<div id="tabs" role="group" aria-label="Shop category"><button data-tab="gear">Gear</button><button data-tab="tower">Towers</button><button data-tab="earn">Earn coins</button></div>
+<div id="listing"></div>
+<div id="detail"></div>
+<p role="status" id="notice"></p>
+</section>
+</div>
+<p class="foot">Gear and tower upgrades apply in Acid Jungle. Your XP and chemistry scores stay separate. Progress is saved in this browser.</p>
+</main>
+<script src="assets/championship-core.js"></script><script src="assets/raid-core.js"></script>
+<script src="assets/workshop-core.js"></script><script src="assets/workshop-art.js"></script><script src="assets/workshop.js"></script>
+</body></html>

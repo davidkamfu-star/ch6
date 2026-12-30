@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
   const p=await b.newPage({viewport:{width,height:840},isMobile:mobile,hasTouch:mobile});
   p.setDefaultTimeout(10000);
   if(mobile)await p.route('**/three.module.js',r=>r.abort());
-  await p.goto('http://127.0.0.1:8768/index.html');
+  await p.goto('http://127.0.0.1:8768/index.html');await p.click('#island');
   const f=p.frameLocator('iframe[title="Play Elemental Adventure"]');
   await f.locator('#atlas').click();await f.locator('a[href="crystal.html"]').click();
   await p.waitForURL('**/crystal.html');

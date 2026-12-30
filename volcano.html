@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy Volcano · ChemFighter</title>
+<link rel="stylesheet" href="assets/fortress.css"><link rel="stylesheet" href="assets/volcano.css">
+</head><body>
+<header><nav><a class="home" href="world-map.html?island=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17m6-14v17"/></svg>World map</a>
+<a href="revision-notes.html?topic=8">Notes</a><a href="chemical-reactions-energy.html">Practice</a><button id="log">Field log</button></nav></header>
+<main><div class="heading"><div><small>TOPIC VIII &nbsp; / &nbsp; ENERGETICS</small><h1>Energy Volcano</h1></div>
+<div id="counter"></div></div>
+<div class="layout">
+<section class="left" aria-label="Protect the observatory">
+<div id="scene">
+<img id="titan" src="assets/titan.webp" alt="Magma Titan">
+<div id="enemy">Magma Titan<div id="hp"></div></div>
+<div id="beam"></div><div id="impact"></div>
+<div id="caption"></div>
+</div>
+<div id="instrument"></div>
+</section>
+<section id="work" aria-labelledby="title"></section>
+</div>
+<p id="warning" role="status"></p>
+</main>
+<dialog id="book" aria-labelledby="bookTitle"><form method="dialog"><h2 id="bookTitle">Field log</h2><button>Close</button></form><div id="entries"></div></dialog>
+<script src="student-tools.js"></script><script src="assets/volcano-core.js"></script><script src="assets/volcano.js"></script>
+</body></html>

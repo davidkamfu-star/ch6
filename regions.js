@@ -7,7 +7,7 @@ const colors=['#9384ed','#ffc048','#a3b7cc','#53d987','#ff9458','#69ddf4','#ffda
 const quests=[['Rescue the salt from a sandy shipment.'],
 ['Restore the gate with a ²⁴Mg²⁺ ion. Set the neutrons and electrons for 12 protons.',[['Neutrons',11,10,14],['Electrons',12,8,13]],([n,e])=>n===12&&e===10,'Mass number = protons + neutrons. A 2+ ion has lost two electrons.','A ²⁶Mg²⁺ ion passes through the gate. What changes compared with ²⁴Mg²⁺?',['Two more electrons','Two more neutrons','Two more protons'],1,'Isotopes have the same proton number. Both ions have 10 electrons; the neutron count rises from 12 to 14.'],
 ['Recover copper from CuSO₄(aq) using the least reactive strip that displaces it.',[['Strip',['Ag','Cu','Fe','Zn']]],([m])=>m===2,'Zn and Fe both displace Cu. In the order Zn > Fe > Cu > Ag, which is closer to Cu?','An iron strip is placed in ZnSO₄(aq). What happens?',['Zinc coats the strip','Iron dissolves and H₂ forms','No displacement'],2,'Iron is less reactive than zinc. Fe cannot reduce Zn²⁺ under these conditions.'],
-['Neutralise 20 cm³ of 0.10 M H₂SO₄ with 0.20 M NaOH. Adjust the burette.',[['NaOH / cm³',10,0,40,5]],([v])=>v===20,'There are 2 mmol of H₂SO₄. Each mole needs two moles of NaOH.','Replace the acid with 20 cm³ of 0.10 M HCl. How much of the same NaOH is needed?',['10 cm³','20 cm³','40 cm³'],0,'HCl supplies one H⁺ per molecule. 2 mmol ÷ 0.20 mmol cm⁻³ = 10 cm³.'],
+['Neutralise 20.0 cm³ of 0.100 mol dm⁻³ H₂SO₄ with 0.200 mol dm⁻³ NaOH. Adjust the burette.',[['NaOH / cm³',10,0,40,5]],([v])=>v===20,'There are 2 mmol of H₂SO₄. Each mole needs two moles of NaOH.','Replace the acid with 20.0 cm³ of 0.100 mol dm⁻³ HCl. How much of the same NaOH is needed?',['10 cm³','20 cm³','40 cm³'],0,'HCl supplies one H⁺ per molecule. 2 mmol ÷ 0.20 mmol cm⁻³ = 10 cm³.'],
 ['Trap hexane vapour (b.p. 69 °C) while pentane (b.p. 36 °C) stays gaseous. Choose the warmest suitable tray in this simplified model.',[['Tray / °C',90,20,100,10]],([t])=>t===60,'Cool below 69 °C but stay above 36 °C. Pick the highest available setting in that interval.','Which compound tends to condense higher in a fractionating column?',['Hexane','Pentane'],1,'The column is cooler near the top. Pentane has the lower boiling point.'],
 ['Power the city. Transfer electrons from one Mg atom to two Cl atoms so all three ions have full outer shells.',[['To left Cl',0,0,1],['To right Cl',0,0,1]],([l,r])=>l===1&&r===1,'Each Cl atom needs one electron. Mg loses two in total.','How many oxide ions balance two Al³⁺ ions in aluminium oxide?',['2','6','3'],2,'Two Al³⁺ give +6. Three O²⁻ give −6, giving Al₂O₃.'],
 ['Plate a key in CuSO₄(aq) without depleting Cu²⁺. Set the key polarity and the other electrode. Assume ideal electrolysis.',[['Key',['Positive','Negative']],['Other electrode',['Graphite','Copper']]],([p,a])=>p&&a,'Cu²⁺ gains electrons at the negative cathode. A copper anode replaces those ions.','With the key negative, replace the copper anode by graphite. What happens to the blue solution as copper deposits?',['It fades','It darkens','It stays equally blue'],0,'Cu²⁺ + 2e⁻ → Cu. Graphite does not supply fresh Cu²⁺, so the concentration falls.'],
@@ -15,7 +15,7 @@ const quests=[['Rescue the salt from a sandy shipment.'],
 ['Make CO₂ faster than the reference (chips, same mass) without changing its final CO₂ volume. Use CaCO₃ and excess acid at fixed temperature.',[['CaCO₃ mass',['Half','Same','Double']],['Particle size',['Chips','Powder']]],([m,p])=>m===1&&p,'Keep the amount of limiting reagent fixed. Smaller particles expose more surface area.','Double the mass of chips at the same particle size. Acid is still in excess. What happens to the final gas volume at the same temperature and pressure?',['Unchanged','Halved','Doubled'],2,'CaCO₃ + 2HCl → CaCl₂ + CO₂ + H₂O. Twice the amount of carbonate gives twice the amount of gas.'],
 ['Maximise the equilibrium yield of NH₃. N₂(g) + 3H₂(g) ⇌ 2NH₃(g). The forward reaction is exothermic.',[['Pressure',['Low','High']],['Temperature',['High','Low']]],([p,t])=>p&&t,'High pressure favours fewer gas molecules. Lower temperature favours the exothermic direction.','At fixed temperature and pressure, what does an iron catalyst do?',['Speeds up approach to the same equilibrium','Raises the equilibrium yield','Shifts equilibrium towards N₂'],0,'A catalyst increases both rates without changing the equilibrium constant or composition.'],
 ['Rebuild the missing ester, ethyl propanoate. Match the acid and alcohol for esterification.',[['Acid',['Ethanoic','Propanoic']],['Alcohol',['Methanol','Ethanol','Propan-1-ol']]],([a,b])=>a===1&&b===1,'The alcohol supplies ethyl. The acid supplies propanoate, including the carbonyl carbon.','Which alcohol is obtained by hydrolysing methyl butanoate?',['Butan-1-ol','Methanol','Ethanol'],1,'The methyl group attached to oxygen gives CH₃OH. The butanoate part comes from the acid.'],
-['Open the violet vault. Choose a halogen that releases iodine from iodide but cannot oxidise bromide. Compare the organic layers with excess halide and a small amount of halogen.',[['Halogen',['Cl₂','Br₂','I₂']]],([x])=>x===1,'Oxidising power decreases down Group 17. Find the halogen between chlorine and iodine.','Chlorine water is added to excess aqueous KBr. Which equation explains the change?',['Br₂ + 2Cl⁻ → 2Br⁻ + Cl₂','Cl₂ + Br⁻ → Cl⁻ + Br₂','Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂'],2,'Cl₂ accepts two electrons from two Br⁻ ions. Both charge and atom counts must balance.']
+['Open the violet vault. Choose a halogen that releases iodine from iodide but cannot oxidise bromide. Compare the cyclohexane layers with excess halide and a small amount of halogen.',[['Halogen',['Cl₂','Br₂','I₂']]],([x])=>x===1,'Oxidising power decreases down Group 17. Find the halogen between chlorine and iodine.','Chlorine water is added to excess aqueous KBr. Which equation explains the change?',['Br₂ + 2Cl⁻ → 2Br⁻ + Cl₂','Cl₂ + Br⁻ → Cl⁻ + Br₂','Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂'],2,'Cl₂ accepts two electrons from two Br⁻ ions. Both charge and atom counts must balance.']
 ];
 
 const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>',dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="#28518a" stroke-width="1.6"/>',box=(x,y,w,h,c)=>'<rect rx="5" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>',line=(d,c='#245287')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="4" stroke-linecap="round"/>';
@@ -46,16 +46,19 @@ function model(i,[a,b]){
 
 const key=i=>'cf-region-v1-'+i,done=i=>i?read(key(i)).done:read('cf-crystal-v1').step===6;
 const status=i=>done(i)?'Replay':(i?read(key(i)).v:read('cf-crystal-v1').step)?'Resume':'Start';
+if(window.openAtlas){window.openAtlas({names,paths,topics,read,done,status});return}
 let active=1;
 function select(i){
- active=(i+12)%12;
+ active=(i+12)%12;$('atlasLink').href='world-map.html?island='+(active+1);
  $('topic').textContent='TOPIC '+(active+1)+' / '+topics[active];
  $('name').textContent=names[active];$('goal').textContent=quests[active][0];
  $('launch').href=active?'#'+(active+1):'crystal.html';
  $('launch').textContent=(!active&&done(0)?'Review':status(active))+' mission →';
  [...$('pins').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===active));
- $('defend').hidden=active!==3;
- if(active===3)$('launch').textContent='Quick puzzle →';
+ const defence={5:['city.html','Face the Bond Breaker'],4:['refinery.html','Face the Serpent'],1:['atom.html','Face the Overlord'],0:['mine.html','Face the Golem'],11:['castle.html','Defend the castle'],10:['carbon.html','Face the Phantom'],9:['temple.html','Face the Guardian'],7:['volcano.html','Defend the volcano'],8:['raceway.html','Race the Cheetah'],2:['fortress.html','Defend the fortress'],3:['jungle.html','Defend the lab'],6:['valley.html','Defend the valley']}[active];
+ $('defend').hidden=!defence;
+ if(defence){$('defend').href=defence[0];$('defend').textContent=defence[1]}
+ if(defence)$('launch').textContent=active?'Quick puzzle →':'Salt lab →';
  window.focusIsland?.(active)
 }
 function position(){
@@ -80,6 +83,7 @@ function route(){
  const i=Number(location.hash.slice(1))-1;
  const play=Number.isInteger(i)&&i>=1&&i<12;
  $('world').hidden=play;$('lab').hidden=!play;
+ $('atlasLink').href='world-map.html?island='+(play?i+1:active+1);
  if(play){active=i;mission(i)}else{position();select(active)}
  window.scrollTo(0,0)
 }
@@ -98,7 +102,7 @@ function mission(i){
  const ui=$('controls'),msg=$('msg');
  const button=(t,fn,parent=ui)=>{let el=document.createElement('button');el.textContent=t;el.onclick=fn;parent.append(el);return el};
  const extra={6:'electrolysis-workshop',8:'reaction-rate-lab',11:'chem-master-world'};
- $('links').innerHTML=(i===3?'<a class="gold" href="jungle.html">Defend the lab →</a>':'')+'<a href="revision-notes.html?topic='+(i+1)+'">Topic notes</a><a href="'+paths[i]+'.html">Exam practice</a>'+(extra[i]?'<a href="'+extra[i]+'.html">Extended lab</a>':'');
+ $('links').innerHTML=(i===5?'<a class="gold" href="city.html">Face the Bond Breaker</a>':i===4?'<a class="gold" href="refinery.html">Face the Serpent</a>':i===1?'<a class="gold" href="atom.html">Face the Overlord</a>':i===11?'<a class="gold" href="castle.html">Defend the castle</a>':i===10?'<a class="gold" href="carbon.html">Face the Phantom</a>':i===9?'<a class="gold" href="temple.html">Face the Guardian</a>':i===7?'<a class="gold" href="volcano.html">Defend the volcano</a>':i===8?'<a class="gold" href="raceway.html">Race the Cheetah</a>':i===6?'<a class="gold" href="valley.html">Defend the valley</a>':i===2?'<a class="gold" href="fortress.html">Defend the fortress</a>':i===3?'<a class="gold" href="jungle.html">Defend the lab →</a>':'')+'<a href="revision-notes.html?topic='+(i+1)+'">Topic notes</a><a href="'+paths[i]+'.html">Exam practice</a>'+(extra[i]?'<a href="'+extra[i]+'.html">Extended lab</a>':'');
  function draw(){
  ui.replaceChildren();msg.textContent='';model(i,s.v);
  $('step').textContent=(practice?'REPLAY · ':'')+(s.done?'◆ ISLAND CLEARED':s.test?'02 / APPLY':'01 / INVESTIGATE');
@@ -123,7 +127,10 @@ function mission(i){
  if(j!==correct){msg.textContent='You chose “'+a+'”. '+why+' Try again.';save();return}
  s.done=true;save();draw();
  let t=window.ChemistryTools;
- if(!practice&&t&&!t.progress().history.some(x=>x.key===key(i)))t.logSession({type:'game',key:key(i),topic:topics[i],label:names[i]+' · independent first attempts',score:Number(!s.hint&&!s.miss)+Number(s.first===correct),total:2,xp:100})
+ if(!practice&&t&&!t.progress().history.some(x=>x.key===key(i))){
+  t.logSession({type:'game',key:key(i),topic:topics[i],label:names[i]+' · independent first attempts',score:Number(!s.hint&&!s.miss)+Number(s.first===correct),total:2,xp:100});
+  const profile=t.profile();profile.xp=(+profile.xp||0)+100;profile.played=(+profile.played||0)+1;t.writeProfile(profile)
+ }
  }));return
  }
  fields.forEach(([name,opts,min,max,delta=1],j)=>{

@@ -86,10 +86,11 @@ for(const items of batches.values()){
  items.forEach((o,j)=>m.setMatrixAt(j,o.matrixWorld));scene.add(m)
 }
 scene.remove(env);
+const [lens,coat,shoes]=S.kit.colors;
 const player=group(scene),body=group(player),boots=[],arms=[];
 const skin=0xffb07b,hair=0x752e24;
 shadow(player,0,0,1.45,.91);
-shape(body,'pot',white,0,.83,0,.77,.82,.59);
+shape(body,'pot',coat,0,.83,0,.77,.82,.59);
 shape(body,'cube',teal,0,.96,.28,.24,.5,.11);
 shape(body,'cube',0xd3721d,0,.91,-.32,.62,.69,.35);
 shape(body,'ball',skin,0,1.65,0,1.2,1.12,1.06);
@@ -98,9 +99,9 @@ for(let i=0;i<6;i++)shape(body,'ball',i%2?0xae4121:0x963422,Math.sin(i*1.04)*.46
 shape(body,'ball',hair,0,1.87,-.7,.78,.76,.71);
 shape(body,'ball',0x962931,0,1.43,.498,.18,.083,.063);
 for(const k of [-1,1]){
- const boot=group(body,.21*k,.5,0);boots.push(boot);shape(boot,'cube',navy,0,-.2,0,.26,.46,.28);shape(boot,'ball',0x2359a8,0,-.34,.05,.37,.35,.52);
- const arm=group(body,.46*k,1,0);arms.push(arm);shape(arm,'tube',white,0,-.16,0,.26,.44,.28);shape(arm,'ball',teal,0,-.4,0,.33,.34,.34);
- shape(body,'ball',gold,.284*k,1.72,.435,.63,.55,.3);
+ const boot=group(body,.21*k,.5,0);boots.push(boot);shape(boot,'cube',navy,0,-.2,0,.26,.46,.28);shape(boot,'ball',shoes,0,-.34,.05,.37,.35,.52);
+ const arm=group(body,.46*k,1,0);arms.push(arm);shape(arm,'tube',coat,0,-.16,0,.26,.44,.28);shape(arm,'ball',teal,0,-.4,0,.33,.34,.34);
+ shape(body,'ball',lens,.284*k,1.72,.435,.63,.55,.3);
  shape(body,'ball',navy,.284*k,1.72,.51,.535,.49,.29);
  shape(body,'ball',white,.284*k,1.72,.61,.412,.36,.16);
  shape(body,'ball',navy,.284*k,1.72,.69,.144,.25,.06)
@@ -109,6 +110,14 @@ const pip=group(scene);
 shape(pip,'ball',gold,0,0,0,.83,.84,.69);shape(pip,'ball',navy,0,0,.23,.78,.55,.33);
 for(let k of [-1,1]){shape(pip,'ball',cyan,k*.14,0,.39,.096,.2,.08);shape(pip,'leaf',white,k*.48,.08,0,.41,.4,.22)}
 shape(pip,'tube',teal,0,.5,0,.05,.4);shape(pip,'gem',0xff5f78,0,.71,0,.26);
+let companion;
+if(S.pet){
+ const texture=new T.TextureLoader().load(S.pet.src,()=>{pip.visible=false;companion.visible=true});
+ texture.colorSpace=T.SRGBColorSpace;
+ companion=new T.Sprite(new T.SpriteMaterial({map:texture,transparent:true,depthWrite:false}));
+ const size=1.7+S.pet.lv*.18;
+ companion.scale.set(size,size,1);companion.visible=false;scene.add(companion)
+}
 function slime(boss){
  const g=group(scene),b=group(g);shadow(g,0,0,1.51,1.21);const color=boss?0x9250df:0xf75993;
  shape(b,'ball',color,0,.69,0,1.52,1.57,1.45);
@@ -133,9 +142,10 @@ const towers=[cyan,gold,0xb68dff].map((color,i)=>{
  for(let h of [.5,1.43,1.68])shape(g,'tube',navy,0,h,0,1.21,.14);
  const gem=shape(g,'gem',color,0,2.31,0,.94,1.49,.94);
  for(let j=0;j<=i;j++)ring(g,0,1.88+j*.36,0,1.58,color);
+ for(let j=0;j<S.kit.levels[i];j++)ring(g,0,.79+j*.28,0,1.17,gold);
  return {g,gem}
 });
-const reach=ring(scene,0,.085,0,13.12,white);
+const reach=ring(scene,0,.085,0,S.kit.range/.48,white);
  reach.material=new T.MeshBasicMaterial({color:0xfffbc3,transparent:true,opacity:.72,depthWrite:false});
  reach.geometry=new T.TorusGeometry(.48,.0035,5,64);
  const dome=shape(scene,'ball',cyan,0,1,-6,7.3,7,7.3);dome.material=new T.MeshBasicMaterial({color:cyan,transparent:true,opacity:.24,depthWrite:false});
@@ -153,6 +163,7 @@ function render(){
  player.position.set(h.x,0,h.z);body.position.y=h.y+.035*Math.sin(3*t);body.rotation.y=h.face;
  boots.forEach((o,j)=>{o.rotation.x=S.walk?(j?1:-1)*phase*.67:0;arms[j].rotation.x=-o.rotation.x;arms[j].rotation.z=(j?1:-1)*(S.won?2.4:.21)});
  pip.position.set(h.x+1.05,1.75+Math.sin(3*t)*.25,h.z-.38);pip.rotation.y=S.angle;
+ if(companion)companion.position.set(h.x+1.38*Math.cos(S.angle),1.3+.08*Math.sin(3*t),h.z-1.38*Math.sin(S.angle));
  towers.forEach(({g,gem},i)=>{const p=S.pads[S.built[i]];g.visible=!!p;if(p)g.position.set(p.x,0,p.z);gem.rotation.y=t*2});
  enemies.forEach(o=>o.g.visible=false);
  if(!S.battle&&!S.won&&S.wave<5){
