@@ -1,4 +1,5 @@
 (()=>{
+if(document.getElementById('study21')?.hidden)return;
 const svg=$('model'),g=$('shape'),pi=Math.PI,rad=pi/180;
 svg.setAttribute('aria-label',t('正四面體 PQRS。拖動或使用方向鍵旋轉，空格鍵暫停。','Tetrahedron PQRS. Drag or use arrow keys to rotate. Space pauses rotation.'));
 const baseYaw=202, inclination=23;
@@ -38,7 +39,7 @@ function draw(){
  function label(n,p,dx,dy,c=white){
  const opts=[[dx,dy],[0,-24],[22,-17],[-22,-17],[22,13],[-22,13],[0,24],[-34,0],[34,0],[0,-45],[0,46]];
  let x,y;
- for(const [ox,oy] of opts){x=Math.max(25,Math.min(515,p[0]+ox));y=Math.max(18,Math.min(303,p[1]+oy));if(!used.some(([a,b])=>abs(a-x)<27&&abs(b-y)<27)&&![P,Q,R,S,O].some(([a,b])=>abs(a-x)<15&&abs(b-y)<15))break}
+ for(const [ox,oy] of opts){x=Math.max(58,Math.min(482,p[0]+ox));y=Math.max(18,Math.min(303,p[1]+oy));if(!used.some(([a,b])=>abs(a-x)<27&&abs(b-y)<27)&&![P,Q,R,S,O].some(([a,b])=>abs(a-x)<15&&abs(b-y)<15))break}
  used.push([x,y]);s+=`<text x="${x}" y="${y}" fill="${c}" font-size="${n==='θ'?26:24}" font-family="Georgia,serif" font-style="italic" text-anchor="middle" dominant-baseline="central" stroke="#1043a9" stroke-width="2.7" paint-order="stroke">${n}</text>`;
  }
  label('P',P,0,-24);
@@ -47,9 +48,11 @@ function draw(){
  if(abs(Q[0]-270)>60)label('θ',arc[14],Math.sign(270-Q[0])*19,-6,gold);
  g.innerHTML=s;
 }
+let visible=true;
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting}).observe(svg);
 function run(ts){
  if(!auto)return;
- if(ts-last>=33){time+=Math.min(60,ts-last);last=ts;yaw+=.10*Math.cos(time/3100);draw()}
+ if(visible&&ts-last>=40){time+=Math.min(60,ts-last);last=ts;yaw+=.10*Math.cos(time/3100);draw()}
  (raf=requestAnimationFrame(run));
 }
 function set(flag){

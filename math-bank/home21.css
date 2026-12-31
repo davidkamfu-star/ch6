@@ -1,0 +1,127 @@
+#head>.h21-modes{display:flex;gap:4px}
+#top nav{gap:clamp(14px,2vw,31px)}
+#top .toptools{gap:10px}
+.find21,.lang21{color:#1f3963;background:#f4f7fc;border:1px solid #dce5f2;border-radius:13px;padding:0 13px;font-size:15px}
+.find21{color:#475f82;font-weight:500}
+.find21 kbd{font:600 15px/1 Arial;background:#fff;border:1px solid #d4dfed;border-radius:6px;padding:4px 7px;margin-left:12px}
+.find21:hover,.lang21:hover{background:#e7efff}
+#top .square{background:#eaf1ff;color:#154bcb;border-radius:13px;min-width:44px}
+#lab{padding:20px 23px 21px;min-height:330px}
+#labtop p{margin-top:4px}
+#hero .set21{position:absolute;right:19px;top:14px;min-height:38px;padding:0 11px;gap:7px;background:#163db385;border:1px solid #ffffff55;font-size:14px;border-radius:13px}
+#desk{width:41%;top:55%}
+#quick{margin:17px 0}
+#pins21 .split{margin-bottom:8px}
+#shortcuts21{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#shortcuts21 .h21-card{font-weight:700;font-size:17px}
+#tools .links{display:grid;grid-template-columns:1fr;gap:3px}
+#tools .links a{min-height:43px}
+#all21{display:flex;justify-content:center;margin-top:20px}
+.tline21{padding:0 5px;margin:-8px 0 8px}
+.tline21 b{font-size:15px;color:#526684}
+.banner21{padding:32px;position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:radial-gradient(ellipse at 88% 92%,#4687ff,transparent 60%),linear-gradient(120deg,#0c37a8,#195cef 62%,#216afa);color:#fff;min-height:277px;border-radius:var(--r)}
+.banner21 img{width:34%;max-width:267px;position:absolute;right:2%;top:49%;transform:translateY(-50%);z-index:-1;filter:drop-shadow(0 12px 14px #14245d35)}
+.eyebrow21{display:flex;gap:9px;align-items:center;font-size:16px;font-weight:650;max-width:65%;overflow-wrap:anywhere}
+.eyebrow21 svg{color:#ffde61}
+.banner21 h2{font-size:clamp(1.85rem,2.5vw,2.4rem);margin:14px 0 8px;text-wrap:balance;max-width:65%}
+.banner21 p{color:#e1edff;max-width:64%}
+.banner21 .actions{margin-top:24px}
+.class21{position:relative;display:flex;align-items:center;color:#536583;gap:10px;max-width:53%;font-size:14px;white-space:nowrap}
+.class21 select{max-width:145px;min-width:0;border:1px solid #dce5f2;background:#f4f7fd;border-radius:12px;height:44px;padding:0 34px 0 13px;color:#124ec9;font-weight:650;font-size:16px}
+.class21 svg{position:absolute;right:10px;pointer-events:none;color:#164acd}
+.overview21{display:flex;flex-direction:column}
+.stats21{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;margin-top:13px}
+.stats21 a{padding:14px 16px;background:#f3f7ff;border-radius:15px;align-items:flex-start;flex-direction:column;gap:4px}
+.stats21 a:nth-child(3){background:#fff6e5}
+.stats21 a:nth-child(4){background:#e8f9f6}
+.stats21 a:hover{box-shadow:inset 0 0 0 1px #8cb4ff}
+.stats21 a span{display:flex;align-items:center;font-size:14px;color:#485e7b;gap:7px}
+.stats21 a b{font-size:1.63rem;letter-spacing:-.025em}
+#teacher21{margin-bottom:18px}
+#follow21{grid-template-columns:1fr 1fr;margin-top:var(--gap)}
+#follow21 .split{margin-bottom:9px}
+.task21{display:flex;align-items:center;justify-content:space-between;min-height:77px;gap:12px;border-top:1px solid var(--line);text-align:left}
+.task21>a{justify-content:flex-start;text-align:left;flex:1}
+.task21 span,.task21>a{min-width:0;overflow-wrap:anywhere}
+.task21 strong,.task21 small{display:block}
+.task21 small{margin-top:5px;font-weight:500}
+.task21 b{background:var(--soft);border-radius:10px;padding:5px 10px;white-space:nowrap}
+.task21.late21 b{color:#963f04;background:#fff1dd}
+.task21>div{display:flex;gap:16px}
+.task21:hover strong{color:var(--blue)}
+@media(max-width:1110px){
+ .find21 span,.find21 kbd{display:none}
+ #shortcuts21{gap:12px}
+ #shortcuts21 .h21-card{padding:12px 10px;font-size:16px;gap:9px}
+ .banner21{padding:24px}
+ .stats21{gap:8px}.stats21 a{padding:12px 9px}
+ #lab{padding:18px}
+}
+@media(max-width:970px){
+ #shortcuts21{grid-template-columns:1fr 1fr}
+ .overview21 h2{font-size:1.14rem}
+ .class21{gap:5px}.class21 select{max-width:91px}
+ .banner21 img{top:38%}
+ #hero .set21{top:10px;right:10px}
+ #desk{width:35%;top:44%}
+ #labfoot a{padding:0 7px}
+}
+@media(max-width:870px){
+ #dock [data-h21=search]{color:var(--blue);gap:0;font-weight:700}
+ #dock [data-h21=search] svg{color:#fff;background:#1856da;box-sizing:content-box;padding:10px;border-radius:16px;margin-top:-13px;margin-bottom:2px;box-shadow:0 4px 14px #1958df3a}
+ #head>div{gap:10px}
+ #top .toptools{gap:6px}
+ .banner21 .actions>*{padding:0 13px}
+}
+@media(max-width:750px){
+ #study21,#review21{display:flex;flex-direction:column}
+ #quick{margin:12px 0 0}
+ #lab{padding:18px;min-height:300px}
+ .modelbox{min-height:145px}
+ #head{flex-wrap:wrap;gap:12px}
+ #head .headline21{display:flex;justify-content:space-between;align-items:center}
+ #head .date{font-size:14px;margin:0}
+ #head>.h21-modes a{padding:0 11px}
+ #desk{top:40%;width:32%}
+ #hero .set21{min-height:36px;font-size:13px;gap:5px;padding:0 9px}
+ #mission .daylabel{padding-right:86px}
+ #pins21{margin:12px 0 16px}
+ #pins21 h2,.overview21 h2{font-size:1.18rem}
+ #shortcuts21{gap:10px}
+ #teacher21{margin-bottom:0}
+ .overview21{margin-top:var(--gap);border-radius:var(--r)}
+ .class21 select{max-width:118px}
+ .stats21 a{padding:11px 16px;gap:2px}
+ #follow21{display:grid;grid-template-columns:1fr;margin:0}
+ .banner21 .actions{width:100%;gap:8px}
+ .banner21 .actions>*{font-size:15px;white-space:nowrap;flex:1;min-height:46px;padding:0 8px}
+ .banner21 img{top:37%}
+ .banner21 h2{font-size:1.64rem}
+ .task21>div{gap:11px}
+}
+@media(max-width:596px){
+ #head .headline21,#head>.h21-modes{width:100%}
+ #head{margin:13px 0}
+ #top{min-height:62px}
+ #top .find21{display:none}
+ .banner21{padding:20px;min-height:0}
+ .banner21 h2{font-size:1.52rem;max-width:73%;margin:10px 0 5px}
+ .banner21 p{font-size:15px;max-width:68%}
+ .banner21 .actions{margin-top:17px}
+ #shortcuts21 .h21-card{font-size:15px;padding:11px 9px}
+ #shortcuts21 .h21-symbol{width:34px;height:38px;border-radius:11px}
+ #shortcuts21 .h21-card span{overflow-wrap:anywhere}
+ #top .lang21{padding:0 9px;gap:5px}
+ #lab{padding:16px}
+}
+@media(max-width:370px){
+ #top .brand{font-size:1.02rem}
+ #top .lang21 svg,.banner21 .actions svg{display:none}
+ #mission .daylabel{font-size:13px}
+ #shortcuts21 .h21-card{flex-direction:column;gap:5px;text-align:center;font-size:14px}
+ .banner21{padding:16px}
+ .stats21 a{padding:10px 8px}
+ .stats21 a span{gap:4px}
+ .task21>div{gap:8px}
+ #teacher21 .banner21 .actions>*{font-size:14px}
+}
