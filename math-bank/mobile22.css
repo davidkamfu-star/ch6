@@ -238,3 +238,28 @@ body:has(dialog[open]){overflow:hidden}
 @media screen and (max-width:345px){
  .shell.bar #headerButtons button,.shell.bar #headerButtons .go-centres{padding-inline:4px}
 }
+
+#head .headline21{flex-wrap:wrap}
+#head .headline21 .guide23,.help23menu,#welcome23>a,#welcome23 span,#welcome23 button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:6px}
+#head .headline21 .guide23{order:3;color:#1249bc;background:#edf4ff;font-size:15px;font-weight:700;padding:0 12px;border-radius:13px;white-space:nowrap}
+#hubModal21 .help23menu{width:100%;min-height:48px;justify-content:flex-start;color:#154cc2;background:#ebf2ff;border-radius:14px;padding:0 12px;gap:9px;margin:6px auto}
+.help23menu svg:last-child{margin-left:auto}
+#welcome23:not([hidden]){display:flex;align-items:center;background:#edf4ff;border:1px solid #cfdefa;border-radius:16px;margin:0 0 16px;color:#173f94}
+#welcome23>a{justify-content:flex-start;padding:4px 0 4px 14px;flex:1;min-width:0;font-size:16px;gap:9px}
+#welcome23 span{margin-left:auto;font-weight:700;color:#174dc1;font-size:15px;gap:2px;flex-shrink:0}
+#welcome23 button{padding:0;width:44px;flex:none;background:none;color:#495f87}
+#welcome23 svg{flex:none}
+@media(max-width:830px){#head .headline21 .date{display:none}#head .headline21{flex:1}}
+@media(max-width:690px){
+ #head .headline21{flex:1 0 100%;justify-content:space-between}
+ #welcome23>a{font-size:15px;gap:5px;padding:0 0 0 10px;min-height:50px}
+ #welcome23 span{font-size:14px}
+}
+@media(max-width:390px){
+ #welcome23>a>svg{display:none}
+ #welcome23>a{padding:5px 0 5px 10px}
+ html[lang=en] #welcome23 span{font-size:0}
+ #head .headline21 h1{font-size:22px}
+ #head .headline21 .guide23{padding:0 8px}
+}
+@media print{#welcome23,.guide23{display:none!important}}

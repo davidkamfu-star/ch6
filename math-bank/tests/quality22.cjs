@@ -112,11 +112,11 @@ assert.deepEqual([...media].sort(),fs.readdirSync(path.join(base,'exam-media')).
 for(const token of ['2025年卷二第40題','HKDSE 2025 P2 Q40','DSE2025卷二Q40','2025-40'])assert.equal(H.find(index,token).length,2,token)
 console.log('Phase 22 content, media and print plans passed',rows.length,media.size)
 
-const lessons22=fs.readdirSync(base,{recursive:true}).filter(f=>f.endsWith('.html')&&!['bank.html','guide/index.html'].includes(f))
-assert.equal(lessons22.length,23)
+const lessons22=fs.readdirSync(base,{recursive:true}).filter(f=>f.endsWith('.html')&&f!=='bank.html')
+assert.equal(lessons22.length,24)
 for(const page of lessons22){
  const src=read(page)
- for(const shared of ['mobile22.css','hub21.js','nav21.js'])assert(src.includes(shared),page+' lacks '+shared)
+ for(const shared of page==='guide/index.html'?['guide.css','hub21.js','tour.js']:['mobile22.css','hub21.js','nav21.js'])assert(src.includes(shared),page+' lacks '+shared)
  for(const match of src.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"?#]+)[^"]*"/gi)){
   if(!/^(?:https?:|data:|\/\/)/i.test(match[1]))assert(fs.existsSync(path.resolve(base,path.dirname(page),match[1])),page+' -> '+match[1])
  }

@@ -21,6 +21,7 @@ const Hub21=(()=>{
  ['exam',1,'FileCheck2','考試中心','Exam centre','exam.html','mock timed 模擬試 限時'],
  ['bank1',1,'Files','卷一 PDF · 公開題庫','Paper 1 PDF · Live bank','https://davidkamfu-star.github.io/ch6/math-bank/bank.html','匯出 export'],
  ['bank2',1,'Files','卷二 PDF 題庫','Paper 2 PDF bank','paper2/index.html','匯出 export'],
+ ['help',2,'CircleHelp','使用指南','User guide','guide/index.html','help 教學 faq 操作 入門 家長 導覽 tour'],
  ['home',2,'Home','學習首頁','Student home','index.html?mode=student','dashboard 學生'],
  ['progress',2,'History','學習紀錄','Progress','progress.html','備份 還原 backup restore'],
  ['diagnosis',2,'ScanSearch','學習診斷中心','Diagnostics','diagnosis.html','弱項 分析 diagnostic'],

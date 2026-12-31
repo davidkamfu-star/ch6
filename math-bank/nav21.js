@@ -5,7 +5,7 @@ const HubNav=(()=>{
  const root=/\/(geometry|revision|paper2)\//.test(location.pathname)?'../':''
  const english=()=>document.documentElement.lang.startsWith('en'),l=(zh,en)=>english()?en:zh
  const attr=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
- const url=x=>H.link(typeof x==='string'?H.by[x]:x,l('zh','en'),root,demo)
+ const url=x=>H.link(typeof x==='string'?H.by[x]:x,l('zh','en'),root,demo)+((x==='help'||x.id==='help')?'&role='+role:'')
  const special={Cube:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',Home:'<path d="m3 10 9-8 9 8v10q0 2-2 2h-5v-8h-4v8H5q-2 0-2-2z"/>',Grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>'}
  const glyph=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${special[k]||svgPaths[k]||special.Grid}</svg>`
  const label=x=>l(x.zh,x.en), box=x=>`<i class="h21-symbol h21-t${x.g??1}">${glyph(x.icon,22)}</i>`
@@ -81,7 +81,7 @@ const HubNav=(()=>{
   edit=settings
   const groups=teacher?[3,2,0,1]:[0,1,2,3]
   display(title(l('快捷選單','Quick menu'),button('search',l('統一搜尋','Search the Hub'),'Search'))+
-   `<div class="h21-scroll">${modeBar()}<div class="h21-line"><strong>${l('常用捷徑','Shortcuts')} <span id="h21-n"></span></strong><button type="button" data-h21="edit">${edit?l('完成','Done'):l('編輯','Edit')}</button></div>
+   `<div class="h21-scroll">${modeBar()}<a class="help23menu" href="${attr(url('help'))}">${glyph('CircleHelp')}${l('使用指南及互動導覽','User guide & guided tours')}${glyph('ChevronRight',18)}</a><div class="h21-line"><strong>${l('常用捷徑','Shortcuts')} <span id="h21-n"></span></strong><button type="button" data-h21="edit">${edit?l('完成','Done'):l('編輯','Edit')}</button></div>
    <div class="h21-cards"></div><div id="h21-tip" role="status"></div>
    ${groups.map(g=>`<h3>${H.groups[g][+english()]}</h3><div class="h21-items">${H.items.filter(x=>x.g===g).map(x=>`<div><a href="${attr(url(x))}">${box(x)}${label(x)}</a>${edit?`<button type="button" data-pin21="${x.id}"></button>`:''}</div>`).join('')}</div>`).join('')}</div>`)
   refresh()

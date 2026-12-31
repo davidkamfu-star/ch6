@@ -124,7 +124,7 @@ function guide(){
  }).join('')+'</div>'
 }
 function footer21(){
- $('foot').innerHTML=`<span>${icon('Lock',16)}${t('學習紀錄只儲存在本瀏覽器','Progress stays in this browser')}</span><div>${a(host+'guide/index.html',icon('CircleHelp',17)+t('使用指南','Guide (中文)'),'','target="_blank" rel="noopener"')}${a(host+'guide/HKDSE_Maths_Hub_User_Guide_ZH.pdf',icon('Download',17)+'PDF','','target="_blank" rel="noopener"')}</div>`
+ $('foot').innerHTML=`<span>${icon('Lock',16)}${t('學習紀錄只儲存在本瀏覽器','Progress stays in this browser')}</span><div>${a('guide/index.html?lang='+L()+'&role='+HubNav.role,icon('CircleHelp',17)+t('使用指南','User guide'))}${a(host+'guide/HKDSE_Maths_Hub_User_Guide_ZH.pdf',icon('Download',17)+t('原版 PDF','Original PDF (中文)'),'','target="_blank" rel="noopener"')}</div>`
 }
 function pop(name,body,wide=false){
  const m=$('modal')
