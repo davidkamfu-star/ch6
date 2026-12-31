@@ -168,7 +168,7 @@
     <div class="cf-bar"><div class="cf-row study-reader-rail">
       <a class="logo" href="index.html" aria-label="ChemFighter home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6H31M19 6V19L7 37Q5 42 12 42H36Q43 42 41 37L29 19V6" fill="#fff" stroke="#184bcb" stroke-width="4" stroke-linecap="round"/><path d="M16 28Q24 22 32 28L39 39H9Z" fill="#2359ef"/><g fill="#ffc12e"><circle cx="23" cy="23" r="3"/><circle cx="27" cy="32" r="3"/><path d="M39 1L41.6 8L48 10L41 12L39 19L36.5 12L30 10L36 8Z"/></g></svg>Chem<span>Fighter</span></a>
       <nav aria-label="Study shortcuts">
-        <a href="index.html#topics">All topics</a>
+        <a href="practice.html?view=bank&amp;topic=${number}">Question bank</a>
         <a class="cf-notes" href="${notes}">${ic('book-open')}Notes</a>
         <a href="mistakes.html#revisionCoach">${ic('chart-no-axes-column')}<span>Mistake </span>Coach</a>
         <a class="cf-play" href="${number===4?'jungle.html':'hunter.html?topic='+number}">${ic('gamepad-2')}${number===4?'Acid Jungle':'Topic Hunt'}</a>
@@ -212,7 +212,7 @@
       <div id="cfFilter"><button data-mode="all" aria-pressed="true">All</button><button data-mode="blank">Unanswered</button><button data-mode="wrong">Revisit</button><button data-mode="saved">Saved</button></div>
       <p id="cfEmpty" hidden></p>
       <div id="cfGrid"></div>
-      <div class="cf-maplinks"><a href="index.html#topics">All topics</a><a href="topic-vault.html?topic=${number}">Topic game</a><a href="hunter.html?topic=${number}">Hunt</a></div>
+      <div class="cf-maplinks"><a href="practice.html?view=bank&amp;topic=${number}">Question bank</a><a href="topic-vault.html?topic=${number}">Topic game</a><a href="hunter.html?topic=${number}">Hunt</a></div>
       <details><summary>Progress settings</summary><div id="cfReset"></div></details>
     </dialog>
     <dialog id="cfZoom" aria-label="Enlarged figure"><button id="cfExit" aria-label="Close figure">${ic('x')}</button><img alt=""></dialog>
