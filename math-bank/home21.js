@@ -14,7 +14,7 @@ function renderHeader7(){
  $('dock').innerHTML=item(here,t('首頁','Home'),true)+item(...nav[0],true)+
   `<button data-h21="search" aria-label="${search}">${N.glyph('Search',23)}${t('搜尋','Search')}</button>`+
   item(...nav[1],true)+`<button data-h21="menu" aria-label="${menu}">${N.glyph('Grid',21)}${t('選單','Menu')}</button>`
- $('head').innerHTML=`<div class="headline21"><h1>${h}</h1><span class="date">${icon('CalendarDays',17)}${when(R.day())}</span></div>`+N.modeBar()
+ $('head').innerHTML=`<div class="headline21"><h1>${h}</h1><a class="guide23" href="guide/index.html?lang=${L()}&role=${HubNav.role}">${N.glyph('CircleHelp',18)}${t('使用指南','User guide')}</a><span class="date">${icon('CalendarDays',17)}${when(R.day())}</span></div>`+N.modeBar()
  $('alert').hidden=T||!(warn||!D.local||!records.local)
  $('alert').textContent=t('部分紀錄未能讀取或儲存。請檢查本機儲存權限，已儲存的紀錄會保留。','Some records could not be read or saved. Check browser storage. Existing records are preserved.')
  $('pins21').innerHTML=title(t('常用捷徑','My shortcuts'),`<button data-h21="edit" class="textbtn">${icon('PenLine',16)}${t('編輯捷徑','Edit shortcuts')}</button>`)+
