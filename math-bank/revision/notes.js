@@ -33,8 +33,8 @@ function booklets(){
  return `<section class="booklets">
  <h3>${svg('BookOpen',21)}${T('第 15 章・變分講義','Chapter 15 · Variations')}</h3>
  <div class="shelf">${files.map(([title,n,file])=>`<div class="file">
- <a href="${file}.pdf" target="_blank" rel="noopener"><strong>${title}</strong><small>PDF · ${n}${T(' 頁',' pages')} ${svg('SquareArrowOutUpRight',13)}</small></a>
- <a href="${file}.pdf" download aria-label="${T('下載','Download ')+title}" title="${T('下載','Download ')+title}">${svg('Download')}</a></div>`).join('')}</div></section>`
+ <a href="https://davidkamfu-star.github.io/ch6/math-bank/revision/${file}.pdf" target="_blank" rel="noopener"><strong>${title}</strong><small>PDF · ${n}${T(' 頁',' pages')} ${svg('SquareArrowOutUpRight',13)}</small></a>
+ <a href="https://davidkamfu-star.github.io/ch6/math-bank/revision/${file}.pdf" download aria-label="${T('下載','Download ')+title}" title="${T('下載','Download ')+title}">${svg('Download')}</a></div>`).join('')}</div></section>`
 }
 function graph(id){
  const partial = id==='A2-16'
@@ -107,7 +107,7 @@ function draw(){
  ${t.focus[+en]?`<div class="focus">${esc(t.focus[+en])}</div>`:''}
  <div class="formula">${formula}</div></div>${variations(id)?graph(id):''}</div>
  <div class="body">
- <div class="jump"><a href="${file}" download class="get">${svg('Download')}${T('下載五頁講義','5-page notes')} · PDF</a>
+ <div class="jump"><a href="https://davidkamfu-star.github.io/ch6/math-bank/revision/${file}" download class="get">${svg('Download')}${T('下載五頁講義','5-page notes')} · PDF</a>
  ${[['m1',first[0]],['m2',second[0]],['exams',T('歷屆試題','Past papers')]].map(([k,v])=>'<button data-scroll="'+k+'">'+esc(v)+'</button>').join('')}</div>
  <section class="intro"><div class="label">${T('課前速讀','Quick review')}</div><h3>${T('概念重點','Key idea')}</h3><p>${rule}</p>
  <div class="worked"><strong>${T('例題','Example')} 1</strong><p>${example}</p></div>
@@ -140,7 +140,7 @@ function render(){
  el('heading').textContent=T('分課題溫習筆記','Topic revision notes')
  el('counter').textContent=topics.length+T(' 個課題',' topics')
  el('brand').innerHTML=`<b>${svg('Sigma',23)}</b>${T('DSE 數學題庫','DSE Maths')}`
- el('brand').href='../?lang='+lang;el('bank').href='../bank.html?lang='+lang
+ el('brand').href='../?lang='+lang;el('bank').href='https://davidkamfu-star.github.io/ch6/math-bank/bank.html?lang='+lang
  el('bank').innerHTML=svg('ChevronLeft',16)+T('返回題庫','Question bank')
  el('lang').innerHTML=svg('Globe')+T('English','繁中')
  el('browse').innerHTML=svg('List')+T('選擇課題','Choose topic')+svg('ChevronDown')

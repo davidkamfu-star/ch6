@@ -346,9 +346,9 @@ test('Paper 1 restores standard titles in the active language and distinguishes 
  assert.equal(run("paperFilename('plain')"),'Class A_B 測驗_EN_Student.pdf');
 });
 
-test('Paper 2 keeps bilingual year and topic selections intact with isolated student crops',()=>{
+test('Paper 2 keeps bilingual year and topic selections intact with isolated student images',()=>{
  const read=file=>fs.readFileSync(path.join(__dirname,'../paper2',file),'utf8');
- const {DATA,Paper2PDF}=vm.runInNewContext(read('bank.js')+'\n'+read('pdf.js')+'\n;({DATA,Paper2PDF})');
+ const {DATA,Paper2PDF,ClassMedia}=vm.runInNewContext(read('../classroom-media.js')+'\n'+read('bank.js')+'\n'+read('pdf.js')+'\n;({DATA,Paper2PDF,ClassMedia})');
  assert.equal(DATA.items.length,675);
  const years=[...new Set(DATA.items.map(q=>q.y))];
  const groups=[...years.map(y=>DATA.items.filter(q=>q.y===y)),
@@ -363,9 +363,17 @@ test('Paper 2 keeps bilingual year and topic selections intact with isolated stu
    for(const e of page){
     assert.equal(e.page,offset+i);
     assert.equal(e.index,page[0].index);
-    const v=e.q[lang];
-    assert.ok(e.start<=v.box[2]&&e.stop>v.box[3]);
-    assert.ok(teacher?e.stop>=v.end:e.stop<v.box[4]);
+    const id=e.q.id+lang;
+    assert.equal(e.parts.length,teacher?2:1);
+    let bottom=56;
+    for(const [j,part] of e.parts.entries()){
+     const key=j===1;
+     assert.equal(part.key,key);
+     assert.deepEqual([part.w,part.h],Array.from(ClassMedia[id+(key?'m':'')]));
+     assert.ok(part.top>=bottom&&part.height>0&&part.width>0&&part.width<=1039);
+     bottom=part.top+part.height;
+    }
+    assert.equal(bottom,e.height);
     assert.ok(e.y>=last);
     last=e.y+e.height+(teacher?0:60);
     assert.ok(last<=1611);

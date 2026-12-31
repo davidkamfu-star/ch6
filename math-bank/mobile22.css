@@ -1,0 +1,240 @@
+/* Shared phone layout for the Hub, practice, reporting and the geometry tools. */
+:root{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-block-end:calc(86px + env(safe-area-inset-bottom))}
+body:has(dialog[open]){overflow:hidden}
+:where(dialog){overscroll-behavior:contain}
+:where(a,button,summary,label,select){touch-action:manipulation}
+:where(input,textarea,button,a,summary,select):focus-visible{outline:3px solid #2877ee;outline-offset:2px}
+#hubModal21 .h21-result span{min-width:0;overflow-wrap:anywhere}
+#hubModal21 .h21-result small{font-variant-numeric:tabular-nums}
+#hubModal21 .h21-result:focus-visible{outline-offset:-3px}
+#hubModal21 .h21-filters{flex:none}
+#hubModal21 .h21-card[data-remove21]{color:#1646b5}
+#hubModal21 .h21-scroll{scroll-padding-block:10px}
+#hubModal21 button[data-h21=more]{min-width:160px}
+#hubModal21 #h21-tip{line-height:1.45}
+#mission .times small{font-size:inherit;color:inherit}
+@media screen and (max-width:1040px){
+ body{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+ :is(#mobile,#dock){padding-inline:max(1%,env(safe-area-inset-left)) max(1%,env(safe-area-inset-right));left:0}
+ :is(#mobile,#dock)>*{min-height:53px}
+ header :is(.brand,#brand,#logo){min-height:44px}
+ header :is(.brand,#brand){min-width:44px}
+ header a.brand:only-child{min-width:44px}
+ body :is(select,input:not([type=checkbox],[type=radio],[type=range]),textarea){font-size:16px!important}
+ .glass19,.glass20,#centre .seg button,.h21-line button,.centre #centIntro a,.jump .get,#picker button,#view button,#boardbar button,#tabs button,#navigation button,#navigation a,#teach6Launch{min-height:44px}
+ #centre .tabs button,.textbtn,.text16,.glass19,.glass20,#navigation button,#navigation a,#view button,#picker button,.tools .tool,.ticks button,.topTools button{min-width:44px}
+ #centre .tabs button,.ticks button,#navigation #h21-launch,#picker button,.tools .tool,.topTools button{min-height:44px}
+ #centre .tabs button{padding-inline:6px}
+ #hero .set21{min-height:44px}
+ #strip .toggle,.studybar .thin{min-height:44px}
+ #desk :is(#left.drawer,#right.drawer){max-height:100dvh}
+ #desk #left.drawer #grid{overscroll-behavior:contain}
+ #source,#answer,#walk,.questionHead,#middle article,#middle .pager{overflow-anchor:none}
+ #source .clip{max-width:100%}
+ #learnTools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:14px}
+ #learnTools:empty{display:none}
+ #learnTools .studybar{padding:0 4px;margin:0;align-items:stretch;justify-content:center;gap:4px}
+ #learnTools .studybar:has(>:nth-child(2)),#learnTools .studybar:only-child{grid-column:1/-1}
+ #learnTools .studybar>*{flex:1;justify-content:center;text-align:center;font-size:14px;line-height:1.28;gap:6px}
+ #learnTools .studybar svg{width:17px}
+ #learnTools .studybar>:nth-child(2){border-left:1px solid #ceddf4;border-radius:0}
+ .ticks{gap:7px}
+ #catalog .sels select{min-width:0;min-height:46px}
+ #catalog #tabs button{min-height:44px}
+ #topics a,.jump a,.jump button{min-height:44px}
+}
+@media screen and (max-width:750px){
+ .cover #intro{width:56%}
+ .cover svg.solid{width:42%;right:0;top:24%}
+ .cover #intro p{font-size:15px}
+ .cover #intro .start{padding:10px 12px;font-size:15px}
+ .cover #intro .start svg{flex:none}
+ #hero #mission{padding-top:15px}
+ #mission .daylabel{min-height:38px;padding-right:108px;flex-wrap:wrap;align-content:center;row-gap:0}
+ #mission .daylabel b{white-space:nowrap;font-weight:inherit}
+ #hero #mission h2{margin-top:5px}
+ #hero #desk{top:42%}
+ #mission .times{gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #mission .times button{padding:0;line-height:1.24;min-height:45px}
+ #mission .times button>span{display:flex;align-items:center;justify-content:center;gap:3px}
+ #mission .times small{white-space:nowrap;font-size:inherit;color:inherit}
+ #mission .times .abbr22{display:none}
+ #mission .actions>:focus-visible,.set21:focus-visible{outline-color:#fff}
+ .h21-input input{font-size:16px}
+ #hubModal21{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ #hubModal21 .h21-scroll{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+ #hubModal21 .h21-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}
+ #hubModal21 .h21-filters button{flex:none;scroll-snap-align:center}
+ #hubModal21 .h21-input{flex:none}
+ #hubModal21 #h21-count{margin-top:4px}
+ #hubModal21 .h21-head{gap:5px}
+ #hubModal21 .h21-head h2{font-size:19px}
+ #hubModal21 .h21-result{font-size:16px}
+ #hubModal21 .h21-symbol{width:39px;height:39px}
+ #hubModal21 .h21-scroll:has(.h21-result){padding-top:4px}
+ #bar .topTools{gap:2px}
+ #bar .papers{gap:2px}
+ #bar .papers a{white-space:nowrap;min-height:44px}
+ #bar .brand{margin-right:0}
+ #bar .topTools .language{padding-inline:4px}
+ #picker #before button,#picker #after button{width:44px}
+ #picker #choose{min-width:0}
+ #navigation button,#navigation a{padding-inline:5px}
+ #teach6Launch{min-width:42px;justify-content:center}
+ #navigation{gap:3px}
+ #boardbar{gap:4px}
+ #boardbar button{min-height:44px}
+ html[lang=en] #layout #tabs button{font-size:12px;line-height:1.25;min-height:56px;padding-inline:1px}
+ html[lang=en] .heading #presets{grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.36fr));gap:4px}
+ html[lang=en] .heading #presets button{font-size:12px;line-height:1.25}
+ #board #view button{padding:0 8px;min-height:42px}
+ #board #options{gap:4px}
+}
+@media screen and (max-width:460px){
+ #hero .set21{top:10px;right:10px;font-size:13px;gap:4px;padding:0 8px}
+ html[lang=en] #mission .daylabel{font-size:14px;gap:5px}
+ html[lang=en] #mission .daylabel span,html[lang=en] #mission .daylabel b{display:none}
+ html[lang=en] #mission .times .long22{display:none}
+ html[lang=en] #mission .times .abbr22{display:inline}
+ html[lang=en] #mission .times button{font-size:14px}
+ html[lang=en] #mission .times button>span{flex-direction:column;gap:0}
+ html[lang=en] #mission .times small{font-size:12px;font-weight:550}
+ html[lang=en] #mission .times .full22{white-space:normal}
+ html[lang=en] #quick .split h2{font-size:17px;max-width:55%}
+ #mission .times{padding:3px}
+ #bar .papers a{padding:0 7px;font-size:14px}
+ .cover #intro{width:57%}
+ .cover #intro .start{min-height:46px;justify-content:center;text-align:center}
+ #teach6Launch{min-width:39px}
+ #labHome #brand{line-height:1.15}
+ #labHome>svg{flex:none}
+ header .bar:has(#labHome){gap:3px}
+ #h21-launch{width:44px}
+ #centre .tabs{gap:4px}
+ #centre .tabs button{font-size:14px}
+ #brand:has(b){min-height:44px}
+ main .task21 .textbtn{min-width:44px}
+ #hubModal21 .h21-cards .h21-card{min-width:0;overflow-wrap:anywhere}
+}
+@media screen and (max-width:410px){
+ html[lang=en] #layout #tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+ html[lang=en] #layout #tabs button{flex-direction:row;gap:6px;font-size:13px;min-height:44px}
+ html[lang=en] .heading #presets{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.38fr) minmax(0,1.6fr)}
+ html[lang=en] .heading #presets button{font-size:11px}
+ html[lang=en] .heading #presets .shape{max-width:84%}
+ html[lang=en] #board #boardbar button{font-size:13px;padding-inline:5px}
+ html[lang=en] #board #boardbar .gold{padding-inline:7px}
+ .topTools .lib{display:none}
+ #learnTools .studybar>*{font-size:14px;gap:4px}
+ #learnTools .studybar:only-child{justify-content:center}
+ .cover #intro .start{font-size:14px;padding-inline:7px}
+ .cover #intro p{font-size:14px}
+ header #bar{gap:2px}
+ #bar .papers a{padding:0 6px}
+ #bar .topTools{gap:1px}
+ #bar .topTools .language{font-size:14px;min-width:40px}
+ header .bar #labHome #brand{font-size:13px}
+ #board .bartop{padding-inline:6px}
+ #board #view button{padding:0 5px}
+ #navigation a,#navigation button{font-size:13px;padding-inline:3px}
+}
+@media screen and (max-width:365px){
+ #bar .papers a{padding:0 4px;font-size:14px}
+ html[lang=en] #bar .papers a span.fullPaper22{display:none}
+ html[lang=en] #bar .papers a span.shortPaper22{display:inline}
+ #bar .papers a{min-width:44px}
+ #bar .topTools button{min-width:41px}
+ #hero #mission .actions>*{padding-inline:4px;font-size:14px;gap:3px}
+ #mission .daylabel{padding-right:94px}
+ #hero .set21 svg:first-child{display:none}
+ #hero .set21{min-width:86px;padding-inline:5px}
+ #hero #mission .times button{font-size:13px}
+ #hero #mission .times{gap:1px}
+ #hero #mission h2{font-size:1.42rem}
+ html[lang=en] #hero #mission h2.long{font-size:1.2rem}
+ html[lang=en] #hero #mission p{max-width:67%;width:67%}
+ #hero #desk{right:2%;width:29%}
+ #learnTools .studybar:not(:only-child) .thin svg{display:none}
+ #learnTools .studybar>*{font-size:13px}
+ #teach6Launch{min-width:35px}
+ #labHome>svg{width:28px;height:28px}
+ header .bar #labHome #brand{max-width:82px}
+ html[lang=en] .heading #presets{grid-template-columns:repeat(6,1fr)}
+ html[lang=en] .heading #presets button{grid-column:span 2;font-size:13px;flex-direction:row;gap:4px}
+ html[lang=en] .heading #presets button:nth-last-child(-n+2){grid-column:span 3}
+ html[lang=en] .heading #presets button .shape{width:25px}
+ html[lang=en] .heading #presets button{min-height:44px}
+ #boardbar{flex-wrap:wrap}
+ #navigation a,#navigation button{font-size:12px}
+ #navigation .ic{display:none}
+ #navigation .tools{gap:0}
+}
+@media screen and (max-height:520px){
+ #hubModal21{height:100dvh;max-height:100dvh;border-radius:0}
+ #hubModal21 .h21-head{padding-block:3px}
+ #hubModal21 .h21-input{margin:7px 12px 3px}
+ #hubModal21 #h21-query{height:43px}
+ #hubModal21 .h21-filters{padding:0 12px;flex-wrap:nowrap;overflow-x:auto}
+ #hubModal21 .h21-filters button{flex-shrink:0}
+ #hubModal21 #h21-count{margin-top:2px}
+ #hubModal21 .h21-scroll{padding-top:4px}
+ #hubModal21 .h21-result{min-height:56px}
+}
+#hero .times .abbr22,#bar .shortPaper22{display:none}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{#hubModal21,#h21-launch,#dock,#mobile{display:none!important}body{padding:0!important}}
+#hubModal21.h22-keyboard{position:fixed;inset:var(--h22-top) 0 auto;height:var(--h22-height);max-height:var(--h22-height);margin:0 auto;border-radius:12px}
+#hubModal21.h22-keyboard .h21-head{padding:3px 9px}
+#hubModal21.h22-keyboard .h21-input{margin:5px 10px}
+#hubModal21.h22-keyboard #h21-query{height:44px}
+#hubModal21.h22-keyboard .h21-filters{flex-wrap:nowrap;overflow-x:auto}
+#hubModal21.h22-keyboard .h21-filters button{flex-shrink:0}
+#hubModal21.h22-keyboard #h21-count{margin-top:2px}
+#hubModal21.h22-keyboard .h21-scroll{padding:3px 12px 12px}
+#hubModal21.h22-keyboard .h21-result{min-height:53px}
+/* The highlighted underline and island halo are decorative and don't need extra scroll space. */
+#top nav>.current:after{left:0;right:0}
+#world .sea .pin[aria-pressed=true]:before{inset:0;box-shadow:0 0 0 3px #fff,0 2px 8px #7d571c70;border:0}
+@media screen and (max-width:1040px){
+ .steps .thin.toLab,.tetra button.tool,#timeline button,#voicePlus button,#paperBtns button,.layout details>summary{min-height:44px}
+ .tetra button.tool,#voicePlus button,#paperBtns #magnify,#boardbar button{min-width:44px}
+ #paperBtns,#boardbar{flex-wrap:wrap}
+ #timeline button{padding-block:4px}
+ #voicePlus{flex-wrap:wrap}
+ #voicePlus button{line-height:1.25}
+ #headerButtons button,#headerButtons .go-centres{min-height:44px;min-width:44px}
+ .shell.bar:has(#headerButtons){gap:6px}
+ .shell.bar #headerButtons{margin-left:auto}
+ .shell.bar .identity{min-width:0}
+ #brandText{line-height:1.15}
+ .qhead .bookmark,#stage #zoom button,#stage #toolbar button{min-height:42px;min-width:42px}
+ #stage #tools button{min-height:42px!important;min-width:42px!important}
+ #modelbar button{min-height:42px}
+}
+@media screen and (max-width:425px){
+ .shell.bar .identity>svg{display:none}
+ .shell.bar #brandText{font-size:14px;white-space:normal}
+ #voicePlus button{gap:2px}
+}
+@media screen and (max-width:365px){
+ .shell.bar:has(#headerButtons){gap:3px;padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+ .shell.bar #brandText{font-size:13px}
+ #voicePlus button{font-size:13px;padding-inline:3px}
+ #voicePlus,#boardbar{gap:3px}
+}
+
+.shell.bar .compact22{display:none}
+@media screen and (max-width:1040px){
+ #question summary,#panel #modes button,#lesson .taskHeading .startOver{min-height:44px}
+ #lesson .taskHeading .startOver{min-width:44px}
+}
+@media screen and (max-width:460px){
+ .shell.bar #brandText{display:none}
+ .shell.bar .compact22{display:block;font-size:14px;line-height:1.2;text-align:center}
+ .shell.bar .identity{min-height:44px;min-width:44px}
+}
+@media screen and (max-width:345px){
+ .shell.bar #headerButtons button,.shell.bar #headerButtons .go-centres{padding-inline:4px}
+}

@@ -4,15 +4,32 @@ const {items:Q,topics,tips,sample,assets}=DATA;
 const byId=Object.fromEntries(Q.map(q=>[q.id,q])),years=[...new Set(Q.map(q=>q.y))].reverse();
 const $=s=>document.querySelector(s),app=$('#app'),pop=$('#pop');
 const key='wongsir.math.p2.v1'+(sample?'.demo':'');
-let db={},volatile=false;
-try{db=JSON.parse(localStorage.getItem(key))||{}}catch{volatile=true}
-db.log=db.log||{}; db.sessions=db.sessions||{};
-// Keep the active timed session intact when another tab records a retry.
+let db={},volatile=false,damaged=false
+const object22=x=>x&&typeof x==='object'&&!Array.isArray(x)
+function read22(){
+ const text=localStorage.getItem(key)
+ const raw=text==null?{}:JSON.parse(text)
+ if(!object22(raw)||(raw.sessions!=null&&!object22(raw.sessions))||
+    (raw.log!=null&&(!object22(raw.log)||!Object.values(raw.log).every(object22)))||
+    (raw.past!=null&&!Array.isArray(raw.past)))throw Error()
+ for(const row of Object.values(raw.sessions||{})){
+  if(!object22(row)||!Array.isArray(row.ids)||!row.ids.length||
+     row.ids.some(id=>!Object.hasOwn(byId,id))||!object22(row.a)||!object22(row.flag)||
+     !Number.isInteger(row.i)||row.i<0||row.i>=row.ids.length)throw Error()
+ }
+ return raw
+}
+try{db=read22()}catch{volatile=damaged=true}
+db.log??={}; db.sessions??={};
+// Reload marks from single-question practice. Never overwrite another tab's paper
+// when this tab saves an answer, a timer tick or its reading position.
+let saved22=JSON.stringify(db.sessions)
 function syncMarks(){
+ if(volatile)return
  try{
-  const latest=JSON.parse(localStorage.getItem(key));
-  if(latest?.log){db.log=latest.log;db.past=latest.past||[]}
- }catch{volatile=true}
+  const latest=read22()
+  if(latest.log){db.log=latest.log;db.past=latest.past||[]}
+ }catch{volatile=damaged=true}
 }
 window.addEventListener('storage',e=>{if(e.key===key)syncMarks()});
 window.addEventListener('pageshow',e=>{if(e.persisted)syncMarks()});
@@ -32,7 +49,18 @@ const icon=(key,size=21)=>'<svg width="'+size+'" height="'+size+'" viewBox="0 0 
 })[key]+'"/></svg>';
 function save(){
  db.lang=t('zh','en');
- try{localStorage.setItem(key,JSON.stringify(db))}catch{volatile=true}
+ if(!damaged)try{
+  const latest=read22(),before=JSON.parse(saved22),other=latest.sessions||{}
+  const current=JSON.stringify(db.sessions)
+  for(const k of Object.keys(before)){
+   if(!Object.hasOwn(db.sessions,k)&&JSON.stringify(before[k])===JSON.stringify(other[k]))delete other[k]
+  }
+  for(const [k,row] of Object.entries(db.sessions)){
+   if(JSON.stringify(row)!==JSON.stringify(before[k]))other[k]=row
+  }
+  localStorage.setItem(key,JSON.stringify({...latest,...db,sessions:other}))
+  saved22=current
+ }catch{volatile=true}
  if(volatile)$('#alert').textContent=t('此瀏覽器無法儲存，離開頁面後進度或會遺失。','Storage unavailable. Progress may be lost when you leave.');
 }
 const art=`<svg viewBox="0 0 420 200" aria-hidden="true" class="art">
@@ -49,7 +77,7 @@ const art=`<svg viewBox="0 0 420 200" aria-hidden="true" class="art">
 function head(){
  document.documentElement.lang=t('zh-Hant','en');
  document.title=t('卷二互動練習','Paper 2 practice')+' · HKDSE Maths';
- $('header').innerHTML='<div class="wrap row">'+btn('hub','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="../bank.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+(page==='home'?'<a href="../practice.html?paper=2&amp;lang='+t('zh','en')+'">'+t('逐題練習','Practice')+'</a>':'')+btn('lang',t('English','繁中'),'soft')+'</div></div>';
+ $('header').innerHTML='<div class="wrap row">'+btn('hub','<b class="logo">Σ</b>'+t('DSE 數學題庫','DSE Maths'),'brand')+'<div class="row right">'+(page!=='home'?btn('home',icon('back',17)+t('練習首頁','Home'),'plain'):(!sample&&location.protocol!=='file:'?'<a href="https://davidkamfu-star.github.io/ch6/math-bank/bank.html?lang='+t('zh','en')+'">'+t('卷一','Paper 1')+'</a>':''))+(page==='home'?'<a href="../practice.html?paper=2&amp;lang='+t('zh','en')+'">'+t('逐題練習','Practice')+'</a>':'')+btn('lang',t('English','繁中'),'soft')+'</div></div>';
 }
 const log=q=>db.log[q.id],wrong=()=>Q.filter(q=>log(q)?.wrong);
 const count=arr=>arr.filter(log).length,marks=arr=>arr.filter(q=>log(q)&&!log(q).wrong).length;
@@ -162,12 +190,33 @@ function resume(k){
  s=db.sessions[k];db.last=k;mode=s.mode;year=s.year;level=s.level;topic=s.topic;skill=s.skill;mock=s.mock;
  page=s.done?'result':'quiz';if(!s.done)s.time=Date.now();save();render(true);
 }
-const mark=(id,a)=>MathRecords.mark(db,id,a,byId[id].answer);
+let timer8=null
+function stopWatch8(){
+ if(!timer8)return
+ const {row,k,start}=timer8
+ row.times??={}
+ row.times[k]=(row.times[k]||0)+Math.max(0,Date.now()-start)
+ timer8=null
+}
+function watch8(){
+ stopWatch8()
+ if(page==='quiz'&&s&&!s.done&&!document.hidden&&(s.mode==='mock'||!s.a[s.ids[s.i]]))timer8={row:s,k:s.ids[s.i],start:Date.now()}
+}
+document.addEventListener('visibilitychange',watch8)
+window.addEventListener('pagehide',()=>{if(timer8){stopWatch8();save()}})
+window.addEventListener('pageshow',watch8)
+function mark(id,a,row=s){
+ if(timer8?.row===row&&timer8.k===id)stopWatch8()
+ const rec=MathRecords.mark(db,id,a,byId[id].answer)
+ if(row?.times?.[id]>0)rec.seconds=Math.floor(row.times[id]/1000)
+ return rec
+}
 function finish(x,expired=false){
  if(x.done)return;
+ if(timer8?.row===x)stopWatch8();
  x.done=true;x.expired=expired;x.time=Date.now();
  if(!sample&&x.mode==='mock')for(const id of x.ids)if(x.flag[id])try{MathRecords.bookmark({id,p:2},true)}catch{volatile=true}
- x.ids.forEach(id=>{if(x.mode==='mock'||!x.a[id])mark(id,x.a[id])});
+ x.ids.forEach(id=>{if(x.mode==='mock'||!x.a[id])mark(id,x.a[id],x)});
  save();
  if(x===s&&page==='quiz'){pop.close();page='result';render(true)}
  else if(page==='home')render();
@@ -180,16 +229,12 @@ function tick(){
   if(x===s&&$('#time'))$('#time').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60);
  }
 }
-const src=file=>assets[file]||'media/'+file;
-const sheet=q=>src(q.id+lang()+'.webp');
+const src=file=>assets[file]||'https://davidkamfu-star.github.io/ch6/math-bank/paper2/media/'+file;
+const sheet=(q,key=false)=>'../exam-media/'+q.id+lang()+(key?'m':'')+'.webp';
 function frame(q,what){
- const v=q[lang()],[l,r,top,end,d,b]=v.box;
- let x,y,w,h;
- if(what==='q'){x=l-15;y=top-10;w=Math.max(420,r-l+31);h=Math.min(d-1,end+12)-y}
- else if(what==='diagram'){x=77;y=d-2;w=1045;h=b-y+2}
- else{x=77;y=b+1;w=1045;h=v.end-y}
  const alt=what==='q'?t('題目及選項','Question and choices'):what==='diagram'?t('註解圖','Annotated diagram'):t('逐步詳解','Worked steps');
- return '<button data-do="zoom:'+what+'" class="frame '+what+'" aria-label="'+alt+' · '+t('放大','Zoom')+'" style="--ratio:'+100*h/w+'%;--width:'+Math.round(w*.74)+'px"><img draggable="false" alt="'+q.y+' Q'+q.n+' '+alt+'" style="width:'+119900/w+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%" src="'+sheet(q)+'"></button>';
+ const {w,h,top,file}=MathsMedia22.crop(q.id+lang(),what)
+ return `<button data-do="zoom:${what}" class="frame ${what}" aria-label="${alt} · ${t('放大','Zoom')}" style="--ratio:${100*h/w}%;--width:${Math.round(w*.88)}px"><img draggable="false" alt="${q.y} Q${q.n} ${alt}" style="width:100%;left:0;top:${-100*top/h}%" src="../exam-media/${file}"></button>`
 }
 function explain(q){
  const tip=tips[q.tip],v=q[lang()],ok=s.a[q.id]===q.answer;
@@ -218,6 +263,7 @@ function openGrid(){
  if(current)pop.scrollTop=current.offsetTop-(pop.clientHeight-current.offsetHeight)/2
 }
 function quiz(){
+ watch8()
  const id=s.ids[s.i],q=byId[id],a=s.a[id],timed=s.mode==='mock'&&!s.done,shown=s.done||(!timed&&a),v=q[lang()];
  const last=s.i===s.ids.length-1;
  app.innerHTML=`<div class="row summary"><b>${title(s)}</b>${timed?'<strong class="clock" id="time"></strong>':''}${btn(s.done?'results':'finish',s.done?t('成績','Results'):t('交卷','Submit paper'),'right soft')}</div>
@@ -243,6 +289,7 @@ function results(){
  </section>`;
 }
 function render(top=false){
+ stopWatch8()
  head();app.className=page==='home'?'wrap':'wrap narrow';
  if(page==='home')home();else if(page==='quiz')quiz();else results();
  if(top)window.scrollTo(0,0);
@@ -251,7 +298,11 @@ function modal(kind){
  const q=byId[s.ids[s.i]],v=q[lang()],scan=kind==='scan';
  pop.className='visual';
  pop.innerHTML='<div class="row modalhead"><b>'+q.y+' Q'+q.n+'</b>'+btn('scale','＋ / −','right soft')+btn('close',icon('x'),'plain','aria-label="'+t('關閉','Close')+'"')+'</div><div class="pan"><div class="inside">'+(scan?'<img src="'+src(q.y+lang()+v.p+'.jpg')+'" alt="'+q.y+' Q'+q.n+'"><i style="top:'+v.top+'%;height:'+v.h+'%"></i>':frame(q,kind))+'</div></div>';
- if(scan){$('.inside img').onload=()=>{if(pop.open&&$('.pan'))$('.pan').scrollTop=$('.inside').offsetHeight*v.top/100-25}}pop.showModal();const pane=$('.pan');pane.scrollTop=scan?$('.inside').offsetHeight*v.top/100-25:0;
+ if(scan){$('.inside img').onerror=({target:eventTarget})=>{
+  if(!pop.open||!$('.inside')||!$('.inside').contains(eventTarget))return
+  $('.inside').classList.add('fit')
+  $('.inside').innerHTML='<p>'+t('原卷頁面暫時未能載入，以下是本題。','Original page unavailable. Showing the question instead.')+'</p>'+frame(q,'q')
+ };$('.inside img').onload=()=>{if(pop.open&&$('.pan'))$('.pan').scrollTop=$('.inside').offsetHeight*v.top/100-25}}pop.showModal();const pane=$('.pan');pane.scrollTop=scan?$('.inside').offsetHeight*v.top/100-25:0;
 }
 function ask(){
  const blanks=s.ids.length-answered(s);
@@ -342,11 +393,12 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('visibilitychange',tick);
 window.addEventListener('pageshow',tick);
-document.addEventListener('error',e=>{if(e.target.tagName==='IMG')$('#alert').textContent=t('圖檔未能載入，請確認已完整解壓。','Image missing. Extract the entire ZIP first.')},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG'&&!e.target.matches('.inside>img'))$('#alert').textContent=t('未能載入題圖，請重新整理。','Image unavailable. Reload to retry.')},true);
 if(sample)mock='2026';
 const incoming=new URLSearchParams(location.search);
 if(['year','topic','mock','wrong'].includes(incoming.get('mode')))mode=incoming.get('mode');
 const item=incoming.get('item');
+if(incoming.get('mode')==='mock'&&years.includes(Number(incoming.get('year'))))mock=incoming.get('year');
 if(Object.hasOwn(byId,item)){mode='year';year=byId[item].y;start(item);history.replaceState(null,'','?lang='+t('zh','en')+'&resume=1')}
 else if(incoming.has('resume')&&s&&!s.done)resume(db.last);
 render();tick();setInterval(tick,500);

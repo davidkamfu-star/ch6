@@ -29,7 +29,7 @@ function refreshSteps(){
  const all=steps(),total=all.length;
  $('#tally').textContent=(step+1)+' / '+total;
  const practiceId=(paper1(q)?'B-':'')+ids[q];
- $('#tryIt').href='https://davidkamfu-star.github.io/ch6/math-bank/practice.html?paper='+(paper1(q)?1:2)+'&lang='+t('zh','en')+'&item='+practiceId+'&fromLab='+(step+1);
+ $('#tryIt').href='../practice.html?paper='+(paper1(q)?1:2)+'&lang='+t('zh','en')+'&item='+practiceId+'&fromLab='+(step+1);
  const trackbar=$('.progress');
  trackbar.querySelectorAll('button').forEach((b,i)=>{
   b.textContent=i+1;

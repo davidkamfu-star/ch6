@@ -7,7 +7,7 @@ const codeName=s=>s.startsWith('^')?'∠'+s.slice(1):s.length===3?'△'+s:s
 const letters=s=>s.replace('^','')
 function saveBtn(){let btn=$('#saveQ');btn.innerHTML=icon5('save');btn.setAttribute('aria-pressed',records.starred(key5()));btn.title=records.starred(key5())?t('取消收藏','Unsave'):t('收藏','Bookmark');btn.setAttribute('aria-label',btn.title)}
 $('#saveQ').onclick=()=>{records.star(key5());saveBtn()}
-function remember(x={}){if(teach6.active)return;records.update(key5(),{step:step+1,mode:pathMode,lang:lang5(),...x})}
+function remember(x={}){if(teach6.active)return;records.update(key5(),{step:step+1,mode:pathMode,lang:lang5(),lastAt:Date.now(),...x})}
 function resetClass(){
  self6=null;pathMode='guide';chosen='';passed=null;hintN=restoreStep=trialCount=0;examDraft=examChoice='';examSent=false
  document.body.className='guide';$('#experiment').open=false;$('#testBox').replaceChildren();$('#pop').close()

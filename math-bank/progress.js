@@ -9,8 +9,8 @@ const a=(url,name,i='',cl='')=>`<a href="${txt(url)}" class="${cl}">${ico(i)}${t
 const btn=(key,name,i='',cl='',props='')=>`<button type="button" data-act="${key}" class="${cl}" ${props}>${ico(i)}${txt(name)}</button>`;
 const select=(key,label,opts,v)=>`<label>${label}<select data-filter="${key}">${opts.map(([k,l])=>`<option value="${txt(k)}" ${String(k)===String(v)?'selected':''}>${txt(l)}</option>`).join('')}</select></label>`;
 const pc=(v,n)=>n?Math.round(v*100/n)+'%':'—',sum=(arr,f)=>arr.reduce((n,x)=>n+f(x),0);
-const reasons=()=>t(['概念未清','計算失誤','方法不當','看錯題目','漏寫步驟','時間不足'],['Concept','Calculation','Method','Misreading','Missing steps','Time']);
-const advice=()=>t(['先說出定義和適用條件，再代入數值。','保留中間值至最後一步，代回原式驗算。','從所求倒推，寫出連接已知量的公式。','圈出所求、單位和取近似值的要求。','每次列式後補上理由，逐步對照評分。','限時再做，先完成有把握的部分。'],['State the definition and its conditions before substituting.','Round only at the end. Substitute back to check.','Work backwards from the unknown and choose a connecting formula.','Underline the unknown, units and rounding instructions.','Give a reason for each step and compare with the scheme.','Set a time limit and do the familiar parts first.']);
+const reasons=()=>R.reasons[+en];
+const advice=()=>R.advice[+en];
 const pName=p=>p===1?t('卷一','Paper 1'):t('卷二','Paper 2'),ref=q=>pName(q.p)+' · '+q.year+' Q'+q.n;
 const home=()=>'./?lang='+lang(),lab=()=>'geometry/index.html?lang='+lang()+'&q=',prac=p=>'practice.html?lang='+lang()+'&paper='+p;
 const path=(q,retry=false)=>prac(q.p)+'&item='+q.id+(retry?'&review=1':'');
@@ -37,11 +37,11 @@ function header(){
  $('head').innerHTML=`<a class="brand" href="${home()}"><b>Σ</b><span>DSE Maths <em>Hub</em></span></a>
  <nav>${a(home(),t('首頁','Home'))}${a(home()+'&panel=practice',t('練習','Practice'))}${a(home()+'&panel=lab',t('3D 研習室','3D Lab'))}<a href="#overview" aria-current="page">${zh}</a></nav>
  ${btn('lang',t('EN','繁中'),'Globe','lang')}`;
- $('heading').innerHTML=`<div><h1>${t('我的學習紀錄','My progress')}</h1><p>${t('紀錄儲存在這個瀏覽器，可備份到其他裝置。','Stored in this browser. Use a backup to move your progress.')}</p></div>${backup()}`;
+ $('heading').innerHTML=`<div><h1>${t('我的學習紀錄','My progress')}</h1><p>${t('紀錄儲存在這個瀏覽器，可備份到其他裝置。','Stored in this browser. Use a backup to move your progress.')}</p>${a('diagnosis.html?lang='+lang(),t('學習診斷中心','Diagnostic Centre'),'ChartNoAxesColumn','text')}</div>${backup()}`;
  $('tabs').innerHTML=tabs().map(([id,l,i,n])=>`<a href="#${id}" ${section()===id?'aria-current="page"':''}>${ico(i,19)}${l}${n?'<b>'+n+'</b>':''}</a>`).join('');
  $('mobile').innerHTML=a(home(),t('首頁','Home'),'Home')+a(home()+'&panel=practice',t('練習','Practice'),'PenLine')+a(home()+'&panel=lab',t('3D 幾何','3D Lab'),'Cube')+a('#mistakes',t('錯題簿','Mistakes'),'BookMarked',section()==='mistakes'?'current':'')+a('#overview',t('紀錄','Progress'),'ChartNoAxesColumn',section()!=='mistakes'?'current':'');
  $('foot').innerHTML=`<div>${t('香港時間 · 只計已提交的卷二答案及卷一自評。交卷時漏答的選擇題計零分。','Hong Kong time · Graded work only. Blank MC answers on submission score zero.')}</div>
- <div class="row">${a('bank.html?lang='+lang()+'&study=stats',t('卷一詳細報告','Paper 1 report'),'FileText') }${a('paper2/index.html?lang='+lang(),t('卷二練習紀錄','Paper 2 sessions'),'History')}</div>`
+ <div class="row">${a('https://davidkamfu-star.github.io/ch6/math-bank/bank.html?lang='+lang()+'&study=stats',t('卷一詳細報告','Paper 1 report'),'FileText') }${a('paper2/index.html?lang='+lang(),t('卷二練習紀錄','Paper 2 sessions'),'History')}</div>`
 }
 function dialog(title,body){
  $('panel').innerHTML=`<div class="between"><h2 id="dialogTitle">${txt(title)}</h2>${btn('close','','X','icon',`aria-label="${t('關閉','Close')}"`)}</div>${body}`;
@@ -108,11 +108,11 @@ function recentRow(v){
 }
 function patterns(){
  const errs=raw.attempts.filter(a=>a.score<questions.get(a.id).max);
- const counts=[...reasons(),t('未分類','Unclassified')].map((l,i)=>[l,errs.filter(a=>(a.reason??6)===i).length,i]).filter(e=>e[1]).sort((a,b)=>b[1]-a[1]);
+ const counts=[...reasons(),t('未分類','Unclassified')].map((l,i)=>[l,errs.filter(a=>(a.reason??reasons().length)===i).length,i]).filter(e=>e[1]).sort((a,b)=>b[1]-a[1]);
  return `<section class="box card"><h2>${t('失分原因','Where marks were lost')}</h2>
  ${counts.map(([l,n,i])=>`<div class="cause"><span>${txt(l)}</span><div class="track"><i style="width:${n/errs.length*100}%"></i></div><b>${n}</b></div>`).join('')||`<p>${t('暫未有失分紀錄。','No lost marks recorded yet.')}</p>`}
  ${counts.length?`<p class="sub">${t('按每次失分統計，可在錯題簿補上分類。','Counts every missed attempt. Add categories in Mistakes.')}</p>`:''}
- ${a('#mistakes',t('查看錯題簿','Open Mistakes'),'BookMarked','soft')}</section>`
+ ${a('mistakes.html?lang='+lang(),t('查看錯題簿','Open Mistakes'),'BookMarked','soft')}</section>`
 }
 
 
@@ -210,6 +210,7 @@ function draw(){
  load();header();questionPick='';
  $('page').innerHTML=section()==='overview'?overview():listView();
  if($('list'))renderList()
+ if(section()==='mistakes')$('page').insertAdjacentHTML('afterbegin','<div class="row" style="margin:0 0 16px">'+a('mistakes.html?lang='+lang(),t('開啟智能錯題簿','Open smart notebook'),'BookMarked','primary')+'</div>')
 }
 function quick(){
  if(!questionPick||raw.attempts.length)return;
@@ -218,18 +219,20 @@ function quick(){
  mc.work??={};mc.work[q.id]={...mc.work[q.id],pick:questionPick,gradedAt:rec.time,submitted:true,seconds:0};
  R.write({two:db,mc});
  feedback=`<div><h3>${rec.wrong?t('你選了 ','Your answer was ')+questionPick+t('，正確答案是 B。',' · Correct answer B.'):t('答對了！','Correct!')}</h3><p>${t('把 P 垂直投影到底面中心 O。在直角三角形 PQO 中，cos ∠PQO = 1/√3，所以 ∠PQO ≈ 55°。','Project P onto the base centre O. In right triangle PQO, cos ∠PQO = 1/√3, so ∠PQO ≈ 55°.')}</p>
- <div class="row">${revision(q)}${rec.wrong?a('#mistakes',t('分類錯題','Classify error'),'BookMarked','text'):''}</div></div>`;
+ <div class="row">${revision(q)}${rec.wrong?a('mistakes.html?lang='+lang(),t('分類錯題','Classify error'),'BookMarked','text'):''}</div></div>`;
  draw();window.scrollTo(0,0)
 }
 function backDialog(){
- dialog(t('備份與匯入','Backup & import'),`<p>${t('備份包含卷一自評、已儲存的作答筆記、卷二作答、失分原因及收藏。重測時間會按紀錄重新計算。','Includes Paper 1 marks, saved answer notes, Paper 2 results, error types and bookmarks. Retest dates are rebuilt from these records.')}</p>
+ dialog(t('備份與匯入','Backup & import'),`<p>${t('備份包含卷一自評、已儲存的作答筆記、卷二作答、失分原因、改正筆記及收藏。重測時間會按紀錄重新計算。','Includes Paper 1 marks, saved answer notes, Paper 2 results, error types, correction notes and bookmarks. Retest dates are rebuilt from these records.')}</p>
  <p>${t('檔案不包括未完成的試卷或手寫草稿。請自行保管，僅匯入自己的紀錄。','Unfinished papers and scratchpads are excluded. Keep your file private and import only your own records.')}</p>
+ <p>${t('交給教師的精簡檔只包含所有已儲存的作答時間、題號、分數和失分原因，不包括筆記、答案或收藏。','The teacher file contains all saved timestamps, question IDs, marks and error categories only. No notes, answers or bookmarks.')}</p>
+ <div class="row">${btn('results16',t('匯出給教師','Export for teacher'),'FileCheck2','primary')}</div>
  <div class="row">${btn('export',t('匯出 JSON','Export JSON'),'Download','primary') }${btn('import',t('匯入 JSON','Import JSON'),'Upload','soft')}</div>`)
 }
-function saveBackup(){
+function saveBackup(teacher=false){
  const obj=R.snapshot(questions);R.validate(obj,questions);
- const url=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));
- const el=document.createElement('a');el.href=url;el.download='DSE-Maths-Progress-'+R.date(R.day())+'.json';document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ const url=URL.createObjectURL(new Blob([JSON.stringify(teacher?{type:'math-teacher-results',version:1,attempts:obj.attempts.map(({id,at,score,reason})=>({id,at,score,reason}))}:obj)],{type:'application/json'}));
+ const el=document.createElement('a');el.href=url;el.download=(teacher?'Maths-Results-':'DSE-Maths-Progress-')+R.date(R.day())+'.json';document.body.append(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
  $('dialog').close()
 }
 async function openFile(e){
@@ -239,9 +242,9 @@ async function openFile(e){
   if(file.size>12*1024*1024)throw Error();
   const obj=JSON.parse(await file.text()),result=R.combine(R.snapshot(questions),obj,questions);
   pendingFile=obj;
-  dialog(t('核對備份','Review backup'),`<p>${t('將加入 '+result.added+' 次作答及 '+result.stars+' 個收藏。','Add '+result.added+' attempts and '+result.stars+' bookmarks.')}</p>
-  <p>${t('相同題號及時間的紀錄只保留一份，原有紀錄會保留。','Entries with the same question and timestamp count once. Existing records are retained.')}</p>
-  <div class="row">${btn('close',t('取消','Cancel'),'','soft')}${btn('merge',t('合併紀錄','Merge records'),'Check','primary',!result.added&&!result.stars?'disabled':'')}</div>`)
+  dialog(t('核對備份','Review backup'),`<p>${t('將加入 '+result.added+' 次作答、'+result.stars+' 個收藏及 '+result.notes+' 則改正筆記。','Add '+result.added+' attempts, '+result.stars+' bookmarks and '+result.notes+' correction notes.')}</p>
+  <p>${t('相同題號及時間的紀錄只保留一份，原有紀錄及同題改正筆記會保留。','Entries with the same question and timestamp count once. Existing records and correction notes are kept.')}</p>
+  <div class="row">${btn('close',t('取消','Cancel'),'','soft')}${btn('merge',t('合併紀錄','Merge records'),'Check','primary',!result.added&&!result.stars&&!result.notes?'disabled':'')}</div>`)
  }catch{dialog(t('未能匯入','Could not import'),`<p>${t('請選擇由本頁匯出的有效 JSON 檔案，大小不超過 12 MB。本機紀錄未更改。','Choose a valid JSON backup from this page, up to 12 MB. Local records were unchanged.')}</p>`)}
 }
 function failed(){dialog(t('無法儲存','Could not save'),`<p>${t('請檢查瀏覽器是否允許本機儲存，以及有沒有足夠空間。','Check browser storage permissions and available space.')}</p>`)}
@@ -249,6 +252,7 @@ function run(act,id,b){
  switch(act){
   case 'lang':en=!en;try{localStorage.setItem('hub.lang',lang())}catch{}history.replaceState(null,'','?lang='+lang()+location.hash);feedback='';draw();break;
   case 'backup':backDialog();break;
+  case 'results16':saveBackup(true);break;
   case 'export':saveBackup();break;
   case 'import':$('file').click();break;
   case 'merge':if(pendingFile){R.restore(pendingFile,questions);pendingFile=null;$('dialog').close();draw();toast(t('已合併紀錄','Records merged'))}break;
@@ -300,7 +304,7 @@ async function init(){
  }
  for(const q of DATA.items)questions.set(q.id,{id:q.id,p:2,max:1,topic:q.t,year:q.y,n:q.n,answer:q.answer,name:[q.ZH.label,q.EN.label],labels:DATA.topics[q.t]});
  for(const row of catalog)if(row[0]===3)geo.add(row[1]);
- reset();draw();ready=true
+ reset();draw();ready=true;if(args.get('backup')==='1'){history.replaceState(null,'','?lang='+lang()+location.hash);backDialog()}
 }
 init().catch(err=>{console.error(err);$('page').innerHTML=`<p>未能讀取學習紀錄，請檢查網絡及本機儲存權限。<br>Check your connection and browser storage permissions.</p><a href="">重試 / Retry</a>`})
 })();

@@ -12,16 +12,26 @@ function plan(rows,assets,lang,teacher,opts){
  let page;
  for(const [i,q] of rows.entries()){
   const parts=[];
-  if(q.p===1){
+  if(opts.localSheets){
+   const id=q.id+lang;
+   const [questions,solutions]=q.p===1?ExamSheets[id]:[[[id,...ClassMedia[id]]],[[id+'m',...ClassMedia[id+'m']]]];
+   function addParts(group,key){
+    for(const [file,w,h] of group){
+     const width=Math.min(B,Math.round(w*(q.p===1?1.1:1.35)));
+     parts.push({src:'exam-media/'+file+'.webp',width,h:Math.ceil(h*width/w),key});
+    }
+   }
+   addParts(questions,false);if(teacher)addParts(solutions,true);
+  }else if(q.p===1){
    const [asks,keys]=assets[q.id+lang];
    if(!asks.length||teacher&&!keys.length)throw Error(q.id);
-   for(const [file,h] of asks)parts.push({src:'sheets/'+file+'.webp',h:Math.ceil(h*B/1365)});
-   if(teacher)for(const [file,h] of keys)parts.push({src:'sheets/'+file+'.webp',h:Math.ceil(h*B/1365),key:true});
+   for(const [file,h] of asks)parts.push({src:'https://davidkamfu-star.github.io/ch6/math-bank/sheets/'+file+'.webp',h:Math.ceil(h*B/1365)});
+   if(teacher)for(const [file,h] of keys)parts.push({src:'https://davidkamfu-star.github.io/ch6/math-bank/sheets/'+file+'.webp',h:Math.ceil(h*B/1365),key:true});
   }else{
    const v=q.raw[lang], [,,top,end,diagram,steps]=v.box;
    if(!(top>10&&top<end&&end<diagram&&diagram<steps&&steps<v.end&&v.end<1600))throw Error(q.id);
    const start=top-9,len=(teacher?v.end+6:Math.min(end+12,diagram-4))-start;
-   parts.push({src:'paper2/media/'+q.id+lang+'.webp',start,len,h:Math.ceil(len*B/1045)});
+   parts.push({src:'https://davidkamfu-star.github.io/ch6/math-bank/paper2/media/'+q.id+lang+'.webp',start,len,h:Math.ceil(len*B/1045)});
   }
   let first=true;
   for(const [j,part] of parts.entries()){
@@ -98,9 +108,10 @@ async function paint(model,n,canvas,signal){
    const img=await image(part.src,signal);
    try{
     const y=top+78;
-    if(q.p===2&&(img.width!==1199||img.height!==1696))throw Error(q.id);
-    const width=Math.min(B,Math.round(B*h/part.h));
-    c.drawImage(img,q.p===2?77:0,part.start||0,q.p===2?1045:img.width,part.len||img.height,(W-width)/2,y,width,h);
+    if(!part.width&&q.p===2&&(img.width!==1199||img.height!==1696))throw Error(q.id);
+    const width=Math.min(B,Math.round((part.width||B)*h/part.h));
+    if(part.width)c.drawImage(img,X,y,width,h);
+    else c.drawImage(img,q.p===2?77:0,part.start||0,q.p===2?1045:img.width,part.len||img.height,(W-width)/2,y,width,h);
     if(!teacher&&q.p===2)txt(t('答案','Answer')+'  __________',W-X-22,Math.min(bottom,y+h+53),27,muted,500,350,'right');
     if(!teacher&&q.p===1)for(let z=y+h+64;z<=bottom;z+=72)rect(X+18,z,B-36,1.5,line);
    }finally{img.close?.()}

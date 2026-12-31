@@ -1,0 +1,68 @@
+html.h21-lock{overflow:hidden}
+#h21-launch{width:44px;height:44px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;background:#ecf3ff;border:0;border-radius:13px;padding:0;color:#174ed2;cursor:pointer;flex:none}
+#h21-launch:hover{background:#dfeaff}
+#hubModal21,#hubModal21 *,.h21-modes,.h21-card{box-sizing:border-box}
+#hubModal21{position:fixed;inset:0;margin:auto;overflow:hidden;padding:0;background:#fff;color:#10254a;border:none;width:min(710px,94vw);max-width:100vw;height: min(760px,87vh);height:min(760px,87dvh);max-height:100dvh;box-shadow:0 28px 90px #06173d45;border-radius:24px;font:16px/1.46 "Segoe UI",Arial,"PingFang HK","Microsoft JhengHei",sans-serif;text-align:left}
+#hubModal21[open]{display:flex;flex-direction:column}
+#hubModal21::backdrop{background:rgba(9,24,51,.5);backdrop-filter:blur(4px)}
+#hubModal21 :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;line-height:1.32;font-family:inherit;font-size:15px;font-weight:650;text-decoration:none;cursor:pointer;white-space:normal;text-align:start;border:none;padding:0;background:none;color:#122b51;box-shadow:none;border-radius:11px;width:auto}
+#hubModal21 svg,.h21-card svg,#h21-launch svg{display:block;flex:none;max-width:none}
+#hubModal21 :focus-visible,.h21-modes a:focus-visible,.h21-card:focus-visible{outline:3px solid #5d91ff;outline-offset:-3px}
+#hubModal21 h2,#hubModal21 h3{color:#10254a;margin:0;font-weight:750;line-height:1.4;letter-spacing:-.02em}
+#hubModal21 h2{font-size:21px}
+#hubModal21 h3{font-size:17px;margin:22px 0 7px}
+.h21-head,.h21-line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+#hubModal21 .h21-head{padding:10px 14px;border-bottom:1px solid #e3ebf7}
+#hubModal21 button{min-width:44px;color:#194fc9}
+#hubModal21 .h21-head button{background:#eff5ff}
+#hubModal21 .h21-scroll{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;padding:14px 22px calc(24px + env(safe-area-inset-bottom));scrollbar-width:thin}
+.h21-modes{display:flex;background:#e6edfa;padding:4px;border-radius:16px;gap:4px}
+.h21-modes a,#hubModal21 .h21-modes a{display:flex;flex:1;align-items:center;justify-content:center;font-size:15px;font-weight:700;min-height:44px;color:#4c6081;border-radius:12px;gap:7px;white-space:nowrap;padding:0 18px}
+.h21-modes a[aria-current],#hubModal21 .h21-modes a[aria-current]{background:white;color:#184cc9;box-shadow:0 2px 6px #203b7821}
+.h21-line{margin:9px 0 3px}
+#h21-n,#h21-tip,#h21-count{color:#4b6082;font-size:14px}
+#h21-tip:not(:empty){margin:10px 0 0}
+.h21-cards,.h21-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 15px}
+.h21-symbol{flex:none;display:flex;align-items:center;justify-content:center;border-radius:13px;background:#e9f1ff;color:#1858d6;width:43px;height:43px;line-height:1}
+.h21-t1{background:#e0f7f4;color:#03796e}.h21-t2{background:#f1ebff;color:#7544ce}.h21-t3{background:#fff1d7;color:#a35608}
+.h21-card,#hubModal21 .h21-card{display:flex;background:white;border:1px solid #dce5f2;justify-content:flex-start;padding:13px 16px;gap:12px;text-align:left;border-radius:16px}
+#hubModal21 .h21-card{background:#f5f8ff;border:none;padding:9px 10px}
+#hubModal21 .h21-items>div{display:flex;align-items:center;gap:5px;border-bottom:1px solid #edf1fa;padding:4px 0}
+#hubModal21 .h21-items a,#hubModal21 .h21-result{flex:1;justify-content:flex-start;min-height:52px;padding:4px 6px}
+#hubModal21 .h21-items button{background:#edf3ff}
+#hubModal21 .h21-items button[aria-pressed=true]{background:#164fcf;color:#fff}
+#hubModal21 .h21-input{display:flex;align-items:center;margin:18px 22px 10px;gap:10px;padding:0 14px;background:#f4f7fd;border:1px solid #d4e0f2;border-radius:15px;color:#174fd3}
+#hubModal21 .h21-input:focus-within{border-color:#2662ef;box-shadow:0 0 0 3px #e9f1ff}
+#hubModal21 #h21-query{flex:1;min-width:0;width:auto;appearance:auto;display:block;height:49px;color:#10254a;font:inherit;background:none;outline:0;padding:0;border:none;box-shadow:none}
+#hubModal21 .h21-filters{display:flex;flex-wrap:wrap;gap:4px;padding:0 22px}
+#hubModal21 .h21-filters button{padding:0 12px;font-size:14px}
+#hubModal21 .h21-filters button[aria-pressed=true]{background:#174fd3;color:#fff}
+#h21-count{margin:10px 22px 0}
+#hubModal21 .h21-result{display:flex;gap:13px;min-height:65px;font-size:16px;padding:8px;border-bottom:1px solid #edf1fa}
+#hubModal21 .h21-result small{display:block;margin-top:4px;color:#526789;line-height:1.34;font-size:14px;font-weight:500}
+#hubModal21 .h21-more{display:flex;margin:13px auto;padding:0 20px;background:#eef4fe}
+.h21-none{display:grid;justify-items:center;gap:9px;margin:30px auto;text-align:center}
+@media(hover:hover){#hubModal21 :is(a,button):hover,.h21-card:hover{background:#eaf2ff;color:#134bbb}#hubModal21 button[aria-pressed=true]:hover{color:white}.h21-card:hover{border-color:#abc6f9}}
+@media(max-width:1100px){header:has(#h21-launch) :is(#top,#head) nav{display:none}header:has(#h21-launch) #head>.brand{margin-right:auto}}
+@media(max-width:680px){
+ #hubModal21{width:100vw;height:90vh;height:90dvh;border-radius:21px 21px 0 0;margin:auto 0 0}
+ #hubModal21 .h21-scroll{padding:12px 14px calc(30px + env(safe-area-inset-bottom))}
+ #hubModal21 .h21-head{padding:8px 12px}
+ #hubModal21 .h21-input{margin:14px 14px 9px}
+ #hubModal21 .h21-filters{padding:0 12px;gap:2px}
+ #hubModal21 .h21-filters button{padding:0 8px}
+ #h21-count{margin:7px 15px 0}
+ #hubModal21 .h21-cards{gap:8px}
+ #hubModal21 .h21-items{grid-template-columns:1fr;gap:2px}
+ #hubModal21 .h21-card{font-size:14px;flex-direction:column;gap:6px;text-align:center;padding:9px 3px}
+ #hubModal21 .h21-modes a{padding:0 5px}
+ header:has(#h21-launch) :is(.toptools,.topTools,#head){gap:3px}
+ header:has(#h21-launch) .brand span{display:none}
+ header:has(#h21-launch) .brand:has(b){margin-right:auto}
+}
+@media print{#h21-launch,#hubModal21{display:none!important}}
+@media(max-width:520px){
+ header .row.right:has(#h21-launch) a{display:none}
+ header .row.right:has(#h21-launch){gap:4px}
+ header .row.right:has(#h21-launch) .soft{padding:6px}
+}

@@ -172,6 +172,65 @@ def restore_teacher(root):
     print('Verified 286 bilingual question and marking pairs plus practice figures', flush=True)
 
 
+
+def restore_hub_media(root):
+    """Publish the approved question and marking images without recompressing them."""
+    import re
+    source = root.parent / '.github' / 'math-hub-media'
+    parts = json.loads((source / 'index.json').read_text())
+    target = root / 'exam-media'
+    target.mkdir(exist_ok=True)
+
+    def index(filename, variable):
+        text = (root / filename).read_text().strip()
+        if not text.startswith('const ' + variable + '='):
+            raise ValueError('Invalid image index ' + filename)
+        return json.loads(text.split('=', 1)[1].rstrip(';'))
+
+    long = index('exam-sheets.js', 'ExamSheets')
+    mc = index('classroom-media.js', 'ClassMedia')
+    ids = {q['id'] + lang for q in json.loads((root / 'bank.json').read_text())['questions']
+           for lang in ('ZH', 'EN')}
+    expected_mc = {f'{y}-{n:02}{lang}{suffix}' for y in range(2012, 2027)
+                   for n in range(1, 46) for lang in ('ZH', 'EN') for suffix in ('', 'm')}
+    if set(long) != ids or set(mc) != expected_mc:
+        raise ValueError('Unexpected question coverage')
+    expected = {name + '.webp': dims for name, dims in mc.items()}
+    for key, groups in long.items():
+        if len(groups) != 2 or not all(groups):
+            raise ValueError('Missing question or marking pages for ' + key)
+        for kind, group in zip('qm', groups):
+            for i, (name, w, h) in enumerate(group):
+                if name != key + kind + str(i):
+                    raise ValueError('Unexpected page ID ' + name)
+                expected[name + '.webp'] = [w, h]
+    restored = set()
+    for part, record in parts.items():
+        if not re.fullmatch(r'hub-[0-9]{3}\.part', part):
+            raise ValueError('Invalid hub bundle path')
+        raw = (source / part).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != record['sha256']:
+            raise ValueError('Hub bundle checksum mismatch ' + part)
+        start = 0
+        for name, size in record['files']:
+            if name not in expected or name in restored or not re.fullmatch(r'[a-zA-Z0-9-]+\.webp', name):
+                raise ValueError('Unexpected or duplicate image ' + name)
+            data = raw[start:start+size]
+            if (size < 30 or len(data) != size or data[0:4] != b'RIFF'
+                    or data[8:16] != b'WEBPVP8 ' or data[23:26] != b'\x9d\x01\x2a'
+                    or [int.from_bytes(data[i:i+2], 'little') & 0x3fff for i in (26, 28)] != expected[name]):
+                raise ValueError('Bad image dimensions or format for ' + name)
+            (target / name).write_bytes(data)
+            start += size
+            restored.add(name)
+        if start != len(raw):
+            raise ValueError('Unexpected trailing bytes in ' + part)
+    if restored != set(expected):
+        raise ValueError('Missing hub images')
+    print(f'Verified {len(restored)} bilingual Hub question and solution images', flush=True)
+
+
+
 if __name__ == '__main__':
     root = pathlib.Path('math-bank')
     entries = json.loads(pathlib.Path('.github/dse-bank-manifest.json').read_text())
@@ -180,5 +239,6 @@ if __name__ == '__main__':
     validate_banks(root, entries)
     restore_paper2(root)
     restore_teacher(root)
+    restore_hub_media(root)
     (root / '.nojekyll').touch()
     print(f'Verified all {len(entries)} files and both 286-question banks', flush=True)

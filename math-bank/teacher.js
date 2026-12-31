@@ -57,8 +57,8 @@ function main(){
  document.documentElement.lang=t('zh-Hant','en');document.title=t('教師工作區','Teacher workspace')+' · DSE Maths Hub';
  const home='./?lang='+L;
  $('head').innerHTML=`<a href="${home}" class="brand"><b>Σ</b><span>DSE Maths <em>Hub</em></span></a><nav><a href="${home}">${t('首頁','Home')}</a><a href="${home}&panel=practice">${t('練習','Practice')}</a><a href="progress.html?lang=${L}">${t('學習紀錄','Progress')}</a><a aria-current="page" href="?lang=${L}">${t('教師工具','Teacher tools')}</a></nav><a class="lang" href="?lang=${t('en','zh')}">${ico('Globe')}${t('EN','繁中')}</a>`;
- $('welcome').innerHTML=`<div><small>${ico('GraduationCap',22)} HKDSE &nbsp; / &nbsp; 2012–2026</small><h1>${t('教師工作區','Teacher workspace')}</h1><p>${t('混合卷一與卷二，自訂練習或模擬試卷。','Combine both papers in a worksheet or mock exam.')}</p></div><div class="row">${btn('library',t('我的試卷','My papers'),'FolderOpen','glass')+btn('auto',t('快速組卷','Quick build'),'WandSparkles','gold')}</div>`;
- $('foot').innerHTML=`<span>${t('草稿及已存試卷只保留在本瀏覽器。','Drafts and saved papers stay in this browser.')}</span><div class="row"><a href="bank.html?lang=${L}&view=smart">${t('卷一智能出卷','Paper 1 generator')}</a><a href="bank.html?lang=${L}&view=saved">${t('舊版卷一試卷','Earlier Paper 1 sets')}</a><a href="paper2/index.html?lang=${L}">${t('卷二題庫','Paper 2 bank')}</a></div>`;
+ $('welcome').innerHTML=`<div><small>${ico('GraduationCap',22)} HKDSE &nbsp; / &nbsp; 2012–2026</small><h1>${t('教師工作區','Teacher workspace')}</h1><p>${t('混合卷一與卷二，自訂練習或模擬試卷。','Combine both papers in a worksheet or mock exam.')}</p></div><div class="row"><a class="glass" href="classroom.html?lang=${L}">${t('教師管理中心','Teacher dashboard')}</a>${btn('library',t('我的試卷','My papers'),'FolderOpen','glass')+btn('auto',t('快速組卷','Quick build'),'WandSparkles','gold')}</div>`;
+ $('foot').innerHTML=`<span>${t('草稿及已存試卷只保留在本瀏覽器。','Drafts and saved papers stay in this browser.')}</span><div class="row"><a href="https://davidkamfu-star.github.io/ch6/math-bank/bank.html?lang=${L}&view=smart">${t('卷一智能出卷','Paper 1 generator')}</a><a href="https://davidkamfu-star.github.io/ch6/math-bank/bank.html?lang=${L}&view=saved">${t('舊版卷一試卷','Earlier Paper 1 sets')}</a><a href="paper2/index.html?lang=${L}">${t('卷二題庫','Paper 2 bank')}</a></div>`;
  controls();refresh()
 }
 function controls(){
@@ -159,8 +159,8 @@ function save(){
  const next=[{...draft,at:Date.now()},...saved];
  if(store(shelfKey,next)){saved=next;toast(t('已另存副本到「我的試卷」','Copy saved in My papers'))}
 }
-function viewer(peek){
- previewOnly=!!peek;rows=peek?[map.get(peek)]:picked();page=peek?1:0;edition=L.toUpperCase();teacher=false;
+function viewer(peek,assigned){
+ previewOnly=!!peek;rows=assigned||(peek?[map.get(peek)]:picked());assignment16=!!assigned;page=peek?1:0;edition=L.toUpperCase();teacher=false;
  modal(peek?ref(rows[0]):t('預覽及匯出 PDF','Preview & export PDF'),`<div class="view">
  <div class="options5">
  <div class="pair">${select('language',t('文件語言','Language'),[['ZH','繁體中文'],['EN','English']],edition)}
@@ -172,7 +172,8 @@ function viewer(peek){
  </div><div class="reader"><div class="readerNav">${tiny('prev',t('上一頁','Previous page'),'ChevronLeft')}<select aria-label="${t('選擇頁面','Choose page')}" id="pages"></select>${tiny('next',t('下一頁','Next page'),'ChevronRight')+tiny('zoom',t('放大或縮小','Toggle zoom'),'ZoomIn')}</div>
  <div id="preview"></div></div></div>`,true);render()
 }
-function model(lang,mode){return Worksheets.plan(rows,index,lang,mode,previewOnly?blank():draft)}
+let assignment16=false;
+function model(lang,mode){return Worksheets.plan(rows,index,lang,mode,{...(assignment16||previewOnly?blank():draft),localSheets:true})}
 async function render(){
  previewJob?.abort();const job=previewJob=new AbortController();
  const m=model(edition,teacher),n=m.pages.length;
@@ -272,7 +273,10 @@ async function init(){
  for(const q of all){q.lab=(q.n>29)===(q.p===2)&&lab.has(q.year+'-'+q.n);q.search=[ref(q),q.id,...q.label,...q.subject].join(' ').toLowerCase()}
  try{const raw=JSON.parse(localStorage.getItem(storeKey));if(raw)draft=safe(raw);
  saved=(JSON.parse(localStorage.getItem(shelfKey))||[]).map(d=>({...safe(d),at:d.at}))}catch{temporary=true}
- records();main();if(temporary)toast(t('本機紀錄未能載入。','Could not load local records.'))
+ records();main();
+ const assignment=new URLSearchParams(location.hash.slice(1)).get('set')?.split(',');
+ if(assignment&&assignment.length<=20&&assignment.every(id=>map.has(id))&&new Set(assignment).size===assignment.length)viewer(null,assignment.map(id=>map.get(id)));
+ if(temporary)toast(t('本機紀錄未能載入。','Could not load local records.'))
 }
 init().catch(err=>{console.error(err);$('results').innerHTML='<p class="pad">無法載入題庫，請重新整理。 Unable to load. Please refresh.</p>'})
 })();

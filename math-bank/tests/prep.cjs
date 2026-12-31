@@ -1,0 +1,45 @@
+'use strict'
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const path=__dirname+'/../',mem=new Map(),store={getItem:k=>mem.get(k)??null,setItem:(k,v)=>mem.set(k,v)}
+const c={localStorage:store}
+const scripts=[...fs.readFileSync(path+'prep.html','utf8').matchAll(/script defer src="([^?"]+)/g)].map(m=>m[1]).slice(0,-1)
+vm.runInNewContext(scripts.map(s=>fs.readFileSync(path+s,'utf8')).join('\n;')+'\nthis.H=Prep18;this.R=MathRecords;this.E=Exam12;this.P=Planner15',c)
+const {H,R,E,P}=c,now=Date.parse('2026-12-31T09:00Z'),d=R.day(now),sample=H.example(d),{db,raw}=sample
+const view=()=>H.analyse(db,raw,d),v=view(),a=H.analyse(E.empty(),raw,d)
+assert.equal(R.date(H.official),'2027-04-12')
+assert.equal(v.map.length,30)
+assert.equal(new Set(v.map.flatMap(x=>x.qs.map(q=>q.id))).size,961)
+assert.equal(v.map.find(x=>x.k==='2016-1').qs.length,20)
+assert.equal(v.count,12);assert.equal(a.count,0)
+assert.ok(a.map.some(x=>x.status==='partial'))
+assert.equal(v.records.length,10)
+assert.equal(v.latest[2].year,2025)
+assert.ok(H.trend(v.records,1).rows.every(x=>x.p===1))
+assert.ok(H.trend(v.records,2).topics.length>0)
+assert.equal(H.trend(v.records.map(x=>({...x,mode:'mix'})),1).rows.length,0)
+E.save(db);assert.equal(H.analyse(E.read(),raw,d).count,12)
+const s=structuredClone(db.history[0])
+assert.ok(E.fullResult(s))
+for(const prop of [{demo:true},{status:'mark'},{ids:s.ids.slice(1)},{cfg:{...s.cfg,mode:'topic'}},{logged:false}])assert.equal(E.fullResult({...s,...prop}),null)
+s.finish=now;s.start=now-5000;s.ids.forEach(id=>s.grades[id]=0)
+db.session={...s,status:'live'}
+assert.equal(view().count,12);assert.ok(view().map.some(x=>x.status==='active'))
+db.session=s;E.archive(db);assert.equal(view().count,12);assert.equal(view().latest[s.cfg.p].rate,0)
+const obj=H.read(store,H.demoKey,1),cfg=obj.cfg
+assert.ok(H.valid(cfg));assert.ok(!H.valid({...cfg,targets:[null,0,101]}))
+const plan=obj.plan=H.sprint(cfg,v.data,d,null,now)
+assert.ok(P.check(plan));assert.equal(plan.days.length,7)
+assert.ok(plan.days.every(x=>P.sum(x.items)<=cfg.mins&&x.items.length))
+plan.days[0].items[0].manual=true
+H.write(store,H.demoKey,obj)
+assert.equal(H.read(store,H.key).plan,null)
+assert.throws(()=>H.write(store,H.demoKey,{...obj,rev:0}),/Stale/)
+assert.equal(H.sprint(cfg,v.data,d,plan),plan)
+const item=plan.days[0].items[1]
+const added=P.source({attempts:[...raw.attempts,{id:item.id,score:0,at:now+1}]},d)
+const changed=H.sprint({...cfg,mins:15,date:d+2},added,d,plan,now+2)
+assert.equal(changed.days.length,2)
+assert.equal(P.total([changed.days[0]]).done,2)
+assert.equal(H.sprint({...cfg,date:d},added,d,changed),null)
+assert.equal(H.sprint(cfg,added,d+1,changed).start,d+1)
+console.log('Exam prep PASS • coverage, retention, retakes, trends, isolation, revision checks, dates and adaptive sprint')
