@@ -1,0 +1,86 @@
+@media screen{
+ nav.local{display:flex;flex-wrap:wrap}
+ nav.local a:nth-child(n){display:flex;justify-content:center;align-items:center;min-height:42px}
+}
+.prep33,.post33,.reason33{overflow-wrap:anywhere}
+.prep33 small{font-weight:900;font-size:12px;letter-spacing:1.2px;color:#426086}
+.prep33 h2{margin:7px 0 12px;font-size:24px}
+.hero33{background:radial-gradient(ellipse at 84% 100%,#1386cb,transparent 42%),linear-gradient(113deg,#112e78,#2159da);color:white;display:flex;align-items:center;justify-content:space-between;gap:26px;padding:30px 6% 30px 34px;border-radius:24px 24px 0 0}
+.hero33>div:first-child{max-width:620px}
+.hero33 small{color:#ffdc7d}
+.hero33 h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.8px;margin:9px 0 4px}
+.hero33 p{font-size:17px;color:#eaf3ff;margin:4px 0 16px}
+.hero33 a{display:inline-flex;border:1px solid #ffffff75;color:white;border-radius:12px;min-height:44px;align-items:center;padding:8px 14px;background:#ffffff16}
+.orb33{position:relative;flex:none;width:178px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.orb33 svg{position:absolute;inset:0;width:100%}
+.orb33 strong{font-size:47px;font-weight:950;line-height:1;letter-spacing:-1px}
+.orb33 span{font-weight:800}
+.road33,.tiers33,.rates33{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.road33{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;overflow:hidden;border-radius:0 0 22px 22px;border:1px solid #d9e3f6;border-top:0;margin-bottom:20px}
+.road33 div{padding:14px 10%;font-weight:850;color:#536681;border-top:4px solid #dae5f6}
+.road33 div[aria-current]{border-color:#ffcf55;background:#fff6dd;color:#183e8f}
+.road33 small,.rates33 small,.tiers33 span{display:block;font-weight:700;letter-spacing:0;font-size:13px}
+.coverage33{background:#e4f6f4;color:#056760;border-radius:8px;padding:5px 10px;font-size:14px;font-weight:800}
+.tiers33{margin:12px 0 15px}
+.tiers33 button{border:2px solid #dee7f6;background:white;padding:12px 3px;font-size:17px;color:#253f68}
+.tiers33 button[aria-pressed=true]{border-color:#1d54cd;background:#ebf2ff;color:#1145b3}
+.rates33{background:#f4f7fc;border-radius:14px;padding:14px 0;text-align:center;font-size:14px;font-weight:800;gap:0}
+.rates33 b{display:block;color:#143e90;font-size:23px}
+.rates33>div+div{border-left:1px solid #d6e3f7}
+.prep33 summary{padding:12px 0;min-height:44px;color:#1e50bc;font-weight:850}
+.item33,.lang33,.miss33{border-top:1px solid #dbe4f2;padding:12px 0}
+.lang33 label{min-width:0;max-width:100%}
+.today33 .primary{margin:6px 0}
+.complete33,.post33{padding:16px;border-radius:15px;background:#edf5ff;margin:14px 0}
+.complete33 strong{font-size:23px;color:#174cb4}
+.post33 h3{margin:10px 0 4px}
+.mock33,.more33{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:8px 0}
+.mock33 b{font-size:15px;font-weight:800}
+.timed33 button:last-of-type{background:#194fc8;color:white}
+.more33{border-top:1px solid #dbe4f2;margin:0;padding:10px 0}
+.reason33{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0}
+.reason33 label{max-width:100%}
+.reason33 p{margin:0;flex:1 1 180px}
+.reason33 p:empty{display:none}
+.reasonSummary span{background:#fff0d7;color:#794701;font-size:14px;padding:5px 9px;border-radius:9px;font-weight:800}
+.miss33 p{margin:3px 0}
+@media screen and (max-width:820px){
+ .hero33{padding:24px;gap:12px}
+ .orb33{width:143px}
+ .orb33 strong{font-size:37px}
+ .road33 div{padding:11px;font-size:15px}
+ nav.local a:nth-child(n){display:flex;padding-inline:7px}
+}
+@media screen and (max-width:600px){
+ .hero33{display:block;position:relative;padding:18px}
+ .hero33 small{letter-spacing:.45px;font-size:11px}
+ .hero33 h2{margin:8px 0 4px;font-size:26px;max-width:68%}
+ .hero33 p{font-size:15px;max-width:68%;min-height:86px;line-height:1.4}
+ .orb33{position:absolute;width:31%;max-width:130px;right:3%;top:47%;transform:translateY(-50%)}
+ .orb33 strong{font-size:28px}
+ .orb33 span{font-size:12px}
+ .road33{grid-template-columns:1fr 1fr;margin-bottom:14px}
+ .road33 div{padding:8px 12px;font-size:14px;border-width:3px}
+ .road33 small{font-size:12px}
+ .prep33 h2:not(.hero33 h2){font-size:21px}
+ .prep33 .line{gap:6px}
+ .tiers33{gap:5px}
+ .tiers33 button{font-size:15px;padding:10px 1px}
+ .tiers33 span,.rates33 small{font-size:12px}
+ .rates33{font-size:13px}
+ .coverage33{padding:4px 7px;font-size:13px}
+ .prep33 .today33 small{letter-spacing:0}
+ .post33{padding:14px}
+ nav.local{display:grid;grid-template-columns:repeat(4,auto);justify-content:stretch}
+ nav.local a:nth-child(n){font-size:13px;padding:6px 3px}
+}
+@media screen and (max-width:400px){
+ nav.local{grid-template-columns:repeat(2,1fr)}
+ .tiers33 span,.rates33 small{font-size:11px}
+ .orb33 strong{font-size:24px}
+ .orb33 span{font-size:11px}
+ .hero33 h2{font-size:23px}
+ .hero33{padding:15px}
+ .lang33 label{width:100%}
+}
+@media print{.post33,.reason33{break-inside:avoid}.post33 a{display:none}}
