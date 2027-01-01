@@ -6,7 +6,7 @@ const get=(key,def={})=>{try{return JSON.parse(localStorage.getItem(key))||def}c
 function put(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch{tell('Storage is full or unavailable. Progress lasts for this visit only.')}}
 let timer
 function tell(s){$('toast').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4000)}
-const day=86400000, key='cf28-progress', session='cf28-session', P=RevisionCore.migrate(raw,get(key),get('chemistry-legacy-responses-v1')), previous=original.map(([path,k])=>[get(k),get('cf-retest:'+path)])
+const day=86400000, key='cf28-progress', primarySession='cf28-session', P=RevisionCore.migrate(raw,get(key),get('chemistry-legacy-responses-v1')), previous=original.map(([path,k])=>[get(k),get('cf-retest:'+path)])
 const hist={}
 for(const q of items){
  if(q.deleted)continue
@@ -27,6 +27,7 @@ const sel=(id,name,arr,v)=>`<label>${name}<select id="${id}">${opts(arr,v)}</sel
 const button=(a,title,cls='',val='',attr='')=>`<button class="${cls}" data-act="${a}" data-v="${E(val)}" ${attr}>${title}</button>`
 const tag=(text,cls='')=>`<span class="tag ${cls}">${E(text)}</span>`
 const initial={topic:0,source:'All',mode:1,len:5,sort:'Recommended',chapter:'',sub:'',year:'',paper:'',type:'',level:'',rate:'',status:'',scope:'AB',search:''}
+let session=primarySession
 let f={...initial,...get('cf28-filter')}, run=RevisionCore.restore(get(session),by)||{}, pos=0, active, detail, answer='', hint=0, shown=false, checked=false, zoomScale=1, draft='', seq=0, more=12, rows=[], cache, expanded=false
 if(!topics[f.topic]||typeof f.search!=='string'||typeof f.scope!=='string'||!modes[f.mode])f={...initial}
 if(params.has('source'))f={...initial}
@@ -38,7 +39,12 @@ const progress=q=>{let s=state(q);return !eligible(q)?'Discussion':isDue(s)?'Ret
 function save(){put('cf28-filter',f)}
 const eligible=RevisionCore.eligible
 const acc=a=>a.length?Math.round(100*a.filter(q=>state(q).ok).length/a.length)+'%':'—'
-const forTopic=()=>items.filter(q=>!f.topic||q.t.includes(f.topic))
+const forTopic=()=>items.filter(q=>(!f.topic||q.t.includes(f.topic))&&(f.source==='All'||(f.source==='Legacy'?q.s!=='HKDSE':q.s===f.source)))
+function bankTopics(){
+ const inExam=Path.exams.includes(f.source)
+ const available=inExam?Path.forExam(items,f.source).available.map(({t})=>t):topics.slice(1).map((_,i)=>i+1)
+ return available
+}
 function byYear(){
  return '<div class="annual"><table><thead><tr><th>Year</th><th>1A scored</th><th>1B sets</th><th>P2</th></tr></thead><tbody>'+list(Array.from({length:15},(_,i)=>2026-i),y=>{
   const a=items.filter(q=>q.s==='HKDSE'&&(q.years||[q.y]).includes(y))
@@ -48,115 +54,43 @@ function byYear(){
 }
 function lesson(t=f.topic){
  const l=window.lesson28[t]
- if(!l)return `<aside class="card lesson"><small>STUDY ROUTE</small><h2>Pick a topic</h2><p>Learn one method, then practise it across exam years.</p><div class="chapters">${list(topics.slice(1),(s,i)=>button('topic',`<b>${roman[i+1]}</b> ${E(s)}`,'',i+1))}</div></aside>`
+ if(!l)return `<aside class="card lesson"><small>STUDY ROUTE</small><h2>Pick a topic</h2><p>Learn one method, then practise it across exam years.</p><div class="chapters">${list(bankTopics(),i=>button('topic',`<b>${roman[i]}</b> ${E(topics[i])}`,'',i))}</div></aside>`
  return `<aside class="card lesson"><small>LEARNING GOAL</small><h2>${E(l[0])}</h2><details><summary>Before you start</summary><b>Prerequisites</b><p>${E(l[1])}</p><b>Key concept</b><p>${E(l[2])}</p><p class="formula">${E(l[3])}</p><b>Common mistake</b><p>${E(l[4])}</p></details><details><summary>Worked example</summary><p>${E(l[5])}</p><div class="box">${E(l[6])}</div></details>
  ${t<=12?`<a class="note" href="revision-notes.html?topic=${t}">Open revision notes ↗</a>`:''}
- <details class="sequence" open><summary>Practice sequence</summary>${list(['HKCEE · Build foundations','HKDSE · Standard','HKDSE · Challenge','HKALE · Extension','Mixed mistake retest'],(x,i)=>button('route',`<b>0${i+1}</b> ${x}`,'route',i))}</details></aside>`
+ <details class="sequence" open><summary>Practice sequence</summary>${list(['HKCEE · Build foundations','HKDSE · Standard','HKDSE · Challenge','HKALE · Extension','Mistake retest'],(x,i)=>button('route',`<b>0${i+1}</b> ${x}`,'route',i))}</details></aside>`
 }
 const Path=window.Path32
-const labels=['','H₂O','Na⁺','Fe','pH','CH₄','NH₃','e⁻','ΔH','Δt','Kc','OH','Cl','N₂','Ag⁺']
-const stages=['Foundation','DSE practice','Challenge']
-const textFor=['Build the basics, starting with easier items.','Apply the method to exam questions.','Try an advanced application.']
 const entry=()=>({topic:0,sub:'',format:'',skill:'',size:5})
 let focus=entry(),smartSets={}
-function pathUrl(v){
- const u=new URLSearchParams()
- if(v.topic)u.set('topic',v.topic)
- for(const key of ['sub','format','skill','size'])if(v[key]&&v[key]!==entry()[key])u.set(key,v[key])
- return location.pathname+(u.size?'?'+u:'')
+const pathUrl=v=>location.pathname+'?'+Path.topicParams(v)
+const parsePath=u=>Path.topicPath(items,u)
+// Preserve an unfinished set when the learner moves to a different exam.
+const slot=exam=>'cf-topic-session-'+exam
+function rememberExam(next){
+ const prior=RevisionCore.restore(get(primarySession),by)
+ const key=Path.sessionExam(prior,by)
+ if(key&&key!==next)put(slot(key),prior)
 }
-function parsePath(u){
- const opt=entry(),n=+u.get('topic')
- opt.topic=Number.isInteger(n)&&n>=1&&n<=14?n:0
- opt.size=[3,5,10].includes(+u.get('size'))?+u.get('size'):5
- if(opt.topic)for(const key of ['sub','format','skill']){
-  const val=u.get(key)
-  if(!val||key==='format'&&!['mc','written'].includes(val))continue
-  if(Path.select(items,{...opt,[key]:val}).pool.length)opt[key]=val
- }
- return opt
+function resumable(exam){
+ const prior=RevisionCore.restore(get(primarySession),by)
+ const saved=Path.sessionExam(prior,by)===exam?prior:RevisionCore.restore(get(slot(exam)),by)
+ return saved&&!saved.finished&&Path.sessionExam(saved,by)===exam?saved:null
+}
+function resumeExam(exam,origin){
+ const saved=resumable(exam)
+ if(!saved)return
+ rememberExam(exam)
+ session=primarySession;run=saved
+ history.pushState({from49:origin},'',location.pathname+'?q='+run.ids[run.at])
+ read(run.at)
 }
 function smartStart(id){
  const set=smartSets[id]
- if(set?.qs.length)start(set.qs,set.mode,{...focus},set.title)
+ if(set?.qs.length)start(set.qs,set.mode,{...focus},set.title,run.origin)
 }
 function launch(id,qs,title,name,mode=1,cls='primary'){
  smartSets[id]={qs,title,mode}
  return button('smartStart',name,cls,id,qs.length?'':'disabled')
-}
-function measure(s){
- return `<div class="measures"><div><b>${s.done}<em> / ${s.total}</em></b><span>Assessed</span></div><div><b>${s.mastery==null?'—':s.mastery+'%'}</b><span>MC mastery</span></div><div><b>${s.written}</b><span>Self-marked</span></div></div>`
-}
-function scaleNote(){
- return `<details class="scalenote"><summary>How progress works</summary><p>Coverage is the share of eligible items assessed so far. MC mastery is the share of attempted multiple-choice questions last answered correctly without hints and with no outstanding review. Older MC results with no recorded hint status count as attempted but cannot earn mastery credit. Written work is self-marked and excluded from MC mastery.</p><p>A miss or hint schedules review in 1 day. Pass on or after the due date to move to 3, 7 and 14 days, then clear the review. Early retries keep the next review date if correct without help. Cross-topic questions share a single record.</p></details>`
-}
-function pathHeader(t){
- const saved=run.ids?.length&&by.has(run.ids[run.at])
- return `<div class="switch32">${t?'<a href="practice.html">‹ All topics</a>':'<b>Topic practice</b>'}<a href="practice.html?view=bank${t?'&amp;topic='+t:''}">Question bank</a><a href="revision.html#exam">Exam prep</a><a href="revision.html#notebook">Notebook</a><a href="revision.html#teacher">Teacher tools</a></div>${saved?`<div class="resume32"><span><b>${run.finished?'Last set':'Continue'} · ${run.at+1}/${run.ids.length}</b>　${E(ref(by.get(run.ids[run.at])))}</span>${button('resume',run.finished?'Review →':'Resume →','link')}</div>`:''}`
-}
-function meter32(s){
- return `<div class="track32" aria-hidden="true"><i style="width:${s.coverage}%"></i></div>`
-}
-function topicGrid(){
- const pool=Path.select(items).pool, stats=Path.stats(pool,state)
- const {reviews,later,suggested}=Path.route(pool,state,5)
- const target=!stats.done?1:suggested.items[0]?.t[0]||1
- const action=reviews.length?launch('today',reviews.slice(0,5),'Due today','Retest '+Math.min(5,reviews.length)+' now →',4,'gold32'):suggested.kind==='focus'?launch('focus',suggested.items,'Weak area','Practise '+suggested.items.length+' similar →',1,'gold32'):'<a class="gold32" href="practice.html?topic='+target+'">Explore '+E(topics[target])+' →</a>'
- const count=reviews.length?reviews.length+' ready for review':suggested.kind==='focus'?'Focus on '+E(suggested.sub):stats.done?'Continue your practice':'Where will you start?'
- const grid=(from,to)=>`<div class="topics32">${list(topics.slice(from,to),(title,j)=>{
-  const t=from+j, a=pool.filter(q=>q.t.includes(t)),s=Path.stats(a,state)
-  return `<a class="topic32 tone${t%5}" href="practice.html?topic=${t}"><div class="tile32"><span class="chem32" aria-hidden="true">${labels[t]}</span><div><small>TOPIC ${roman[t]}</small><h3>${E(title)}</h3></div><span class="arrow32" aria-hidden="true">›</span></div>
-  <div class="read32"><span>${s.done} / ${s.total} assessed</span><span>${s.ready?`<b>${s.ready} due</b>`:s.mastery==null?'MC —':'MC '+s.mastery+'%'}</span></div>${meter32(s)}</a>`
- })}</div>`
- return `<section class="banner32"><img src="assets/island.webp" alt="" width="1200" height="800"><div><small>HKDSE CHEMISTRY　 /　 12 + 2 TOPICS</small><h1>${count}</h1>${measure(stats)}<div class="actions32">${action}${later.length?'<a href="revision.html">'+later.length+' scheduled →</a>':''}</div></div></section>
- <div class="heading32"><h2>Compulsory topics</h2><a href="revision.html#report">Learning report →</a></div>${grid(1,13)}
- <div class="heading32"><h2>Electives</h2></div>${grid(13,15)}
- ${scaleNote()}<a href="qa.html">Source review &amp; user guide →</a>`
-}
-function pathTopic(){
- const t=focus.topic,{topics:a,section,types,pool}=Path.select(items,focus),s=Path.stats(a,state),current=Path.stats(pool,state)
- const p=Path.route(pool,state,focus.size)
- const field=(k,label,all,arr)=>`<label>${label}<select data-field="${k}">${opts(all?[['',all],...arr]:arr,focus[k])}</select></label>`
- const choices=(a,getter)=>uniq(a.flatMap(getter)).sort((x,y)=>x.localeCompare(y)).map(k=>[k,k+' · '+a.filter(q=>[getter(q)].flat().includes(k)).length])
- const formats=[['mc','MC'],['written','Written']].map(([k,n])=>[k,n,section.filter(q=>q.mc===(k==='mc')).length]).filter(x=>x[2]).map(([k,n,count])=>[k,n+' · '+count])
- const preview=qs=>`<details class="preview32"><summary>Preview ${qs.length} ${qs.length===1?'question':'questions'}</summary>${list(qs,q=>`<div><b>${E(ref(q))}</b> · ${q.mc?'MC':'Written'}<br>${E(q.f)} · ${levels[q.l]}</div>`)}</details>`
- const stage=(group,i)=>{
-  const {source,selected,items:all,done}=group
-  const status=all.length?done+' / '+all.length+' assessed':a.some(q=>q.s===source)?'No items for this selection':'Not available in this topic'
-  const action=selected.length?launch(source,selected,source+' · '+stages[i],(done===all.length?'Repeat ':'Start ')+selected.length+' →',1,'stepLaunch'):''
-  return `<section class="step32 ${!all.length?'empty32':''}"><div class="tile32"><span class="num32">${i+1}</span><div><small>${source}</small><h3>${stages[i]}</h3></div>${action}</div>
-  <div class="stepbody32"><p>${all.length?textFor[i]+' ':''}${status}.</p>${selected.length?preview(selected):all.length?'<small>All remaining items are in review.</small>':''}</div></section>`
- }
- const sug=p.suggested,when=q=>new Date(state(q).due).toLocaleDateString('en-GB',{day:'numeric',month:'short'})
- const primary=sug.kind==='due'?'Retest now':sug.kind==='focus'?'Practise a weak area':sug.kind==='next'?'Next up · '+sug.source:'Selection complete'
- const reason=sug.kind==='due'?p.reviews.length+' ready. Start with the oldest review.':sug.kind==='focus'?E(sug.sub)+' · Try fresh questions before your retest.':sug.kind==='next'?'Start with new questions in the first available stage.':'Choose a stage to repeat, or change your filters.'
- const retry=p.later.length?`<div class="later32"><b>Next review · ${when(p.later[0])}</b><p>${p.later.length} scheduled. Passing early keeps your review date.</p>${launch('early',Capped(p.later),'Early retry','Retry early · '+Capped(p.later).length,4,'light')}</div>`:''
- function Capped(qs){return RevisionCore.unique(qs).slice(0,focus.size)}
- return `<section class="head32"><span class="chem32">${labels[t]}</span><div><small>TOPIC ${roman[t]}</small><h1>${E(topics[t])}</h1>${meter32(s)}</div>${measure(s)}</section>
- <div class="card controls32"><div class="line"><h2>Choose your focus</h2>${button('clear32','Clear filters','link')}</div><div class="fields32">
- ${field('sub','Subtopic','All subtopics',choices(a,q=>q.sub))}
- ${field('format','Question type','MC + written',formats)}
- ${field('skill','Skill','All skills',choices(types,q=>q.sk))}
- ${field('size','Set size',null,[3,5,10])}</div>
- <div role="status" class="match32">${current.total} matching · ${current.done} assessed · ${current.mastery==null?'No MC results yet':current.mastery+'% MC mastery'}</div></div>
- <div class="pathgrid32"><aside><section class="card suggest32"><small>FOR YOU</small><h2>${primary}</h2><p>${reason}</p>
- ${sug.items.length?launch('suggested',sug.items,primary,(sug.kind==='due'?'Retest ':'Start ')+sug.items.length+(sug.items.length===1?' question →':' questions →'),sug.kind==='due'?4:1,'gold32')+preview(sug.items):''}${retry}</section>
- <div class="side32">${lesson(t).replace(/<details class="sequence"[\s\S]*$/,'</aside>')}</div></aside>
- <div class="steps32"><h2>Practice path</h2>${list(p.steps,stage)}<a href="practice.html?view=bank&amp;topic=${t}">Browse all questions in this topic →</a>${scaleNote()}</div></div>`
-}
-function smartHome(keep){
- seq++;active=null;smartSets={}
- $('notes').href='revision-notes.html'+(focus.topic&&focus.topic<=12?'?topic='+focus.topic:'')
- app.className='smart32'
- app.innerHTML=pathHeader(focus.topic)+(focus.topic?pathTopic():topicGrid())
- if(keep)app.querySelector('[data-field="'+keep+'"]')?.focus({preventScroll:true})
-}
-function changePath(key,val){
- const order=['sub','format','skill']
- if(![...order,'size'].includes(key))return
- focus[key]=key==='size'?+val:val
- if(key!=='size')for(const k of order.slice(order.indexOf(key)+1))focus[k]=''
- history.replaceState({},'',pathUrl(focus));smartHome(key)
 }
 function setNext(){
  if(!run.path||!run.path.topic||!run.ids.every(id=>run.answers[id]?.ok!=null))return ''
@@ -170,20 +104,24 @@ function setNext(){
 function home(){
  seq++;active=null;save()
  $('notes').href='revision-notes.html'+(f.topic&&f.topic<=12?'?topic='+f.topic:'')
+ const selectedExam=Path.exams.includes(f.source)?f.source:'HKDSE'
+ const available=bankTopics()
+ const topicOptions=[[0,'All topics ('+available.length+')'],...available.map(i=>[i,topicName(i)])]
+ if(f.topic&&!available.includes(f.topic))topicOptions.push([f.topic,topicName(f.topic)+' · no scored questions'])
  const a=forTopic(),attempted=a.filter(q=>eligible(q)&&state(q).ok!=null),due=a.filter(q=>eligible(q)&&isDue(state(q))).length, count=a.filter(q=>eligible(q)&&needs(state(q))).length
  const lc=(id,label,vals)=>sel(id,label,[['','All'],...vals],f[id])
  const u=k=>uniq(a.flatMap(k)).sort((x,y)=>String(x).localeCompare(String(y),'en',{numeric:true}))
- const saved=run.ids?.length&&by.has(run.ids[run.at])
+ const saved=run.ids?.length&&by.has(run.ids[run.at])&&(!Path.exams.includes(f.source)||Path.sessionExam(run,by)===f.source)
  app.className=''
- app.innerHTML=`<div class="switch32"><a href="practice.html">‹ All topics</a>${f.topic?`<a href="practice.html?topic=${f.topic}">Practice path</a>`:""}<b>Question bank</b></div><section class="hero"><div class="motif" aria-hidden="true"><svg viewBox="0 0 240 166"><g fill="none" stroke="#cadfff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="119" cy="85" r="77" opacity=".22"/><circle cx="119" cy="85" r="66" opacity=".24"/><g transform="rotate(14 149 80)"><path d="M144 18v94a14 14 0 0 0 28 0V18M138 18h40"/><path fill="#ffcf5a" stroke="none" d="M148 60h20v52a10 10 0 0 1-20 0Z"/></g><path d="M76 36h38m-32 0v39l-32 56q-4 11 9 11h72q13 0 9-11l-32-56V36" fill="#234cc2"/><path fill="#61dfed" stroke="none" d="M74 99q12-6 22 0t20 0l20 36H54Z"/><path d="M83 57h10m-10 10h6m-7 10h10M31 69h14m-7-7v14m163 12h14m-7-7v14"/><circle cx="94" cy="23" r="4"/><circle cx="112" cy="12" r="6"/><circle cx="100" cy="117" r="5"/><circle cx="82" cy="128" r="2"/></g></svg></div><small>CHEMISTRY &nbsp; / &nbsp; TOPIC PRACTICE</small>
+ app.innerHTML=`<div class="switch32"><a href="practice.html?exam=${selectedExam}">‹ All topics</a>${f.topic?`<a href="practice.html?exam=${selectedExam}&amp;topic=${f.topic}">Practice path</a>`:""}<b>Question bank</b></div><section class="hero"><div class="motif" aria-hidden="true"><svg viewBox="0 0 240 166"><g fill="none" stroke="#cadfff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="119" cy="85" r="77" opacity=".22"/><circle cx="119" cy="85" r="66" opacity=".24"/><g transform="rotate(14 149 80)"><path d="M144 18v94a14 14 0 0 0 28 0V18M138 18h40"/><path fill="#ffcf5a" stroke="none" d="M148 60h20v52a10 10 0 0 1-20 0Z"/></g><path d="M76 36h38m-32 0v39l-32 56q-4 11 9 11h72q13 0 9-11l-32-56V36" fill="#234cc2"/><path fill="#61dfed" stroke="none" d="M74 99q12-6 22 0t20 0l20 36H54Z"/><path d="M83 57h10m-10 10h6m-7 10h10M31 69h14m-7-7v14m163 12h14m-7-7v14"/><circle cx="94" cy="23" r="4"/><circle cx="112" cy="12" r="6"/><circle cx="100" cy="117" r="5"/><circle cx="82" cy="128" r="2"/></g></svg></div><small>CHEMISTRY &nbsp; / &nbsp; TOPIC PRACTICE</small>
  <h1>${f.topic?E(topics[f.topic]):'What will you practise?'}</h1>
- <select id="topic" aria-label="Choose a topic">${opts(topics.map((x,i)=>[i,i?topicName(i):'All 12 topics + 2 electives']),f.topic)}</select>
+ <select id="topic" aria-label="Choose a topic">${opts(topicOptions,f.topic)}</select>
  <div class="metrics"><span><strong>${attempted.length}</strong> attempted</span><span><strong>${acc(attempted)}</strong> personal accuracy</span>${button('retry',count+' to review'+(due?' · '+due+' due':''),'ghost')}</div></section>
  ${saved?`<div class="resume line"><b>${run.finished?'Review last set':'Continue'} · ${E(ref(by.get(run.ids[run.at])))}</b>${button('resume','Open →')}</div>`:''}
  <div class="line resume"><a href="revision.html">My revision plan →</a><a href="revision.html#teacher">Teacher tools →</a></div><section class="card setup"><div class="line"><h2>Build a set</h2>${button('reset','Reset filters','link')}</div>
  <div class="setuprow">${sel('mode','Practice mode',modes.map((s,i)=>[i,s]),f.mode)}${sel('len','Set size',[5,10,15,20],f.len)}${button('start','Start practice →','primary')}</div>
  <p id="guide"></p></section>
- <div class="grid"><section class="card library"><h2>Question bank</h2><div class="tabs">${list(['All','HKDSE','Legacy','HKCEE','HKALE'],s=>button('src',s==='Legacy'?'CE + AL':s,'',s,'aria-pressed="'+(s===f.source)+'"'))}</div>
+ <div class="grid"><section class="card library"><h2>Question bank</h2><div class="tabs">${list(f.source==='Legacy'?['All','HKDSE','Legacy','HKCEE','HKALE']:['All',...Path.exams],s=>button('src',s==='Legacy'?'CE + AL':s,'',s,'aria-pressed="'+(s===f.source)+'"'))}</div>
  <div class="search"><input id="search" type="search" placeholder="Search a skill, year or question…" aria-label="Search questions" value="${E(f.search)}">${button('filter','Filters','light')}</div>
  <div id="filters" class="filters" ${expanded?'':'hidden'}>
  ${lc('chapter','Chapter',u(q=>q.c).map(x=>[x,'Ch. '+x]))}${lc('sub','Subtopic',u(q=>q.sub))}${lc('year','Year',u(q=>q.years||q.y).reverse())}${lc('paper','Paper',u(typename))}${lc('type','Skill',u(q=>q.sk))}${lc('level','Difficulty',levels.slice(1))}${lc('rate','Candidate rate',['Under 45%','45–69%','70% or more','Unavailable'])}${lc('status','My progress',['New','Correct','Mistakes','Due now','Saved','Flagged','Used help','Viewed solution','Independent','Discussion'])}
@@ -206,7 +144,7 @@ function renderList(){
  const search=f.search.trim().toLowerCase().split(/\s+/)
  const matches=forTopic().filter(q=>{
   let s=state(q)
-  if((f.source==='Legacy'?q.s==='HKDSE':f.source!=='All'&&q.s!==f.source)||(!f.scope.includes(q.a)&&!['Discussion','Saved','Flagged'].includes(f.status))||f.chapter&&!q.c.includes(f.chapter)||f.year&&!(q.years||[q.y]).includes(+f.year)||f.type&&!q.sk.includes(f.type)||f.sub&&q.sub!==f.sub||f.level&&levels[q.l]!==f.level||f.paper&&typename(q)!==f.paper)return false
+  if((!f.scope.includes(q.a)&&!['Discussion','Saved','Flagged'].includes(f.status))||f.chapter&&!q.c.includes(f.chapter)||f.year&&!(q.years||[q.y]).includes(+f.year)||f.type&&!q.sk.includes(f.type)||f.sub&&q.sub!==f.sub||f.level&&levels[q.l]!==f.level||f.paper&&typename(q)!==f.paper)return false
   if(f.rate&&f.rate!==(q.r==null?'Unavailable':q.r<45?'Under 45%':q.r<70?'45–69%':'70% or more'))return false
   if(!eligible(q)&&['Correct','Mistakes','Due now','Independent'].includes(f.status))return false
   if(f.status&&!({'New':progress(q)==='New','Correct':s.ok,'Mistakes':needs(s),'Due now':isDue(s),'Saved':s.star,'Flagged':s.flag,'Used help':s.help,'Viewed solution':s.viewed,'Independent':s.independent,'Discussion':!eligible(q)})[f.status])return false
@@ -251,18 +189,20 @@ function renderList(){
   return `<div class="row">${button('open',`<small>${E(ref(q))}${q.m?' · '+q.m+' mark'+(q.m===1?'':'s'):''}</small><b>${E(q.f)}</b><span>${E(q.sk.slice(0,2).join(' · '))} ${q.c.length?' · Ch. '+E(q.c.join(', ')):''}</span><div>${tag(levels[q.l])}${q.r==null?'':tag(q.r+'% candidates')}${q.legacy?tag(q.a+' · '+scope[q.a]):''}${tag(progress(q),s.ok?'good':needs(s)?'bad':'')}</div>`,'entry',q.id)}${button('star',s.star?'★':'☆','star',q.id,'aria-label="Save '+E(ref(q))+'" aria-pressed="'+!!s.star+'"')}</div>`
  })+(matches.length>more?button('more','Show more ↓','wide'):matches.length?'':`<p>No matches for this combination.</p>${f.topic?button('alltopics','Search across all topics','wide'):''}${button('reset','Clear filters')}`)
 }
-function start(arr,mode=f.mode,path=null,title=''){
+function start(arr,mode=f.mode,path=null,title='',origin=null){
  if(!arr.length)return bank()
- run={ids:arr.map(q=>q.id),at:0,mode,answers:{},path,title}
- history.pushState({},'',location.pathname+'?q='+arr[0].id);read(0)
+ rememberExam(Path.sessionExam({ids:arr.map(q=>q.id)},by))
+ session=primarySession
+ run={ids:arr.map(q=>q.id),at:0,mode,answers:{},path,title,origin}
+ history.pushState({from49:origin},'',location.pathname+'?q='+arr[0].id);read(0)
 }
 function blocks(arr){return list(arr||[],x=>`<p>${E(x)}</p>`)}
 function picture(src,alt){return `<img src="${src}" alt="${E(alt)}">`}
 async function read(i){
- if(run.path)focus=parsePath(new URLSearchParams(run.path))
+ if(run.path)focus=parsePath(new URLSearchParams({...run.path,exam:run.path.exam||Path.sessionExam(run,by)||'HKDSE'}))
  const ticket=++seq;pos=i;run.at=i;put(session,run)
  active=by.get(run.ids[i]);const q=active
- history.replaceState({},'',location.pathname+'?q='+q.id)
+ history.replaceState({from49:history.state?.from49||run.origin||null},'',location.pathname+'?q='+q.id)
  app.className='reader';app.innerHTML='<p role="status">Opening question…</p>';window.scrollTo(0,0)
  try{
   if(!cache?.[q.id]){
@@ -277,7 +217,7 @@ async function read(i){
  const d=detail, v=run.answers[q.id]||{}
  answer=v.answer||'';draft=v.draft||'';hint=v.hint??0;checked=!!v.checked;shown=!!v.shown
  if(eligible(q))update(q,{seen:true})
- app.innerHTML=`<div class="line tools">${button('back',run.path?(focus.topic?'‹ Path':'‹ Topics'):'‹ Bank','link')}<b>${E(run.title||modes[run.mode])}</b>${button('nav',(pos+1)+' / '+run.ids.length+' ▾','light')}</div>
+ app.innerHTML=`<div class="line tools">${button('back',backName(),'link')}<b>${E(run.title||modes[run.mode])}</b>${button('nav',(pos+1)+' / '+run.ids.length+' ▾','light')}</div>
  <div class="meter"><i style="width:${100*(pos+1)/run.ids.length}%"></i></div>
  <div class="card" id="numbers" hidden></div>
  <article class="card paper"><div class="line"><small>${E(ref(q))}</small><span>${button('star',state(q).star?'★ Saved':'☆ Save','tiny',q.id)}${button('flag',state(q).flag?'Flagged':'Flag error','tiny')}</span></div><div id="report" hidden></div>
@@ -322,7 +262,7 @@ function sync(){
  $('solution').innerHTML=shown?solution(q,d):checked?button('solution','View worked solution ↓','wide'):''
 }
 function solution(q,d){
- let similar=items.find(a=>a.id!==q.id&&eligible(a)&&a.sub===q.sub&&a.s==='HKDSE'&&!run.ids.includes(a.id))||items.find(a=>eligible(a)&&a.t.includes(q.t[0])&&a.sk[0]===q.sk[0]&&!run.ids.includes(a.id)&&(!q.ref||q.ref!==a.ref))
+ let similar=items.find(a=>a.id!==q.id&&eligible(a)&&a.sub===q.sub&&a.s===q.s&&!run.ids.includes(a.id))||items.find(a=>eligible(a)&&a.s===q.s&&a.t.includes(q.t[0])&&a.sk[0]===q.sk[0]&&!run.ids.includes(a.id)&&(!q.ref||q.ref!==a.ref))
  if(run.path)similar=null
  let content=d.img?`<h3>Worked reasoning</h3><ol>${list(d.steps,v=>`<li>${E(v)}</li>`)}</ol>${blocks([d.conclusion])}<h3>Option review</h3>${list(d.reasons,(s,i)=>`<p class="option ${d.key==='ABCD'[i]?'good':''}"><b>${'ABCD'[i]}</b> ${E(s)}</p>`)}<h3>Exam technique</h3>${blocks([d.tech])}<details><summary>Concept notes</summary>${blocks(d.extra)}</details><details><summary>Try a similar idea</summary>${E(d.quick)}<details><summary>Check</summary>${E(d.model)}</details></details><details><summary>Practise written explanation</summary>${E(d.task)}<details><summary>Model answer</summary>${E(d.written)}</details></details>`:
  d.qs?list(d.ms,(src,i)=>picture(src,'Marking guidance '+(i+1))):
@@ -338,14 +278,26 @@ function score(ok){
  update(q,next)
  remember();sync()
 }
+function backName(){
+ const o=history.state?.from49||run.origin
+ if(!o)return run.path?(focus.topic?'‹ Path':'‹ Topics'):'‹ Bank'
+ const past=new URLSearchParams(o.href).has('source')
+ return get('cf47-lang','en')==='zh'?(past?'返回試題':'返回課題'):(past?'Past papers':'Topics')
+}
 function bank(){
+ const o=history.state?.from49||run.origin
+ if(o?.x49){
+  seq++;active=null;smartSets={}
+  session=primarySession;run=RevisionCore.restore(get(session),by)||{}
+  if(explorer.goBack(o))return
+ }
  history.pushState({},'',run.path?pathUrl(focus):location.pathname+'?view=bank');route();scrollTo(0,0)
 }
 function finish(){
  run.finished=true;put(session,run)
  const completed=run.ids.filter(id=>eligible(by.get(id))&&run.answers[id]?.ok!=null),correct=completed.filter(id=>run.answers[id].ok),redo=run.ids.filter(id=>eligible(by.get(id))&&needs(state(by.get(id))))
  const self=completed.filter(id=>!by.get(id).mc).length
- app.innerHTML=`<section class="card"><small>SET SUMMARY</small><h1>${correct.length} of ${completed.length} assessed correct</h1><p>${self} self-assessed · ${run.ids.length-completed.length} unassessed · ${completed.filter(id=>run.answers[id].hint).length} used hints</p><p>Missed or assisted questions return tomorrow. Pass each scheduled review to move to 3, 7 and 14 days.</p>${setNext()}${button('back',run.path?'Back to practice':'Back to bank','primary')} <a href="revision.html">My revision plan →</a> ${redo.length?button('again','Review '+redo.length):''}<h2>Question review</h2>${list(run.ids,(id,j)=>button('jump',E(ref(by.get(id)))+' · '+(run.answers[id]?.ok==null?'Unassessed':run.answers[id].ok?'Correct':'Retry'),'wide',j))}</section>`
+ app.innerHTML=`<section class="card"><small>SET SUMMARY</small><h1>${correct.length} of ${completed.length} assessed correct</h1><p>${self} self-assessed · ${run.ids.length-completed.length} unassessed · ${completed.filter(id=>run.answers[id].hint).length} used hints</p><p>Missed or assisted questions return tomorrow. Pass each scheduled review to move to 3, 7 and 14 days.</p>${setNext()}${button('back',run.origin||history.state?.from49?backName():run.path?'Back to practice':'Back to bank','primary')} <a href="revision.html">My revision plan →</a> ${redo.length?button('again','Review '+redo.length):''}<h2>Question review</h2>${list(run.ids,(id,j)=>button('jump',E(ref(by.get(id)))+' · '+(run.answers[id]?.ok==null?'Unassessed':run.answers[id].ok?'Correct':'Retry'),'wide',j))}</section>`
  scrollTo(0,0)
 }
 function showZoom(id){
@@ -369,7 +321,6 @@ document.addEventListener('input',e=>{
  if(e.target.id==='draft'){draft=e.target.value;remember()}
 })
 document.addEventListener('change',e=>{
- if(e.target.dataset.field)return changePath(e.target.dataset.field,e.target.value)
  const id=e.target.id;if(!Object.hasOwn(initial,id)||e.target.tagName!=='SELECT')return
  const v=typeof initial[id]==='number'?+e.target.value:e.target.value
  more=12
@@ -383,19 +334,18 @@ document.addEventListener('click',e=>{
  const act=b.dataset.act,v=b.dataset.v
  switch(act){
  case 'smartStart':smartStart(v);break
- case 'clear32':focus={...entry(),topic:focus.topic,size:focus.size};history.replaceState({},'',pathUrl(focus));smartHome('sub');break
  case 'fit':zoomScale=1;scale();$('pan').scrollTo(0,0);break
  case 'year':f={...initial,source:'HKDSE',year:v,sort:'Paper order',mode:2};home();document.querySelector('.library').scrollIntoView();break
- case 'topic':f={...initial,topic:+v};home();scrollTo(0,0);break
+ case 'topic':f={...initial,topic:+v,source:f.source};home();scrollTo(0,0);break
  case 'alltopics':f={...initial,source:f.source};home();scrollTo(0,0);break
- case 'reset':f={...initial,topic:f.topic};more=12;home();break
+ case 'reset':f={...initial,topic:f.topic,source:f.source};more=12;home();break
  case 'remove':f[v]=initial[v];home();break
- case 'src':f.source=v;f.paper=f.year='';more=12;home();break
- case 'retry':f={...initial,topic:f.topic,mode:4,status:'Mistakes'};home();break
+ case 'src':f={...initial,source:v,topic:f.topic,len:f.len};more=12;home();break
+ case 'retry':f={...initial,topic:f.topic,source:f.source,mode:4,status:'Mistakes'};home();break
  case 'filter':expanded=!expanded;$('filters').hidden=!expanded;break
  case 'route':{
   const i=+v
-  f={...initial,topic:f.topic,source:['HKCEE','HKDSE','HKDSE','HKALE','All'][i],level:['','Standard','Challenge','',''][i],mode:[1,2,3,1,4][i],scope:i===3?'ABC':'AB',status:i===4?'Mistakes':''}
+  f={...initial,topic:f.topic,source:['HKCEE','HKDSE','HKDSE','HKALE',f.source][i],level:['','Standard','Challenge','',''][i],mode:[1,2,3,1,4][i],scope:i===3?'ABC':'AB',status:i===4?'Mistakes':''}
   home();document.querySelector('.setup').scrollIntoView();break
  }
  case 'more':more+=20;renderList();break
@@ -407,7 +357,7 @@ document.addEventListener('click',e=>{
   download(url,'ChemFighter-flags.json');setTimeout(()=>URL.revokeObjectURL(url),5000);break
  }
  case 'start':if(rows.length)start(rows.slice(0,f.len));break
- case 'resume':if(!active)history.pushState({},'',location.pathname+'?q='+run.ids[run.at]);read(run.at);break
+ case 'resume':if(!active)history.pushState({from49:explorer.opened()?explorer.record():run.origin},'',location.pathname+'?q='+run.ids[run.at]);read(run.at);break
  case 'open':start([by.get(v)]);break
  case 'similar':if(!run.ids.includes(v))run.ids.push(v);read(run.ids.indexOf(v));break
  case 'star':{
@@ -424,7 +374,7 @@ document.addEventListener('click',e=>{
  case 'jump':read(+v);break
  case 'prev':if(pos>0)read(pos-1);break
  case 'next':if(pos+1<run.ids.length)read(pos+1);else finish();break
- case 'again':start(run.ids.map(id=>by.get(id)).filter(q=>eligible(q)&&needs(state(q))),4,run.path,'Mistake retest');break
+ case 'again':start(run.ids.map(id=>by.get(id)).filter(q=>eligible(q)&&needs(state(q))),4,run.path,'Mistake retest',run.origin);break
  case 'pick':if(!checked){answer=v;remember();sync()}break
  case 'hint':hint++;update(active,{help:true});remember();sync();break
  case 'check':
@@ -453,15 +403,37 @@ document.addEventListener('click',e=>{
  case 'close':$('zoom').close();break
  }
 })
+const explorer=window.Explore49.mount({
+ app,items,state,lesson,get,parsePath,pathUrl,resumable,resumeExam,
+ saveStar:(q,star)=>update(q,{star}),
+ launch:(set,path,origin)=>start(set.qs,set.mode,path,set.title,origin),
+ inspect:(id,origin)=>{
+  history.pushState({from49:origin},'',location.pathname+'?q='+id)
+  route()
+ }
+})
 function route(){
  const id=by.get(new URLSearchParams(location.search).get('q'))?.id
  if(by.has(id)){
-  if(!run.ids?.includes(id))run={ids:[id],at:0,mode:1,answers:{}}
+  // Opening a search result or bookmark must not replace an unfinished practice set.
+  const prior=RevisionCore.restore(get(primarySession),by)
+  if(prior?.ids.includes(id)){session=primarySession;run=prior}
+  else if(!run.ids?.includes(id)){
+   session=history.state?.from49||prior&&!prior.finished?'cf47-lookup':primarySession
+   const recent=RevisionCore.restore(get(session),by)
+   run=recent?.ids.includes(id)?recent:{ids:[id],at:0,mode:1,answers:{}}
+  }
   read(run.ids.indexOf(id))
  }else{
   const u=new URLSearchParams(location.search)
-  if(u.get('view')==='bank'||u.has('source'))home()
-  else{focus=parsePath(u);smartHome()}
+  if(session!==primarySession){session=primarySession;run=RevisionCore.restore(get(session),by)||{}}
+  if(u.get('view')==='bank')home()
+  else{
+   seq++;active=null;smartSets={}
+   focus=parsePath(u)
+   $('notes').href='revision-notes.html'+(focus.topic&&focus.topic<=12?'?topic='+focus.topic:'')
+   explorer.render()
+  }
  }
 }
 window.addEventListener('pageshow',e=>{

@@ -2,12 +2,46 @@
 'use strict'
 const C=root.RevisionCore||require('./revision-core.js').RevisionCore
 const sources=['HKCEE','HKDSE','HKALE']
-function select(all,{topic=0,sub='',format='',skill=''}={}){
- const topics=all.filter(q=>!q.alias&&C.eligible(q)&&(!topic||q.t.includes(topic)))
+function select(all,{topic=0,sub='',format='',skill='',exam=''}={}){
+ const topics=all.filter(q=>!q.alias&&C.eligible(q)&&(!exam||q.s===exam)&&(!topic||q.t.includes(topic)))
  const section=topics.filter(q=>!sub||q.sub===sub)
  const types=section.filter(q=>!format||(format==='mc'?q.mc:!q.mc))
  const pool=types.filter(q=>!skill||q.sk.includes(skill))
  return {topics,section,types,pool}
+}
+// Parse each selection in its own exam. Keep only choices available in the selected topic.
+const exams=['HKDSE','HKCEE','HKALE']
+function topicPath(items,u){
+ const opt={exam:exams.includes(u.get('exam'))?u.get('exam'):'HKDSE',topic:0,sub:'',format:'',skill:'',size:5}
+ const t=Number(u.get('topic'))
+ if(Number.isInteger(t)&&t>=1&&t<=14)opt.topic=t
+ if([3,5,10].includes(+u.get('size')))opt.size=+u.get('size')
+ if(opt.topic)for(const k of ['sub','format','skill']){
+  const val=u.get(k)
+  if(!val||k==='format'&&!['mc','written'].includes(val))continue
+  if(select(items,{...opt,[k]:val}).pool.length)opt[k]=val
+ }
+ return opt
+}
+function topicParams(opt){
+ const u=new URLSearchParams({exam:exams.includes(opt.exam)?opt.exam:'HKDSE'})
+ if(opt.topic)u.set('topic',opt.topic)
+ for(const k of ['sub','format','skill','size'])if(opt[k]&&!(k==='size'&&opt[k]===5))u.set(k,opt[k])
+ return u
+}
+function sessionExam(set,by){
+ const ids=set?.ids
+ if(!Array.isArray(ids)||!ids.length)return ''
+ const key=by.get(ids[0])?.s
+ return exams.includes(key)&&ids.every(id=>by.get(id)?.s===key)?key:''
+}
+function forExam(items,exam){
+ const all=items.filter(q=>!q.alias&&q.s===exam),pool=all.filter(C.eligible)
+ const indexed=Array.from({length:14},(_,i)=>{
+  const t=i+1,qs=pool.filter(q=>q.t.includes(t))
+  return {t,qs,mc:qs.filter(q=>q.mc).length,subs:[...new Set(qs.map(q=>q.sub))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))}
+ })
+ return {all,pool,indexed,available:indexed.filter(a=>a.qs.length)}
 }
 const assessed=s=>typeof s?.ok==='boolean'
 const due=(s,now)=>s?.due?s.due<=now:s?.ok===false
@@ -68,5 +102,5 @@ function route(pool,get,size=5,now=Date.now()){
  }
  return {steps,reviews,later,suggested,weak:strengths[0]?.[0]}
 }
-root.Path32={select,stats,route,sources}
+root.Path32={select,stats,route,sources,exams,topicPath,topicParams,sessionExam,forExam}
 })(typeof window==='object'?window:module.exports)

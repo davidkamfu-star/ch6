@@ -1,10 +1,20 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.env.HUB_URL||'http://127.0.0.1:8794/';
+const classic=new URL('classic.html',base).href;
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});try{
  const page=await b.newPage({viewport:{width:375,height:812},isMobile:true,hasTouch:true}),errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base);
+ await page.locator('#cf-home .cf-hero a').waitFor();
+ await page.locator('#cf-home a[href="practice.html"]').first().tap();
+ for(const [exam,n] of [['HKDSE',14],['HKCEE',14],['HKALE',9]]){
+  await page.locator('[data-for-exam="'+exam+'"]').tap();
+  await page.locator('[data-for-exam="'+exam+'"][aria-current="page"]').waitFor();
+  assert.equal(await page.locator('#x-grid .x-topic').count(),n);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ await page.goto(classic);
  const cta=page.locator('#primary');assert.match(await cta.innerText(),/Start Revision/i);
  assert(await cta.evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));
  await cta.tap();
@@ -24,12 +34,15 @@ const base=process.env.HUB_URL||'http://127.0.0.1:8794/';
  await page.locator('#nextButton').tap();
  await page.waitForFunction(()=>new URL(location.href).searchParams.get('q')==='3');
  assert.equal(await page.evaluate(()=>scrollY),nextY,'Next moved the viewport');
- await page.locator('.study-reader-rail a').tap();
+ await page.locator('.study-reader-rail a.logo').tap();
+ await page.locator('#cf-home .cf-hero a').waitFor();
+ assert.match(await page.locator('#cf-home .cf-hero a').getAttribute('href'),/planet-earth\.html\?q=3$/);
+ await page.goto(classic);
  await cta.waitFor();assert.match(await page.locator('#startDetail').innerText(),/Planet Earth · 1 of 14 checked. Next: question 3/);
  await cta.tap();await page.waitForURL('**/planet-earth.html?q=3');
  await page.goto(base+'legacy-practice/?question=12%3A2');
  await page.locator('.transcript-part,.typed-stem').first().waitFor();
- await page.locator('#nextQuestion').tap();await page.goto(base);
+ await page.locator('#nextQuestion').tap();await page.goto(classic);
  await page.waitForFunction(()=>document.querySelector('#startDetail').textContent.includes('Archive'));
  assert.match(await cta.getAttribute('href'),/legacy-practice\//);
  await cta.tap();await page.locator('#player[open]').waitFor();
@@ -38,7 +51,7 @@ const base=process.env.HUB_URL||'http://127.0.0.1:8794/';
  assert((await page.locator('#questionView .transcript-part').count())>=2);
  assert(await page.locator('#questionView svg').count()>0);
  assert(await page.locator('#readerBody').evaluate(n=>n.scrollWidth<=n.clientWidth));
- const q=await b.newPage({viewport:{width:1280,height:900}});await q.goto(base);
+ const q=await b.newPage({viewport:{width:1280,height:900}});await q.goto(classic);
  await q.locator('[data-choice="2"]').click();
  assert.match(await q.locator('#previewResult').innerText(),/Correct · C/);
  await q.reload();assert.equal(await q.locator('#accuracy').innerText(),'100%');assert.match(await q.locator('#startDetail').innerText(),/1 of 14 checked/);
