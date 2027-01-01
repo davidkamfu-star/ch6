@@ -66,4 +66,11 @@ A.equal(parse({year:'2019',paper:'2',topic:'bad'}).paper,'')
 A.equal(parse({year:'2019',paper:'2',topic:'bad'}).topic,0)
 const html=fs.readFileSync(__dirname+'/../practice.html','utf8')
 for(const file of ['discovery49.js','explore49.js','explore49.css'])A.ok(html.includes('assets/'+file))
+// A returning browser may still have the Phase 45 scripts in its cache.
+const scripts=Array.from(html.matchAll(/<script src="([^"]+)"/g),m=>m[1])
+for(const file of ['path32.js','practice28.js']){
+ const urls=scripts.filter(x=>x.split('?')[0]==='assets/'+file)
+ A.equal(urls.length,1)
+ A.ok(new URL(urls[0],'https://example.org/').searchParams.get('v'))
+}
 console.log('PASS · 14 topics, 137 subtopics, 1,662 entries, original paper order, discussion exclusions, bilingual queries and saved filters')
