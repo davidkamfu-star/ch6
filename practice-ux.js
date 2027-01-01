@@ -304,6 +304,9 @@
       try{
         localStorage.setItem('cf-last-study',JSON.stringify({bank:'dse',topic:number,id:i}));
         localStorage.setItem('chemistry-last-question-'+number,String(i));
+        localStorage.setItem('cf47-last',JSON.stringify('reader'));
+        const current=pair[0]+'?q='+(i+1),recents=JSON.parse(localStorage.getItem('cf47-recent')||'[]');
+        if(Array.isArray(recents))localStorage.setItem('cf47-recent',JSON.stringify([current,...recents.filter(x=>x!==current)].slice(0,20)));
         const url=new URL(location.href);
         url.searchParams.delete('question');url.searchParams.set('q',i+1);
         if(url.href!==location.href)history.replaceState(null,'',url)
@@ -398,6 +401,6 @@
     window.addEventListener('pagehide',()=>{snapshot=data(pair[1])});
   }
   var path=location.pathname.split('/').pop()||'index.html';
-  if(path==='index.html')home();
+  if(path==='index.html'||path==='classic.html')home();
   else topics.forEach(function(pair,i){if(pair[0]===path)document.addEventListener("DOMContentLoaded",()=>questionPage(pair,i+1),{once:true})});
 })();
